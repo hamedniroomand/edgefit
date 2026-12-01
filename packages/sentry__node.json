@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@sentry/node",
-  "resolved": "11.17.0",
-  "checkedAt": "2026-11-25T01:00:02.805Z",
+  "resolved": "11.22.0",
+  "checkedAt": "2026-12-01T23:11:12.433Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -51,7 +51,7 @@
       "results": {
         "workerd": {
           "status": "fail",
-          "errors": 9,
+          "errors": 10,
           "warnings": 5,
           "findings": [
             {
@@ -83,6 +83,12 @@
               "category": "mocked",
               "level": "error",
               "detail": "does nothing and returns a disposable that does nothing"
+            },
+            {
+              "api": "node:module.Module",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
             },
             {
               "api": "node:perf_hooks.monitorEventLoopDelay",
@@ -671,7 +677,7 @@
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 127733,
+  "durationMs": 151988,
   "verified": {
     "workerd": {
       "outcome": "verified",

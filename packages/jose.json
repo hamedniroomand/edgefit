@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "jose",
-  "resolved": "6.2.18",
-  "checkedAt": "2026-11-25T00:57:22.997Z",
+  "resolved": "6.2.19",
+  "checkedAt": "2026-12-01T23:07:41.334Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -235,7 +235,7 @@
       }
     }
   ],
-  "durationMs": 1915,
+  "durationMs": 1809,
   "verified": {
     "bun": {
       "outcome": "verified",

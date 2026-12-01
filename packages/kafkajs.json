@@ -2,7 +2,7 @@
   "version": 2,
   "package": "kafkajs",
   "resolved": "2.2.4",
-  "checkedAt": "2026-11-25T01:01:02.902Z",
+  "checkedAt": "2026-12-01T23:10:42.777Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 2903,
+  "durationMs": 2790,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "firebase-admin",
   "resolved": "14.5.1",
-  "checkedAt": "2026-11-25T01:00:37.639Z",
+  "checkedAt": "2026-12-01T23:11:14.185Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -707,7 +707,7 @@
     }
   ],
   "notes": "On Workers the default credentials of google-auth-library start the gcloud command with child_process.",
-  "durationMs": 90726,
+  "durationMs": 88956,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "meilisearch",
   "resolved": "0.63.0",
-  "checkedAt": "2026-11-25T01:01:11.521Z",
+  "checkedAt": "2026-12-01T23:11:48.885Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 1165,
+  "durationMs": 1068,
   "verified": {
     "bun": {
       "outcome": "verified",

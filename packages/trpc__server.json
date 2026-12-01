@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@trpc/server",
-  "resolved": "11.31.3",
-  "checkedAt": "2026-11-25T01:00:01.416Z",
+  "resolved": "11.35.2",
+  "checkedAt": "2026-12-01T23:08:47.687Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -370,7 +370,7 @@
       }
     }
   ],
-  "durationMs": 8698,
+  "durationMs": 7661,
   "verified": {
     "bun": {
       "outcome": "verified",

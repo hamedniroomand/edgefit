@@ -2,7 +2,7 @@
   "version": 2,
   "package": "multer",
   "resolved": "2.5.0",
-  "checkedAt": "2026-11-25T00:59:43.238Z",
+  "checkedAt": "2026-12-01T23:10:43.924Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1010,
+  "durationMs": 1129,
   "verified": {
     "bun": {
       "outcome": "verified",

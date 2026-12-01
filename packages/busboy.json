@@ -2,7 +2,7 @@
   "version": 2,
   "package": "busboy",
   "resolved": "1.6.0",
-  "checkedAt": "2026-11-25T01:00:24.707Z",
+  "checkedAt": "2026-12-01T23:09:41.148Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 868,
+  "durationMs": 673,
   "verified": {
     "bun": {
       "outcome": "verified",

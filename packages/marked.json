@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "marked",
-  "resolved": "18.3.0",
-  "checkedAt": "2026-11-25T00:59:52.739Z",
+  "resolved": "18.4.0",
+  "checkedAt": "2026-12-01T23:09:19.758Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -89,8 +89,8 @@
             }
           ],
           "notes": [
-            "loads a module the user names (main.js:192)",
-            "loads a module the user names (main.js:198)"
+            "loads a module the user names (main.js:199)",
+            "loads a module the user names (main.js:205)"
           ]
         },
         "bun": {
@@ -98,8 +98,8 @@
           "errors": 0,
           "warnings": 0,
           "notes": [
-            "loads a module the user names (main.js:192)",
-            "loads a module the user names (main.js:198)"
+            "loads a module the user names (main.js:199)",
+            "loads a module the user names (main.js:205)"
           ]
         },
         "deno": {
@@ -107,14 +107,14 @@
           "errors": 0,
           "warnings": 0,
           "notes": [
-            "loads a module the user names (main.js:192)",
-            "loads a module the user names (main.js:198)"
+            "loads a module the user names (main.js:199)",
+            "loads a module the user names (main.js:205)"
           ]
         }
       }
     }
   ],
-  "durationMs": 1578,
+  "durationMs": 1497,
   "verified": {
     "bun": {
       "outcome": "verified",

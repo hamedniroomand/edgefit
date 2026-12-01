@@ -2,7 +2,7 @@
   "version": 2,
   "package": "got",
   "resolved": "16.2.0",
-  "checkedAt": "2026-11-25T00:57:37.611Z",
+  "checkedAt": "2026-12-01T23:08:37.642Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -68,7 +68,7 @@
     }
   ],
   "notes": "With the http2 option, got calls node:tls.connect with options that Workers reject, and the default options work.",
-  "durationMs": 1859,
+  "durationMs": 2688,
   "verified": {
     "bun": {
       "outcome": "verified",

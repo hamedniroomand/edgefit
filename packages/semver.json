@@ -2,7 +2,7 @@
   "version": 2,
   "package": "semver",
   "resolved": "7.8.6",
-  "checkedAt": "2026-11-25T00:59:44.018Z",
+  "checkedAt": "2026-12-01T23:11:44.648Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 774,
+  "durationMs": 1134,
   "verified": {
     "bun": {
       "outcome": "verified",

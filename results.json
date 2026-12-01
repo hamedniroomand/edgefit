@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-25T01:06:01.239Z",
+  "generatedAt": "2026-12-01T23:15:11.307Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -25,7 +25,7 @@
     {
       "name": "hono",
       "file": "hono",
-      "resolved": "4.13.22",
+      "resolved": "4.13.23",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
@@ -38,7 +38,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 12126,
+      "durationMs": 13138,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -55,7 +55,7 @@
         "deno": "pass"
       },
       "subpaths": 19,
-      "durationMs": 1795,
+      "durationMs": 2812,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -72,7 +72,7 @@
         "deno": "pass"
       },
       "subpaths": 30,
-      "durationMs": 39135,
+      "durationMs": 30947,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -95,7 +95,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 11570,
+      "durationMs": 14246,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -112,7 +112,7 @@
         "deno": "pass"
       },
       "subpaths": 10,
-      "durationMs": 11060,
+      "durationMs": 13928,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -129,7 +129,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1373,
+      "durationMs": 1396,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -139,14 +139,14 @@
     {
       "name": "jose",
       "file": "jose",
-      "resolved": "6.2.18",
+      "resolved": "6.2.19",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 9,
-      "durationMs": 1915,
+      "durationMs": 1809,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -163,7 +163,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1073,
+      "durationMs": 1150,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -180,7 +180,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 864,
+      "durationMs": 785,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -197,7 +197,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2280,
+      "durationMs": 1314,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -207,31 +207,30 @@
     {
       "name": "postgres",
       "file": "postgres",
-      "resolved": "4.1.1",
+      "resolved": "4.2.0",
       "summary": {
-        "workerd": "pass",
+        "workerd": "fail",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2109,
+      "durationMs": 1599,
       "verified": {
         "bun": "verified",
-        "deno": "verified",
-        "workerd": "verified"
+        "deno": "verified"
       }
     },
     {
       "name": "@neondatabase/serverless",
       "file": "neondatabase__serverless",
-      "resolved": "1.2.1",
+      "resolved": "1.2.2",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1365,
+      "durationMs": 1625,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -248,7 +247,7 @@
         "deno": "pass"
       },
       "subpaths": 447,
-      "durationMs": 201134,
+      "durationMs": 161526,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -258,25 +257,17 @@
     {
       "name": "mysql2",
       "file": "mysql2",
-      "resolved": "3.24.6",
+      "resolved": "3.26.0",
       "summary": {
-        "workerd": "pass",
+        "workerd": "warn",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 3,
-      "worstExport": {
-        "workerd": {
-          "subpath": ".",
-          "name": "createServer",
-          "status": "warn"
-        }
-      },
-      "durationMs": 6866,
+      "durationMs": 7439,
       "verified": {
         "bun": "verified",
-        "deno": "verified",
-        "workerd": "verified"
+        "deno": "verified"
       }
     },
     {
@@ -289,7 +280,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2183,
+      "durationMs": 2660,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -306,7 +297,7 @@
         "deno": "pass"
       },
       "subpaths": 8,
-      "durationMs": 6321,
+      "durationMs": 8673,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -316,14 +307,14 @@
     {
       "name": "@upstash/ratelimit",
       "file": "upstash__ratelimit",
-      "resolved": "2.2.2",
+      "resolved": "2.2.4",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1172,
+      "durationMs": 1318,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -340,7 +331,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 3266,
+      "durationMs": 3351,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -350,14 +341,14 @@
     {
       "name": "openai",
       "file": "openai",
-      "resolved": "7.64.0",
+      "resolved": "7.66.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 38,
-      "durationMs": 35745,
+      "durationMs": 47407,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -367,14 +358,14 @@
     {
       "name": "@anthropic-ai/sdk",
       "file": "anthropic-ai__sdk",
-      "resolved": "1.14.0",
+      "resolved": "1.16.0",
       "summary": {
         "workerd": "pass",
         "bun": "warn",
         "deno": "warn"
       },
       "subpaths": 33,
-      "durationMs": 42932,
+      "durationMs": 44748,
       "verified": {
         "workerd": "verified"
       }
@@ -382,14 +373,14 @@
     {
       "name": "ai",
       "file": "ai",
-      "resolved": "7.0.181",
+      "resolved": "7.0.187",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 25125,
+      "durationMs": 21767,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -399,14 +390,14 @@
     {
       "name": "@ai-sdk/openai",
       "file": "ai-sdk__openai",
-      "resolved": "4.0.123",
+      "resolved": "4.0.127",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 11048,
+      "durationMs": 10730,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -416,14 +407,14 @@
     {
       "name": "@aws-sdk/client-s3",
       "file": "aws-sdk__client-s3",
-      "resolved": "3.1177.0",
+      "resolved": "3.1183.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 7239,
+      "durationMs": 6086,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -433,14 +424,14 @@
     {
       "name": "@aws-sdk/client-dynamodb",
       "file": "aws-sdk__client-dynamodb",
-      "resolved": "3.1177.0",
+      "resolved": "3.1183.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 6961,
+      "durationMs": 6935,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -457,7 +448,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1268,
+      "durationMs": 1746,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -474,7 +465,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 4242,
+      "durationMs": 5685,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -491,7 +482,7 @@
         "deno": "pass"
       },
       "subpaths": 740,
-      "durationMs": 80796,
+      "durationMs": 78811,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -508,7 +499,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 885,
+      "durationMs": 953,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -525,7 +516,7 @@
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 779,
+      "durationMs": 527,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -542,7 +533,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 611,
+      "durationMs": 793,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -565,7 +556,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 9689,
+      "durationMs": 7596,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -582,7 +573,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1392,
+      "durationMs": 1601,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -592,14 +583,14 @@
     {
       "name": "ws",
       "file": "ws",
-      "resolved": "8.23.0",
+      "resolved": "8.23.1",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1178,
+      "durationMs": 898,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -609,7 +600,7 @@
     {
       "name": "sharp",
       "file": "sharp",
-      "resolved": "0.35.5",
+      "resolved": "0.35.6",
       "summary": {
         "workerd": "fail",
         "bun": "pass",
@@ -617,7 +608,7 @@
       },
       "subpaths": 1,
       "notes": "Native addon.",
-      "durationMs": 2527,
+      "durationMs": 2140,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -635,7 +626,7 @@
       },
       "subpaths": 1,
       "notes": "Native addon; bcryptjs is the pure-JS alternative.",
-      "durationMs": 725,
+      "durationMs": 798,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -653,7 +644,7 @@
       },
       "subpaths": 1,
       "notes": "Watches the file system.",
-      "durationMs": 1560,
+      "durationMs": 1264,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -670,7 +661,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2857,
+      "durationMs": 3911,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -687,7 +678,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 5468,
+      "durationMs": 7729,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -704,7 +695,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1637,
+      "durationMs": 2115,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -721,7 +712,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 774,
+      "durationMs": 771,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -738,7 +729,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 795,
+      "durationMs": 718,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -755,7 +746,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2041,
+      "durationMs": 1816,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -772,7 +763,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 604,
+      "durationMs": 440,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -790,7 +781,7 @@
       },
       "subpaths": 1,
       "notes": "jsdom runs scripts with node:vm and starts workers with node:worker_threads, which workerd does not implement; use cheerio or linkedom on Workers.",
-      "durationMs": 20080,
+      "durationMs": 29749,
       "verified": {
         "workerd": "confirmed"
       }
@@ -805,7 +796,7 @@
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 4655,
+      "durationMs": 5446,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -815,25 +806,23 @@
     {
       "name": "puppeteer",
       "file": "puppeteer",
-      "resolved": "25.18.1",
+      "resolved": "25.19.0",
       "summary": {
         "workerd": "fail",
-        "bun": "pass",
-        "deno": "pass"
+        "bun": "warn",
+        "deno": "warn"
       },
       "subpaths": 1,
       "notes": "puppeteer starts the browser as a child process, which workerd does not implement; use @cloudflare/puppeteer with Browser Run on Workers.",
-      "durationMs": 7358,
+      "durationMs": 9144,
       "verified": {
-        "bun": "verified",
-        "deno": "verified",
         "workerd": "verified"
       }
     },
     {
       "name": "marked",
       "file": "marked",
-      "resolved": "18.3.0",
+      "resolved": "18.4.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
@@ -846,7 +835,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 1578,
+      "durationMs": 1497,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -863,7 +852,7 @@
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 2566,
+      "durationMs": 1522,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -880,7 +869,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1143,
+      "durationMs": 696,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -890,14 +879,14 @@
     {
       "name": "immer",
       "file": "immer",
-      "resolved": "11.2.10",
+      "resolved": "11.2.14",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 770,
+      "durationMs": 824,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -914,7 +903,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 853,
+      "durationMs": 1011,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -932,7 +921,7 @@
       },
       "subpaths": 1,
       "notes": "With the http2 option, got calls node:tls.connect with options that Workers reject, and the default options work.",
-      "durationMs": 1859,
+      "durationMs": 2688,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -942,7 +931,7 @@
     {
       "name": "undici",
       "file": "undici",
-      "resolved": "8.13.1",
+      "resolved": "8.14.0",
       "summary": {
         "workerd": "fail",
         "bun": "pass",
@@ -950,7 +939,7 @@
       },
       "subpaths": 1,
       "notes": "undici fails on workerd because node:tls.connect rejects its ALPNProtocols option; use the global fetch on Workers.",
-      "durationMs": 3618,
+      "durationMs": 4488,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -967,7 +956,7 @@
         "deno": "pass"
       },
       "subpaths": 7,
-      "durationMs": 12346,
+      "durationMs": 12025,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -984,7 +973,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 6611,
+      "durationMs": 8037,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1001,7 +990,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2160,
+      "durationMs": 2403,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1011,14 +1000,14 @@
     {
       "name": "@trpc/server",
       "file": "trpc__server",
-      "resolved": "11.31.3",
+      "resolved": "11.35.2",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 15,
-      "durationMs": 8698,
+      "durationMs": 7661,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1028,18 +1017,16 @@
     {
       "name": "@supabase/supabase-js",
       "file": "supabase__supabase-js",
-      "resolved": "2.119.2",
+      "resolved": "2.120.0",
       "summary": {
-        "workerd": "pass",
-        "bun": "pass",
+        "workerd": "fail",
+        "bun": "fail",
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 3299,
+      "durationMs": 4136,
       "verified": {
-        "bun": "verified",
-        "deno": "verified",
-        "workerd": "verified"
+        "deno": "verified"
       }
     },
     {
@@ -1068,7 +1055,7 @@
         }
       },
       "notes": "The SDK is for clients: the ai audio and messaging/sw subpaths need browser APIs, and server code uses firebase-admin.",
-      "durationMs": 179229,
+      "durationMs": 109224,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1078,7 +1065,7 @@
     {
       "name": "@sentry/node",
       "file": "sentry__node",
-      "resolved": "11.17.0",
+      "resolved": "11.22.0",
       "summary": {
         "workerd": "fail",
         "bun": "fail",
@@ -1086,7 +1073,7 @@
       },
       "subpaths": 6,
       "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-      "durationMs": 127733,
+      "durationMs": 151988,
       "verified": {
         "workerd": "verified"
       }
@@ -1094,14 +1081,14 @@
     {
       "name": "@sentry/cloudflare",
       "file": "sentry__cloudflare",
-      "resolved": "11.17.0",
+      "resolved": "11.22.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 4,
-      "durationMs": 34103,
+      "durationMs": 35678,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1118,7 +1105,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 6464,
+      "durationMs": 7672,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1135,7 +1122,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 9928,
+      "durationMs": 11542,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1153,7 +1140,7 @@
       },
       "subpaths": 9,
       "notes": "Native addon. On workerd, process.report.getReport() returns an empty object with no header. The package reads header.glibcVersionRuntime, so the run throws a TypeError before it reaches the native addon.",
-      "durationMs": 2897,
+      "durationMs": 2468,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1171,7 +1158,7 @@
       },
       "subpaths": 1,
       "notes": "Native addon.",
-      "durationMs": 2380,
+      "durationMs": 1975,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1188,7 +1175,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 5401,
+      "durationMs": 3882,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1219,7 +1206,7 @@
           "status": "warn"
         }
       },
-      "durationMs": 6258,
+      "durationMs": 6273,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1242,7 +1229,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 5816,
+      "durationMs": 5218,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1259,7 +1246,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 728,
+      "durationMs": 634,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1269,14 +1256,14 @@
     {
       "name": "resend",
       "file": "resend",
-      "resolved": "6.39.0",
+      "resolved": "6.41.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2108,
+      "durationMs": 1443,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1286,18 +1273,17 @@
     {
       "name": "nodemailer",
       "file": "nodemailer",
-      "resolved": "10.6.1",
+      "resolved": "10.6.2",
       "summary": {
-        "workerd": "pass",
+        "workerd": "fail",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 21,
-      "durationMs": 8315,
+      "durationMs": 8238,
       "verified": {
         "bun": "verified",
-        "deno": "verified",
-        "workerd": "verified"
+        "deno": "verified"
       }
     },
     {
@@ -1310,7 +1296,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1682,
+      "durationMs": 1729,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1327,7 +1313,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2376,
+      "durationMs": 3030,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1344,7 +1330,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2114,
+      "durationMs": 2012,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1361,7 +1347,7 @@
         "deno": "pass"
       },
       "subpaths": 8,
-      "durationMs": 5002,
+      "durationMs": 6456,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1378,7 +1364,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 707,
+      "durationMs": 843,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1395,7 +1381,7 @@
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 811,
+      "durationMs": 877,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1412,7 +1398,7 @@
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 1326,
+      "durationMs": 1304,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1429,7 +1415,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1783,
+      "durationMs": 1557,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1446,7 +1432,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 795,
+      "durationMs": 1073,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1484,7 +1470,7 @@
       "subpaths": 23,
       "main": "./secp256k1.js",
       "notes": "The root entry throws on purpose and asks for an import of a submodule, so the row checks secp256k1, the most used one.",
-      "durationMs": 10465,
+      "durationMs": 9079,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1507,7 +1493,7 @@
           "status": "fail"
         }
       },
-      "durationMs": 47689,
+      "durationMs": 58020,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1524,7 +1510,7 @@
         "deno": "pass"
       },
       "subpaths": 73,
-      "durationMs": 113386,
+      "durationMs": 157803,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1541,7 +1527,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1276,
+      "durationMs": 1585,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1558,7 +1544,7 @@
         "deno": "pass"
       },
       "subpaths": 4,
-      "durationMs": 3973,
+      "durationMs": 2221,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1575,7 +1561,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1063,
+      "durationMs": 727,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1585,14 +1571,14 @@
     {
       "name": "@clerk/backend",
       "file": "clerk__backend",
-      "resolved": "3.33.0",
+      "resolved": "3.34.0",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 6,
-      "durationMs": 4759,
+      "durationMs": 5165,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1602,14 +1588,14 @@
     {
       "name": "better-auth",
       "file": "better-auth",
-      "resolved": "1.7.28",
+      "resolved": "1.7.29",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 57,
-      "durationMs": 189738,
+      "durationMs": 152544,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1626,7 +1612,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 20947,
+      "durationMs": 20897,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1643,7 +1629,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 3808,
+      "durationMs": 3149,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1660,7 +1646,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1865,
+      "durationMs": 1811,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1670,14 +1656,14 @@
     {
       "name": "posthog-node",
       "file": "posthog-node",
-      "resolved": "6.0.6",
+      "resolved": "6.2.3",
       "summary": {
         "workerd": "pass",
         "bun": "warn",
         "deno": "warn"
       },
       "subpaths": 5,
-      "durationMs": 5941,
+      "durationMs": 8736,
       "verified": {
         "workerd": "verified"
       }
@@ -1685,14 +1671,14 @@
     {
       "name": "amqplib",
       "file": "amqplib",
-      "resolved": "2.4.1",
+      "resolved": "2.4.3",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 2794,
+      "durationMs": 2305,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1709,7 +1695,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2903,
+      "durationMs": 2790,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1727,7 +1713,7 @@
       },
       "subpaths": 1,
       "notes": "bullmq runs a processor file in a child process or a worker thread, which workerd does not implement; use Cloudflare Queues on Workers.",
-      "durationMs": 5522,
+      "durationMs": 4855,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1745,7 +1731,7 @@
       },
       "subpaths": 1,
       "notes": "A node-cron task that names a file runs in a child process, which workerd does not implement; use a Cron Trigger on Workers.",
-      "durationMs": 754,
+      "durationMs": 984,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1762,7 +1748,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 868,
+      "durationMs": 673,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1779,7 +1765,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1010,
+      "durationMs": 1129,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1796,7 +1782,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2401,
+      "durationMs": 1907,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1813,7 +1799,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2740,
+      "durationMs": 3642,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1830,7 +1816,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1824,
+      "durationMs": 1389,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1847,7 +1833,7 @@
         "deno": "pass"
       },
       "subpaths": 5,
-      "durationMs": 3190,
+      "durationMs": 1813,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1864,7 +1850,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 877,
+      "durationMs": 848,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1881,7 +1867,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1685,
+      "durationMs": 1203,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1898,7 +1884,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1350,
+      "durationMs": 1402,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1915,7 +1901,7 @@
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 2571,
+      "durationMs": 2456,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1932,7 +1918,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1539,
+      "durationMs": 1900,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1949,7 +1935,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1260,
+      "durationMs": 1253,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1966,7 +1952,7 @@
         "deno": "pass"
       },
       "subpaths": 6,
-      "durationMs": 4062,
+      "durationMs": 6587,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -1983,7 +1969,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1623,
+      "durationMs": 1091,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2000,7 +1986,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1316,
+      "durationMs": 1453,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2017,7 +2003,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1773,
+      "durationMs": 2584,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2034,7 +2020,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 2555,
+      "durationMs": 3330,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2051,7 +2037,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 822,
+      "durationMs": 1057,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2068,7 +2054,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 774,
+      "durationMs": 1134,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2085,7 +2071,7 @@
         "deno": "pass"
       },
       "subpaths": 4,
-      "durationMs": 1096,
+      "durationMs": 1305,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2102,7 +2088,7 @@
         "deno": "pass"
       },
       "subpaths": 1,
-      "durationMs": 1278,
+      "durationMs": 711,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2119,7 +2105,7 @@
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 1129,
+      "durationMs": 798,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2137,7 +2123,7 @@
       },
       "subpaths": 18,
       "notes": "On Workers the default credentials of google-auth-library start the gcloud command with child_process.",
-      "durationMs": 90726,
+      "durationMs": 88956,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2155,7 +2141,7 @@
       },
       "subpaths": 1,
       "notes": "The default credentials of google-auth-library start the gcloud command with child_process, which a Worker cannot run.",
-      "durationMs": 5827,
+      "durationMs": 5136,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2173,7 +2159,7 @@
       },
       "subpaths": 1,
       "notes": "On Workers, @azure/core-xml loads its browser build, which needs document, DOMParser, Node and XMLSerializer as it loads, and workerd has none of them; use the Blob REST API with fetch on Workers.",
-      "durationMs": 9438,
+      "durationMs": 9390,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2183,7 +2169,7 @@
     {
       "name": "mssql",
       "file": "mssql",
-      "resolved": "12.8.1",
+      "resolved": "12.8.3",
       "summary": {
         "workerd": "fail",
         "bun": "pass",
@@ -2191,7 +2177,7 @@
       },
       "subpaths": 1,
       "notes": "The tedious driver uses UDP for a named instance, and @azure/identity starts a browser with child_process, and a Worker cannot do either. Tedious calls an @azure/identity credential only after a SQL Server accepts the login, so a run without one cannot reach the child_process calls. The UDP lookup for a named instance does not throw on workerd, and the connection times out.",
-      "durationMs": 13615,
+      "durationMs": 11159,
       "verified": {
         "bun": "verified",
         "deno": "verified"
@@ -2208,7 +2194,7 @@
       },
       "subpaths": 1,
       "notes": "argon2 is a native addon, so use bcryptjs or a WebAssembly hash on Workers.",
-      "durationMs": 1031,
+      "durationMs": 1012,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2218,7 +2204,7 @@
     {
       "name": "@electric-sql/pglite",
       "file": "electric-sql__pglite",
-      "resolved": "0.6.0",
+      "resolved": "0.6.1",
       "summary": {
         "workerd": "fail",
         "bun": "pass",
@@ -2232,7 +2218,7 @@
         }
       },
       "notes": "PGlite calls WebAssembly.instantiateStreaming only in its browser branch. With nodejs_compat at the date of the table, PGlite takes its Node branch on workerd, so this call does not run. The Node branch reads its files from disk, and the Worker bundle has none, so PGlite.create() fails before it uses WebAssembly or reaches node:process.binding. The multi-tab worker of PGlite uses navigator.locks, which Bun and workerd do not have.",
-      "durationMs": 11671,
+      "durationMs": 11819,
       "verified": {
         "bun": "verified"
       }
@@ -2248,7 +2234,7 @@
       },
       "subpaths": 1,
       "notes": "On Workers the browser build of engine.io-parser reads a Blob with FileReader, which Workers do not have.",
-      "durationMs": 2455,
+      "durationMs": 3168,
       "verified": {
         "bun": "verified",
         "deno": "verified"
@@ -2264,7 +2250,7 @@
         "deno": "pass"
       },
       "subpaths": 3,
-      "durationMs": 1056,
+      "durationMs": 935,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2274,14 +2260,14 @@
     {
       "name": "lru-cache",
       "file": "lru-cache",
-      "resolved": "11.5.3",
+      "resolved": "11.5.4",
       "summary": {
         "workerd": "pass",
         "bun": "pass",
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 1442,
+      "durationMs": 868,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2298,7 +2284,7 @@
         "deno": "pass"
       },
       "subpaths": 2,
-      "durationMs": 1165,
+      "durationMs": 1068,
       "verified": {
         "bun": "verified",
         "deno": "verified",
@@ -2316,7 +2302,7 @@
       },
       "subpaths": 1,
       "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-      "durationMs": 9706,
+      "durationMs": 7532,
       "verified": {
         "bun": "verified",
         "deno": "verified",

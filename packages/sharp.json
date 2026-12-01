@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "sharp",
-  "resolved": "0.35.5",
-  "checkedAt": "2026-11-25T00:57:55.087Z",
+  "resolved": "0.35.6",
+  "checkedAt": "2026-12-01T23:10:08.816Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -94,7 +94,7 @@
     }
   ],
   "notes": "Native addon.",
-  "durationMs": 2527,
+  "durationMs": 2140,
   "verified": {
     "bun": {
       "outcome": "verified",

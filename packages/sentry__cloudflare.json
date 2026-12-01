@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@sentry/cloudflare",
-  "resolved": "11.17.0",
-  "checkedAt": "2026-11-25T01:00:35.390Z",
+  "resolved": "11.22.0",
+  "checkedAt": "2026-12-01T23:09:18.665Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -91,15 +91,6 @@
       "subpath": "./vite",
       "specifier": "@sentry/cloudflare/vite",
       "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0,
-          "notes": [
-            "peer vite not installed, checked in your project",
-            "peer wrangler not installed, checked in your project"
-          ]
-        },
         "bun": {
           "status": "pass",
           "errors": 0,
@@ -117,6 +108,12 @@
             "peer vite not installed, checked in your project",
             "peer wrangler not installed, checked in your project"
           ]
+        },
+        "workerd": {
+          "status": "unchecked",
+          "errors": 0,
+          "warnings": 0,
+          "message": "needs \"@oxc-parser/binding-wasm32-wasip1\", which the package does not declare"
         }
       }
     },
@@ -142,7 +139,7 @@
       }
     }
   ],
-  "durationMs": 34103,
+  "durationMs": 35678,
   "verified": {
     "bun": {
       "outcome": "verified",

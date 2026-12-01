@@ -2,7 +2,7 @@
   "version": 2,
   "package": "node-fetch",
   "resolved": "3.3.2",
-  "checkedAt": "2026-11-25T00:57:31.268Z",
+  "checkedAt": "2026-12-01T23:09:11.913Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1392,
+  "durationMs": 1601,
   "verified": {
     "bun": {
       "outcome": "verified",
