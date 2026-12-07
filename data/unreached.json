@@ -136,7 +136,7 @@
     },
     {
       "package": "mongodb",
-      "versions": { "min": "7.6.0", "max": "7.9.1" },
+      "versions": { "min": "7.6.0", "max": "7.10.0" },
       "file": "lib/client-side-encryption/mongocryptd_manager.js",
       "guards": ["lib/client-side-encryption/auto_encrypter.js", "lib/connection_string.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
@@ -168,7 +168,7 @@
     },
     {
       "package": "@supabase/realtime-js",
-      "versions": { "min": "2.117.2", "max": "2.119.2" },
+      "versions": { "min": "2.117.2", "max": "2.120.0" },
       "file": "dist/module/RealtimeClient.js",
       "apis": ["Worker", "URL.createObjectURL"],
       "options": ["realtime.worker"],
@@ -178,7 +178,7 @@
     },
     {
       "package": "@supabase/realtime-js",
-      "versions": { "min": "2.117.2", "max": "2.119.2" },
+      "versions": { "min": "2.117.2", "max": "2.120.0" },
       "file": "dist/module/RealtimeClient.js",
       "apis": ["Worker", "URL.createObjectURL"],
       "options": ["realtime.worker"],
@@ -229,7 +229,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "25.18.1" },
+      "versions": { "min": "25.16.0", "max": "26.0.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -239,7 +239,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "25.18.1" },
+      "versions": { "min": "25.16.0", "max": "26.0.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -249,7 +249,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "25.18.1" },
+      "versions": { "min": "25.16.0", "max": "26.0.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -259,7 +259,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "25.18.1" },
+      "versions": { "min": "25.16.0", "max": "26.0.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -269,7 +269,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "25.18.1" },
+      "versions": { "min": "25.16.0", "max": "26.0.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
