@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@sentry/node",
-  "resolved": "11.22.0",
-  "checkedAt": "2026-12-01T23:11:12.433Z",
+  "resolved": "11.24.0",
+  "checkedAt": "2026-12-08T15:56:04.216Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -674,10 +674,31 @@
           "message": "needs \"@oxc-parser/binding-wasm32-wasip1\", which the package does not declare"
         }
       }
+    },
+    {
+      "subpath": "./nitro",
+      "specifier": "@sentry/node/nitro",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deno": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 151988,
+  "durationMs": 116150,
   "verified": {
     "workerd": {
       "outcome": "verified",

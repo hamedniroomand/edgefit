@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "nodemailer",
-  "resolved": "10.6.2",
-  "checkedAt": "2026-12-01T23:09:41.793Z",
+  "resolved": "10.6.4",
+  "checkedAt": "2026-12-08T15:56:25.239Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -513,7 +513,7 @@
       }
     }
   ],
-  "durationMs": 8238,
+  "durationMs": 7376,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "amqplib",
   "resolved": "2.4.3",
-  "checkedAt": "2026-12-01T23:10:46.672Z",
+  "checkedAt": "2026-12-08T15:57:36.762Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 2305,
+  "durationMs": 2118,
   "verified": {
     "bun": {
       "outcome": "verified",

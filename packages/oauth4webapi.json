@@ -2,7 +2,7 @@
   "version": 2,
   "package": "oauth4webapi",
   "resolved": "3.8.9",
-  "checkedAt": "2026-12-01T23:08:00.782Z",
+  "checkedAt": "2026-12-08T15:54:14.154Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1150,
+  "durationMs": 819,
   "verified": {
     "bun": {
       "outcome": "verified",

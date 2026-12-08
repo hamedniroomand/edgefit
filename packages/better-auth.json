@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "better-auth",
-  "resolved": "1.7.29",
-  "checkedAt": "2026-12-01T23:10:22.308Z",
+  "resolved": "1.7.30",
+  "checkedAt": "2026-12-08T15:57:31.700Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -1333,7 +1333,7 @@
       }
     }
   ],
-  "durationMs": 152544,
+  "durationMs": 182846,
   "verified": {
     "bun": {
       "outcome": "verified",

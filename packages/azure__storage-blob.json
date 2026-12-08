@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@azure/storage-blob",
   "resolved": "12.34.0",
-  "checkedAt": "2026-12-01T23:11:23.672Z",
+  "checkedAt": "2026-12-08T15:56:24.248Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -76,7 +76,7 @@
     }
   ],
   "notes": "On Workers, @azure/core-xml loads its browser build, which needs document, DOMParser, Node and XMLSerializer as it loads, and workerd has none of them; use the Blob REST API with fetch on Workers.",
-  "durationMs": 9390,
+  "durationMs": 6123,
   "verified": {
     "bun": {
       "outcome": "verified",

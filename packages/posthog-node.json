@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "posthog-node",
-  "resolved": "6.2.3",
-  "checkedAt": "2026-12-01T23:11:42.425Z",
+  "resolved": "6.8.2",
+  "checkedAt": "2026-12-08T15:57:08.200Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -52,7 +52,10 @@
         "workerd": {
           "status": "pass",
           "errors": 0,
-          "warnings": 0
+          "warnings": 0,
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
+          ]
         },
         "bun": {
           "status": "warn",
@@ -65,6 +68,9 @@
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
+          ],
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
           ]
         },
         "deno": {
@@ -78,6 +84,9 @@
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
+          ],
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
           ]
         }
       }
@@ -89,17 +98,26 @@
         "workerd": {
           "status": "pass",
           "errors": 0,
-          "warnings": 0
+          "warnings": 0,
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
+          ]
         },
         "bun": {
           "status": "pass",
           "errors": 0,
-          "warnings": 0
+          "warnings": 0,
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
+          ]
         },
         "deno": {
           "status": "pass",
           "errors": 0,
-          "warnings": 0
+          "warnings": 0,
+          "notes": [
+            "loads a module the user names (react-renderer-import.mjs:5)"
+          ]
         }
       }
     },
@@ -185,7 +203,7 @@
       }
     }
   ],
-  "durationMs": 8736,
+  "durationMs": 7399,
   "verified": {
     "workerd": {
       "outcome": "verified",

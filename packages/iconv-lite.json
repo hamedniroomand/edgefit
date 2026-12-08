@@ -2,7 +2,7 @@
   "version": 2,
   "package": "iconv-lite",
   "resolved": "0.7.3",
-  "checkedAt": "2026-12-01T23:09:44.886Z",
+  "checkedAt": "2026-12-08T15:57:46.837Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 711,
+  "durationMs": 1115,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@electric-sql/pglite",
-  "resolved": "0.6.1",
-  "checkedAt": "2026-12-01T23:11:16.399Z",
+  "resolved": "0.6.2",
+  "checkedAt": "2026-12-08T15:57:17.490Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -385,7 +385,7 @@
     }
   ],
   "notes": "PGlite calls WebAssembly.instantiateStreaming only in its browser branch. With nodejs_compat at the date of the table, PGlite takes its Node branch on workerd, so this call does not run. The Node branch reads its files from disk, and the Worker bundle has none, so PGlite.create() fails before it uses WebAssembly or reaches node:process.binding. The multi-tab worker of PGlite uses navigator.locks, which Bun and workerd do not have.",
-  "durationMs": 11819,
+  "durationMs": 11961,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "hono",
-  "resolved": "4.13.23",
-  "checkedAt": "2026-12-01T23:07:53.684Z",
+  "resolved": "5.0.0",
+  "checkedAt": "2026-12-08T15:54:12.407Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -27,12 +27,6 @@
     "workerd": "pass",
     "bun": "pass",
     "deno": "pass"
-  },
-  "worst": {
-    "workerd": {
-      "subpath": "./deno",
-      "status": "fail"
-    }
   },
   "context": {
     "workerd": {
@@ -787,6 +781,27 @@
       }
     },
     {
+      "subpath": "./jsx/signal",
+      "specifier": "hono/jsx/signal",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deno": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
       "subpath": "./jwt",
       "specifier": "hono/jwt",
       "results": {
@@ -1333,213 +1348,29 @@
       }
     },
     {
+      "subpath": "./handler",
+      "specifier": "hono/handler",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deno": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
       "subpath": "./serve-static",
       "specifier": "hono/serve-static",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./cloudflare-workers",
-      "specifier": "hono/cloudflare-workers",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./cloudflare-pages",
-      "specifier": "hono/cloudflare-pages",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./deno",
-      "specifier": "hono/deno",
-      "results": {
-        "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
-          "findings": [
-            {
-              "api": "Deno",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no Deno global"
-            }
-          ]
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./bun",
-      "specifier": "hono/bun",
-      "results": {
-        "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
-          "findings": [
-            {
-              "api": "Bun",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no Bun global"
-            }
-          ]
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./aws-lambda",
-      "specifier": "hono/aws-lambda",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./vercel",
-      "specifier": "hono/vercel",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./netlify",
-      "specifier": "hono/netlify",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./lambda-edge",
-      "specifier": "hono/lambda-edge",
-      "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
-    },
-    {
-      "subpath": "./service-worker",
-      "specifier": "hono/service-worker",
       "results": {
         "workerd": {
           "status": "pass",
@@ -1664,7 +1495,7 @@
       }
     }
   ],
-  "durationMs": 13138,
+  "durationMs": 11872,
   "verified": {
     "bun": {
       "outcome": "verified",

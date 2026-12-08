@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@upstash/redis",
   "resolved": "1.41.1",
-  "checkedAt": "2026-12-01T23:08:03.756Z",
+  "checkedAt": "2026-12-08T15:55:01.030Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -214,7 +214,7 @@
       }
     }
   ],
-  "durationMs": 8673,
+  "durationMs": 8059,
   "verified": {
     "bun": {
       "outcome": "verified",

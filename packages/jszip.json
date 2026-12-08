@@ -2,7 +2,7 @@
   "version": 2,
   "package": "jszip",
   "resolved": "3.10.2",
-  "checkedAt": "2026-12-01T23:10:53.444Z",
+  "checkedAt": "2026-12-08T15:57:23.887Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1907,
+  "durationMs": 1955,
   "verified": {
     "bun": {
       "outcome": "verified",

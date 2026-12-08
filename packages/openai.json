@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "openai",
-  "resolved": "7.66.0",
-  "checkedAt": "2026-12-01T23:08:25.255Z",
+  "resolved": "7.71.0",
+  "checkedAt": "2026-12-08T15:55:49.773Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -844,7 +844,7 @@
       }
     }
   ],
-  "durationMs": 47407,
+  "durationMs": 48016,
   "verified": {
     "bun": {
       "outcome": "verified",

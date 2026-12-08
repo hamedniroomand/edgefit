@@ -2,7 +2,7 @@
   "version": 2,
   "package": "joi",
   "resolved": "18.3.2",
-  "checkedAt": "2026-12-01T23:09:44.134Z",
+  "checkedAt": "2026-12-08T15:57:10.342Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 2584,
+  "durationMs": 2121,
   "verified": {
     "bun": {
       "outcome": "verified",

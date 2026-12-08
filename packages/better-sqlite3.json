@@ -2,7 +2,7 @@
   "version": 2,
   "package": "better-sqlite3",
   "resolved": "13.2.0",
-  "checkedAt": "2026-12-01T23:07:46.898Z",
+  "checkedAt": "2026-12-08T15:54:20.866Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -362,7 +362,7 @@
     }
   ],
   "notes": "Native addon. On workerd, process.report.getReport() returns an empty object with no header. The package reads header.glibcVersionRuntime, so the run throws a TypeError before it reaches the native addon.",
-  "durationMs": 2468,
+  "durationMs": 2342,
   "verified": {
     "bun": {
       "outcome": "verified",

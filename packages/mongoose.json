@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "mongoose",
-  "resolved": "9.13.1",
-  "checkedAt": "2026-12-01T23:11:24.181Z",
+  "resolved": "9.13.2",
+  "checkedAt": "2026-12-08T15:56:13.236Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 11542,
+  "durationMs": 8663,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "drizzle-orm",
   "resolved": "0.45.4",
-  "checkedAt": "2026-12-01T23:10:20.865Z",
+  "checkedAt": "2026-12-08T15:56:42.132Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -9925,7 +9925,7 @@
       }
     }
   ],
-  "durationMs": 161526,
+  "durationMs": 161413,
   "verified": {
     "bun": {
       "outcome": "verified",

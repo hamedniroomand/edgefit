@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@google-cloud/storage",
   "resolved": "9.0.0",
-  "checkedAt": "2026-12-01T23:10:54.170Z",
+  "checkedAt": "2026-12-08T15:57:53.230Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -82,7 +82,7 @@
     }
   ],
   "notes": "The default credentials of google-auth-library start the gcloud command with child_process, which a Worker cannot run.",
-  "durationMs": 5136,
+  "durationMs": 6431,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -98,7 +98,7 @@
       "outcome": "confirmed",
       "kind": "reach",
       "runtime": "workerd 1.20261121.1",
-      "error": "TypeError: Cannot read properties of undefined (reading 'getAccessToken'), at run (file:///bundle/bundle.mjs:41253:30)"
+      "error": "TypeError: Cannot read properties of undefined (reading 'getAccessToken'), at run (file:///bundle/bundle.mjs:41363:30)"
     }
   }
 }

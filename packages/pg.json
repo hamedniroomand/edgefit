@@ -2,7 +2,7 @@
   "version": 2,
   "package": "pg",
   "resolved": "8.23.1",
-  "checkedAt": "2026-12-01T23:07:42.664Z",
+  "checkedAt": "2026-12-08T15:54:00.964Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1314,
+  "durationMs": 1710,
   "verified": {
     "bun": {
       "outcome": "verified",

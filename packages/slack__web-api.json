@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@slack/web-api",
-  "resolved": "8.5.0",
-  "checkedAt": "2026-12-01T23:10:44.357Z",
+  "resolved": "8.6.0",
+  "checkedAt": "2026-12-08T15:57:00.800Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1811,
+  "durationMs": 2074,
   "verified": {
     "bun": {
       "outcome": "verified",

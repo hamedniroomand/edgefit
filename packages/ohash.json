@@ -2,7 +2,7 @@
   "version": 2,
   "package": "ohash",
   "resolved": "2.0.12",
-  "checkedAt": "2026-12-01T23:10:10.459Z",
+  "checkedAt": "2026-12-08T15:54:57.352Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "durationMs": 877,
+  "durationMs": 758,
   "verified": {
     "bun": {
       "outcome": "verified",

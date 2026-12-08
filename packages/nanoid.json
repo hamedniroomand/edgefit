@@ -2,7 +2,7 @@
   "version": 2,
   "package": "nanoid",
   "resolved": "6.0.2",
-  "checkedAt": "2026-12-01T23:07:43.198Z",
+  "checkedAt": "2026-12-08T15:54:00.138Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 527,
+  "durationMs": 757,
   "verified": {
     "bun": {
       "outcome": "verified",

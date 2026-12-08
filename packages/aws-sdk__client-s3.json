@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@aws-sdk/client-s3",
-  "resolved": "3.1183.0",
-  "checkedAt": "2026-12-01T23:08:40.206Z",
+  "resolved": "3.1186.0",
+  "checkedAt": "2026-12-08T15:54:07.013Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 6086,
+  "durationMs": 4951,
   "verified": {
     "bun": {
       "outcome": "verified",

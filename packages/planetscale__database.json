@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@planetscale/database",
   "resolved": "2.0.0",
-  "checkedAt": "2026-12-01T23:09:33.576Z",
+  "checkedAt": "2026-12-08T15:54:53.115Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 634,
+  "durationMs": 667,
   "verified": {
     "bun": {
       "outcome": "verified",

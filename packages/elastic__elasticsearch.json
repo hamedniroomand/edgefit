@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@elastic/elasticsearch",
-  "resolved": "9.5.1",
-  "checkedAt": "2026-12-01T23:11:23.889Z",
+  "resolved": "9.6.0",
+  "checkedAt": "2026-12-08T15:57:20.115Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -126,7 +126,7 @@
     }
   ],
   "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-  "durationMs": 7532,
+  "durationMs": 8007,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -142,7 +142,7 @@
       "outcome": "confirmed",
       "kind": "reach",
       "runtime": "workerd 1.20261121.1",
-      "error": "ConnectionError: The options.ALPNProtocols option is not implemented, at Connection.request (file:///bundle/bundle.mjs:31850:21)"
+      "error": "ConnectionError: The options.ALPNProtocols option is not implemented, at Connection.request (file:///bundle/bundle.mjs:32092:21)"
     }
   }
 }

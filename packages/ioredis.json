@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "ioredis",
-  "resolved": "6.1.0",
-  "checkedAt": "2026-12-01T23:08:03.438Z",
+  "resolved": "6.1.1",
+  "checkedAt": "2026-12-08T15:54:52.996Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 2660,
+  "durationMs": 2099,
   "verified": {
     "bun": {
       "outcome": "verified",

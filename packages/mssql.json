@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "mssql",
-  "resolved": "12.8.3",
-  "checkedAt": "2026-12-01T23:11:04.479Z",
+  "resolved": "12.8.4",
+  "checkedAt": "2026-12-08T15:58:06.863Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -124,7 +124,7 @@
     }
   ],
   "notes": "The tedious driver uses UDP for a named instance, and @azure/identity starts a browser with child_process, and a Worker cannot do either. Tedious calls an @azure/identity credential only after a SQL Server accepts the login, so a run without one cannot reach the child_process calls. The UDP lookup for a named instance does not throw on workerd, and the connection times out.",
-  "durationMs": 11159,
+  "durationMs": 13746,
   "verified": {
     "bun": {
       "outcome": "verified",

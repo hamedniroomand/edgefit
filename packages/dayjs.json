@@ -2,7 +2,7 @@
   "version": 2,
   "package": "dayjs",
   "resolved": "1.11.23",
-  "checkedAt": "2026-12-01T23:10:22.039Z",
+  "checkedAt": "2026-12-08T15:54:08.499Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 953,
+  "durationMs": 963,
   "verified": {
     "bun": {
       "outcome": "verified",

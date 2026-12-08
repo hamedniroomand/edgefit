@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@noble/curves",
-  "resolved": "2.4.0",
-  "checkedAt": "2026-12-01T23:09:03.966Z",
+  "resolved": "2.5.0",
+  "checkedAt": "2026-12-08T15:57:19.340Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -531,7 +531,7 @@
     }
   ],
   "notes": "The root entry throws on purpose and asks for an import of a submodule, so the row checks secp256k1, the most used one.",
-  "durationMs": 9079,
+  "durationMs": 10196,
   "verified": {
     "bun": {
       "outcome": "verified",
