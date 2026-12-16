@@ -2,7 +2,7 @@
   "version": 2,
   "package": "axios",
   "resolved": "1.22.0",
-  "checkedAt": "2026-12-08T15:57:01.486Z",
+  "checkedAt": "2026-12-16T00:45:59.501Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -349,7 +349,7 @@
       }
     }
   ],
-  "durationMs": 7979,
+  "durationMs": 6906,
   "verified": {
     "bun": {
       "outcome": "verified",

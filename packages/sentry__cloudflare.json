@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@sentry/cloudflare",
-  "resolved": "11.24.0",
-  "checkedAt": "2026-12-08T15:54:45.899Z",
+  "resolved": "11.27.0",
+  "checkedAt": "2026-12-16T00:45:11.780Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -25,7 +25,7 @@
   ],
   "summary": {
     "workerd": "pass",
-    "bun": "pass",
+    "bun": "warn",
     "deno": "pass"
   },
   "context": {
@@ -55,9 +55,17 @@
           "warnings": 0
         },
         "bun": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            }
+          ]
         },
         "deno": {
           "status": "pass",
@@ -76,9 +84,17 @@
           "warnings": 0
         },
         "bun": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            }
+          ]
         },
         "deno": {
           "status": "pass",
@@ -92,12 +108,20 @@
       "specifier": "@sentry/cloudflare/vite",
       "results": {
         "bun": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0,
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            }
+          ],
           "notes": [
-            "peer vite not installed, checked in your project",
-            "peer wrangler not installed, checked in your project"
+            "peer @cloudflare/config not installed, checked in your project",
+            "peer vite not installed, checked in your project"
           ]
         },
         "deno": {
@@ -105,8 +129,8 @@
           "errors": 0,
           "warnings": 0,
           "notes": [
-            "peer vite not installed, checked in your project",
-            "peer wrangler not installed, checked in your project"
+            "peer @cloudflare/config not installed, checked in your project",
+            "peer vite not installed, checked in your project"
           ]
         },
         "workerd": {
@@ -139,13 +163,8 @@
       }
     }
   ],
-  "durationMs": 24129,
+  "durationMs": 21916,
   "verified": {
-    "bun": {
-      "outcome": "verified",
-      "kind": "load",
-      "runtime": "bun 1.4.4"
-    },
     "deno": {
       "outcome": "verified",
       "kind": "load",

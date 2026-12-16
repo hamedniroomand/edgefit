@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@octokit/rest",
   "resolved": "22.0.1",
-  "checkedAt": "2026-12-08T15:54:28.944Z",
+  "checkedAt": "2026-12-16T00:43:50.599Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1923,
+  "durationMs": 1725,
   "verified": {
     "bun": {
       "outcome": "verified",

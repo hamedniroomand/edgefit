@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "puppeteer",
-  "resolved": "26.0.0",
-  "checkedAt": "2026-12-08T15:54:11.431Z",
+  "resolved": "26.2.0",
+  "checkedAt": "2026-12-16T00:44:03.876Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -155,7 +155,7 @@
     }
   ],
   "notes": "puppeteer starts the browser as a child process, which workerd does not implement; use @cloudflare/puppeteer with Browser Run on Workers.",
-  "durationMs": 7482,
+  "durationMs": 9925,
   "verified": {
     "workerd": {
       "outcome": "verified",

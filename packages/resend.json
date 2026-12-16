@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "resend",
-  "resolved": "6.42.0",
-  "checkedAt": "2026-12-08T15:54:54.386Z",
+  "resolved": "6.45.0",
+  "checkedAt": "2026-12-16T00:47:34.957Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1292,
+  "durationMs": 1947,
   "verified": {
     "bun": {
       "outcome": "verified",

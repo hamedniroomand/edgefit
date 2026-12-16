@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@upstash/ratelimit",
   "resolved": "2.2.4",
-  "checkedAt": "2026-12-08T15:55:02.167Z",
+  "checkedAt": "2026-12-16T00:43:49.321Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1114,
+  "durationMs": 1564,
   "verified": {
     "bun": {
       "outcome": "verified",

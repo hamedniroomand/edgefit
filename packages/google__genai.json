@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@google/genai",
-  "resolved": "3.8.0",
-  "checkedAt": "2026-12-08T15:56:54.868Z",
+  "resolved": "3.10.0",
+  "checkedAt": "2026-12-16T00:47:19.459Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -206,7 +206,7 @@
       }
     }
   ],
-  "durationMs": 60677,
+  "durationMs": 66192,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "fast-xml-parser",
   "resolved": "5.12.1",
-  "checkedAt": "2026-12-08T15:57:38.573Z",
+  "checkedAt": "2026-12-16T00:47:25.137Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1776,
+  "durationMs": 1726,
   "verified": {
     "bun": {
       "outcome": "verified",

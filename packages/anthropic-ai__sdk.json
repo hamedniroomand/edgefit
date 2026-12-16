@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@anthropic-ai/sdk",
-  "resolved": "1.18.0",
-  "checkedAt": "2026-12-08T15:55:03.580Z",
+  "resolved": "1.21.0",
+  "checkedAt": "2026-12-16T00:44:32.548Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -57,10 +57,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -70,10 +82,107 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "subpath": "./internal/builtins/node",
+      "specifier": "@anthropic-ai/sdk/internal/builtins/node",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "warn",
+          "errors": 0,
+          "warnings": 3,
+          "findings": [
+            {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            }
+          ]
+        },
+        "deno": {
+          "status": "warn",
+          "errors": 0,
+          "warnings": 5,
+          "findings": [
+            {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -157,10 +266,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -170,10 +291,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -194,26 +339,50 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 4,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         }
@@ -231,10 +400,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -244,10 +425,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -331,10 +536,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -344,10 +561,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -368,26 +609,50 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 4,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         }
@@ -405,10 +670,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -418,10 +695,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -568,10 +869,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -581,10 +894,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -605,26 +942,50 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 4,
           "findings": [
             {
-              "api": "node:util",
+              "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         }
@@ -642,10 +1003,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -655,10 +1028,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -868,10 +1265,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -881,10 +1290,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -905,10 +1338,22 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -918,10 +1363,34 @@
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 5,
           "findings": [
             {
+              "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:events",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
               "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -931,7 +1400,7 @@
       }
     }
   ],
-  "durationMs": 49727,
+  "durationMs": 41398,
   "verified": {
     "workerd": {
       "outcome": "verified",

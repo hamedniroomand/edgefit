@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "h3",
-  "resolved": "2.0.8",
-  "checkedAt": "2026-12-08T15:54:41.794Z",
+  "resolved": "2.1.1",
+  "checkedAt": "2026-12-16T00:43:58.032Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -321,7 +321,7 @@
       }
     }
   ],
-  "durationMs": 11314,
+  "durationMs": 15004,
   "verified": {
     "bun": {
       "outcome": "verified",

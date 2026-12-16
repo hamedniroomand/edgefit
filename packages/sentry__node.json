@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@sentry/node",
-  "resolved": "11.24.0",
-  "checkedAt": "2026-12-08T15:56:04.216Z",
+  "resolved": "11.27.0",
+  "checkedAt": "2026-12-16T00:47:10.749Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -187,13 +187,19 @@
         "bun": {
           "status": "fail",
           "errors": 1,
-          "warnings": 2,
+          "warnings": 3,
           "findings": [
             {
               "api": "node:module.syncBuiltinESMExports",
               "category": "mocked",
               "level": "error",
               "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
             },
             {
               "api": "node:inspector.url",
@@ -215,13 +221,13 @@
           "warnings": 2,
           "findings": [
             {
-              "api": "node:fs.promises",
+              "api": "node:http",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             },
             {
-              "api": "node:http",
+              "api": "node:fs.promises",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -248,9 +254,17 @@
           ]
         },
         "bun": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            }
+          ]
         },
         "deno": {
           "status": "pass",
@@ -266,13 +280,19 @@
         "bun": {
           "status": "fail",
           "errors": 1,
-          "warnings": 6,
+          "warnings": 7,
           "findings": [
             {
               "api": "node:module.syncBuiltinESMExports",
               "category": "mocked",
               "level": "error",
               "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
             },
             {
               "api": "node:worker_threads",
@@ -370,13 +390,19 @@
         "bun": {
           "status": "fail",
           "errors": 1,
-          "warnings": 6,
+          "warnings": 7,
           "findings": [
             {
               "api": "node:module.syncBuiltinESMExports",
               "category": "mocked",
               "level": "error",
               "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
             },
             {
               "api": "node:worker_threads",
@@ -474,13 +500,19 @@
         "bun": {
           "status": "fail",
           "errors": 1,
-          "warnings": 6,
+          "warnings": 7,
           "findings": [
             {
               "api": "node:module.syncBuiltinESMExports",
               "category": "mocked",
               "level": "error",
               "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
             },
             {
               "api": "node:worker_threads",
@@ -578,13 +610,19 @@
         "bun": {
           "status": "fail",
           "errors": 1,
-          "warnings": 6,
+          "warnings": 7,
           "findings": [
             {
               "api": "node:module.syncBuiltinESMExports",
               "category": "mocked",
               "level": "error",
               "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
             },
             {
               "api": "node:worker_threads",
@@ -679,26 +717,115 @@
       "subpath": "./nitro",
       "specifier": "@sentry/node/nitro",
       "results": {
-        "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
         "bun": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 7,
+          "findings": [
+            {
+              "api": "node:module.syncBuiltinESMExports",
+              "category": "mocked",
+              "level": "error",
+              "detail": "does nothing"
+            },
+            {
+              "api": "console[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "globalThis[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:module",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:inspector.url",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "is not covered by the compatibility data"
+            },
+            {
+              "api": "node:inspector.open",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "is not covered by the compatibility data"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            }
+          ]
         },
         "deno": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 6,
+          "findings": [
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "globalThis[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:http",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:module",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib.constants",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util.types",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            }
+          ]
+        },
+        "workerd": {
+          "status": "unchecked",
+          "errors": 0,
+          "warnings": 0,
+          "message": "needs \"@oxc-parser/binding-wasm32-wasip1\", which the package does not declare"
         }
       }
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 116150,
+  "durationMs": 187071,
   "verified": {
     "workerd": {
       "outcome": "verified",

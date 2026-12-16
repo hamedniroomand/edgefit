@@ -2,7 +2,7 @@
   "version": 2,
   "package": "yup",
   "resolved": "1.7.1",
-  "checkedAt": "2026-12-08T15:57:27.155Z",
+  "checkedAt": "2026-12-16T00:45:27.773Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1163,
+  "durationMs": 1059,
   "verified": {
     "bun": {
       "outcome": "verified",

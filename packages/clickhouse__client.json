@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@clickhouse/client",
-  "resolved": "1.25.0",
-  "checkedAt": "2026-12-08T15:57:29.804Z",
+  "resolved": "1.26.0",
+  "checkedAt": "2026-12-16T00:46:17.383Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1185,
+  "durationMs": 1262,
   "verified": {
     "bun": {
       "outcome": "verified",

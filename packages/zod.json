@@ -2,7 +2,7 @@
   "version": 2,
   "package": "zod",
   "resolved": "4.6.7",
-  "checkedAt": "2026-12-08T15:54:13.320Z",
+  "checkedAt": "2026-12-16T00:44:18.040Z",
   "edgefit": "0.16.9",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -256,7 +256,7 @@
       }
     }
   ],
-  "durationMs": 13443,
+  "durationMs": 12594,
   "verified": {
     "bun": {
       "outcome": "verified",
