@@ -37,10 +37,36 @@ function toVercelRef(api: ApiRef): ApiRef {
     : api;
 }
 
+/** The entries of the project, or of its build output. */
+function vercelEntries(
+  root: string,
+  { entries, label }: ReturnType<typeof findVercelSources>,
+  output: ReturnType<typeof readVercelOutput>,
+): Target['entries'] {
+  return detectEntries(
+    [
+      { label, guessed: false, find: () => entries },
+      {
+        label: `${outputDirectory} (build output)`,
+        guessed: false,
+        built: true,
+        find: () => output.files,
+        notes: files => [
+          ...staleNote(root, files, entries),
+          ...output.unreadable.map(
+            file => `${file} could not be read, so that function was skipped.`,
+          ),
+        ],
+      },
+    ],
+    false,
+  );
+}
+
 export function createVercelEdgeTarget(root: string): Target {
   const { index, matrixSource, description, globals } = loadTargetData('vercel-edge');
   const docsDate = matrixSource.versions['vercel-edge'] ?? 'unknown';
-  const { entries, label, notes } = findVercelSources(root);
+  const sources = findVercelSources(root);
   const output = readVercelOutput(root, outputDirectory);
   return {
     info: {
@@ -56,30 +82,15 @@ export function createVercelEdgeTarget(root: string): Target {
         'Export conditions follow the Next.js resolver; Edge Functions outside Next.js may resolve `module` differently.',
         'Importing a Node.js module Vercel lacks is not reported, only reading from it: Next.js replaces it with a stand-in that throws when it is used (globalThis.__import_unsupported, next 16.3.8, webpack build). Outside Next.js an import alone may fail.',
         "A `require` call left for runtime is not allowed on Vercel's Edge runtime. edgefit reports `require(<expression>)` as an error. A static `require` is bundled and is not reported.",
-        ...notes,
+        ...sources.notes,
       ],
     },
     runtimes: ['vercel-edge'],
     resolvePlatform: 'browser',
+    // An Edge function holds its bundle, without the other files of its packages.
+    hasPackageFiles: false,
     nodeEnv: 'production',
-    entries: detectEntries(
-      [
-        { label, guessed: false, find: () => entries },
-        {
-          label: `${outputDirectory} (build output)`,
-          guessed: false,
-          built: true,
-          find: () => output.files,
-          notes: files => [
-            ...staleNote(root, files, entries),
-            ...output.unreadable.map(
-              file => `${file} could not be read, so that function was skipped.`,
-            ),
-          ],
-        },
-      ],
-      false,
-    ),
+    entries: vercelEntries(root, sources, output),
     lazyNodeImports: true,
     globals,
     hasGlobal: name => index.globalNames().includes(name),

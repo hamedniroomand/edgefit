@@ -128,6 +128,8 @@ export function createDenoTarget(root: string, options: DenoTargetOptions = {}):
     },
     runtimes,
     resolvePlatform: 'node',
+    // Netlify Edge deploys the bundle of the code, without the other files of its packages.
+    hasPackageFiles: key !== 'netlify-edge',
     // Deno runs Node-API addons from npm packages. Deno Deploy and Netlify Edge do not allow them.
     loadsNativeAddons: key === 'deno',
     nodeEnv: netlify ? 'production' : undefined,

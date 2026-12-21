@@ -87,6 +87,8 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
     },
     runtimes: ['workerd'],
     resolvePlatform: 'browser',
+    // A Worker holds the modules of its bundle, without the other files of its packages.
+    hasPackageFiles: false,
     nodeEnv: 'production',
     entries: workerdEntries(root, wrangler),
     globals,

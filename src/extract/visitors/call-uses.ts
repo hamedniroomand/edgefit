@@ -1,0 +1,56 @@
+import { stringLiteral, staticKey, strip } from '@/extract/ast.ts';
+import type { NodeOf } from '@/extract/ast.ts';
+import type { VisitContext } from '@/extract/context.ts';
+import { recordPackageFile } from '@/extract/package-files.ts';
+import { isGlobal } from '@/extract/runtimes.ts';
+import { isWasmImport } from '@/extract/scope.ts';
+
+// The call of the `Function` constructor with code in a string, which Vercel's Edge runtime
+// disables. Shown as `Function(string)`.
+const dynamicFunction = { module: '*globals*', path: ['Function', '(string)'] };
+
+/** `Function('return this')()` is the classic way to reach the global object, and code that uses it checks for `globalThis` first. */
+const isGlobalObjectIdiom = /^\s*return\s+this\s*;?\s*$/u;
+
+/** `Function(code)` and `new Function(code)`: code built from a string. Without arguments it builds nothing to run. */
+export function recordDynamicFunction(
+  node: NodeOf<'CallExpression'> | NodeOf<'NewExpression'>,
+  context: VisitContext,
+): void {
+  if (node.arguments.length === 0 || !isGlobal(node.callee, 'Function', context)) {
+    return;
+  }
+  const [only] = node.arguments;
+  const text = node.arguments.length === 1 && only !== undefined ? stringLiteral(only) : undefined;
+  if (text === undefined || !isGlobalObjectIdiom.test(text)) {
+    context.useRef(dynamicFunction, node.start);
+  }
+}
+
+// The call of `WebAssembly.instantiate` with a source other than an imported module, which Vercel's
+// Edge runtime disables. Shown as `WebAssembly.instantiate(bytes)`.
+const wasmBytes = { module: '*globals*', path: ['WebAssembly', 'instantiate', '(bytes)'] };
+
+/** Only an imported module can be instantiated; a parameter may hold one, which edgefit cannot see. */
+function recordWasmBytes(node: NodeOf<'CallExpression'>, context: VisitContext): void {
+  const callee = strip(node.callee);
+  const [source] = node.arguments;
+  if (
+    source === undefined ||
+    callee.type !== 'MemberExpression' ||
+    staticKey(callee.property, callee.computed) !== 'instantiate' ||
+    !isGlobal(callee.object, 'WebAssembly', context)
+  ) {
+    return;
+  }
+  const inner = strip(source);
+  if (inner.type !== 'Identifier' || !isWasmImport(context.scope, inner.name)) {
+    context.useRef(wasmBytes, node.start);
+  }
+}
+
+/** The uses that a call is on its own: `WebAssembly.instantiate` with bytes, and a read of a file of the package. */
+export function recordCallUses(node: NodeOf<'CallExpression'>, context: VisitContext): void {
+  recordWasmBytes(node, context);
+  recordPackageFile(node, context);
+}

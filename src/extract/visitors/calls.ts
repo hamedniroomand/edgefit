@@ -1,63 +1,18 @@
 import { builtinName } from '@/data/builtins.ts';
-import { staticKey, stringLiteral, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import { interopArgument, isRequire, moduleSpecifier, resolveBinding } from '@/extract/bindings.ts';
 import type { VisitContext, Visitor } from '@/extract/context.ts';
 import { moduleRef } from '@/extract/refs.ts';
-import { isGlobal } from '@/extract/runtimes.ts';
-import { isTracked, isWasmImport } from '@/extract/scope.ts';
+import { isTracked } from '@/extract/scope.ts';
 import { recordBranches } from '@/extract/specifier-branches.ts';
 
+import { recordCallUses, recordDynamicFunction } from './call-uses.ts';
 import { visitOptionalCallee } from './guards.ts';
 import { visitInherits } from './inheritance.ts';
-
-// The call of the `Function` constructor with code in a string, which Vercel's Edge runtime
-// disables. Shown as `Function(string)`.
-const dynamicFunction = { module: '*globals*', path: ['Function', '(string)'] };
 
 // A `require` whose module is chosen at runtime. No bundler can resolve it, and Vercel's Edge
 // runtime does not allow a `require` call that is left for runtime. Shown as `require(<expression>)`.
 const dynamicRequire = { module: '*globals*', path: ['require', '(dynamic)'] };
-
-/** `Function('return this')()` is the classic way to reach the global object, and code that uses it checks for `globalThis` first. */
-const isGlobalObjectIdiom = /^\s*return\s+this\s*;?\s*$/u;
-
-/** `Function(code)` and `new Function(code)`: code built from a string. Without arguments it builds nothing to run. */
-function recordDynamicFunction(
-  node: NodeOf<'CallExpression'> | NodeOf<'NewExpression'>,
-  context: VisitContext,
-): void {
-  if (node.arguments.length === 0 || !isGlobal(node.callee, 'Function', context)) {
-    return;
-  }
-  const [only] = node.arguments;
-  const text = node.arguments.length === 1 && only !== undefined ? stringLiteral(only) : undefined;
-  if (text === undefined || !isGlobalObjectIdiom.test(text)) {
-    context.useRef(dynamicFunction, node.start);
-  }
-}
-
-// The call of `WebAssembly.instantiate` with a source other than an imported module, which Vercel's
-// Edge runtime disables. Shown as `WebAssembly.instantiate(bytes)`.
-const wasmBytes = { module: '*globals*', path: ['WebAssembly', 'instantiate', '(bytes)'] };
-
-/** Only an imported module can be instantiated; a parameter may hold one, which edgefit cannot see. */
-function recordWasmBytes(node: NodeOf<'CallExpression'>, context: VisitContext): void {
-  const callee = strip(node.callee);
-  const [source] = node.arguments;
-  if (
-    source === undefined ||
-    callee.type !== 'MemberExpression' ||
-    staticKey(callee.property, callee.computed) !== 'instantiate' ||
-    !isGlobal(callee.object, 'WebAssembly', context)
-  ) {
-    return;
-  }
-  const inner = strip(source);
-  if (inner.type !== 'Identifier' || !isWasmImport(context.scope, inner.name)) {
-    context.useRef(wasmBytes, node.start);
-  }
-}
 
 const computedModuleReason = 'the module name is computed at runtime';
 
@@ -174,7 +129,7 @@ export const visitCall: Visitor<NodeOf<'CallExpression'>> = (node, context) => {
   if (visitWrappedRequire(node, context)) {
     return;
   }
-  recordWasmBytes(node, context);
+  recordCallUses(node, context);
   if (isRequire(node.callee, context.scope)) {
     visitRequire(node, context);
     return;

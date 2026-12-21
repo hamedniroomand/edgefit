@@ -7,6 +7,8 @@ const addonPattern =
   /No native build was found|Could not locate the bindings file|Could not find module root|\.node\b|dlopen/u;
 const artifactPattern = /__dirname|__filename|require is not defined|Dynamic require of/u;
 const codePattern = /ERR_[A-Z_]+/u;
+// A read of a file that the package ships, as `node:fs.readFileSync(<package file>)`.
+const packageFilePattern = /^(.*)\(<package file>\)$/u;
 // Node and Bun say `Cannot find package 'x'` or `Cannot find module 'x'`, Deno `Could not find package 'x'`.
 const missingPattern = /(?:Cannot find (?:package|module)|Could not find package) '([^']+)'/u;
 
@@ -32,11 +34,13 @@ export function matches(error, finding) {
   if (finding.api.startsWith('native addon ')) {
     return addonPattern.test(textOf(error));
   }
-  const code = codePattern.exec(finding.detail)?.[0];
+  const file = packageFilePattern.exec(finding.api)?.[1];
+  // The file is missing, so the read throws ENOENT from the member that reads it.
+  const code = file === undefined ? codePattern.exec(finding.detail)?.[0] : 'ENOENT';
   if (code !== undefined && error.code !== code) {
     return false;
   }
-  return new RegExp(`\\b${escape(memberOf(finding.api))}\\b`, 'u').test(textOf(error));
+  return new RegExp(`\\b${escape(memberOf(file ?? finding.api))}\\b`, 'u').test(textOf(error));
 }
 
 /** The first error finding that an error of the chain matches, with that error. */

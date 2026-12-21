@@ -144,6 +144,23 @@ function classifyDynamic(usage: Usage, target: Target): Classification | undefin
   };
 }
 
+/**
+ * A read of a file that the package ships fails where the deployed code holds only the bundle. A
+ * target that lacks the read itself reports the API, so the read adds nothing there.
+ */
+function classifyFile(usage: Usage, target: Target): Classification | undefined {
+  return target.hasPackageFiles !== false ||
+    usage.api === undefined ||
+    target.lookup(usage.api).status !== 'supported'
+    ? undefined
+    : {
+        category: 'unsupported',
+        detail: 'reads a file of its own package, which the deployed code does not include',
+        source: undefined,
+        absent: false,
+      };
+}
+
 export function classify(usage: Usage, target: Target): Classification | undefined {
   switch (usage.kind) {
     case 'api': {
@@ -159,6 +176,9 @@ export function classify(usage: Usage, target: Target): Classification | undefin
         source: undefined,
         absent: false,
       };
+    }
+    case 'file': {
+      return classifyFile(usage, target);
     }
     case 'native': {
       return target.loadsNativeAddons === true
