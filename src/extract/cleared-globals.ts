@@ -7,8 +7,8 @@ import type { VisitContext } from './context.ts';
 import type { Guard } from './guard-stack.ts';
 import { insideFunction } from './load-time.ts';
 
-/** Values that are never nullish or falsy once they are made. */
-const truthyTypes = new Set([
+/** Values that are never nullish once they are made. */
+const madeTypes = new Set([
   'ArrowFunctionExpression',
   'ArrayExpression',
   'ClassExpression',
@@ -18,20 +18,22 @@ const truthyTypes = new Set([
 ]);
 
 /**
- * Whether a value written to a global is surely truthy, so a later `??` or `||` on the global, or a
- * store such as `globalThis.x ??= value`, still finds it there. `functions` holds the plain names of
- * the file that stand for a function.
+ * Whether a value written to a global may be `null` or `undefined`, so a later store such as
+ * `globalThis.x ??= value` may run. `functions` holds the plain names of the file that stand for a
+ * function. A falsy value that is not nullish, such as `false`, keeps the checks: a `??` or `??=`
+ * then never runs, and edgefit does not tell it from `||` or `!` in a guard.
  */
-function isTruthyValue(node: Node, functions: ReadonlyMap<string, unknown>): boolean {
+function mayBeNullish(node: Node, functions: ReadonlyMap<string, unknown>): boolean {
   const value = strip(node);
-  if (truthyTypes.has(value.type)) {
-    return true;
+  if (madeTypes.has(value.type)) {
+    return false;
   }
-  if (value.type === 'Identifier') {
-    return functions.has(value.name);
+  if (value.type === 'Identifier' && functions.has(value.name)) {
+    return false;
   }
-  const constant = constantOf(value);
-  return constant !== undefined && Boolean(constant.value);
+  // An unknown value may be nullish.
+  const known = constantOf(value)?.value ?? null;
+  return known === null;
 }
 
 const globalName = (ref: { module: string; path: readonly string[]; global?: true }): string =>
@@ -87,7 +89,7 @@ export function noteGlobalWrite(
   if (!insideFunction(context.collector.stack)) {
     context.collector.written.add(name);
   }
-  if (!polyfill && !isTruthyValue(node.right, context.functions)) {
+  if (!polyfill && mayBeNullish(node.right, context.functions)) {
     context.collector.guards.cleared.add(name);
   }
 }

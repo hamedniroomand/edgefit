@@ -47,6 +47,8 @@ describe('a write to a global that keeps a check of it', () => {
     ['a function of the file', 'function myFetch() {}\nglobalThis.fetch = myFetch;\n'],
     ['an object', 'globalThis.fetch = {};\n'],
     ['a truthy literal', 'globalThis.fetch = 1;\n'],
+    ['false', 'globalThis.fetch = false;\n'],
+    ['an empty string', "globalThis.fetch = '';\n"],
     ['an earlier polyfill store', 'globalThis.fetch ??= other;\n'],
   ])('keeps the guard of a polyfill store after %s', (_, write) => {
     expect(usages(`${write}${store}`)).toContain('api Deno.cwd [polyfill fetch]');
@@ -66,9 +68,7 @@ describe('a write to a global that keeps a check of it', () => {
 
   it('keeps the check that the global is there', () => {
     expect(
-      conditions('globalThis.fetch = null;\nif (globalThis.fetch) globalThis.Deno.cwd();').some(
-        usage => usage.startsWith('Deno.cwd'),
-      ),
-    ).toBe(true);
+      conditions('globalThis.fetch = null;\nif (globalThis.fetch) globalThis.Deno.cwd();'),
+    ).toContain('Deno.cwd [has fetch]');
   });
 });
