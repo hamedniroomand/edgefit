@@ -33,6 +33,11 @@ export interface Target {
    * something from it is used, so importing one is harmless. Then a use is what fails, not the import.
    */
   readonly lazyNodeImports?: boolean | undefined;
+  /**
+   * Whether the deployed code can read the other files of its packages, such as a `.css` file next
+   * to the code. Left out, it can. A platform that deploys only the code of the bundle cannot.
+   */
+  readonly hasPackageFiles?: boolean | undefined;
   /** Whether the target loads a native addon (a `.node` file). Left out, it does not. */
   readonly loadsNativeAddons?: boolean | undefined;
   /** Global names worth tracking because something at or below them is not fully supported. */

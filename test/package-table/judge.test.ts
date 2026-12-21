@@ -52,6 +52,21 @@ describe('a fail row on workerd, with the errors of real runs', () => {
       "ENOENT: no such file or directory, readAll '/browser/default-stylesheet.css'",
     );
   });
+
+  it('verifies jsdom by the finding for a read of its own stylesheet', () => {
+    const { findings, run } = row('jsdom');
+    const read: RowFinding = {
+      api: 'node:fs.readFileSync(<package file>)',
+      category: 'unsupported',
+      level: 'error',
+      detail: 'reads a file of its own package, which the deployed code does not include',
+    };
+    expect(judge({ status: 'fail', findings: [...findings, read], run })).toMatchObject({
+      outcome: 'verified',
+      kind: 'load',
+      api: 'node:fs.readFileSync(<package file>)',
+    });
+  });
 });
 
 describe('a finding that only some exports reach', () => {
@@ -123,6 +138,24 @@ describe('the match rule', () => {
   ])('matches a native addon finding on "%s"', message => {
     const addon = { ...watch, api: 'native addon x', detail: 'is a native addon' };
     expect(matchOf(error({ message }), [addon])).toBeDefined();
+  });
+});
+
+describe('the match rule for a read of a file of the package', () => {
+  it('needs ENOENT and the member that reads for a read of a file of the package', () => {
+    const read = {
+      api: 'node:fs.readFile(<package file>)',
+      category: 'unsupported',
+      level: 'error',
+      detail: 'reads a file',
+    } satisfies RowFinding;
+    const stack = ['    at Object.readFile (x)'];
+    expect(matchOf(error({ code: 'ENOENT', message: 'missing', stack }), [read])).toBeDefined();
+    expect(matchOf(error({ code: 'EACCES', message: 'denied', stack }), [read])).toBeUndefined();
+    const other = ['    at Object.readFileSync (x)'];
+    expect(
+      matchOf(error({ code: 'ENOENT', message: 'missing', stack: other }), [read]),
+    ).toBeUndefined();
   });
 });
 
