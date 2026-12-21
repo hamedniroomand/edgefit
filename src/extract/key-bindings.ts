@@ -1,5 +1,6 @@
 import type { Node } from 'oxc-parser';
 
+import { changedThroughAliases } from './alias-changes.ts';
 import { childNodes, staticKey, strip } from './ast.ts';
 import type { FunctionNode, NodeOf } from './ast.ts';
 import { collectVarDeclarators } from './declarations.ts';
@@ -116,6 +117,7 @@ export function collectKnown(
   params?: readonly string[],
 ): void {
   let writes: Writes | undefined;
+  let aliased: ReadonlySet<string> | undefined;
   for (const [{ id, init }, constant] of declarators(statements, params)) {
     if (constant && id.type === 'Identifier' && init !== null && scope.names.has(id.name)) {
       bindFilteredList(id.name, init, scope);
@@ -131,7 +133,11 @@ export function collectKnown(
     // Only a known value needs the writes, and finding them reads the whole block.
     // ponytail: each nested block with a known value walks its statements again.
     writes ??= collectWrites(statements);
-    const written = writes.get(id.name);
+    // A string cannot change, so only an object or an array needs the names that hold it too.
+    const changes =
+      typeof valueOf(init, scope) === 'object' || strip(init).type === 'ArrayExpression';
+    if (changes) aliased ??= changedThroughAliases(statements, scope.names.keys());
+    const written = aliased?.has(id.name) === true ? null : writes.get(id.name);
     let others: readonly Node[] | null = null;
     if (written !== null) {
       others = constant ? [] : (written ?? []).filter(value => value !== init);
