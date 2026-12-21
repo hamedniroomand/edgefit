@@ -177,7 +177,7 @@ export class Walker implements VisitContext {
     const written = global && isMemberWrite(member, memberParent);
     const returned = global && isReturned(member, memberParent, this.#outer(member));
     const checked =
-      isPresentRead(member, memberParent, this.scope) ||
+      isPresentRead(member, memberParent, this.scope, global) ||
       (global && isCheckedOperand(member, memberParent, this.#outer(member), this));
     const tested = memberParent !== undefined && isOnlyTested(member, memberParent, chain.ref);
     if (chain.keys !== undefined) {

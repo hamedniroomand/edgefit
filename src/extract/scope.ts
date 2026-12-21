@@ -67,6 +67,9 @@ export interface Check {
   valuesOnly?: true;
 }
 
+/** A list that a module exports, or with `present` that its function filters, see `presentSource`. */
+export type RequiredList = { strings: readonly string[]; present?: true };
+
 /** The object of an `in` test, and the scope that declares its name. */
 export type Present = { object: string; scope: Scope };
 export type Filtered = Present & { index: number };
@@ -94,8 +97,8 @@ export interface Scope {
   modules: Set<string>;
   /** The statements of a function, static block or file, where each `var` of the scope belongs. */
   body: readonly Node[] | undefined;
-  /** For a file: the list that the module of each `require` specifier exports, see `exportedList`. */
-  required?: ReadonlyMap<string, readonly string[]>;
+  /** For a file: the list that the module of each `require` specifier gives, see `requiredList`. */
+  required?: ReadonlyMap<string, RequiredList>;
   parent: Scope | undefined;
 }
 

@@ -4,8 +4,8 @@ import type { ModuleShape } from '@/trace/shape.ts';
 import { findAssigned, findAssignedOptions } from './assigned.ts';
 import { findFunctions } from './call-keys.ts';
 import { findImportWrappers } from './import-wrappers.ts';
-import { exportedList } from './module-lists.ts';
 import { isTypeScript, parse } from './parse.ts';
+import { exportedLists } from './present-lists.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
 import { typeOnlyImports } from './type-only-imports.ts';
 import { UsageCollector } from './usage-collector.ts';
@@ -40,7 +40,7 @@ export interface ExtractOptions {
   /** The methods of a class that another file of the graph mentions, so their calls are not all in this file. */
   sharedMethods?: ReadonlySet<string>;
   /** The list of strings that the module of each `require` specifier of the file exports. */
-  requiredLists?: ReadonlyMap<string, readonly string[]>;
+  requiredLists?: Walker['scope']['required'];
 }
 
 export interface ExtractedModule {
@@ -59,8 +59,10 @@ export interface ExtractedModule {
   checks: UsageCollector['importedChecks'];
   /** The methods of a class that got a list of strings from their one call, see `findCallLists`. */
   listMethods: readonly string[];
-  /** The strings of `module.exports = ['a', 'b']`, see `exportedList`. */
+  /** The strings of `module.exports = ['a', 'b']`, see `exportedLists`. */
   exportedList?: readonly string[];
+  /** The module of the list that the function of `module.exports` filters, see `presentSource`. */
+  presentFrom?: string;
 }
 
 function finish(
@@ -73,7 +75,7 @@ function finish(
   return { usages, offsets, aliases, strings, checks, optionsSet, shape, listMethods };
 }
 
-type Body = Parameters<typeof exportedList>[0];
+type Body = Parameters<typeof exportedLists>[0];
 
 /** The imports that the compiler drops: only a TypeScript compiler drops one whose names are not used as values. */
 function droppedImports(file: string, body: Body, keepUnused: boolean): ReadonlySet<string> {
@@ -127,7 +129,7 @@ export function extractModule(
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
-  return { ...found, listMethods: callLists.names, exportedList: exportedList(body) };
+  return { ...found, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
 }
 
 /** Parses a file and returns every runtime API use in it. */

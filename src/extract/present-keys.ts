@@ -3,7 +3,8 @@ import type { Node } from 'oxc-parser';
 import { strip } from './ast.ts';
 import type { NodeOf } from './ast.ts';
 import { patternNames } from './declarations.ts';
-import { declaringScope, lookupFiltered } from './scope.ts';
+import { isPresentList } from './module-lists.ts';
+import { declaringScope, lookupFiltered, lookupObject, lookupPresent } from './scope.ts';
 import type { Scope } from './scope.ts';
 import { collectWrites } from './writes.ts';
 
@@ -97,4 +98,56 @@ export function bindPresentLoop(node: NodeOf<'ForOfStatement'>, scope: Scope): v
   ) {
     scope.present.set(target.name, { object: entry.object, scope: entry.scope });
   }
+}
+
+/** Names that hold the name of a global that the target has, by the scope that declares them. */
+const presentGlobals = new WeakMap<Scope, Set<string>>();
+
+/** `name` holds only names from a list of globals that the target has, see `isPresentList`. */
+export function bindPresentGlobal(scope: Scope, name: string): void {
+  const names = presentGlobals.get(scope) ?? new Set<string>();
+  presentGlobals.set(scope, names.add(name));
+}
+
+function isPresentGlobal(scope: Scope | undefined, name: string): boolean {
+  for (let current = scope; current !== undefined; current = current.parent) {
+    if (presentGlobals.get(current)?.has(name) === true) return true;
+    if (current.names.has(name)) return false;
+  }
+  return false;
+}
+
+/** A key that names a global the target has: a name bound by `bindPresentGlobal`, or `list[i]`. */
+function isPresentGlobalKey(key: Node, scope: Scope): boolean {
+  if (isName(key)) return isPresentGlobal(scope, key.name);
+  const list = key.type === 'MemberExpression' && key.computed ? strip(key.object) : undefined;
+  return list !== undefined && isName(list) && isPresentList(lookupObject(scope, list.name));
+}
+
+/**
+ * Whether `obj[name]` reads a key that an `in` test on `obj` proved present, or, on the global
+ * object, a key that names a global the target has. As for `||`, a read that is called in place or
+ * read further is not covered: a present member that throws still fails.
+ */
+export function isPresentRead(
+  access: Node,
+  parent: Node | undefined,
+  scope: Scope,
+  global = false,
+): boolean {
+  if (access.type !== 'MemberExpression' || !access.computed) return false;
+  const key = strip(access.property);
+  const object = strip(access.object);
+  const used =
+    (parent?.type === 'CallExpression' && strip(parent.callee) === access) ||
+    (parent?.type === 'MemberExpression' && strip(parent.object) === access);
+  if (used) return false;
+  if (global && isPresentGlobalKey(key, scope)) return true;
+  if (!isName(key) || !isName(object)) return false;
+  const entry = lookupPresent(scope, key.name);
+  return (
+    entry !== undefined &&
+    entry.object === object.name &&
+    entry.scope === declaringScope(scope, object.name)
+  );
 }

@@ -8,12 +8,13 @@ import { isCheckedOperand } from './checked-operands.ts';
 import { keysOf, passedKeysOf } from './known-values.ts';
 import { isOptionalRead } from './optional-reads.ts';
 import { isFeatureCheck, memberRef, passesOn } from './refs.ts';
-import { declaringScope, lookupPresent, lookupSymbol } from './scope.ts';
+import { declaringScope, lookupSymbol } from './scope.ts';
 import type { Scope } from './scope.ts';
 import { isTestedChain } from './test-places.ts';
 
 export { apiGuard } from './api-guards.ts';
 export { isCheckedOperand } from './checked-operands.ts';
+export { isPresentRead } from './present-keys.ts';
 export { isOptionalRead } from './optional-reads.ts';
 export { optionalGlobalGuards } from './optional-guards.ts';
 export { isSafeRead } from './safe-reads.ts';
@@ -139,27 +140,6 @@ export function isReturned(node: Node, parent: Node, outer: readonly Node[]): bo
     value = ancestor;
   }
   return false;
-}
-
-/**
- * Whether `obj[name]` reads a key that an `in` test on `obj` proved present. As for `||`, a read
- * that is called in place or read further is not covered: a present member that throws still fails.
- */
-export function isPresentRead(access: Node, parent: Node | undefined, scope: Scope): boolean {
-  if (access.type !== 'MemberExpression' || !access.computed) return false;
-  const key = strip(access.property);
-  const object = strip(access.object);
-  if (key.type !== 'Identifier' || object.type !== 'Identifier') return false;
-  const used =
-    (parent?.type === 'CallExpression' && strip(parent.callee) === access) ||
-    (parent?.type === 'MemberExpression' && strip(parent.object) === access);
-  const entry = lookupPresent(scope, key.name);
-  return (
-    !used &&
-    entry !== undefined &&
-    entry.object === object.name &&
-    entry.scope === declaringScope(scope, object.name)
-  );
 }
 
 /** The call or `new` that has `node` as its callee. `outer` holds the ancestors above `parent`, nearest first. */
