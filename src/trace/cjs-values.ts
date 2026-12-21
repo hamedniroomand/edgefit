@@ -110,9 +110,29 @@ export function waitingExport(node: Node): { name: string; value: Node } | undef
 
 /** An export whose value the module computes when it loads: that code counts, and the export has no part that waits. */
 export function loadTimeExport(builder: ShapeBuilder, name: string, value: Node): void {
-  builder.unit(value, undefined, mentionsIn(value));
+  loadTimeUnit(builder, value);
   builder.export(name, { local: exportKey(name) });
 }
+
+/**
+ * Files the value of an export as code that runs when the module loads. A function inside the value
+ * can become the export, as in `exports.a = wrap(function () { return this.b(); })`, and then runs
+ * with `this` set to the exports. So its `this` reads count as reads of the exports, as those of an
+ * exported function do. Elsewhere they can be reads of another object, which keeps more, not less.
+ */
+function loadTimeUnit(builder: ShapeBuilder, value: Node): void {
+  builder.unit(value, undefined, mentionsIn(value));
+  const unit = builder.shape.units.at(-1);
+  for (const mention of unit?.mentions ?? []) {
+    if (mention.startsWith('fn:')) {
+      unit?.mentions.delete(mention);
+      unit?.mentions.add(mention.slice('fn:'.length));
+    }
+  }
+}
+
+/** Keys that change what the exports object is, so the module cannot be read by export. */
+const objectKeys = new Set(['__proto__', '__esModule']);
 
 /** Only a function or a lazy class in the object waits for the export to be used. The rest runs when the module loads. */
 export function objectExport(builder: ShapeBuilder, name: string, object: ObjectLiteral): void {
@@ -195,7 +215,7 @@ export function readProperties(context: ExportContext, object: ObjectLiteral): b
     }
     const name = staticKey(property.key, false);
     const value = strip(property.value);
-    if (name === undefined) {
+    if (name === undefined || objectKeys.has(name)) {
       return false;
     }
     const required = requiredBy(value, context.helpers);
@@ -205,13 +225,19 @@ export function readProperties(context: ExportContext, object: ObjectLiteral): b
         specifier: required.specifier,
         imported: required.member ?? '*',
       });
-    } else if (value.type === 'Identifier') {
-      context.builder.export(name, { local: value.name });
     } else if (isFunction(value)) {
       context.builder.unit(property, exportKey(name), mentionsIn(property.value));
       context.builder.export(name, { local: exportKey(name) });
-    } else {
+    } else if (
+      [...mentionsIn(value)].some(mention => opaqueNames.has(mention.split('.', 1)[0] ?? ''))
+    ) {
+      // A value that holds `module` or `exports` can reach every export.
       return false;
+    } else if (value.type === 'Identifier') {
+      context.builder.export(name, { local: value.name });
+    } else {
+      // Any other value, such as `Symbol('k')` or `Object.freeze([…])`, runs when the module loads.
+      loadTimeExport(context.builder, name, property);
     }
   }
   return true;
