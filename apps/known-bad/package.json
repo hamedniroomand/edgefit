@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "chokidar": "6.0.0",
-    "cross-spawn": "7.1.1"
+    "chokidar": "6.0.1",
+    "cross-spawn": "8.0.0"
   }
 }
