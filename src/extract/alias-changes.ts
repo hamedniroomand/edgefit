@@ -1,5 +1,14 @@
 import type { Node } from 'oxc-parser';
 
+import {
+  childPlace,
+  createOrder,
+  noteChange,
+  noteLet,
+  noteWrite,
+  reachedSources,
+} from './alias-order.ts';
+import type { Declaration, Order, Place } from './alias-order.ts';
 import { childNodes, rootName, strip } from './ast.ts';
 import {
   collectBlockNames,
@@ -9,18 +18,20 @@ import {
 } from './declarations.ts';
 import { changedByMethod, isObjectWriter } from './writes.ts';
 
-/** One declaration of a name: the frame that declares it and the name. */
-type Declaration = `${number}:${string}`;
-
 /** The names that each scope declares, innermost last. Frame 0 is the block being read. */
 type Frames = readonly (readonly [number, ReadonlySet<string>])[];
 
 type Found = {
-  /** Each name that the code sets from other names, with those names: `const o = a || b`. */
+  /** Each name that the code ever sets from other names, with those names: `const o = a || b`. */
   sources: Map<Declaration, Set<Declaration>>;
-  /** The names whose object the code changes: `o.x = 1`, `delete o.x`, `Object.assign(o, …)`. */
-  changed: Set<Declaration>;
+  /** The order of the writes, and the changes of objects: `o.x = 1`, `Object.assign(o, …)`. */
+  order: Order;
 };
+
+/** How a value goes to a name: the value of a `let`, a plain `=`, or a write that may not run, as `||=`. */
+type Mode = 'let' | 'set' | 'maybe';
+
+const maybeOperators = new Set(['||=', '&&=', '??=']);
 
 function resolve(frames: Frames, name: string): Declaration | undefined {
   for (let index = frames.length - 1; index >= 0; index -= 1) {
@@ -116,40 +127,70 @@ function scopeNames(node: Node): string[] | undefined {
   return undefined;
 }
 
-function link(found: Found, frames: Frames, alias: string, value: Node): void {
-  const from = resolve(frames, alias);
+type Walk = { frames: Frames; place: Place };
+
+function link(found: Found, at: Walk, alias: string, value: Node | null, mode: Mode): void {
+  const from = resolve(at.frames, alias);
   if (from === undefined) return;
-  for (const name of sourceNames(value)) {
-    const source = resolve(frames, name);
-    if (source !== undefined && source !== from) {
-      const sources = found.sources.get(from) ?? new Set();
-      sources.add(source);
-      found.sources.set(from, sources);
+  const sources = (value === null ? [] : sourceNames(value)).flatMap(name => {
+    const source = resolve(at.frames, name);
+    return source === undefined || source === from ? [] : [source];
+  });
+  const ever = found.sources.get(from) ?? new Set();
+  for (const source of sources) ever.add(source);
+  found.sources.set(from, ever);
+  if (mode === 'let') noteLet(found.order, from, at.place, sources);
+  else noteWrite(found.order, from, { place: at.place, sources }, mode === 'set');
+}
+
+/** The new values that a node gives to names. */
+function linkValues(node: Node, at: Walk, found: Found): void {
+  if (node.type === 'VariableDeclaration') {
+    for (const { id, init } of node.declarations) {
+      if (id.type !== 'Identifier') continue;
+      if (node.kind === 'let') link(found, at, id.name, init, 'let');
+      else if (init !== null) link(found, at, id.name, init, 'set');
     }
+  } else if (node.type === 'AssignmentExpression' && node.left.type === 'Identifier') {
+    if (node.operator === '=') link(found, at, node.left.name, node.right, 'set');
+    if (maybeOperators.has(node.operator)) link(found, at, node.left.name, node.right, 'maybe');
   }
 }
 
-function walk(node: Node, frames: Frames, found: Found, next: { id: number }): void {
+function walk(node: Node, at: Walk, found: Found, next: { id: number }): void {
   const opened = scopeNames(node);
-  let inner = frames;
+  let { frames } = at;
   if (opened !== undefined && opened.length > 0) {
     next.id += 1;
-    inner = [...frames, [next.id, new Set(opened)]];
+    frames = [...frames, [next.id, new Set(opened)]];
   }
-  if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && node.init !== null) {
-    link(found, inner, node.id.name, node.init);
-  } else if (
-    node.type === 'AssignmentExpression' &&
-    node.operator === '=' &&
-    node.left.type === 'Identifier'
-  ) {
-    link(found, inner, node.left.name, node.right);
-  }
+  const here = { frames, place: at.place };
+  linkValues(node, here, found);
   for (const root of changedRoots(node)) {
-    const changed = resolve(inner, root);
-    if (changed !== undefined) found.changed.add(changed);
+    const changed = resolve(frames, root);
+    if (changed !== undefined) noteChange(found.order, changed, at.place);
   }
-  for (const child of childNodes(node)) walk(child, inner, found, next);
+  const place = childPlace(node, at.place, next);
+  for (const child of childNodes(node)) walk(child, { frames, place: place() }, found, next);
+}
+
+/** The names that the changes reach, going up from each changed name to the names it was set from. */
+function climb(found: Found): Set<Declaration> {
+  const reached = new Set<Declaration>();
+  const climbed = new Set<Declaration>();
+  const pending: Declaration[] = [];
+  for (const change of found.order.changes) {
+    const sources = reachedSources(found.order, change);
+    reached.add(change.name);
+    pending.push(...(sources ?? found.sources.get(change.name) ?? []));
+  }
+  for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
+    if (climbed.has(name)) continue;
+    climbed.add(name);
+    reached.add(name);
+    pending.push(...(found.sources.get(name) ?? []));
+  }
+  return reached;
 }
 
 /**
@@ -158,23 +199,18 @@ function walk(node: Node, frames: Frames, found: Found, next: { id: number }): v
  * declaration, so a name that a nested scope declares again is another name. From a name whose
  * object changes, the change goes up to each name it was set from, and from those down to each name
  * set from them, but not up again: after `const o = a || b`, a change of `a` changes `o`, not `b`.
- * A new value of a name, as in `o = {}`, is not a change of the object it held.
+ * A new value of a name, as in `o = {}`, is not a change of the object it held. For a `let`, the
+ * change goes up only to the names that it may hold at that point, see `reachedSources`.
  */
 export function changedThroughAliases(
   statements: readonly Node[],
   declared: Iterable<string>,
 ): Set<string> {
-  const found: Found = { sources: new Map(), changed: new Set() };
-  const frames: Frames = [[0, new Set(declared)]];
+  const found: Found = { sources: new Map(), order: createOrder() };
   const next = { id: 0 };
-  for (const statement of statements) walk(statement, frames, found, next);
-  const up = new Set<Declaration>();
-  const pendingUp = [...found.changed];
-  for (let name = pendingUp.pop(); name !== undefined; name = pendingUp.pop()) {
-    if (up.has(name)) continue;
-    up.add(name);
-    pendingUp.push(...(found.sources.get(name) ?? []));
-  }
+  const at: Walk = { frames: [[0, new Set(declared)]], place: { fn: 0, region: 0, loops: [] } };
+  for (const statement of statements) walk(statement, at, found, next);
+  const up = climb(found);
   const all = new Set(up);
   const pendingDown = [...up];
   for (let name = pendingDown.pop(); name !== undefined; name = pendingDown.pop()) {
