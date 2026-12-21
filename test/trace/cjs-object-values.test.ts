@@ -32,6 +32,8 @@ describe('module.exports = { … } with a value that is not a name, a require or
     ['a frozen array', "safe: Object.freeze(['GET', 'HEAD']),\n"],
     ['a literal', 'n: 1,\n'],
     ['a call of a local function', 'd: make(1),\n'],
+    ['a key named module', "module: Symbol('m'),\n"],
+    ['a key named exports', "exports: Symbol('e'),\n"],
   ])('reads the module by export for %s', (_, value) => {
     const code = `const a = 1;\nfunction make() {}\nmodule.exports = {\n  a,\n  ${value}  ${methods}};\n`;
     expect(keptFor(code)).toEqual(['node:fs.watch']);

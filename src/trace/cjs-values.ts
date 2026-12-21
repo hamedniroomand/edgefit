@@ -237,7 +237,7 @@ export function readProperties(context: ExportContext, object: ObjectLiteral): b
       context.builder.export(name, { local: value.name });
     } else {
       // Any other value, such as `Symbol('k')` or `Object.freeze([…])`, runs when the module loads.
-      loadTimeExport(context.builder, name, property);
+      loadTimeExport(context.builder, name, property.value);
     }
   }
   return true;
