@@ -13,6 +13,7 @@ describe('a change through a name after it got a new value', () => {
     ['a change in a branch', `let o = options;\no = {};\nif (c) {\n  ${change}}\n`],
     ['a change in a loop', `let o = options;\no = {};\nwhile (c) {\n  ${change}}\n`],
     ['a let with no value', `let o;\no = {};\n${change}`],
+    ['an exported let', `export let o = options;\no = {};\n${change}`],
     ['a let in a block', `if (c) {\n  let o = options;\n  o = {};\n  ${change}}\n`],
     ['a let in a function', `function f() {\n  let o = options;\n  o = {};\n  ${change}}\n`],
   ])('keeps the keys of the original after %s', (_name, source) => {

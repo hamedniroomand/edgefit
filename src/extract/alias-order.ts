@@ -32,6 +32,8 @@ export function createOrder(): Order {
 /** The nodes whose children run whenever they run, one after the other. */
 const straight = new Set([
   'BlockStatement',
+  'ExportDefaultDeclaration',
+  'ExportNamedDeclaration',
   'ExpressionStatement',
   'ParenthesizedExpression',
   'SequenceExpression',
