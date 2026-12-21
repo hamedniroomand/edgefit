@@ -1,6 +1,7 @@
 import type { ApiRef, CheckCondition, GlobalCondition, RuntimeCondition } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
+import { holdsAfterWrites } from './cleared-globals.ts';
 import { normalizeRef } from './refs.ts';
 
 /** An API that is known to exist inside the code a check protects. */
@@ -106,10 +107,13 @@ export class GuardStack {
   /** What each `try` statement leaves for the code after it, see `leaveAfterTry`. */
   readonly #afterTry = new WeakMap<object, readonly Guard[]>();
 
+  /** The globals that the file has set to a value that may be nullish, see `holdsAfterWrites`. */
+  public readonly cleared = new Set<string>();
+
   /** Runs `body` with `guards` added, and removes them afterwards. */
   public readonly within = (guards: readonly Guard[], body: () => void): void => {
     const depth = this.#guards.length;
-    this.#guards.push(...guards);
+    this.#guards.push(...guards.filter(guard => holdsAfterWrites(guard, this.cleared)));
     try {
       body();
     } finally {
@@ -122,7 +126,7 @@ export class GuardStack {
     const depth = this.#guards.length;
     try {
       body(guards => {
-        this.#guards.push(...guards);
+        this.#guards.push(...guards.filter(guard => holdsAfterWrites(guard, this.cleared)));
       });
       this.#exit = this.#guards.slice(depth);
     } finally {
