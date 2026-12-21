@@ -1,0 +1,258 @@
+/* Tack, the edgefit hedgehog. Poses change with transform and opacity only. */
+
+.tk {
+  --tk-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --tk-ease-loop: cubic-bezier(0.77, 0, 0.175, 1);
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  vertical-align: top;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tk.is-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tk.is-button:focus-visible {
+  outline: 3px solid #f4c623;
+  outline-offset: 4px;
+}
+
+.tk-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Every stroke in the sprite inherits these through <use>; the tape sets butt caps itself. */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 96%;
+  transition: scale 140ms var(--tk-ease);
+}
+
+.tk.is-button:active .tk-svg {
+  scale: 0.97;
+}
+
+/* The sprite holds symbols only. It must stay rendered (not display: none) for clip paths. */
+.tk-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tk-shd {
+  fill: var(--tk-shadow, #0b3322);
+  opacity: 0.3;
+}
+
+.tk-j {
+  transition: transform 260ms var(--tk-ease);
+}
+
+.tk-iris {
+  transition: transform 120ms linear;
+}
+
+.tk-look {
+  transition: transform 220ms var(--tk-ease);
+}
+
+.tk-fig,
+.tk-ball,
+.tk-prop {
+  transition: opacity 240ms var(--tk-ease);
+}
+
+.tk-fig.is-out,
+.tk-ball.is-out,
+.tk-prop.is-out {
+  opacity: 0;
+}
+
+@starting-style {
+  .tk-ball,
+  .tk-prop {
+    opacity: 0;
+  }
+}
+
+/* Lids: the pose sets --lid; a blink drops them the rest of the way. One property, so the two
+   never fight (an SVG element ignores `translate` while its `transform` is in transition). */
+.tk-lid {
+  transform: translate(0, var(--lid, 0px));
+  transition: transform 120ms var(--tk-ease);
+}
+
+.tk.is-blink .tk-ln {
+  transform: translate(0, 42px);
+  transition-duration: 55ms;
+}
+
+.tk.is-blink .tk-lf {
+  transform: translate(0, 30px);
+  transition-duration: 55ms;
+}
+
+/* Status pins, standing and curled up. Each holds --pc, its colour, and --a, its angle. */
+.tk-pin > use {
+  transform-origin: -26px 0;
+}
+
+.tk-pins > .tk-pin:nth-child(1) {
+  --a: -111deg;
+  --i: 0;
+  transform: translate(178.3px, 23.4px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(2) {
+  --a: -126deg;
+  --i: 1;
+  transform: translate(117.4px, 31.9px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(3) {
+  --a: -167deg;
+  --i: 2;
+  transform: translate(53.9px, 80.9px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(4) {
+  --a: -179deg;
+  --i: 3;
+  transform: translate(21.3px, 139px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(5) {
+  --a: 151deg;
+  --i: 4;
+  transform: translate(15.7px, 223px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(6) {
+  --a: 154deg;
+  --i: 5;
+  transform: translate(18.6px, 293.3px) rotate(var(--a));
+}
+
+.tk-pins > .tk-pin:nth-child(7) {
+  --a: 124deg;
+  --i: 6;
+  transform: translate(51.2px, 363.9px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(1) {
+  --a: -46deg;
+  transform: translate(283.8px, 256.3px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(2) {
+  --a: -71deg;
+  transform: translate(245.2px, 213.3px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(3) {
+  --a: -118deg;
+  transform: translate(177.9px, 200.8px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(4) {
+  --a: -138deg;
+  transform: translate(122.9px, 220.9px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(5) {
+  --a: 176deg;
+  transform: translate(87.2px, 276.9px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(6) {
+  --a: 153deg;
+  transform: translate(89.8px, 332.5px) rotate(var(--a));
+}
+
+.tk-bpins > .tk-pin:nth-child(7) {
+  --a: 107deg;
+  transform: translate(133.5px, 377.8px) rotate(var(--a));
+}
+
+/* Idle life, only while the instance is on screen and motion is allowed. */
+.tk-up {
+  transform-origin: 214px 396px;
+}
+
+.tk-ball {
+  transform-origin: 190px 402px;
+}
+
+.tk.is-alive:not([data-pose='sleep']) .tk-up,
+.tk.is-alive[data-pose='sleep'] .tk-ball {
+  animation: tk-breathe 4.2s var(--tk-ease-loop) infinite;
+}
+
+.tk.is-alive[data-pose='wave'] .tk-wave {
+  animation: tk-wave 1.5s var(--tk-ease-loop) infinite;
+}
+
+.tk.is-wobble .tk-pin > use {
+  animation: tk-wobble 680ms var(--tk-ease) calc(var(--i, 0) * 45ms) both;
+}
+
+.tk-pin.is-set > use {
+  animation: tk-wobble 460ms var(--tk-ease) both;
+}
+
+@keyframes tk-breathe {
+  50% {
+    scale: 1.008 1.018;
+  }
+}
+
+@keyframes tk-wave {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  30% {
+    rotate: -14deg;
+  }
+
+  70% {
+    rotate: 8deg;
+  }
+}
+
+@keyframes tk-wobble {
+  25% {
+    rotate: 10deg;
+  }
+
+  55% {
+    rotate: -6deg;
+  }
+
+  80% {
+    rotate: 2deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk,
+  .tk * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
