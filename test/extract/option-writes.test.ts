@@ -24,6 +24,24 @@ describe('a call that changes the object', () => {
       "Reflect.defineProperty(options, 'ALPNProtocols', { value: undefined });\n",
     ],
     ['Reflect.set', "Reflect.set(options, 'ALPNProtocols', undefined);\n"],
+    ['a write through another name', 'const o = options;\no.ALPNProtocols = undefined;\n'],
+    ['a destructuring into a member', '[options.ALPNProtocols] = [undefined];\n'],
+    [
+      'a write through a name of a name',
+      'const o = options;\nconst p = o;\ndelete p.ALPNProtocols;\n',
+    ],
+    [
+      'a write through a name in a function',
+      'const o = options;\nfunction f() {\n  o.ALPNProtocols = undefined;\n}\n',
+    ],
+    [
+      'a call that changes another name',
+      'const o = options;\nObject.assign(o, { ALPNProtocols: undefined });\n',
+    ],
+    [
+      'a write through a name that may hold it',
+      'const o = other || options;\no.ALPNProtocols = undefined;\n',
+    ],
   ])('reads no keys after %s', (_name, change) => {
     expect(keysOf(`${tls}${object}${change}${call}`)).toEqual([]);
   });
@@ -36,8 +54,6 @@ describe('a change that edgefit does not see', () => {
       'the object held in another object',
       'const holder = { options };\nholder.options.ALPNProtocols = undefined;\n',
     ],
-    ['a write through another name', 'const o = options;\no.ALPNProtocols = undefined;\n'],
-    ['a destructuring into a member', '[options.ALPNProtocols] = [undefined];\n'],
   ])('keeps the keys of %s', (_name, change) => {
     expect(keysOf(`${tls}${object}${change}${call}`)).toEqual(['ALPNProtocols']);
   });
@@ -91,5 +107,21 @@ describe('a call through a member of Object.prototype', () => {
   it('does not throw for such a call in a function of a block with a known value', () => {
     const source = `${tls}const map = { k: 'readFileSync' };\nfunction has(o, k) {\n  return hasOwnProperty.call(o, k);\n}\n${object}${call}`;
     expect(keysOf(source)).toEqual(['ALPNProtocols']);
+  });
+});
+
+describe('a change through another name that is another object', () => {
+  it.each([
+    [
+      'a name set from another side of ||',
+      'const other = {};\nconst o = other || options;\nother.ALPNProtocols = undefined;\n',
+    ],
+    ['a new value of the other name', 'let o = options;\no = {};\n'],
+    [
+      'an alias that a function declares again',
+      'const o = options;\nfunction f(o) {\n  o.ALPNProtocols = undefined;\n}\n',
+    ],
+  ])('keeps the keys of the original after %s', (_name, change) => {
+    expect(keysOf(`${tls}${object}${change}${call}`)).toEqual(['ALPNProtocols']);
   });
 });

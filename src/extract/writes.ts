@@ -35,7 +35,7 @@ const objectWriters: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ['Reflect', new Set(['deleteProperty', 'set', 'defineProperty'])],
 ]);
 
-function isObjectWriter(callee: Node): boolean {
+export function isObjectWriter(callee: Node): boolean {
   const inner = strip(callee);
   if (inner.type !== 'MemberExpression' || inner.object.type !== 'Identifier') {
     return false;
@@ -63,7 +63,7 @@ const changingMethods: ReadonlySet<string> = new Set([
 ]);
 
 /** The root name of `list` in a call such as `list.push(x)` or `holder.list.sort()`. */
-function changedByMethod(callee: Node): string | undefined {
+export function changedByMethod(callee: Node): string | undefined {
   const inner = strip(callee);
   if (inner.type !== 'MemberExpression') {
     return undefined;
