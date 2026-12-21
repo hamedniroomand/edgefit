@@ -24,6 +24,7 @@ import {
   objectExport,
   readProperties,
   getterExport,
+  sameSource,
   waitingExport,
 } from './cjs-values.ts';
 import type { ExportContext } from './cjs-values.ts';
@@ -180,11 +181,9 @@ export class ExportWriter {
     const known = this.#context.builder.shape.exports;
     const before = known.get(name);
     const read = this.#assignExport(name, strip(node.right), counted);
-    if (!counted && known.get(name) !== before) {
-      this.#added += 1;
-      // Only the last write is an export, but code that runs between the writes can read the first.
-      this.#unreadable ||= before !== undefined;
-    }
+    this.#added += !counted && known.get(name) !== before ? 1 : 0;
+    // Only the last write is an export, but code that runs between the writes can read the first.
+    this.#unreadable ||= !sameSource(before, known.get(name));
     return read;
   }
 
@@ -197,6 +196,8 @@ export class ExportWriter {
       return false;
     }
     this.#writes += 1;
+    const before = this.#context.builder.shape.exports.get(write.name);
+    this.#unreadable ||= !sameSource(before, { local });
     this.#context.builder.unit(unit, local, mentionsIn(write.value));
     this.#context.builder.export(write.name, { local });
     return true;
