@@ -6,8 +6,8 @@ import type { FunctionNode, NodeOf } from './ast.ts';
 import { collectVarDeclarators } from './declarations.ts';
 import { elementsOf, isSettled, keysOf, settle, unionKeys, valueOf } from './known-values.ts';
 import { cannotChangeList, iterators, onlyWalked } from './list-uses.ts';
-import { isForEach } from './module-lists.ts';
-import { bindFilteredList } from './present-keys.ts';
+import { isForEach, isPresentList } from './module-lists.ts';
+import { bindFilteredList, bindPresentGlobal } from './present-keys.ts';
 import { lookupObject } from './scope.ts';
 import type { KnownObject, Scope } from './scope.ts';
 import { collectWrites } from './writes.ts';
@@ -160,6 +160,8 @@ function bindElements(
     scope.keys.set(name, keys);
     if (closed && written === undefined && isFixedList(list, outer)) settle(keys);
   }
+  const value = written === undefined ? valueOf(list, outer) : undefined;
+  if (typeof value === 'object' && isPresentList(value)) bindPresentGlobal(scope, name);
 }
 
 /** The name of `for (const key of keys)` holds each string of `keys`. */

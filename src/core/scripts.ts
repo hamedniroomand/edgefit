@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { extractModule } from '@/extract/index.ts';
-import type { ExtractedModule } from '@/extract/index.ts';
+import type { ExtractOptions, ExtractedModule } from '@/extract/index.ts';
 import type { GraphModule, ModuleGraph } from '@/resolve/graph.ts';
 import { isProjectScript, keepsUnusedImports } from '@/resolve/tsconfig.ts';
 import type { ApiRef, Usage } from '@/types.ts';
@@ -90,7 +90,7 @@ function extractOne(
   importedStrings?: ReadonlyMap<string, string>,
   importedChecks?: ExtractedModule['checks'],
   sharedMethods?: ReadonlySet<string>,
-  requiredLists?: ReadonlyMap<string, readonly string[]>,
+  requiredLists?: ExtractOptions['requiredLists'],
 ): ExtractedModule {
   return extractModule(toPosix(file), source, {
     globals,

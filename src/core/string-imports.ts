@@ -1,5 +1,6 @@
 import type { HeldGuards } from '@/extract/guard-stack.ts';
 import type { ExtractedModule } from '@/extract/index.ts';
+import type { RequiredList } from '@/extract/scope.ts';
 import type { ModuleGraph } from '@/resolve/graph.ts';
 
 type Source = { file: string; name: string };
@@ -95,20 +96,40 @@ export const followChecks = (
   modules: ReadonlyMap<string, ExtractedModule>,
 ): Map<string, Map<string, HeldGuards>> => followExports(graph, modules, module => module.checks);
 
+/** What `require` of the module at `path` gives as a list, see `exportedList` and `presentSource`. */
+function listOf(
+  graph: ModuleGraph,
+  modules: ReadonlyMap<string, ExtractedModule>,
+  path: string,
+): RequiredList | undefined {
+  const found = modules.get(path);
+  if (found?.exportedList !== undefined) return { strings: found.exportedList };
+  const from = found?.presentFrom;
+  const source =
+    from === undefined
+      ? undefined
+      : graph.modules
+          .get(path)
+          ?.links.find(link => link.kind === 'require-call' && link.original === from);
+  const strings = source === undefined ? undefined : modules.get(source.path)?.exportedList;
+  return strings === undefined ? undefined : { strings, present: true };
+}
+
 /**
- * For each file: the list of strings that the module of each of its `require` specifiers exports
- * as `module.exports = [...]`, see `exportedList`. The file reads `require('x')` as that list.
+ * For each file: the list that the module of each of its `require` specifiers gives, see
+ * `requiredList`. The file reads `require('x')` as that list, or `require('x')()` when the module
+ * exports a function that filters a list by presence.
  */
 export function followRequiredLists(
   graph: ModuleGraph,
   modules: ReadonlyMap<string, ExtractedModule>,
-): Map<string, Map<string, readonly string[]>> {
-  const result = new Map<string, Map<string, readonly string[]>>();
+): Map<string, Map<string, RequiredList>> {
+  const result = new Map<string, Map<string, RequiredList>>();
   for (const [file, { links }] of graph.modules) {
     for (const link of links) {
-      const list = link.kind === 'require-call' ? modules.get(link.path)?.exportedList : undefined;
+      const list = link.kind === 'require-call' ? listOf(graph, modules, link.path) : undefined;
       if (list !== undefined && link.original !== undefined) {
-        const lists = result.get(file) ?? new Map<string, readonly string[]>();
+        const lists = result.get(file) ?? new Map<string, RequiredList>();
         result.set(file, lists.set(link.original, list));
       }
     }
