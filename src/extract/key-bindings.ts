@@ -1,52 +1,16 @@
 import type { Node } from 'oxc-parser';
 
 import { changedThroughAliases } from './alias-changes.ts';
-import { childNodes, staticKey, strip } from './ast.ts';
+import { staticKey, strip } from './ast.ts';
 import type { FunctionNode, NodeOf } from './ast.ts';
 import { collectVarDeclarators } from './declarations.ts';
 import { elementsOf, isSettled, keysOf, settle, unionKeys, valueOf } from './known-values.ts';
+import { cannotChangeList, iterators, onlyWalked } from './list-uses.ts';
 import { bindFilteredList } from './present-keys.ts';
 import { lookupObject } from './scope.ts';
 import type { KnownObject, Scope } from './scope.ts';
 import { collectWrites } from './writes.ts';
 import type { Writes } from './writes.ts';
-
-/** Array methods whose callback gets each element as its first argument. */
-export const iterators = new Set([
-  'every',
-  'filter',
-  'find',
-  'findIndex',
-  'flatMap',
-  'forEach',
-  'map',
-  'some',
-]);
-
-/** Whether a function has the name `arguments` anywhere: it can reach every argument that the call gave it. */
-export function usesArguments(fn: Node): boolean {
-  const pending = [fn];
-  for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-    if (node.type === 'Identifier' && node.name === 'arguments') return true;
-    for (const child of childNodes(node)) pending.push(child);
-  }
-  return false;
-}
-
-/**
- * Whether the callback of an iterator cannot change the array that it walks. The array is the third
- * argument of the callback, so a third parameter, a rest parameter or `arguments` can reach it.
- */
-export function cannotChangeList(callback: Node | undefined): boolean {
-  const fn = callback === undefined ? undefined : strip(callback);
-  const plain = fn?.type === 'ArrowFunctionExpression' || fn?.type === 'FunctionExpression';
-  return (
-    plain &&
-    fn.params.length <= 2 &&
-    !fn.params.some(param => param.type === 'RestElement') &&
-    !usesArguments(fn)
-  );
-}
 
 function functionName(statement: Node): string[] {
   const declaration =
@@ -105,6 +69,19 @@ function bindName(
   }
 }
 
+/** A `const` list that the code only walks is as fixed as an array written in place, see `onlyWalked`. */
+function settleWalked(
+  statements: readonly Node[],
+  declarator: NodeOf<'VariableDeclarator'>,
+  scope: Scope,
+  constant: boolean,
+): void {
+  const { id, init } = declarator;
+  const list = constant && id.type === 'Identifier' ? scope.objects.get(id.name) : undefined;
+  const written = init !== null && strip(init).type === 'ArrayExpression';
+  if (list !== undefined && written && onlyWalked(statements, declarator)) settle(list);
+}
+
 /**
  * Remembers the names a block declares that can only hold known values, before the block runs,
  * so a function can read a `const` that the file declares after it. A `let` or a `var` counts
@@ -118,7 +95,8 @@ export function collectKnown(
 ): void {
   let writes: Writes | undefined;
   let aliased: ReadonlySet<string> | undefined;
-  for (const [{ id, init }, constant] of declarators(statements, params)) {
+  for (const [declarator, constant] of declarators(statements, params)) {
+    const { id, init } = declarator;
     if (constant && id.type === 'Identifier' && init !== null && scope.names.has(id.name)) {
       bindFilteredList(id.name, init, scope);
     }
@@ -143,10 +121,14 @@ export function collectKnown(
       others = constant ? [] : (written ?? []).filter(value => value !== init);
     }
     bindName(scope, id.name, init, others, constant);
+    settleWalked(statements, declarator, scope, constant);
   }
 }
 
-/** Whether no code can change `list`: an array written in place, or the list that a method gets. */
+/**
+ * Whether no code can change `list`: an array written in place, the list that a method gets, or a
+ * `const` list that the code only walks.
+ */
 function isFixedList(list: Node, scope: Scope): boolean {
   const node = strip(list);
   return (

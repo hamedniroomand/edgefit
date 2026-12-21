@@ -333,9 +333,12 @@ A handler is the function in a call of `process.on`, `process.once` or `process.
 - a string in quotes
 - a `const` that holds a string, or a template literal or a `+` that joins such strings
 - the loop variable of an array that the code writes in place, as in `for (const signal of ['SIGINT', 'SIGTERM'])` or `['SIGINT', 'SIGTERM'].forEach(signal => …)`
+- the loop variable of a `const` list that the code only walks, as in `const signals = ['SIGINT', 'SIGTERM']; signals.forEach(signal => …)`, see below
 - the loop variable of the list that a method gets, see below
 
 The callback of `forEach` and the other iterators gets the array as its third argument. So a callback with a third parameter, a rest parameter or the name `arguments` can change the array, and its event does not count.
+
+A `const` list counts when the code only walks it by its name, with `for…of` or with one of the iterators below and a callback that cannot change it. Any other use of the name keeps the findings, because other code can then change the list: a method such as `signals.push('exit')`, a member such as `signals.length`, an argument of a call, another name that holds the list, or an export. A `let` or a `var` list does not count either.
 
 The function can be written in the call, or it can be a local function that the call names. A local function gets the same guards when its only uses are these two: a handler in such a call, and a call of `process.off` or `process.removeListener` that removes it. The event of a `process.off` call is not checked.
 
@@ -372,7 +375,7 @@ The call of `process.on` is not part of the handler. An import at the top of the
 The code stays a finding when:
 
 - the event can be a string that does not start with `SIG`, such as `exit`, or is not known. An event is not known when it is a `let`, a parameter of a function, a member of an object, a `?:` expression, or a template literal with an unknown part
-- the event comes from a list that has a name, as in `const signals = ['SIGINT']; signals.forEach(…)`. Other code can change a named list, for example with `signals.push('exit')`
+- the event comes from a list that has a name, and the code uses the name in another way than a walk, as in `const signals = ['SIGINT']; signals.push('exit')`, or the list is a `let` or a `var`
 - the list comes from a method that does not meet the conditions above
 - the handler is not a function written in the call or the name of a local function. A call such as `make()` runs at once. A `?:` expression, a member such as `this.stop` and a name from another file are not read
 - a local function that is a handler is also called, exported or passed to other code, see [Functions that only checked code uses](#functions-that-only-checked-code-uses)

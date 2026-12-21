@@ -9,10 +9,10 @@ import { literalOf, presenceOf, propertyKey, spreadLiterals, writtenKeys } from 
 import { createScope, declare, lookupKeys, lookupObject } from './scope.ts';
 import type { KnownObject, KnownValue, Scope } from './scope.ts';
 
-/** The lists that no code of the file can change, because the file never gave them a name. */
+/** The lists that no code of the file can change: the file never gave them a name, or only walks them by it. */
 const settled = new WeakSet<object>();
 
-/** Marks a list as one that no code can change: an array that is written in place, and nothing else. */
+/** Marks a list as one that no code can change, such as an array that is written in place. */
 export function settle<TList extends object>(list: TList): TList {
   settled.add(list);
   return list;
