@@ -31,6 +31,19 @@ intro:
       link: https://github.com/hamedniroomand/edgefit
 ---
 
+## Fit one project to each runtime
+
+A small project imports hono, chokidar and cross-spawn. Pick a runtime. edgefit walks from
+`src/index.ts` to every API the code reaches and pins each one.
+
+<ChainCheck />
+
+## How to read a fitting
+
+Every finding has a category. Errors fail the run. Warnings do not.
+
+<MarksPiece />
+
 ## Why edgefit
 
 <CardGroup :cols="3">
@@ -86,6 +99,13 @@ Postgres client, a Nitro build) installed from npm.
 
 </CardGroup>
 
+## Popular packages, fitted
+
+The [package table](/packages/) checks popular npm packages on workerd, bun and deno, from every
+public entry point.
+
+<PackageSpools />
+
 ## Supported runtimes
 
 <CardGroup :cols="3">
@@ -121,6 +141,13 @@ Postgres client, a Nitro build) installed from npm.
 </Card>
 
 </CardGroup>
+
+## Check every pull request
+
+The GitHub Action checks the merge base and the head, comments with the difference and annotates
+new findings.
+
+<CareLabel />
 
 ## Where to go next
 
