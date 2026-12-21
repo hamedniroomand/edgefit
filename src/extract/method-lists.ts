@@ -2,9 +2,8 @@ import type { Node } from 'oxc-parser';
 
 import { childNodes, pushChildNodes, staticKey, strip } from './ast.ts';
 import type { NodeOf } from './ast.ts';
-import { cannotChangeList, iterators, usesArguments } from './key-bindings.ts';
 import { settle, valueOf } from './known-values.ts';
-import { isPropertyName } from './local-functions.ts';
+import { onlyIterated, usesArguments } from './list-uses.ts';
 import type { LocalFunction } from './local-functions.ts';
 import type { KnownObject, Scope } from './scope.ts';
 
@@ -165,32 +164,6 @@ function scanMethods(body: readonly Node[]): Map<string, Method> | undefined {
   }
   for (const name of scan.spoiled) scan.methods.delete(name);
   return scan.spoilAll ? undefined : scan.methods;
-}
-
-/**
- * Whether the body only walks the list that a parameter holds: `list.forEach(…)`, `list.map(…)` and
- * the other iterators of `iterators`, or `for (const item of list)`. Any other use of the name is
- * not read: it can change the list or give it to other code.
- */
-function onlyIterated(body: Node | null | undefined, name: string): boolean {
-  const pending: [Node, Node | undefined, Node | undefined][] =
-    body === null || body === undefined ? [] : [[body, undefined, undefined]];
-  for (let item = pending.pop(); item !== undefined; item = pending.pop()) {
-    const [node, parent, grand] = item;
-    if (node.type === 'Identifier' && node.name === name && !isPropertyName(node, parent)) {
-      const iterates =
-        parent?.type === 'MemberExpression' &&
-        parent.object === node &&
-        iterators.has(staticKey(parent.property, parent.computed) ?? '') &&
-        grand?.type === 'CallExpression' &&
-        strip(grand.callee) === parent &&
-        cannotChangeList(grand.arguments[0]);
-      const loops = parent?.type === 'ForOfStatement' && parent.right === node;
-      if (!iterates && !loops) return false;
-    }
-    for (const child of childNodes(node)) pending.push([child, node, parent]);
-  }
-  return true;
 }
 
 /**

@@ -35,8 +35,9 @@ function processMethod(node: NodeOf<'CallExpression'>, context: VisitContext): s
 
 /**
  * Whether the event is a signal, and no code can change that. The event is a string, a `const`
- * string, or the loop variable of an array that the code writes in place. A list that has a name
- * can get a string that is not a signal later, as `names.push('exit')` does, so it does not count.
+ * string, or the loop variable of an array that the code writes in place or of a `const` list that
+ * the code only walks. A list that other code can reach can get a string that is not a signal
+ * later, as `names.push('exit')` does, so it does not count.
  */
 function namesSignals(event: Node, context: VisitContext): boolean {
   const { scope } = context;
