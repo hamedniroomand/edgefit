@@ -95,6 +95,27 @@ export const followChecks = (
   modules: ReadonlyMap<string, ExtractedModule>,
 ): Map<string, Map<string, HeldGuards>> => followExports(graph, modules, module => module.checks);
 
+/**
+ * For each file: the list of strings that the module of each of its `require` specifiers exports
+ * as `module.exports = [...]`, see `exportedList`. The file reads `require('x')` as that list.
+ */
+export function followRequiredLists(
+  graph: ModuleGraph,
+  modules: ReadonlyMap<string, ExtractedModule>,
+): Map<string, Map<string, readonly string[]>> {
+  const result = new Map<string, Map<string, readonly string[]>>();
+  for (const [file, { links }] of graph.modules) {
+    for (const link of links) {
+      const list = link.kind === 'require-call' ? modules.get(link.path)?.exportedList : undefined;
+      if (list !== undefined && link.original !== undefined) {
+        const lists = result.get(file) ?? new Map<string, readonly string[]>();
+        result.set(file, lists.set(link.original, list));
+      }
+    }
+  }
+  return result;
+}
+
 type Script = { file: string; source: string; found: ExtractedModule };
 
 /** The pattern of `name` as a whole word, so `.name(`, `['name']` and a read that is not a call all match. */
