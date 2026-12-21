@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "@anthropic-ai/sdk",
-  "resolved": "1.21.0",
-  "checkedAt": "2026-12-16T00:44:32.548Z",
-  "edgefit": "0.16.9",
+  "resolved": "1.23.0",
+  "checkedAt": "2026-12-21T09:20:12.845Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -57,7 +57,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -76,13 +76,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -110,6 +116,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -130,7 +142,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -149,13 +161,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -183,6 +201,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -266,7 +290,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -285,13 +309,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -319,6 +349,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -339,10 +375,16 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -352,13 +394,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 4,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:events",
@@ -379,7 +427,19 @@
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             },
             {
+              "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -400,7 +460,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -419,13 +479,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -453,6 +519,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -536,7 +608,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -555,13 +627,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -589,6 +667,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -609,10 +693,16 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -622,13 +712,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 4,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:events",
@@ -649,7 +745,19 @@
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             },
             {
+              "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -670,7 +778,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -689,13 +797,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -723,6 +837,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -869,7 +989,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -888,13 +1008,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -922,6 +1048,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -942,10 +1074,16 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -955,13 +1093,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 4,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:events",
@@ -982,7 +1126,19 @@
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             },
             {
+              "api": "node:util",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
@@ -1003,7 +1159,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -1022,13 +1178,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -1056,6 +1218,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -1265,7 +1433,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -1284,13 +1452,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -1318,6 +1492,12 @@
             },
             {
               "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
@@ -1338,7 +1518,7 @@
         "bun": {
           "status": "warn",
           "errors": 0,
-          "warnings": 3,
+          "warnings": 4,
           "findings": [
             {
               "api": "node:crypto",
@@ -1357,13 +1537,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         },
         "deno": {
           "status": "warn",
           "errors": 0,
-          "warnings": 5,
+          "warnings": 6,
           "findings": [
             {
               "api": "node:crypto",
@@ -1394,13 +1580,19 @@
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
             }
           ]
         }
       }
     }
   ],
-  "durationMs": 41398,
+  "durationMs": 61081,
   "verified": {
     "workerd": {
       "outcome": "verified",

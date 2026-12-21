@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@google-cloud/storage",
   "resolved": "9.1.0",
-  "checkedAt": "2026-12-16T00:48:21.783Z",
-  "edgefit": "0.16.9",
+  "checkedAt": "2026-12-21T09:21:36.672Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -82,7 +82,7 @@
     }
   ],
   "notes": "The default credentials of google-auth-library start the gcloud command with child_process, which a Worker cannot run.",
-  "durationMs": 6766,
+  "durationMs": 4951,
   "verified": {
     "bun": {
       "outcome": "verified",

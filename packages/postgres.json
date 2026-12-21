@@ -2,8 +2,8 @@
   "version": 2,
   "package": "postgres",
   "resolved": "4.3.0",
-  "checkedAt": "2026-12-16T00:43:43.104Z",
-  "edgefit": "0.16.9",
+  "checkedAt": "2026-12-21T09:18:58.595Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -75,7 +75,7 @@
       }
     }
   ],
-  "durationMs": 1385,
+  "durationMs": 2108,
   "verified": {
     "bun": {
       "outcome": "verified",

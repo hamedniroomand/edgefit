@@ -2,8 +2,8 @@
   "version": 2,
   "package": "firebase",
   "resolved": "13.5.1",
-  "checkedAt": "2026-12-16T00:47:43.643Z",
-  "edgefit": "0.16.9",
+  "checkedAt": "2026-12-21T09:22:07.701Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -940,7 +940,7 @@
     }
   ],
   "notes": "The SDK is for clients: the ai audio and messaging/sw subpaths need browser APIs, and server code uses firebase-admin.",
-  "durationMs": 225458,
+  "durationMs": 215052,
   "verified": {
     "bun": {
       "outcome": "verified",

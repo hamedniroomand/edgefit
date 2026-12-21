@@ -2,8 +2,8 @@
   "version": 2,
   "package": "marked",
   "resolved": "18.4.2",
-  "checkedAt": "2026-12-16T00:45:45.456Z",
-  "edgefit": "0.16.9",
+  "checkedAt": "2026-12-21T09:20:40.558Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -114,7 +114,7 @@
       }
     }
   ],
-  "durationMs": 2006,
+  "durationMs": 2022,
   "verified": {
     "bun": {
       "outcome": "verified",

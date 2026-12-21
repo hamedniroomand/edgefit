@@ -2,8 +2,8 @@
   "version": 2,
   "package": "node-cron",
   "resolved": "4.6.0",
-  "checkedAt": "2026-12-16T00:48:10.371Z",
-  "edgefit": "0.16.9",
+  "checkedAt": "2026-12-21T09:21:27.637Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -76,7 +76,7 @@
     }
   ],
   "notes": "A node-cron task that names a file runs in a child process, which workerd does not implement; use a Cron Trigger on Workers.",
-  "durationMs": 1214,
+  "durationMs": 890,
   "verified": {
     "bun": {
       "outcome": "verified",

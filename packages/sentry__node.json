@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "@sentry/node",
-  "resolved": "11.27.0",
-  "checkedAt": "2026-12-16T00:47:10.749Z",
-  "edgefit": "0.16.9",
+  "resolved": "11.28.0",
+  "checkedAt": "2026-12-21T09:21:04.888Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -51,9 +51,21 @@
       "results": {
         "workerd": {
           "status": "fail",
-          "errors": 10,
-          "warnings": 5,
+          "errors": 11,
+          "warnings": 6,
           "findings": [
+            {
+              "api": "document.querySelector",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "workerd has no document global"
+            },
+            {
+              "api": "node:worker_threads.Worker",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED"
+            },
             {
               "api": "node:child_process.execFile",
               "category": "unsupported",
@@ -65,24 +77,6 @@
               "category": "mocked",
               "level": "error",
               "detail": "readline functions are no-ops and createInterface returns an interface that never emits input"
-            },
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
-            },
-            {
-              "api": "node:worker_threads.Worker",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED"
-            },
-            {
-              "api": "node:inspector.open",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing and returns a disposable that does nothing"
             },
             {
               "api": "node:module.Module",
@@ -97,16 +91,10 @@
               "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
             },
             {
-              "api": "node:process.cpuUsage",
+              "api": "node:module.syncBuiltinESMExports",
               "category": "unsupported",
               "level": "error",
               "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
-            },
-            {
-              "api": "node:util.getSystemErrorMap",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "throws not implemented"
             },
             {
               "api": "node:inspector.url",
@@ -115,19 +103,31 @@
               "detail": "always returns undefined"
             },
             {
-              "api": "node:fs.promises",
-              "category": "unknown",
-              "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "api": "node:inspector.open",
+              "category": "mocked",
+              "level": "error",
+              "detail": "does nothing and returns a disposable that does nothing"
             },
             {
-              "api": "node:http",
-              "category": "unknown",
-              "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "api": "node:util.getSystemErrorMap",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "throws not implemented"
+            },
+            {
+              "api": "node:process.cpuUsage",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
             },
             {
               "api": "node:worker_threads.isMainThread",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "is not covered by the compatibility data"
+            },
+            {
+              "api": "node:worker_threads.parentPort",
               "category": "unknown",
               "level": "warning",
               "detail": "is not covered by the compatibility data"
@@ -139,48 +139,22 @@
               "detail": "is not covered by the compatibility data"
             },
             {
+              "api": "node:http",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:fs.promises",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
               "api": "node:worker_threads.MessageChannel",
               "category": "unknown",
               "level": "warning",
               "detail": "is not covered by the compatibility data"
-            }
-          ],
-          "exports": [
-            {
-              "name": "eveInstrumentation",
-              "level": "warning",
-              "findings": [
-                {
-                  "api": "node:worker_threads.parentPort",
-                  "category": "unknown",
-                  "level": "warning",
-                  "detail": "is not covered by the compatibility data"
-                }
-              ]
-            },
-            {
-              "name": "init",
-              "level": "warning",
-              "findings": [
-                {
-                  "api": "node:worker_threads.parentPort",
-                  "category": "unknown",
-                  "level": "warning",
-                  "detail": "is not covered by the compatibility data"
-                }
-              ]
-            },
-            {
-              "name": "initWithoutDefaultIntegrations",
-              "level": "warning",
-              "findings": [
-                {
-                  "api": "node:worker_threads.parentPort",
-                  "category": "unknown",
-                  "level": "warning",
-                  "detail": "is not covered by the compatibility data"
-                }
-              ]
             }
           ]
         },
@@ -241,10 +215,16 @@
       "specifier": "@sentry/node/import",
       "results": {
         "workerd": {
-          "status": "warn",
-          "errors": 0,
+          "status": "fail",
+          "errors": 1,
           "warnings": 1,
           "findings": [
+            {
+              "api": "document.querySelector",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "workerd has no document global"
+            },
             {
               "api": "node:worker_threads.MessageChannel",
               "category": "unknown",
@@ -825,7 +805,7 @@
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 187071,
+  "durationMs": 139278,
   "verified": {
     "workerd": {
       "outcome": "verified",

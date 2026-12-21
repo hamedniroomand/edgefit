@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "@sentry/cloudflare",
-  "resolved": "11.27.0",
-  "checkedAt": "2026-12-16T00:45:11.780Z",
-  "edgefit": "0.16.9",
+  "resolved": "11.28.0",
+  "checkedAt": "2026-12-21T09:19:55.657Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -24,9 +24,19 @@
     "deno"
   ],
   "summary": {
-    "workerd": "pass",
+    "workerd": "fail",
     "bun": "warn",
     "deno": "pass"
+  },
+  "worst": {
+    "bun": {
+      "subpath": "./vite",
+      "status": "fail"
+    },
+    "deno": {
+      "subpath": "./vite",
+      "status": "warn"
+    }
   },
   "context": {
     "workerd": {
@@ -50,9 +60,17 @@
       "specifier": "@sentry/cloudflare",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "document.querySelector",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "workerd has no document global"
+            }
+          ]
         },
         "bun": {
           "status": "warn",
@@ -79,9 +97,17 @@
       "specifier": "@sentry/cloudflare/request",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "document.querySelector",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "workerd has no document global"
+            }
+          ]
         },
         "bun": {
           "status": "warn",
@@ -108,15 +134,57 @@
       "specifier": "@sentry/cloudflare/vite",
       "results": {
         "bun": {
-          "status": "warn",
-          "errors": 0,
-          "warnings": 1,
+          "status": "fail",
+          "errors": 1,
+          "warnings": 7,
           "findings": [
+            {
+              "api": "node:module.syncBuiltinESMExports",
+              "category": "mocked",
+              "level": "error",
+              "detail": "does nothing"
+            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
               "level": "warning",
               "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "globalThis[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:module",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:inspector.url",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "is not covered by the compatibility data"
+            },
+            {
+              "api": "node:inspector.open",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "is not covered by the compatibility data"
+            },
+            {
+              "api": "node:zlib",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
             }
           ],
           "notes": [
@@ -125,9 +193,47 @@
           ]
         },
         "deno": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0,
+          "warnings": 6,
+          "findings": [
+            {
+              "api": "node:worker_threads",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "globalThis[<expression>]",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: accessed with a computed property"
+            },
+            {
+              "api": "node:http",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:module",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:zlib.constants",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            },
+            {
+              "api": "node:util.types",
+              "category": "unknown",
+              "level": "warning",
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+            }
+          ],
           "notes": [
             "peer @cloudflare/config not installed, checked in your project",
             "peer vite not installed, checked in your project"
@@ -163,17 +269,12 @@
       }
     }
   ],
-  "durationMs": 21916,
+  "durationMs": 37074,
   "verified": {
     "deno": {
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "load",
-      "runtime": "workerd 1.20261121.1"
     }
   }
 }

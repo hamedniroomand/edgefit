@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "h3",
-  "resolved": "2.1.1",
-  "checkedAt": "2026-12-16T00:43:58.032Z",
-  "edgefit": "0.16.9",
+  "resolved": "2.1.2",
+  "checkedAt": "2026-12-21T09:18:53.591Z",
+  "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261121.1",
@@ -321,7 +321,7 @@
       }
     }
   ],
-  "durationMs": 15004,
+  "durationMs": 16083,
   "verified": {
     "bun": {
       "outcome": "verified",
