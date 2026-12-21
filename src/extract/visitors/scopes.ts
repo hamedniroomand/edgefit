@@ -14,7 +14,7 @@ import { bindPresentLoop } from '@/extract/present-keys.ts';
 import { createScope, declare } from '@/extract/scope.ts';
 
 import { visitStatements } from './guards.ts';
-import { visitParentClass } from './inheritance.ts';
+import { bindSubclass, visitParentClass } from './inheritance.ts';
 
 type FunctionNode = NodeOf<
   'FunctionDeclaration' | 'FunctionExpression' | 'ArrowFunctionExpression'
@@ -84,6 +84,7 @@ export const visitClass: Visitor<NodeOf<'ClassDeclaration' | 'ClassExpression'>>
   context.visitAll(node.decorators);
   if (node.superClass !== null) {
     visitParentClass(node.superClass, context);
+    bindSubclass(node, context);
   }
   // Field initializers run when an instance is made, not where the class is written.
   context.collector.guards.deferred(() => {

@@ -6,6 +6,7 @@ import { visitCallExpression } from './call-expression.ts';
 import { visitImportExpression, visitNew } from './calls.ts';
 import { visitDeclaration, visitDeclarator } from './declarators.ts';
 import { visitConditional, visitIf, visitLogical, visitTry } from './guards.ts';
+import { visitInheritedStatic } from './inheritance.ts';
 import {
   visitExportAll,
   visitExportDefault,
@@ -65,7 +66,10 @@ const visitors: VisitorMap = {
   ImportExpression: visitImportExpression,
   VariableDeclaration: visitDeclaration,
   VariableDeclarator: visitDeclarator,
-  Identifier: visitIdentifier,
+  Identifier: (node, context) => {
+    visitIdentifier(node, context);
+    visitInheritedStatic(node, context);
+  },
   MemberExpression: visitMember,
   Property: visitProperty,
   MethodDefinition: visitClassMember,
