@@ -50,7 +50,7 @@ A read of a file that a package ships is also `unsupported` on Workers and Netli
 
 ### mocked
 
-The API exists and does not throw, but it does not do its job. On Workers, `dgram` sockets accept calls and never send anything. On Bun, `async_hooks.createHook` returns a hook that is never called. These are errors by default because they fail silently, which is worse than failing loudly.
+The API exists and does not throw, but it does not do its job. On Workers, `dgram` sockets accept calls and never send anything. On Bun, `async_hooks.createHook` returns a hook whose `init` runs only for `process.nextTick` callbacks, and whose other callbacks never run. These are errors by default because they fail silently, which is worse than failing loudly.
 
 On workerd, a Node module that is not native at your compatibility date is also reported as `mocked`, because wrangler replaces it with an [unenv](https://github.com/unjs/unenv) polyfill. In [built output mode](/guide/built-output), polyfills the build bundled are reported the same way.
 
