@@ -39,7 +39,9 @@ jobs:
           run-install: true
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          version-script: vp run changeset:version
+          # Without --no-cache, vp runs the cached script in a clean environment, so changelog-github
+          # gets no GITHUB_TOKEN, and a cache hit would skip the version bump.
+          version-script: vp run --no-cache changeset:version
           pr-title: 'chore(release): version packages'
           commit-message: 'chore(release): version packages'
           github-token: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
