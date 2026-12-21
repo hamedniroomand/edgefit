@@ -1,7 +1,7 @@
 import type { Node } from 'oxc-parser';
 
 import { memberPath } from '@/data/compat-index.ts';
-import { childNodes, staticKey, strip } from '@/extract/ast.ts';
+import { pushChildNodes, staticKey, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import { resolveBinding } from '@/extract/bindings.ts';
 import type { VisitContext } from '@/extract/context.ts';
@@ -121,7 +121,7 @@ function ownStatics(
       if (key === undefined) return undefined;
       own.add(key);
     }
-    pending.push(...childNodes(current));
+    pushChildNodes(pending, current);
   }
   return own;
 }
