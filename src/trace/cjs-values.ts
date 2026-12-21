@@ -256,3 +256,23 @@ export function getterExport(
     builder.export(name, { local: returned });
   }
 }
+
+/**
+ * Whether a write of an export keeps what it stood for: it is the first write, or it gives the same
+ * local name or import. Inline functions and values all file under `export:name`, so each of them
+ * keeps its own unit. Any other second write replaces the first value, which load-time code between
+ * the writes can still have read.
+ */
+export function sameSource(
+  before: ExportSource | undefined,
+  after: ExportSource | undefined,
+): boolean {
+  if (before === undefined || after === undefined) {
+    return true;
+  }
+  return 'local' in before
+    ? 'local' in after && before.local === after.local
+    : !('local' in after) &&
+        before.specifier === after.specifier &&
+        before.imported === after.imported;
+}
