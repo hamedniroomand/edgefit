@@ -94,6 +94,8 @@ export interface Scope {
   modules: Set<string>;
   /** The statements of a function, static block or file, where each `var` of the scope belongs. */
   body: readonly Node[] | undefined;
+  /** For a file: the list that the module of each `require` specifier exports, see `exportedList`. */
+  required?: ReadonlyMap<string, readonly string[]>;
   parent: Scope | undefined;
 }
 

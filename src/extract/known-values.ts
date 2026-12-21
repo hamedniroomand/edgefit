@@ -5,6 +5,7 @@ import type { PassedKey } from '@/types.ts';
 import { staticKey, strip } from './ast.ts';
 import type { NodeOf } from './ast.ts';
 import { foldedString } from './bindings.ts';
+import { requiredList } from './module-lists.ts';
 import { literalOf, presenceOf, propertyKey, spreadLiterals, writtenKeys } from './presence.ts';
 import { createScope, declare, lookupKeys, lookupObject } from './scope.ts';
 import type { KnownObject, KnownValue, Scope } from './scope.ts';
@@ -242,7 +243,7 @@ const readers: {
   },
   ArrayExpression: arrayValue,
   ObjectExpression: objectValue,
-  CallExpression: mappedValue,
+  CallExpression: (node, scope) => requiredList(node, scope) ?? mappedValue(node, scope),
   MemberExpression: (node, scope) => {
     const values = memberValues(node, scope);
     return values?.length === 1 ? values[0] : undefined;

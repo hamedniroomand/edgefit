@@ -9,7 +9,12 @@ import type { ApiRef, Usage } from '@/types.ts';
 
 import { dropFollowed, followAliases } from './aliases.ts';
 import { NativePackages } from './native-packages.ts';
-import { followChecks, followStrings, sharedMethods } from './string-imports.ts';
+import {
+  followChecks,
+  followRequiredLists,
+  followStrings,
+  sharedMethods,
+} from './string-imports.ts';
 import { uncheckedImports } from './unchecked-imports.ts';
 
 export function toPosix(file: string): string {
@@ -85,6 +90,7 @@ function extractOne(
   importedStrings?: ReadonlyMap<string, string>,
   importedChecks?: ExtractedModule['checks'],
   sharedMethods?: ReadonlySet<string>,
+  requiredLists?: ReadonlyMap<string, readonly string[]>,
 ): ExtractedModule {
   return extractModule(toPosix(file), source, {
     globals,
@@ -99,6 +105,7 @@ function extractOne(
     importedStrings,
     importedChecks,
     sharedMethods,
+    requiredLists,
     optionPaths: options.optionPaths,
     loadOnlyGlobals: options.loadOnlyGlobals,
   });
@@ -167,19 +174,22 @@ export function extractScripts(
   const aliases = options.trace ? followAliases(graph, firstFound) : undefined;
   const strings = options.trace ? followStrings(graph, firstFound) : undefined;
   const checks = options.trace ? followChecks(graph, firstFound) : undefined;
+  const lists = options.trace ? followRequiredLists(graph, firstFound) : undefined;
   const shared = sharedMethods(first);
   return first.map(({ file, module, source, found, natives }) => {
     const seeds = aliases?.seeds.get(file);
     const texts = strings?.get(file);
     const held = checks?.get(file);
+    const required = lists?.get(file);
     const again =
       seeds !== undefined ||
       texts !== undefined ||
       held !== undefined ||
+      required !== undefined ||
       shared.has(file) ||
       native.specifiers(file, module).size !== natives;
     const second = again
-      ? extractOne(context, file, module, source, seeds, texts, held, shared.get(file))
+      ? extractOne(context, file, module, source, seeds, texts, held, shared.get(file), required)
       : found;
     return {
       file,

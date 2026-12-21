@@ -6,6 +6,7 @@ import type { FunctionNode, NodeOf } from './ast.ts';
 import { collectVarDeclarators } from './declarations.ts';
 import { elementsOf, isSettled, keysOf, settle, unionKeys, valueOf } from './known-values.ts';
 import { cannotChangeList, iterators, onlyWalked } from './list-uses.ts';
+import { isForEach } from './module-lists.ts';
 import { bindFilteredList } from './present-keys.ts';
 import { lookupObject } from './scope.ts';
 import type { KnownObject, Scope } from './scope.ts';
@@ -169,6 +170,25 @@ export function bindLoopKeys(node: NodeOf<'ForOfStatement'>, scope: Scope): void
   }
 }
 
+/**
+ * The list that a call walks with the function `fn`: `keys` of `keys.forEach(fn)` and the other
+ * iterators, or of `forEach(keys, fn)` with the function of the package `for-each`.
+ */
+function walkedList(fn: FunctionNode, call: Node | undefined, outer: Scope): Node | undefined {
+  if (call?.type !== 'CallExpression') return undefined;
+  const callee = strip(call.callee);
+  const [first, second] = call.arguments;
+  if (
+    first === fn &&
+    callee.type === 'MemberExpression' &&
+    iterators.has(staticKey(callee.property, callee.computed) ?? '')
+  ) {
+    return callee.object;
+  }
+  const loads = callee.type === 'Identifier' && isForEach(outer, callee.name);
+  return loads && second === fn && first?.type !== 'SpreadElement' ? first : undefined;
+}
+
 /** The first parameter of `keys.forEach(key => ...)` holds each string of `keys`. */
 export function bindCallbackKeys(
   fn: FunctionNode,
@@ -176,17 +196,10 @@ export function bindCallbackKeys(
   scope: Scope,
   outer: Scope,
 ): void {
-  const callee = call?.type === 'CallExpression' ? strip(call.callee) : undefined;
+  const list = walkedList(fn, call, outer);
   const [first] = fn.params;
-  if (
-    call?.type === 'CallExpression' &&
-    call.arguments[0] === fn &&
-    callee?.type === 'MemberExpression' &&
-    iterators.has(staticKey(callee.property, callee.computed) ?? '') &&
-    first?.type === 'Identifier' &&
-    fn.body !== null
-  ) {
-    bindElements(scope, first.name, callee.object, fn.body, outer, cannotChangeList(fn));
+  if (list !== undefined && first?.type === 'Identifier' && fn.body !== null) {
+    bindElements(scope, first.name, list, fn.body, outer, cannotChangeList(fn));
   }
 }
 

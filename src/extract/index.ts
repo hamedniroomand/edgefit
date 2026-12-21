@@ -1,10 +1,10 @@
 import { collectShape } from '@/trace/shape.ts';
 import type { ModuleShape } from '@/trace/shape.ts';
-import type { ApiRef, Usage } from '@/types.ts';
 
 import { findAssigned, findAssignedOptions } from './assigned.ts';
 import { findFunctions } from './call-keys.ts';
 import { findImportWrappers } from './import-wrappers.ts';
+import { exportedList } from './module-lists.ts';
 import { isTypeScript, parse } from './parse.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
 import { typeOnlyImports } from './type-only-imports.ts';
@@ -28,7 +28,7 @@ export interface ExtractOptions {
   /** Specifiers of the file that resolve to a native addon, as written in the source, with the name to show. */
   nativeSpecifiers?: ReadonlyMap<string, string>;
   /** Imported local names that another module of the graph exports as a Node.js module. */
-  importedModules?: ReadonlyMap<string, ApiRef>;
+  importedModules?: UsageCollector['importedModules'];
   /** Imported local names that another module of the graph exports as a plain string. */
   importedStrings?: ReadonlyMap<string, string>;
   /** Imported local names that another module of the graph exports as a `const` holding a check. */
@@ -39,10 +39,12 @@ export interface ExtractOptions {
   loadOnlyGlobals?: ReadonlySet<string>;
   /** The methods of a class that another file of the graph mentions, so their calls are not all in this file. */
   sharedMethods?: ReadonlySet<string>;
+  /** The list of strings that the module of each `require` specifier of the file exports. */
+  requiredLists?: ReadonlyMap<string, readonly string[]>;
 }
 
 export interface ExtractedModule {
-  usages: Usage[];
+  usages: UsageCollector['usages'];
   /** Where each usage was found in the source. */
   offsets: number[];
   /** Set when `shape` was asked for and the file could be parsed. */
@@ -50,13 +52,15 @@ export interface ExtractedModule {
   /** The exports that are a Node.js module, by exported name, with where the export is written. */
   /** The names of the options this file sets to a value that is not `false`, `0`, `null`, `undefined` or `''`, and the paths of the data that it sets. */
   optionsSet: readonly string[];
-  aliases: ReadonlyMap<string, { ref: ApiRef; offset: number }>;
+  aliases: UsageCollector['aliases'];
   /** The exports that are a plain string, by exported name. */
   strings: ReadonlyMap<string, string>;
   /** The exports that are a `const` holding a check, by exported name. */
   checks: UsageCollector['importedChecks'];
   /** The methods of a class that got a list of strings from their one call, see `findCallLists`. */
   listMethods: readonly string[];
+  /** The strings of `module.exports = ['a', 'b']`, see `exportedList`. */
+  exportedList?: readonly string[];
 }
 
 function finish(
@@ -67,6 +71,13 @@ function finish(
 ): ExtractedModule {
   const { usages, offsets, aliases, strings, checks } = collector;
   return { usages, offsets, aliases, strings, checks, optionsSet, shape, listMethods };
+}
+
+type Body = Parameters<typeof exportedList>[0];
+
+/** The imports that the compiler drops: only a TypeScript compiler drops one whose names are not used as values. */
+function droppedImports(file: string, body: Body, keepUnused: boolean): ReadonlySet<string> {
+  return keepUnused || !isTypeScript(file) ? new Set<string>() : typeOnlyImports(body);
 }
 
 /** Parses a file and returns every runtime API use in it, and where each one is. */
@@ -94,11 +105,7 @@ export function extractModule(
     return finish(collector);
   }
   const { body } = result.program;
-  // Only a TypeScript compiler drops an import because its names are not used as values.
-  const dropped =
-    options.keepUnusedImports === true || !isTypeScript(file)
-      ? new Set<string>()
-      : typeOnlyImports(body);
+  const dropped = droppedImports(file, body, options.keepUnusedImports === true);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
   const walker = new Walker(
@@ -113,15 +120,21 @@ export function extractModule(
     { keys: callKeys, lists: callLists.lists },
     options.imported,
   );
+  if (options.requiredLists !== undefined) walker.scope.required = options.requiredLists;
   walker.visit(result.program);
   collector.omitMainFunctions(body, functions, walker.mainOnlyNodes);
   collector.guardFunctions(body, named, walker.functionReads);
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
-  return finish(collector, shape, findAssignedOptions(body, options.optionPaths), callLists.names);
+  const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
+  return { ...found, listMethods: callLists.names, exportedList: exportedList(body) };
 }
 
 /** Parses a file and returns every runtime API use in it. */
-export function extractUsages(file: string, source: string, options: ExtractOptions): Usage[] {
+export function extractUsages(
+  file: string,
+  source: string,
+  options: ExtractOptions,
+): UsageCollector['usages'] {
   return extractModule(file, source, options).usages;
 }
