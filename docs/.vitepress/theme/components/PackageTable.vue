@@ -77,6 +77,8 @@
   const sortBy = ref<'name' | 'status'>('name');
   const open = ref('');
   const details = ref<Record<string, Detail | undefined>>({});
+  // The file of the package whose subpaths are being fetched.
+  const loading = ref('');
 
   const site = 'https://edgefit.kitdev.space';
 
@@ -113,8 +115,10 @@
   async function toggle(row: Row): Promise<void> {
     open.value = open.value === row.file ? '' : row.file;
     if (open.value !== '' && details.value[row.file] === undefined && row.error === undefined) {
+      loading.value = row.file;
       const response = await fetch(withBase(`/packages/packages/${row.file}.json`));
       details.value[row.file] = response.ok ? ((await response.json()) as Detail) : undefined;
+      loading.value = '';
     }
   }
 
@@ -356,6 +360,12 @@
                 <td :colspan="results.targets.length + 2">
                   <p v-if="row.error !== undefined">{{ row.error }}</p>
                   <p v-if="row.notes">{{ row.notes }}</p>
+                  <p
+                    v-if="loading === row.file"
+                    role="status"
+                  >
+                    Loading the subpaths.
+                  </p>
                   <p v-if="details[row.file]">
                     {{ details[row.file]?.entries.length }} subpaths checked,
                     {{ failing.length }} not a pass.
@@ -486,7 +496,7 @@
   .ef-packages-controls select {
     min-height: 44px;
     padding: 0 12px;
-    border: 1px solid var(--ef-paper-rule);
+    border: 1px solid var(--ef-control-edge);
     border-radius: var(--ef-radius-control);
     background-color: var(--ef-paper);
     color: var(--ef-paper-ink);

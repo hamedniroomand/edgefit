@@ -525,7 +525,7 @@
     color: var(--ef-ink);
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .ef-fit-spool:hover .ef-fit-spool-art {
       transform: translateY(-4px) rotate(-4deg);
     }

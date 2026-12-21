@@ -117,7 +117,7 @@
     transform-origin: 50% 100%;
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .ef-spool:hover .ef-spool-body {
       transform: translateY(-5px) rotate(-3deg);
     }

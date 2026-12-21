@@ -25,11 +25,11 @@ Tokens live in `docs/.vitepress/theme/tokens.css`. The docs frame is in `style.c
 8. **Motion: one authored moment, everything else is feedback.**
    - The hero moment is "measure, then take in": the tape unrolls, springs back, the word is taken in from width 150% to 108% (96% on phones), and the pins turn green 70ms apart.
    - Everything else answers the user. Keep it under 300ms with `--ef-ease-out`.
-   - Gate hover with `(hover: hover) and (pointer: fine)`.
+   - Gate hover with `(hover: hover) and (pointer: fine)`. A hover that moves something also needs `(prefers-reduced-motion: no-preference)`; colour changes do not.
    - Press scales to 0.97.
    - There are no scroll-triggered entrances.
    - Under `prefers-reduced-motion: reduce`, show the end state at once.
-9. **Focus is always visible.** Use a 2px outline with a 2px offset in `--ef-focus`: mat green on paper by day, tape yellow on the mat and at night. Set `--ef-focus: var(--ef-focus-on-paper)` on any paper piece drawn on the mat.
+9. **Focus is always visible.** Use a 2px outline with a 2px offset in `--ef-focus`: mat green on paper by day, tape yellow on the mat and at night. Pick by what is behind the ring, not what is inside it: a card on the mat has its ring outside the card, so it uses `--ef-focus-on-mat`; a control inside a paper piece on the mat uses `--ef-focus-on-paper`. Code blocks are dark in both schemes, so focus inside them is tape and is drawn inside the box. Field and select edges use `--ef-control-edge`, which is 3:1 against paper.
 10. **Tack is a character, not a logo.** Tack's poses are states of the check: idle, scan, clean, unsupported, mocked, mismatch, unknown, sleep, hero and wave. Use Tack once per section at most, where the pose means something. Tack never says anything the data does not support. `TackSprite` is mounted once per page by the layout, never inside `display: none`. A Tack with a `label` is a button that emits `poke`; the parent decides what a press does.
 11. **Phones are designed, not squeezed.** At 390px:
     - the hero stacks: sheet, Tack, copy, with the tape in its own lane on the right;

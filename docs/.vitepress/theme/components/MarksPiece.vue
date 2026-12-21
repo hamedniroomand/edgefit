@@ -1033,7 +1033,7 @@
     max-width: 70ch;
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .ef-mark:hover .ef-mark-icon,
     .ef-marks-clean:hover .ef-mark-icon {
       transform: rotate(-6deg) scale(1.06);

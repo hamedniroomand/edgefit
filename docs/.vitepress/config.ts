@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 import { defineConfig } from 'vitepress';
-import type { DefaultTheme } from 'vitepress';
+import type { DefaultTheme, HeadConfig } from 'vitepress';
 import llmstxt from 'vitepress-plugin-llms';
 
 import { icon } from './icons.ts';
@@ -31,14 +31,24 @@ export default defineConfig({
 
   sitemap: { hostname: site },
 
-  // GitHub Pages also serves each page at its `.html` path. The canonical link names the sitemap URL.
-  transformHead({ pageData }) {
+  transformHead({ assets, pageData }) {
+    // The body and heading fonts load with the page, so text does not move when they arrive.
+    const fonts = assets
+      .filter(file =>
+        /\/(?:jost-latin-wght|anybody-latin-standard)-normal\.[\w-]+\.woff2$/u.test(file),
+      )
+      .map((href): HeadConfig => [
+        'link',
+        { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' },
+      ]);
     if (pageData.isNotFound === true) {
-      return [];
+      return fonts;
     }
+    // GitHub Pages also serves each page at its `.html` path. The canonical link names the sitemap URL.
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/u, '$1').replace(/\.md$/u, '');
     const url = `${site}/${path}`;
     return [
+      ...fonts,
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:url', content: url }],
     ];

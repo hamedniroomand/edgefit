@@ -172,7 +172,7 @@ body {
   --vp-c-text-1: var(--ef-chalk);
   --vp-c-text-2: var(--ef-chalk-2);
   --vp-c-text-3: var(--ef-chalk-2);
-  --vp-c-brand-1: var(--ef-tape);
+  --vp-c-brand-1: var(--ef-chalk);
   --vp-c-bg-alt: rgb(10 30 20 / 0.32);
   --vp-c-bg-soft: rgb(10 30 20 / 0.4);
   --vp-c-divider: rgb(207 232 214 / 0.22);
@@ -181,6 +181,14 @@ body {
   --vp-input-border-color: rgb(207 232 214 / 0.3);
   --vp-input-switch-bg-color: rgb(10 30 20 / 0.32);
   --ef-focus: var(--ef-focus-on-mat);
+  color: var(--vp-c-text-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .VPNavBar.home .VPNavBarMenuLink:hover {
+    text-decoration: underline 2px var(--ef-tape);
+    text-underline-offset: 6px;
+  }
 }
 
 .VPNavBar.home.top::after {
@@ -420,6 +428,30 @@ body {
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
 }
 
+/* Code is dark in both schemes, so focus inside it is tape. */
+.vp-doc div[class*='language-'],
+.vp-doc .vp-code-group .tabs {
+  --ef-focus: var(--ef-tape);
+}
+
+.vp-doc div[class*='language-'] > pre:focus-visible {
+  outline-offset: -2px;
+}
+
+.vp-doc .vp-code-group .tabs input:focus-visible + label {
+  outline: 2px solid var(--ef-focus);
+  outline-offset: -4px;
+  border-radius: var(--ef-radius-control);
+}
+
+/* The copy button is a 44px target. */
+.vp-doc div[class*='language-'] > button.copy {
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+}
+
 [class*='language-'] > span.lang {
   font-family: var(--ef-font-chalk);
   font-size: 14px;
@@ -444,6 +476,13 @@ body {
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
+}
+
+@media (max-width: 1099px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .vp-doc th {
@@ -562,6 +601,16 @@ body {
     linear-gradient(rgb(31 107 74 / 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgb(31 107 74 / 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+@media (max-width: 959px) {
+  .VPSidebar.VPSidebar:not(.open) {
+    visibility: hidden;
+    transition:
+      opacity 0.5s,
+      transform 0.25s ease,
+      visibility 0s linear 0.5s;
+  }
 }
 
 .dark .VPSidebar {
@@ -729,6 +778,11 @@ body {
     scale var(--ef-dur-press) var(--ef-ease-out);
 }
 
+/* The focus ring is drawn outside the card, so on the home page it lies on the mat. */
+.VPHome .ef-card {
+  --ef-focus: var(--ef-focus-on-mat);
+}
+
 /* The seam allowance: a dashed line 8px inside the edge. */
 .ef-card::before {
   content: '';
@@ -794,7 +848,6 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .ef-card-link:hover {
     box-shadow: var(--ef-shadow-lift);
-    translate: 0 -2px;
   }
 
   .ef-card-link:not([data-target]):hover {
@@ -881,6 +934,16 @@ body {
   .ef-card-link:hover .ef-card-arrow {
     color: var(--ef-paper-ink);
     opacity: 1;
+  }
+}
+
+/* Hover moves things only when motion is welcome. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ef-card-link:hover {
+    translate: 0 -2px;
+  }
+
+  .ef-card-link:hover .ef-card-arrow {
     translate: 3px 0;
   }
 }

@@ -83,6 +83,8 @@
   --ef-paper-2: #e8eeea;
   --ef-paper-edge: rgb(20 32 43 / 0.14);
   --ef-paper-rule: #c9d6cf;
+  /* The edge of a field or a select: 3:1 against paper and page. */
+  --ef-control-edge: #788c83;
   --ef-paper-ink: var(--ef-ink);
   --ef-paper-ink-2: var(--ef-ink-2);
   --ef-on-mat: var(--ef-chalk);
@@ -113,6 +115,7 @@
   --ef-paper-2: #233830;
   --ef-paper-edge: rgb(207 232 214 / 0.16);
   --ef-paper-rule: #2f4a3d;
+  --ef-control-edge: #6f8f7f;
   --ef-paper-ink: #e8eee9;
   --ef-paper-ink-2: #b4c8bc;
   --ef-status-fit: #5fd08a;

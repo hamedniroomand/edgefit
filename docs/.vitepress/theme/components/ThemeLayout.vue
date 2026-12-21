@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { withBase } from 'vitepress';
-  import DefaultTheme from 'vitepress/theme';
+  import DefaultTheme from 'vitepress/theme-without-fonts';
 
   import HomeHero from './HomeHero.vue';
   import Tack from './tack/Tack.vue';

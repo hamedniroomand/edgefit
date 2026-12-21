@@ -127,7 +127,8 @@
       const reach = Math.min(1, distance / (box.width * 0.9));
       x = x * (1 - weight) + (dx / distance) * 4.4 * reach * weight;
       y = y * (1 - weight) + (dy / distance) * 4.8 * reach * weight;
-      tilt = Math.max(-5, Math.min(5, (dy / distance) * 6 * reach)) * weight;
+      // Under reduced motion only the eyes follow; the head stays still.
+      tilt = reduced ? 0 : Math.max(-5, Math.min(5, (dy / distance) * 6 * reach)) * weight;
     }
     if (irisNear.value !== undefined) {
       irisNear.value.style.transform = irisAt(x, y, 1);
