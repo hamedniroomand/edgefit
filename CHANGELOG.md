@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.10
+
+### Patch Changes
+
+- [#545](https://github.com/hamedniroomand/edgefit/pull/545) [`2c3fe89`](https://github.com/hamedniroomand/edgefit/commit/2c3fe890d2d9083baff698f4035f065a540d5d43) - Add the newest release of `next`, 16.5.3, to the data about code that a target never runs. The changes in the files that the entries name do not touch the conditions that keep that code from running on Vercel Edge.
+
+- [#528](https://github.com/hamedniroomand/edgefit/pull/528) [`ae8d2fd`](https://github.com/hamedniroomand/edgefit/commit/ae8d2fddd2a3e3c95e0c922c267de8603bcf391e) - Add the newest releases to the data about code that a target never runs and modules that a package stores: `mongodb` 7.10.0, `@supabase/realtime-js` 2.120.0, and `puppeteer-core` 26.1.0.
+
 ## 0.16.9
 
 ### Patch Changes
