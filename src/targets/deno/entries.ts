@@ -34,7 +34,7 @@ export function denoEntrySources(root: string, configFile: string | undefined): 
     {
       label: 'deno.json "exports"',
       guessed: false,
-      find: () => {
+      find: (): string[] => {
         const exports = configFile === undefined ? undefined : readJsonc(configFile).exports;
         if (typeof exports === 'object' && exports !== null) {
           return files(root, Object.values(exports));

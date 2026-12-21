@@ -61,7 +61,7 @@ export function pagesSources(root: string, wrangler: WranglerConfig): Pages | un
       },
     ],
     advice: () => adviceFor(root, directory),
-    staticOutput: () => {
+    staticOutput: (): { source: string; note: string } | undefined => {
       const note = staticNote(root, directory);
       return note === undefined
         ? undefined

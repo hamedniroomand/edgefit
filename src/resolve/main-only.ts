@@ -91,7 +91,7 @@ function blank(source: string, ranges: readonly Range[]): string {
  */
 export const mainOnly = (entries: ReadonlySet<string>): Plugin => ({
   name: 'edgefit-main-only',
-  setup(build) {
+  setup(build): void {
     // esbuild compiles filters as Go regular expressions, which reject the `u` flag.
     // oxlint-disable-next-line require-unicode-regexp
     build.onLoad({ filter: /\.[cm]?[jt]sx?$/ }, args => {

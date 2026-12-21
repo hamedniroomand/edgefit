@@ -181,7 +181,7 @@ export function tsconfigRawFor(root: string): string | undefined {
  */
 export const nestedTsconfigs = (root: string): Plugin => ({
   name: 'edgefit-nested-tsconfigs',
-  setup(build) {
+  setup(build): void {
     if (tsconfigRawFor(root) === undefined) {
       return;
     }

@@ -128,10 +128,10 @@ export function captureIo(cwd: string): CapturedIo {
   return {
     cwd,
     color: false,
-    stdout: text => {
+    stdout: (text): void => {
       output += text;
     },
-    stderr: text => {
+    stderr: (text): void => {
       errors += text;
     },
     output: () => output,

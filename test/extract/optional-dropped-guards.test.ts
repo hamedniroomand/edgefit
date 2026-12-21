@@ -14,52 +14,67 @@ type Place = (value: string) => string;
 
 /** A place where nothing reads the value of the chain. */
 const droppedPlaces: [string, Place][] = [
-  ['an item of a list joined with commas', value => `export function f() { g(), ${value}, h(); }`],
+  [
+    'an item of a list joined with commas',
+    (value): string => `export function f() { g(), ${value}, h(); }`,
+  ],
   [
     'the last item of a list that is a statement',
-    value => `export function f() { g(), ${value}; }`,
+    (value): string => `export function f() { g(), ${value}; }`,
   ],
-  ['an item of a list in a return', value => `export function f() { return ${value}, 1; }`],
-  ['the right side of `&&`', value => `export function f(n) { n && ${value}; }`],
-  ['the right side of `||`', value => `export function f(n) { n || ${value}; }`],
-  ['a branch of `?:`', value => `export function f(n) { n ? ${value} : g(); }`],
-  ['the body of an `if`', value => `export function f(n) { if (n) ${value}; }`],
-  ['the operand of `void`', value => `export function f() { void ${value}; }`],
-  ['a `void` that is returned', value => `export function f() { return void ${value}; }`],
-  ['the init of a `for`', value => `export function f() { for (${value}; ; ) break; }`],
-  ['the update of a `for`', value => `export function f() { for (; ; ${value}) break; }`],
+  [
+    'an item of a list in a return',
+    (value): string => `export function f() { return ${value}, 1; }`,
+  ],
+  ['the right side of `&&`', (value): string => `export function f(n) { n && ${value}; }`],
+  ['the right side of `||`', (value): string => `export function f(n) { n || ${value}; }`],
+  ['a branch of `?:`', (value): string => `export function f(n) { n ? ${value} : g(); }`],
+  ['the body of an `if`', (value): string => `export function f(n) { if (n) ${value}; }`],
+  ['the operand of `void`', (value): string => `export function f() { void ${value}; }`],
+  ['a `void` that is returned', (value): string => `export function f() { return void ${value}; }`],
+  ['the init of a `for`', (value): string => `export function f() { for (${value}; ; ) break; }`],
+  ['the update of a `for`', (value): string => `export function f() { for (; ; ${value}) break; }`],
   [
     'a branch inside the right side of `&&`',
-    value => `export function f(n, m) { n && (m ? ${value} : g()); }`,
+    (value): string => `export function f(n, m) { n && (m ? ${value} : g()); }`,
   ],
 ];
 
 /** A place where the chain is the right side of an `&&` whose value goes into a check. */
 const testedPlaces: [string, Place][] = [
-  ['the test of an `if`', value => `export function f(n) { if (n && ${value}) h(); }`],
+  ['the test of an `if`', (value): string => `export function f(n) { if (n && ${value}) h(); }`],
   [
     'the test of an `if` with two `&&`',
-    value => `export function f(n) { if (n && ${value} && g()) h(); }`,
+    (value): string => `export function f(n) { if (n && ${value} && g()) h(); }`,
   ],
   [
     'the test of an `if` behind another `&&`',
-    value => `export function f(n, m) { if (n && (m && ${value})) h(); }`,
+    (value): string => `export function f(n, m) { if (n && (m && ${value})) h(); }`,
   ],
   [
     'the left side of another `&&`',
-    value => `export function f(n) { return n && ${value} && g(); }`,
+    (value): string => `export function f(n) { return n && ${value} && g(); }`,
   ],
-  ['the test of `?:`', value => `export function f(n) { return n && ${value} ? 1 : 2; }`],
-  ['the left side of `||`', value => `export function f(n, m) { return (n && ${value}) || m; }`],
-  ['a `typeof` operand', value => `export function f(n) { return typeof (n && ${value}); }`],
-  ['a `!` operand', value => `export function f(n) { return !(n && ${value}); }`],
-  ['a `for` test', value => `export function f() { for (; ${value}; ) break; }`],
-  ['a `while` test', value => `export function f(n) { while (n && ${value}) break; }`],
-  ['a `do` test', value => `export function f(n) { do {} while (n && ${value}); }`],
-  ['the right side of `||` in a test', value => `export function f(n) { if (n || ${value}) h(); }`],
+  ['the test of `?:`', (value): string => `export function f(n) { return n && ${value} ? 1 : 2; }`],
+  [
+    'the left side of `||`',
+    (value): string => `export function f(n, m) { return (n && ${value}) || m; }`,
+  ],
+  [
+    'a `typeof` operand',
+    (value): string => `export function f(n) { return typeof (n && ${value}); }`,
+  ],
+  ['a `!` operand', (value): string => `export function f(n) { return !(n && ${value}); }`],
+  ['a `for` test', (value): string => `export function f() { for (; ${value}; ) break; }`],
+  ['a `while` test', (value): string => `export function f(n) { while (n && ${value}) break; }`],
+  ['a `do` test', (value): string => `export function f(n) { do {} while (n && ${value}); }`],
+  [
+    'the right side of `||` in a test',
+    (value): string => `export function f(n) { if (n || ${value}) h(); }`,
+  ],
   [
     'the right side of `||` after a member in a test',
-    value => `export function f(a) { if (a.b || ${value}) h(); }`,
+    (value): string => `export function f(a) { if (a.b || ${value}) h(); }`,
   ],
 ];
 
@@ -67,40 +82,49 @@ const guardedPlaces = [...droppedPlaces, ...testedPlaces];
 
 /** A place where something reads the value of the chain. */
 const readPlaces: [string, Place][] = [
-  ['the last item of a list in a return', value => `export function f() { return g(), ${value}; }`],
-  ['the last item of a list in an arrow body', value => `export const f = () => (g(), ${value});`],
+  [
+    'the last item of a list in a return',
+    (value): string => `export function f() { return g(), ${value}; }`,
+  ],
+  [
+    'the last item of a list in an arrow body',
+    (value): string => `export const f = () => (g(), ${value});`,
+  ],
   [
     'the right side of `&&` that is returned',
-    value => `export function f(n) { return n && ${value}; }`,
+    (value): string => `export function f(n) { return n && ${value}; }`,
   ],
   [
     'the right side of `||` that is passed to a call',
-    value => `export function f(n) { g(n || ${value}); }`,
+    (value): string => `export function f(n) { g(n || ${value}); }`,
   ],
   [
     'a branch of `?:` that is assigned',
-    value => `export function f(n) { const v = n ? ${value} : 1; return v; }`,
+    (value): string => `export function f(n) { const v = n ? ${value} : 1; return v; }`,
   ],
-  ['an item of a list in an argument', value => `export function f() { g((h(), ${value})); }`],
+  [
+    'an item of a list in an argument',
+    (value): string => `export function f() { g((h(), ${value})); }`,
+  ],
   [
     'the right side of `&&` that is assigned',
-    value => `export function f(n) { const v = n && ${value}; return v; }`,
+    (value): string => `export function f(n) { const v = n && ${value}; return v; }`,
   ],
   [
     'the right side of `&&` that is passed to a call',
-    value => `export function f(n) { g(n && ${value}); }`,
+    (value): string => `export function f(n) { g(n && ${value}); }`,
   ],
   [
     'the right side of `&&` with a nullish fallback',
-    value => `export function f(n) { return (n && ${value}) ?? null; }`,
+    (value): string => `export function f(n) { return (n && ${value}) ?? null; }`,
   ],
   [
     'the right side of `&&` that is the right side of `||`',
-    value => `export function f(n, m) { return m || (n && ${value}); }`,
+    (value): string => `export function f(n, m) { return m || (n && ${value}); }`,
   ],
   [
     'an awaited `&&` in a test',
-    value => `export async function f(n) { if (await (n && ${value})) h(); }`,
+    (value): string => `export async function f(n) { if (await (n && ${value})) h(); }`,
   ],
 ];
 

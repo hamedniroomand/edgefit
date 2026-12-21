@@ -19,7 +19,6 @@ describe.skipIf(!installed)('a known-bad app', () => {
     ).toEqual([
       'error node:fs.watch chokidar',
       'error node:child_process.spawn cross-spawn',
-      'error node:child_process.spawnSync cross-spawn',
     ]);
   });
 
@@ -30,7 +29,6 @@ describe.skipIf(!installed)('a known-bad app', () => {
     ).toEqual([
       'node:fs.watch chokidar watches',
       'node:child_process.spawn cross-spawn starts',
-      'node:child_process.spawnSync cross-spawn starts',
     ]);
     for (const finding of report?.findings ?? []) {
       expect(finding.suggestion).toMatchObject({ target: 'workerd', kind: 'change' });
@@ -41,7 +39,7 @@ describe.skipIf(!installed)('a known-bad app', () => {
   it('names the package, the file and the import chain', async () => {
     const [report] = (await check({ root: sampleApp('known-bad') })).reports;
     const watch = report?.findings.find(finding => finding.api === 'node:fs.watch');
-    expect(watch?.package).toMatchObject({ name: 'chokidar', version: '6.0.0' });
+    expect(watch?.package).toMatchObject({ name: 'chokidar', version: '6.0.1' });
     expect(watch?.location.file).toMatch(/chokidar\/backend\.js$/);
     expect(watch?.chain).toEqual(['src/index.js', 'chokidar']);
   });
@@ -57,10 +55,9 @@ describe.skipIf(!installed)('a known-bad app', () => {
     await run(['compare', '--entry', 'src/index.js', '--no-color'], io);
     expect(io.output()).toContain(
       [
-        'API                           workerd  bun  deno',
-        'node:child_process.spawn      ✗        ✓    ✓',
-        'node:child_process.spawnSync  ✗        ✓    ✓',
-        'node:fs.watch                 ✗        ✓    ✓',
+        'API                       workerd  bun  deno',
+        'node:child_process.spawn  ✗        ✓    ✓',
+        'node:fs.watch             ✗        ✓    ✓',
       ].join('\n'),
     );
   });
@@ -69,8 +66,9 @@ describe.skipIf(!installed)('a known-bad app', () => {
 /**
  * The same app on the Edge platforms. Netlify runs Deno, which has everything chokidar reaches,
  * but blocks subprocesses, so cross-spawn's child_process is an error. Vercel allows five modules, so every other one is an error: the watcher's
- * fs, path, os, process and stream, and the spawner's child_process, which the matrix does not
- * cover and the override layer has to catch. `events`, which chokidar also imports, is allowed.
+ * fs, path, os, process, stream and timers, and the spawner's url and child_process, which the
+ * matrix does not cover and the override layer has to catch. `events`, which chokidar also
+ * imports, is allowed.
  */
 describe.skipIf(!installed)('a known-bad app on the Edge platforms', () => {
   const root = sampleApp('known-bad');
@@ -78,10 +76,7 @@ describe.skipIf(!installed)('a known-bad app on the Edge platforms', () => {
   it('reports only the subprocess on netlify-edge', async () => {
     const config = { targets: ['netlify-edge' as const], entry: 'src/index.js' };
     const [report] = (await check({ root, config })).reports;
-    expect(report?.findings.map(finding => finding.api).sort()).toEqual([
-      'node:child_process.spawn',
-      'node:child_process.spawnSync',
-    ]);
+    expect(report?.findings.map(finding => finding.api)).toEqual(['node:child_process.spawn']);
   });
 
   it('reports every module Vercel does not allow, including child_process', async () => {
@@ -96,10 +91,12 @@ describe.skipIf(!installed)('a known-bad app on the Edge platforms', () => {
       'node:path',
       'node:process',
       'node:stream',
+      'node:timers',
+      'node:url',
     ]);
     // The two packages and the dependencies of theirs that reach fs, path and process.
     expect(new Set(report?.findings.map(finding => finding.package?.name))).toEqual(
-      new Set(['chokidar', 'cross-spawn', 'isexe', 'path-key', 'readdirp', 'which']),
+      new Set(['chokidar', 'cross-spawn', 'path-key', 'readdirp']),
     );
     expect(report?.findings.every(finding => finding.level === 'error')).toBe(true);
   });
@@ -107,9 +104,9 @@ describe.skipIf(!installed)('a known-bad app on the Edge platforms', () => {
   it('shows the Edge platforms in the compare table when they are named', async () => {
     const io = captureIo(root);
     await run(['compare', 'workerd', 'netlify-edge', 'vercel-edge', '--entry', 'src/index.js', '--no-color'], io);
-    expect(io.output()).toContain('API                           workerd  netlify-edge  vercel-edge');
-    expect(io.output()).toContain('node:child_process.spawn      ✗        ✗             ✗');
-    expect(io.output()).toContain('node:fs.watch                 ✗        ✓             ✗');
+    expect(io.output()).toContain('API                         workerd  netlify-edge  vercel-edge');
+    expect(io.output()).toContain('node:child_process.spawn    ✗        ✗             ✗');
+    expect(io.output()).toContain('node:fs.watch               ✗        ✓             ✗');
   });
 
   it('shows – for an API that only guarded code uses', async () => {

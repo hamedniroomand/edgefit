@@ -12,10 +12,10 @@ export function processIo(): CliIo {
   const noColor = process.env.NO_COLOR !== undefined && process.env.NO_COLOR !== '';
   return {
     cwd: process.cwd(),
-    stdout: text => {
+    stdout: (text): void => {
       process.stdout.write(text);
     },
-    stderr: text => {
+    stderr: (text): void => {
       process.stderr.write(text);
     },
     color: process.stdout.isTTY && !noColor,

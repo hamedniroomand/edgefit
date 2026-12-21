@@ -19,7 +19,7 @@ function withoutNodePrefix(dump: Dump): Dump {
 export function matrixProvider(runtime: MatrixRuntime): CompatProvider<CompatTree> {
   return {
     name,
-    load: dataDirectory => {
+    load: (dataDirectory): CompatTree => {
       const source = findSource(dataDirectory, name);
       return {
         baseline: withoutNodePrefix(readDataFile(dataDirectory, `${name}/baseline.json`)),

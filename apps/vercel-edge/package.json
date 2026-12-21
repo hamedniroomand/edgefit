@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "hono": "4.13.19"
+    "@hono/vercel": "1.0.1",
+    "hono": "5.0.3"
   }
 }
