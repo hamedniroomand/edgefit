@@ -29,8 +29,18 @@ describe('collectWrites', () => {
     ['a write in a nested function', "let m = 'a';\nfunction f() { m = 'b'; }"],
     ['a declaration in a loop head', 'for (const m in object) {}'],
     ['a write after one with an unknown value', "let m = 'a';\nm += 'b';\nm = 'c';"],
+    ['a push', "const m = ['a'];\nm.push('b');"],
+    ['a method that changes a member', "const m = { list: ['a'] };\nm.list.splice(0, 1);"],
+    ['a computed method name', "const m = ['a'];\nm['unshift']('b');"],
   ])('marks the value unknown after %s', (_name, source) => {
     expect(writtenTo(source, 'm')).toBeNull();
+  });
+
+  it.each([
+    ['a method that only reads', "const m = ['a'];\nm.includes('b');\nm.map(String);"],
+    ['a push on a member call result', "const m = ['a'];\nm.slice().push('b');"],
+  ])('keeps the value after %s', (_name, source) => {
+    expect(writtenTo(source, 'm')).toEqual(["['a']"]);
   });
 
   it('records nothing for a declaration without a value', () => {

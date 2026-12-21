@@ -87,3 +87,69 @@ describe('extracting a CommonJS parent class', () => {
     expect(reasons).toEqual(['passed on as a value, so its members may be used elsewhere']);
   });
 });
+
+const url = new Set(['URL']);
+const urlUsages = (source: string): string[] => usagesOf(source, 'src/input.ts', url);
+
+describe('a static member that a subclass inherits', () => {
+  it.each([
+    ['a class declaration', 'class Link extends URL {}\nLink.createObjectURL(blob);'],
+    ['a const class expression', 'const Link = class extends URL {};\nLink.createObjectURL(blob);'],
+    [
+      'a read in a function',
+      'class Link extends URL {}\nexport const make = blob => Link.createObjectURL(blob);',
+    ],
+    [
+      'a class with another static member',
+      'class Link extends URL {\n  static parse() {}\n}\nLink.createObjectURL(blob);',
+    ],
+  ])('is a read of the parent member for %s', (_name, source) => {
+    expect(urlUsages(source)).toEqual(['api URL', 'api URL.createObjectURL']);
+  });
+
+  it('is a read of the member of a parent class from a module', () => {
+    const source =
+      "import { EventEmitter } from 'node:events';\nclass Bus extends EventEmitter {}\nBus.once(bus, 'x');";
+    expect(usagesOf(source)).toContain('api node:events.EventEmitter.once');
+  });
+});
+
+describe('a static member that a subclass does not inherit', () => {
+  it.each([
+    [
+      'a static method of the class',
+      'class Link extends URL {\n  static createObjectURL() {}\n}\nLink.createObjectURL(blob);',
+    ],
+    [
+      'a static field of the class',
+      'class Link extends URL {\n  static createObjectURL = make;\n}\nLink.createObjectURL(blob);',
+    ],
+    [
+      'a member that the file sets',
+      'class Link extends URL {}\nLink.createObjectURL = make;\nLink.createObjectURL(blob);',
+    ],
+    [
+      'a class with a static block',
+      'class Link extends URL {\n  static { setup(this); }\n}\nLink.createObjectURL(blob);',
+    ],
+    [
+      'a class passed to Object.assign',
+      'class Link extends URL {}\nObject.assign(Link, helpers);\nLink.createObjectURL(blob);',
+    ],
+    ['the prototype', 'class Link extends URL {}\nLink.prototype.toString.call(link);'],
+    ['a computed key', 'class Link extends URL {}\nLink[name](blob);'],
+    ['a let class expression', 'let Link = class extends URL {};\nLink.createObjectURL(blob);'],
+    [
+      'a name that a nearer declaration shadows',
+      'class Link extends URL {}\nfunction f(Link) {\n  Link.createObjectURL(blob);\n}',
+    ],
+  ])('is not a read of the parent member for %s', (_name, source) => {
+    expect(urlUsages(source)).not.toContain('api URL.createObjectURL');
+  });
+
+  it('is not a read of a member of a parent that util.inherits links, which links prototypes only', () => {
+    const source =
+      "import { inherits } from 'node:util';\nimport { EventEmitter } from 'node:events';\nfunction Bus() {}\ninherits(Bus, EventEmitter);\nBus.once(bus, 'x');";
+    expect(usagesOf(source)).not.toContain('api node:events.EventEmitter.once');
+  });
+});

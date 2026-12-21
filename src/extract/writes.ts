@@ -44,6 +44,34 @@ function isObjectWriter(callee: Node): boolean {
   return member !== undefined && objectWriters.get(inner.object.name)?.has(member) === true;
 }
 
+/**
+ * Methods that change the object they are called on: those of an array, and `set` of a typed array
+ * or a `Map`. `pop`, `shift`, `reverse` and `sort` keep the values but move them, so a read by
+ * index can get another key.
+ */
+const changingMethods: ReadonlySet<string> = new Set([
+  'copyWithin',
+  'fill',
+  'pop',
+  'push',
+  'reverse',
+  'set',
+  'shift',
+  'sort',
+  'splice',
+  'unshift',
+]);
+
+/** The root name of `list` in a call such as `list.push(x)` or `holder.list.sort()`. */
+function changedByMethod(callee: Node): string | undefined {
+  const inner = strip(callee);
+  if (inner.type !== 'MemberExpression') {
+    return undefined;
+  }
+  const member = staticKey(inner.property, inner.computed);
+  return member !== undefined && changingMethods.has(member) ? rootName(inner.object) : undefined;
+}
+
 const writers: { [TType in Node['type']]?: (node: NodeOf<TType>, add: Add) => void } = {
   CallExpression: (node, add) => {
     const [target] = node.arguments;
@@ -52,6 +80,10 @@ const writers: { [TType in Node['type']]?: (node: NodeOf<TType>, add: Add) => vo
     const root = object === undefined ? undefined : rootName(object);
     if (root !== undefined && isObjectWriter(node.callee)) {
       add(root, null);
+    }
+    const changed = changedByMethod(node.callee);
+    if (changed !== undefined) {
+      add(changed, null);
     }
   },
   AssignmentExpression: (node, add) => {
@@ -84,10 +116,9 @@ const writers: { [TType in Node['type']]?: (node: NodeOf<TType>, add: Add) => vo
  * Every value written to each name in `nodes`: each `=` and each declaration with a value. A write
  * inside a nested function can run at any time, so it makes the name unknown. A name that a
  * nearer declaration shadows counts too, so the result can only hold more values than the name does.
- * A change of the object that a name holds, such as `o.x = 1`, `delete o.x` or
- * `Object.assign(o, more)`, makes the name unknown. A change through another name for the same
- * object is not seen.
- * ponytail: a method call that changes an object, such as `list.push(x)`, is not a write.
+ * A change of the object that a name holds, such as `o.x = 1`, `delete o.x`,
+ * `Object.assign(o, more)` or `o.push(x)`, makes the name unknown. A change through another name
+ * for the same object is not seen.
  */
 export function collectWrites(nodes: readonly Node[]): Writes {
   const writes = new Map<string, Node[] | null>();

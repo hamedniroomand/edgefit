@@ -55,6 +55,29 @@ describe('a computed key that holds one of a known set of strings', () => {
   });
 });
 
+describe('a list that a method changes', () => {
+  it.each([
+    [
+      'a list that push changes',
+      "const names = ['log'];\nnames.push('table');\nfor (const name of names) console[name]('x');",
+    ],
+    [
+      'a list that splice changes in a function',
+      "const names = ['log'];\nfunction add() { names.splice(0, 1, 'table'); }\nnames.forEach(name => console[name]('x'));",
+    ],
+    [
+      'a list that sort changes before a read by index',
+      "const names = ['log', 'table'];\nnames.sort();\nconsole[names[0]]('x');",
+    ],
+    [
+      'a list in an object that push changes',
+      "const holder = { names: ['log'] };\nholder.names.push('table');\nconsole[holder.names[k]]('x');",
+    ],
+  ])('stays unknown for %s', (_name, source) => {
+    expect(usages(source)).toContain('dynamic console[<expression>]');
+  });
+});
+
 describe('a computed key from a let', () => {
   it('is each value of a let that is not written again', () => {
     expect(usages("const Method = { a: 'log' };\nlet m = Method[k];\nconsole[m]('x');")).toEqual([
