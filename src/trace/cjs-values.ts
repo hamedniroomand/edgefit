@@ -6,7 +6,14 @@ import { constantOf } from '@/extract/constants.ts';
 
 import { isLazyClass, mentionsIn } from './builder.ts';
 import type { ExportSource, ShapeBuilder } from './builder.ts';
-import { exportKey, isExportsObject, isModuleExports, isName, requiredBy } from './cjs-forms.ts';
+import {
+  exportKey,
+  isExportsObject,
+  isModuleExports,
+  isName,
+  opaqueNames,
+  requiredBy,
+} from './cjs-forms.ts';
 import type { Helpers, ObjectLiteral, RequireUse } from './cjs-forms.ts';
 
 /** What the reader of a module gives the reader of its exports. */
@@ -208,4 +215,44 @@ export function readProperties(context: ExportContext, object: ObjectLiteral): b
     }
   }
   return true;
+}
+
+/**
+ * The name that a getter with no parameters only returns: `function () { return name; }` or
+ * `() => name`, as SWC writes each export. Reading the export gives what the name holds, as
+ * `exports.name = name` does, so the function it holds is the export and its `this` reads count.
+ * `module`, `exports` and `eval` do not count.
+ */
+function returnedName(node: Node): string | undefined {
+  const fn = strip(node);
+  if (!isFunction(fn) || fn.params.length > 0 || fn.body === null) {
+    return undefined;
+  }
+  let value: Node | null = fn.body;
+  if (fn.body.type === 'BlockStatement') {
+    const [statement, ...rest] = fn.body.body;
+    value = statement?.type === 'ReturnStatement' && rest.length === 0 ? statement.argument : null;
+  }
+  const inner = value === null ? undefined : strip(value);
+  return inner?.type === 'Identifier' && !opaqueNames.has(inner.name) ? inner.name : undefined;
+}
+
+/**
+ * An export that a function gives: for a getter, the name it only returns. Otherwise the function
+ * is the export, a unit that runs once the export is used.
+ */
+export function getterExport(
+  builder: ShapeBuilder,
+  name: string,
+  getter: Node,
+  unit: Node,
+  isGetter = true,
+): void {
+  const returned = isGetter ? returnedName(getter) : undefined;
+  if (returned === undefined) {
+    builder.unit(unit, exportKey(name), mentionsIn(getter));
+    builder.export(name, { local: exportKey(name) });
+  } else {
+    builder.export(name, { local: returned });
+  }
 }
