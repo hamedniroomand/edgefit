@@ -3,7 +3,7 @@ import type { Node } from 'oxc-parser';
 import { isFunction, staticKey, strip, stringLiteral } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 
-import { isLazyClass, mentionsIn, rootNames } from './builder.ts';
+import { isLazyClass, mentionsIn, rootNames, sameSource } from './builder.ts';
 import { EsModuleMark } from './cjs-es-module.ts';
 import {
   exportKey,
@@ -24,7 +24,6 @@ import {
   objectExport,
   readProperties,
   getterExport,
-  sameSource,
   waitingExport,
 } from './cjs-values.ts';
 import type { ExportContext } from './cjs-values.ts';
