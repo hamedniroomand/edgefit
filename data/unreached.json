@@ -78,7 +78,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.1" },
+      "versions": { "min": "4.0.2", "max": "4.2.2" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -87,7 +87,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.1" },
+      "versions": { "min": "4.0.2", "max": "4.2.2" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -96,7 +96,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.1" },
+      "versions": { "min": "4.0.2", "max": "4.2.2" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -105,7 +105,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.1" },
+      "versions": { "min": "4.0.2", "max": "4.2.2" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -168,7 +168,7 @@
     },
     {
       "package": "@supabase/realtime-js",
-      "versions": { "min": "2.117.2", "max": "2.120.0" },
+      "versions": { "min": "2.117.2", "max": "2.121.0" },
       "file": "dist/module/RealtimeClient.js",
       "apis": ["Worker", "URL.createObjectURL"],
       "options": ["realtime.worker"],
@@ -178,7 +178,7 @@
     },
     {
       "package": "@supabase/realtime-js",
-      "versions": { "min": "2.117.2", "max": "2.120.0" },
+      "versions": { "min": "2.117.2", "max": "2.121.0" },
       "file": "dist/module/RealtimeClient.js",
       "apis": ["Worker", "URL.createObjectURL"],
       "options": ["realtime.worker"],
@@ -229,7 +229,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "26.1.0" },
+      "versions": { "min": "25.16.0", "max": "26.3.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -239,7 +239,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "26.1.0" },
+      "versions": { "min": "25.16.0", "max": "26.3.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -249,7 +249,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "26.1.0" },
+      "versions": { "min": "25.16.0", "max": "26.3.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -259,7 +259,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "26.1.0" },
+      "versions": { "min": "25.16.0", "max": "26.3.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
@@ -269,7 +269,7 @@
     },
     {
       "package": "puppeteer-core",
-      "versions": { "min": "25.16.0", "max": "26.1.0" },
+      "versions": { "min": "25.16.0", "max": "26.3.0" },
       "file": "lib/puppeteer/cdp/utils.js",
       "guards": ["lib/puppeteer/cdp/ExecutionContext.js"],
       "apis": ["globalThis[<expression>]"],
