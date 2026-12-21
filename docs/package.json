@@ -9,6 +9,10 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/commit-mono": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-llms": "^1.15.0",
     "vue": "^3.5.48"

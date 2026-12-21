@@ -1,0 +1,155 @@
+/*
+ * Fonts come from npm packages and are bundled with the site. Anybody's standard file carries the
+ * width axis the wordmark uses. Kalam is only used for chalk marks.
+ */
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource/kalam/latin-700.css';
+@import '@fontsource/commit-mono/latin-400.css';
+
+/*
+ * edgefit design tokens: the workroom. The landing page is a green cutting mat; docs pages are
+ * pattern tissue by day and the mat at night. DESIGN.md in the repository root explains each role.
+ */
+
+:root {
+  /* The mat (landing ground). Chalk on mat is 5.96:1, chalk-2 is 5.29:1. */
+  --ef-mat: #1f6b4a;
+  --ef-mat-deep: #17563b;
+  --ef-mat-ground: var(--ef-mat);
+  --ef-mat-print: #cfe8d6;
+  --ef-chalk: #f4f7f2;
+  --ef-chalk-2: #dcede2;
+
+  /* The tape. Yellow is never text on green; ink on yellow is 10.19:1. */
+  --ef-tape: #f4c623;
+  --ef-tape-edge: #b98f0e;
+  --ef-tape-red: #c8372d;
+
+  /* Pattern tissue and ink. Ink on tissue is 15.18:1, ink-2 is 7.29:1. */
+  --ef-tissue: #f3f6f4;
+  --ef-ink: #14202b;
+  --ef-ink-2: #44535f;
+  --ef-fabric: #4c5862;
+
+  /* The orange tacking thread: the brand accent carried from the earlier site and the README badges. */
+  --ef-thread: #f06a2f;
+  --ef-thread-line: #c4521a;
+  --ef-thread-text: #b5461a;
+
+  /* Status marks: text colours pass 4.5:1 on tissue; pin heads are non-text. */
+  --ef-fit: #1a7a42;
+  --ef-fit-pin: #2fb45c;
+  --ef-unsupported: #c02a20;
+  --ef-unsupported-pin: #e5483e;
+  --ef-mismatch: #2a62bc;
+  --ef-mismatch-pin: #4f8de8;
+  --ef-web: #8a5a2b;
+  --ef-unknown: #5e6b75;
+  --ef-unknown-pin: #9aa3a8;
+  --ef-pearl: #eef1ec;
+
+  /* One thread per runtime, for lines and spools. Each clears 3:1 on tissue. */
+  --ef-target-workerd: #c4521a;
+  --ef-target-bun: #b8336a;
+  --ef-target-deno: #3a4a8c;
+  --ef-target-netlify-edge: #0b7a73;
+  --ef-target-vercel-edge: #7a55c9;
+
+  /* Type. Display: Anybody (its width axis is the brand's "take in"). Text: Jost. Chalk: Kalam. */
+  --ef-font-display: 'Anybody Variable', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --ef-font-chalk: 'Kalam', 'Comic Sans MS', cursive;
+  --vp-font-family-base: 'Jost Variable', 'Futura', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'Commit Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Motion. Enter and react with ease-out; loops with ease-in-out; nothing else. */
+  --ef-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ef-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ef-dur-press: 120ms;
+  --ef-dur-fast: 160ms;
+  --ef-dur: 240ms;
+
+  /* Shape. Paper has almost square corners; controls are a little softer. */
+  --ef-radius-paper: 3px;
+  --ef-radius-control: 6px;
+  --ef-shadow-paper: 0 1px 1px rgb(20 32 43 / 0.08), 0 8px 20px -10px rgb(20 32 43 / 0.28);
+  --ef-shadow-lift: 0 2px 2px rgb(20 32 43 / 0.1), 0 14px 28px -12px rgb(20 32 43 / 0.34);
+
+  /*
+   * Semantic roles. Components use these, not the raw colours above, so dark mode works. Paper is a
+   * pattern piece lying on the mat; the docs column is paper too. Status text passes 4.5:1 on paper.
+   */
+  --ef-paper: var(--ef-tissue);
+  --ef-paper-2: #e8eeea;
+  --ef-paper-edge: rgb(20 32 43 / 0.14);
+  --ef-paper-rule: #c9d6cf;
+  --ef-paper-ink: var(--ef-ink);
+  --ef-paper-ink-2: var(--ef-ink-2);
+  --ef-on-mat: var(--ef-chalk);
+  --ef-on-mat-2: var(--ef-chalk-2);
+  --ef-status-fit: var(--ef-fit);
+  --ef-status-unsupported: var(--ef-unsupported);
+  --ef-status-mismatch: var(--ef-mismatch);
+  --ef-status-web: var(--ef-web);
+  --ef-status-unknown: var(--ef-unknown);
+  /* Focus rings: mat green where the ground is paper, tape yellow where it is the mat. */
+  --ef-focus-on-paper: var(--ef-mat);
+  --ef-focus-on-mat: var(--ef-tape);
+  --ef-focus: var(--ef-focus-on-paper);
+
+  /* The mat grid: 1 cm = 20 px, a stronger line every 5 cm. */
+  --ef-grid-minor: rgb(207 232 214 / 0.12);
+  --ef-grid-major: rgb(207 232 214 / 0.24);
+}
+
+.dark {
+  /* The mat at night, a little deeper so a dark room does not glare. Chalk on it is 10.91:1. */
+  --ef-mat-ground: #163f2c;
+  --ef-thread-text: var(--ef-thread);
+  --ef-thread-line: var(--ef-thread);
+
+  /* Paper at night is dark pattern card with chalk ink. */
+  --ef-paper: #1d2f27;
+  --ef-paper-2: #233830;
+  --ef-paper-edge: rgb(207 232 214 / 0.16);
+  --ef-paper-rule: #2f4a3d;
+  --ef-paper-ink: #e8eee9;
+  --ef-paper-ink-2: #b4c8bc;
+  --ef-status-fit: #5fd08a;
+  --ef-status-unsupported: #ff7a70;
+  --ef-status-mismatch: #8db6f5;
+  --ef-status-web: #d9a46b;
+  --ef-status-unknown: #aeb8be;
+  --ef-focus-on-paper: var(--ef-tape);
+  --ef-mat-deep: #113323;
+  --ef-shadow-paper: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  --ef-shadow-lift: 0 2px 2px rgb(0 0 0 / 0.32), 0 16px 30px -12px rgb(0 0 0 / 0.66);
+
+  /* Runtime threads lightened for lines on dark grounds. */
+  --ef-target-workerd: #ff8a4c;
+  --ef-target-bun: #f27fb8;
+  --ef-target-deno: #93a6f2;
+  --ef-target-netlify-edge: #3fd0c2;
+  --ef-target-vercel-edge: #b9a2f7;
+}
+
+/* Each target element takes its runtime's thread as --target. */
+[data-target='workerd'] {
+  --target: var(--ef-target-workerd);
+}
+
+[data-target='bun'] {
+  --target: var(--ef-target-bun);
+}
+
+[data-target='deno'] {
+  --target: var(--ef-target-deno);
+}
+
+[data-target='netlify-edge'] {
+  --target: var(--ef-target-netlify-edge);
+}
+
+[data-target='vercel-edge'] {
+  --target: var(--ef-target-vercel-edge);
+}
