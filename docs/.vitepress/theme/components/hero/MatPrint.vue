@@ -106,8 +106,8 @@
     stroke: rgb(207 232 214 / 0.5);
   }
 
-  /* On a phone the numbers would sit in the text column, so only the top row stays. */
-  @media (width < 768px) {
+  /* When the hero stacks, the numbers would sit by the text column, so only the top row stays. */
+  @media (width < 1100px) {
     .ef-mat-down,
     .ef-mat-angle {
       display: none;

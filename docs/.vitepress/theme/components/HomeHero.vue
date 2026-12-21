@@ -48,6 +48,8 @@
   const announce = ref('');
   const highlight = ref<string | undefined>(undefined);
   const saysAt = ref<Point | undefined>(undefined);
+  // The tape and its chalk note are put away while Tack measures again, until the arm is back.
+  const tapeAway = ref(false);
 
   const isExternal = (link: string): boolean => /^https?:/u.test(link);
 
@@ -212,26 +214,28 @@
     }
   }
 
-  /** Pressing Tack measures again: pins out, a scan, then every pin green. */
+  /** Pressing Tack measures again: pins out, a scan, every pin green, then the tape and note. */
   function measureAgain(): void {
     if (!finished || pose.value !== 'hero') {
       return;
     }
     setPins('unset', 0);
+    tapeAway.value = true;
     pose.value = 'scan';
     said.value = false;
     announce.value = 'Measuring again.';
+    const wait = reduce ? 0 : 900;
     timers.push(
-      setTimeout(
-        () => {
-          pose.value = 'clean';
-          setPins('fit', reduce ? 0 : 90);
-          said.value = true;
-          announce.value = 'Measured. Nothing flagged.';
-          timers.push(setTimeout(() => (pose.value = 'hero'), 1400));
-        },
-        reduce ? 0 : 900,
-      ),
+      setTimeout(() => {
+        pose.value = 'clean';
+        setPins('fit', reduce ? 0 : 90);
+        announce.value = 'Measured. Nothing flagged.';
+      }, wait),
+      setTimeout(() => (pose.value = 'hero'), wait + 1400),
+      setTimeout(() => {
+        tapeAway.value = false;
+        said.value = true;
+      }, wait + 1680),
     );
   }
 
@@ -329,7 +333,10 @@
       />
     </div>
 
-    <TapeMeasure ref="tape" />
+    <TapeMeasure
+      ref="tape"
+      :class="{ 'ef-hero-tape-away': tapeAway }"
+    />
 
     <p
       class="ef-hero-says"
@@ -585,10 +592,15 @@
 
   @media (hover: hover) and (pointer: fine) {
     .ef-label-button:hover {
-      translate: 0 -2px;
       box-shadow:
         0 1px 0 rgb(0 0 0 / 0.12),
         0 14px 22px -8px rgb(5 30 18 / 0.6);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ef-label-button:hover {
+      translate: 0 -2px;
     }
   }
 
@@ -656,11 +668,12 @@
   }
 
   /* The chalk note at the end of the tape. */
+  /* Placed with translate, so following the pointer moves no layout. */
   .ef-hero-says {
     position: absolute;
     z-index: 8;
-    top: var(--ef-says-y, 0);
-    left: var(--ef-says-x, 0);
+    top: 0;
+    left: 0;
     display: grid;
     justify-items: end;
     width: max-content;
@@ -671,7 +684,7 @@
     font-weight: 700;
     line-height: 1.15;
     text-align: right;
-    translate: -100% 0;
+    translate: calc(var(--ef-says-x, 0px) - 100%) var(--ef-says-y, 0px);
     opacity: 0;
     transition: opacity var(--ef-dur) var(--ef-ease-out);
     pointer-events: none;
@@ -679,6 +692,12 @@
 
   .ef-hero-says.is-on {
     opacity: 1;
+  }
+
+  /* While Tack measures again, the long tape is put away: Tack works with the tape round the neck. */
+  .ef-tape.is-drawn.ef-hero-tape-away {
+    opacity: 0;
+    transition: opacity var(--ef-dur-fast) var(--ef-ease-out);
   }
 
   .ef-hero-tick {
@@ -810,7 +829,7 @@
   /* Phones: one column beside the tape lane on the right. */
   @media (width < 768px) {
     .ef-hero {
-      --ef-tack-w: min(48vw, 220px);
+      --ef-tack-w: min(44vw, 220px);
       grid-template-columns: 20px minmax(0, 1fr) 52px;
       padding-top: 20px;
     }
@@ -819,8 +838,9 @@
       margin-right: 4%;
     }
 
+    /* The note keeps 14px clear of Tack's quills. */
     .ef-hero-says {
-      max-width: 36%;
+      max-width: calc(96% - var(--ef-tack-w) - 14px);
       margin-left: 0;
       font-size: 18px;
     }
@@ -862,8 +882,14 @@
    * word stays hidden until the hero moment starts, so the fallback font and the change of width
    * are never seen.
    */
-  html.ef-intro .ef-wm-letters {
+  html.ef-intro .ef-wm-letters,
+  html.ef-intro .ef-hero-says.ef-hero-says {
     opacity: 0;
+  }
+
+  /* The pins start unset, as they are when the moment begins. */
+  html.ef-intro .ef-hero-tack .tk-pin {
+    --pc: #eef1ec !important;
   }
 
   .ef-wm-letters {

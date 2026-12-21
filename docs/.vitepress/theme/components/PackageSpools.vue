@@ -379,7 +379,14 @@
                 >Open {{ readout.name }} in the table</a
               >
             </template>
-            <template v-else>Point at a stitch, or focus a row and use the arrow keys.</template>
+            <template v-else>
+              <span class="ef-seams-hint-fine"
+                >Point at a stitch, or focus a row and use the arrow keys.</span
+              >
+              <span class="ef-seams-hint-touch"
+                >Slide a finger along a row to read each stitch.</span
+              >
+            </template>
           </p>
         </div>
       </section>
@@ -427,8 +434,8 @@
         next docs build.
         <a
           class="ef-fitted-empty-link"
-          :href="withBase('/packages/')"
-          >Go to the package table</a
+          :href="withBase('/guide/packages')"
+          >Read how packages are checked</a
         >
       </p>
     </div>
@@ -920,7 +927,27 @@
   @media (hover: hover) and (pointer: fine) {
     .ef-fitted-link:hover {
       box-shadow: 0 5px 0 var(--ef-tape-edge);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ef-fitted-link:hover {
       translate: 0 -2px;
+    }
+  }
+
+  /* A finger slides along a row; a mouse points. */
+  .ef-seams-hint-touch {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .ef-seams-hint-fine {
+      display: none;
+    }
+
+    .ef-seams-hint-touch {
+      display: inline;
     }
   }
 
