@@ -23,6 +23,7 @@ import {
   moduleExportsValue,
   objectExport,
   readProperties,
+  getterExport,
   waitingExport,
 } from './cjs-values.ts';
 import type { ExportContext } from './cjs-values.ts';
@@ -109,7 +110,7 @@ export class ExportWriter {
       }
       const field = staticKey(property.key, false);
       if (field === 'get' || (field === 'value' && isFunction(strip(property.value)))) {
-        this.#export(name, property.value, property);
+        getterExport(this.#context.builder, name, property.value, property, field === 'get');
         return true;
       }
     }
@@ -137,7 +138,7 @@ export class ExportWriter {
         this.#unreadable = true;
         return true;
       }
-      this.#export(name, property.value, property);
+      getterExport(this.#context.builder, name, property.value, property);
     }
     return true;
   }
@@ -256,7 +257,7 @@ export class ExportWriter {
       return false;
     }
     this.#writes += 1;
-    this.#export(name, value, value);
+    getterExport(this.#context.builder, name, value, value);
     return true;
   }
 
