@@ -61,7 +61,7 @@ A bare call fails validation, so the probe sees an argument error and thinks the
 
 ### Mocked entries that are now implemented
 
-A `mocked` override says the API does nothing. The targeted check in `scripts/probe/mocked-checks.mjs` found it doing real work now. Read the source, then remove or change the entry.
+A `mocked` override says the API does nothing. The targeted check in `scripts/probe/mocked-checks.mjs` found it doing real work now. Each check compares values that it makes itself, such as the ids of two timers or the timer that a callback runs for, so state that earlier probe steps left, or a constant that a stub returns, does not count as work. Read the source, then remove or change the entry.
 
 ### Recorded as loading, but missing in the latest release
 

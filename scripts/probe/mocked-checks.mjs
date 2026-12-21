@@ -50,17 +50,29 @@ export const mockedChecks = {
     hook.disable();
     return verdict(wrapped);
   },
+  // Each check compares two values that the probe makes itself, so state that earlier probe steps
+  // left, or a constant that a stub returns, never counts.
   async 'async_hooks.executionAsyncId'(load) {
     const hooks = await load('async_hooks');
-    return verdict((await inTimer(() => hooks.executionAsyncId())) !== 0);
+    const first = await inTimer(() => hooks.executionAsyncId());
+    const second = await inTimer(() => hooks.executionAsyncId());
+    return verdict(first !== second);
   },
   async 'async_hooks.triggerAsyncId'(load) {
     const hooks = await load('async_hooks');
-    return verdict((await inTimer(() => inTimer(() => hooks.triggerAsyncId()))) !== 0);
+    // The trigger of a nested timer is the outer timer, a new one each time.
+    const first = await inTimer(() => inTimer(() => hooks.triggerAsyncId()));
+    const second = await inTimer(() => inTimer(() => hooks.triggerAsyncId()));
+    return verdict(first !== second);
   },
   async 'async_hooks.executionAsyncResource'(load) {
     const hooks = await load('async_hooks');
-    return verdict((await inTimer(() => hooks.executionAsyncResource())) !== process.stdin);
+    // Inside a timer callback, the resource is the timer itself.
+    return verdict(
+      await new Promise(resolve => {
+        const timer = setTimeout(() => resolve(hooks.executionAsyncResource() === timer));
+      }),
+    );
   },
   'inspector.url': async load => inspectorUrl(await load('inspector')),
   'inspector/promises.url': async load => inspectorUrl(await load('inspector/promises')),
@@ -91,9 +103,11 @@ export const mockedChecks = {
   },
   async 'process.getActiveResourcesInfo'(load) {
     const process = await load('process');
+    const timeouts = () => process.getActiveResourcesInfo().filter(type => type === 'Timeout');
+    const before = timeouts().length;
     const timer = setTimeout(() => {}, 1000);
     try {
-      return verdict(process.getActiveResourcesInfo().length > 0);
+      return verdict(timeouts().length > before);
     } finally {
       clearTimeout(timer);
     }
@@ -106,17 +120,18 @@ export const mockedChecks = {
         server.once('listening', resolve);
         server.once('error', reject);
       });
-      return verdict(process._getActiveHandles().length > 0);
+      return verdict(process._getActiveHandles().includes(server));
     } finally {
       server.close();
     }
   },
   async 'process._getActiveRequests'(load) {
     const [process, fs] = await Promise.all([load('process'), load('fs')]);
+    const before = process._getActiveRequests().length;
     const pending = new Promise(resolve => fs.stat('.', resolve));
     const active = process._getActiveRequests().length;
     await pending;
-    return verdict(active > 0);
+    return verdict(active > before);
   },
   async 'process.setSourceMapsEnabled'(load) {
     const process = await load('process');

@@ -81,7 +81,7 @@
   "apis": {
     "async_hooks.createHook": {
       "status": "mocked",
-      "note": "hooks can be created and enabled but are never called",
+      "note": "hooks can be created and enabled, but only init is called, and only for process.nextTick callbacks",
       "source": "src/js/node/async_hooks.ts"
     },
     "async_hooks.executionAsyncId": {
