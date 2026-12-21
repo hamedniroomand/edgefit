@@ -271,6 +271,7 @@ The value stays a finding when:
 - the target lacks the global, or its data marks the global as mocked or not supported, because the store runs
 - the store has no check, such as `globalThis.fetch = fs.watch('.')`, or it uses `&&=`
 - the global is `undefined` or `NaN`. `undefined` is nullish and has the type `undefined`, so each value test sees it as missing. `NaN` is falsy, so `||=` and `if (!globalThis.NaN)` see it as missing. `globalThis.NaN ??= value` stays guarded, because `NaN` is not `null` or `undefined`
+- earlier code in the file sets the global to a value that may be nullish, as in `globalThis.fetch = undefined; globalThis.fetch ??= value`. Then the global can be missing on any target, so the store runs. A value that is a function, an arrow, a class, an object or an array literal, a `new` expression, a truthy literal or the name of a function of the file keeps the guard, and so does another polyfill store. A write in a function that the file holds before the store counts too, since the function may run first. A write after the store does not. The same goes for the other checks that the global is missing: the right side of `globalThis.fetch ?? value` or `globalThis.fetch || value`, the code behind `if (!globalThis.fetch)`, and the `else` of `if (globalThis.fetch)`
 
 ### Runtime checks
 
