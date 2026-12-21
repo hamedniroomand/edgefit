@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "vercel-build": "next build",
-    "build:vercel": "npx --yes vercel@62.0.0 build --yes"
+    "build:vercel": "npx --yes vercel@69.6.0 build --yes"
   },
   "dependencies": {
     "next": "16.4.6",

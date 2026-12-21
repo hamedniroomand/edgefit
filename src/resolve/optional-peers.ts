@@ -78,7 +78,7 @@ export function acceptMissingPeers(
 export function optionalPeers(accepted: ReadonlySet<string>): Plugin {
   return {
     name: 'edgefit-optional-peers',
-    setup(build) {
+    setup(build): void {
       // esbuild compiles filters as Go regular expressions, which reject the `u` flag.
       // oxlint-disable-next-line require-unicode-regexp
       build.onResolve({ filter: /.*/ }, args =>

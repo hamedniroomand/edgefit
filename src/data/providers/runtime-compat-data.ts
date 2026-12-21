@@ -104,7 +104,7 @@ export function runtimeCompatDataProvider(
 ): CompatProvider<CompatEntry[]> {
   return {
     name,
-    load: dataDirectory => {
+    load: (dataDirectory): CompatEntry[] => {
       const { url, versions } = findSource(dataDirectory, name);
       const data = readDataFile<{ api: Feature }>(dataDirectory, `${name}/data.json`);
       const source = { provider: name, version: versions.npm ?? 'unknown', url };

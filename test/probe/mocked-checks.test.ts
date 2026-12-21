@@ -55,7 +55,7 @@ describe('mocked checks', () => {
   it('does not count a tick that earlier work queued as a working createHook', async () => {
     type Hooks = { init: (id: number, type: string) => void; before?: (id: number) => void };
     const createHook = (hooks: Hooks): unknown => ({
-      enable() {
+      enable(): { disable: () => void } {
         hooks.init(1, 'TickObject');
         hooks.before?.(1);
         return { disable: noop };

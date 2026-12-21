@@ -26,7 +26,7 @@ export function domGlobalsProvider(
 ): CompatProvider<CompatEntry[]> {
   return {
     name,
-    load: dataDirectory => {
+    load: (dataDirectory): CompatEntry[] => {
       const { url, versions } = findSource(dataDirectory, name);
       const data = readDataFile<DomGlobalsFile>(dataDirectory, `${name}.json`);
       const present = new Set(data.presentOn[webKey ?? runtime] ?? []);

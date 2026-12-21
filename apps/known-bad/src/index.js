@@ -1,5 +1,5 @@
 import { watch } from 'chokidar';
-import spawn from 'cross-spawn';
+import { spawn } from 'cross-spawn';
 
 export default {
   fetch() {

@@ -80,7 +80,7 @@ export function allowlistProvider(target: TargetKey): CompatProvider<CompatTree>
   const name = `allowlist/${target}`;
   return {
     name,
-    load: dataDirectory => {
+    load: (dataDirectory): CompatTree => {
       const source = findSource(dataDirectory, name);
       const allowed = readDataFile<AllowlistFile>(dataDirectory, `allowlists/${target}.json`);
       const baseline = withoutNodePrefix(readDataFile<Dump>(dataDirectory, baselineFile));

@@ -149,7 +149,7 @@ export function overridesProvider(target: TargetKey): CompatProvider<CompatEntry
   const name = `overrides/${target}`;
   return {
     name,
-    load: dataDirectory => {
+    load: (dataDirectory): CompatEntry[] => {
       const { url, versions } = findSource(dataDirectory, name);
       const file = readDataFile<OverridesFile>(dataDirectory, `overrides/${target}.json`);
       const version = versions[target] ?? 'unknown';

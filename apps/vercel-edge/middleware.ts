@@ -1,6 +1,6 @@
 // A Hono app as Vercel Routing Middleware, with hono installed from npm.
 import { Hono } from 'hono';
-import { handle } from 'hono/vercel';
+import { handle } from '@hono/vercel';
 
 const app = new Hono();
 

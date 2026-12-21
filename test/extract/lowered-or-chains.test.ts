@@ -10,23 +10,26 @@ const globals = new Set(['globalThis', 'Deno']);
 
 /** The places where the program drops the value of a statement, each with the statement in it. */
 const droppedPlaces: [string, (statement: string) => string][] = [
-  ['a statement', statement => `${statement};`],
-  ['a type wrapper', statement => `(${statement}) as unknown;`],
-  ['a list joined with commas', statement => `f(), ${statement}, g();`],
-  ['the last item of a list joined with commas', statement => `f(), ${statement};`],
-  ['the right side of &&', statement => `n && (${statement});`],
-  ['the right side of ||', statement => `n || (${statement});`],
-  ['the right side of ??', statement => `n ?? (${statement});`],
-  ['a branch of ?:', statement => `n ? ${statement} : g();`],
+  ['a statement', (statement): string => `${statement};`],
+  ['a type wrapper', (statement): string => `(${statement}) as unknown;`],
+  ['a list joined with commas', (statement): string => `f(), ${statement}, g();`],
+  ['the last item of a list joined with commas', (statement): string => `f(), ${statement};`],
+  ['the right side of &&', (statement): string => `n && (${statement});`],
+  ['the right side of ||', (statement): string => `n || (${statement});`],
+  ['the right side of ??', (statement): string => `n ?? (${statement});`],
+  ['a branch of ?:', (statement): string => `n ? ${statement} : g();`],
   [
     'a list joined with commas in a return',
-    statement => `function f() {\n  return ${statement}, 1;\n}`,
+    (statement): string => `function f() {\n  return ${statement}, 1;\n}`,
   ],
-  ['a void', statement => `void (${statement});`],
-  ['a for init', statement => `for (${statement}; ; ) break;`],
-  ['a for update', statement => `for (; ; ${statement}) break;`],
-  ['a statement of a function body', statement => `const f = () => {\n  ${statement};\n};`],
-  ['an await', statement => `async function f() {\n  await (${statement});\n}`],
+  ['a void', (statement): string => `void (${statement});`],
+  ['a for init', (statement): string => `for (${statement}; ; ) break;`],
+  ['a for update', (statement): string => `for (; ; ${statement}) break;`],
+  [
+    'a statement of a function body',
+    (statement): string => `const f = () => {\n  ${statement};\n};`,
+  ],
+  ['an await', (statement): string => `async function f() {\n  await (${statement});\n}`],
 ];
 
 /** Other compares that a compiler writes, in the place of a statement. */

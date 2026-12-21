@@ -97,7 +97,9 @@ export class OutputSourceMap {
 
   /** The original files the output was built from. */
   public get sources(): string[] {
-    return this.#map.payload.sources.flatMap(source => this.#resolve(source) ?? []);
+    return this.#map.payload.sources.flatMap(source =>
+      source === null ? [] : (this.#resolve(source) ?? []),
+    );
   }
 
   /** The original position of a location in the built file, if the map covers its line. */

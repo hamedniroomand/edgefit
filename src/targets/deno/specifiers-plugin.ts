@@ -93,7 +93,7 @@ export function denoSpecifiers(
 ): Plugin {
   return {
     name: 'edgefit-deno-specifiers',
-    setup(build) {
+    setup(build): void {
       // esbuild compiles filters as Go regular expressions, which reject the `u` flag.
       // oxlint-disable-next-line require-unicode-regexp
       build.onResolve({ filter: /.*/ }, denoResolver(build, importMap, members));
