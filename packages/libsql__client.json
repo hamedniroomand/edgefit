@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@libsql/client",
   "resolved": "0.18.0",
-  "checkedAt": "2026-12-21T09:20:46.948Z",
+  "checkedAt": "2026-12-22T12:06:05.068Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -230,7 +230,7 @@
       }
     }
   ],
-  "durationMs": 5707,
+  "durationMs": 5079,
   "verified": {
     "bun": {
       "outcome": "verified",

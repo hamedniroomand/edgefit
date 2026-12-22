@@ -2,7 +2,7 @@
   "version": 2,
   "package": "nunjucks",
   "resolved": "3.2.4",
-  "checkedAt": "2026-12-21T09:21:12.160Z",
+  "checkedAt": "2026-12-22T12:05:52.244Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1777,
+  "durationMs": 1941,
   "verified": {
     "bun": {
       "outcome": "verified",

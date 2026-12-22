@@ -2,7 +2,7 @@
   "version": 2,
   "package": "mongoose",
   "resolved": "9.13.6",
-  "checkedAt": "2026-12-21T09:20:54.661Z",
+  "checkedAt": "2026-12-22T12:07:49.753Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 12036,
+  "durationMs": 9872,
   "verified": {
     "bun": {
       "outcome": "verified",

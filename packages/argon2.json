@@ -2,7 +2,7 @@
   "version": 2,
   "package": "argon2",
   "resolved": "0.45.3",
-  "checkedAt": "2026-12-21T09:23:05.180Z",
+  "checkedAt": "2026-12-22T12:08:26.528Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -76,7 +76,7 @@
     }
   ],
   "notes": "argon2 is a native addon, so use bcryptjs or a WebAssembly hash on Workers.",
-  "durationMs": 992,
+  "durationMs": 1225,
   "verified": {
     "bun": {
       "outcome": "verified",

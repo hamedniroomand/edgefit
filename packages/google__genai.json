@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@google/genai",
   "resolved": "3.12.0",
-  "checkedAt": "2026-12-21T09:22:14.345Z",
+  "checkedAt": "2026-12-22T12:07:12.992Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -206,7 +206,7 @@
       }
     }
   ],
-  "durationMs": 74516,
+  "durationMs": 66127,
   "verified": {
     "bun": {
       "outcome": "verified",

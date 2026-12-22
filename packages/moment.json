@@ -2,7 +2,7 @@
   "version": 2,
   "package": "moment",
   "resolved": "2.31.0",
-  "checkedAt": "2026-12-21T09:21:16.382Z",
+  "checkedAt": "2026-12-22T12:07:53.306Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1637,
+  "durationMs": 1688,
   "verified": {
     "bun": {
       "outcome": "verified",

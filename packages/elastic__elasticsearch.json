@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@elastic/elasticsearch",
   "resolved": "9.6.1",
-  "checkedAt": "2026-12-21T09:23:14.297Z",
+  "checkedAt": "2026-12-22T12:08:36.580Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -126,7 +126,7 @@
     }
   ],
   "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-  "durationMs": 9175,
+  "durationMs": 10110,
   "verified": {
     "bun": {
       "outcome": "verified",

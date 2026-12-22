@@ -2,7 +2,7 @@
   "version": 2,
   "package": "elysia",
   "resolved": "1.4.34",
-  "checkedAt": "2026-12-21T09:19:16.393Z",
+  "checkedAt": "2026-12-22T12:04:32.355Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -676,7 +676,7 @@
       }
     }
   ],
-  "durationMs": 41096,
+  "durationMs": 42563,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "winston",
   "resolved": "3.19.0",
-  "checkedAt": "2026-12-21T09:20:49.972Z",
+  "checkedAt": "2026-12-22T12:05:44.272Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 3016,
+  "durationMs": 3231,
   "verified": {
     "bun": {
       "outcome": "verified",

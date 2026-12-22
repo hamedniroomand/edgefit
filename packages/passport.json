@@ -2,7 +2,7 @@
   "version": 2,
   "package": "passport",
   "resolved": "0.7.0",
-  "checkedAt": "2026-12-21T09:21:04.072Z",
+  "checkedAt": "2026-12-22T12:07:32.864Z",
   "edgefit": "0.16.10",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 890,
+  "durationMs": 1013,
   "verified": {
     "bun": {
       "outcome": "verified",
