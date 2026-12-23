@@ -1,19 +1,27 @@
 import type { Node } from 'oxc-parser';
 
 import { strip } from '@/extract/ast.ts';
+import type { NodeOf } from '@/extract/ast.ts';
 
 import { mentionsIn } from './builder.ts';
 import type { ShapeBuilder } from './builder.ts';
 import { accessorsOf } from './cjs-accessors.ts';
+import type { RunsAccessor } from './cjs-accessors.ts';
+import { isName } from './cjs-forms.ts';
+import type { Call } from './cjs-forms.ts';
 import { runsNothing } from './cjs-own-exports.ts';
+
+export { addClass } from './class-units.ts';
+
+type Assignment = NodeOf<'AssignmentExpression'>;
 
 /** A statement at the top level that only adds to a class or a function: a write, or a call with its prototype. */
 export interface ClassWrite {
   node: Node;
   /** The class or the function. */
   target: string;
-  /** The two sides of `target.key = value`. */
-  write?: { member: Node; value: Node };
+  /** The members and the value of `target.key = value`, or of a chain such as `target.a = target.b = value`. */
+  write?: { members: Node[]; value: Node };
   /** The other classes whose prototypes the call gets, as in `mixin(target.prototype, source.prototype)`. */
   sources: string[];
   /** The parts that run when the module loads. */
@@ -44,26 +52,50 @@ function prototypeOwner(node: Node | undefined): string | undefined {
     : undefined;
 }
 
-/** Reads `target.key = value` and `call(target.prototype, …)`. */
+const definers = new Set(['defineProperties', 'defineProperty']);
+
+/** `name` of `Object.defineProperty(name, …)` and `Object.defineProperties(name, …)`, which only add to the object. */
+function definedOn({ callee, arguments: args }: Call): string | undefined {
+  const first = args[0] === undefined ? undefined : strip(args[0]);
+  return callee.type === 'MemberExpression' &&
+    !callee.computed &&
+    isName(callee.object, 'Object') &&
+    callee.property.type === 'Identifier' &&
+    definers.has(callee.property.name) &&
+    first?.type === 'Identifier'
+    ? first.name
+    : undefined;
+}
+
+/** Reads `target.key = value`, and a chain of such writes into the same target. */
+function memberWrite(statement: Node, expression: Assignment): ClassWrite | undefined {
+  const target = ownerOf(expression.left);
+  if (target === undefined) {
+    return undefined;
+  }
+  const members: Node[] = [expression.left];
+  let value = strip(expression.right);
+  while (
+    value.type === 'AssignmentExpression' &&
+    value.operator === '=' &&
+    ownerOf(value.left) === target
+  ) {
+    members.push(value.left);
+    value = strip(value.right);
+  }
+  return { node: statement, target, write: { members, value }, sources: [], runs: [value] };
+}
+
+/** Reads `target.key = value`, `call(target.prototype, …)` and `Object.defineProperties(target, …)`. */
 export function classWrite(statement: Node, expression: Node): ClassWrite | undefined {
   if (expression.type === 'AssignmentExpression' && expression.operator === '=') {
-    const target = ownerOf(expression.left);
-    const value = expression.right;
-    return target === undefined
-      ? undefined
-      : {
-          node: statement,
-          target,
-          write: { member: expression.left, value },
-          sources: [],
-          runs: [value],
-        };
+    return memberWrite(statement, expression);
   }
   if (expression.type !== 'CallExpression') {
     return undefined;
   }
   const [first, ...rest] = expression.arguments;
-  const target = prototypeOwner(first);
+  const target = prototypeOwner(first) ?? definedOn(expression);
   return target === undefined
     ? undefined
     : {
@@ -77,6 +109,9 @@ export function classWrite(statement: Node, expression: Node): ClassWrite | unde
       };
 }
 
+/** Whether a read of the name, or of the member that starts with it, runs no code and cannot throw. */
+export type Holds = (name: string, member?: Node) => boolean;
+
 const collections = new Set(['Map', 'Set', 'WeakMap', 'WeakSet']);
 
 /**
@@ -85,7 +120,7 @@ const collections = new Set(['Map', 'Set', 'WeakMap', 'WeakSet']);
  * a built-in collection of such values. Any other name can be a global that the target lacks,
  * which throws.
  */
-function onlyHolds(node: Node, holds: (name: string, member?: Node) => boolean): boolean {
+export function onlyHolds(node: Node, holds: Holds): boolean {
   const value = strip(node);
   if (value.type === 'Identifier') {
     return holds(value.name);
@@ -110,6 +145,13 @@ function onlyHolds(node: Node, holds: (name: string, member?: Node) => boolean):
     );
   }
   return runsNothing(value);
+}
+
+/** The names of the module that `onlyHolds` can read. Every declaration must be filed before. */
+export function holdsOf({ shape }: ShapeBuilder, runsAccessor: RunsAccessor): Holds {
+  return (name, member) =>
+    (shape.declared.has(name) || shape.imports.has(name)) &&
+    (member === undefined || !runsAccessor(member));
 }
 
 /** Files what a write adds under the class. `this` in an added function is the class or an instance, not the exports. */
@@ -141,10 +183,9 @@ export function addClassWrites(
   }
   const { declared, imports } = builder.shape;
   const runsAccessor = accessorsOf(body);
-  const holds = (name: string, member?: Node): boolean =>
-    (declared.has(name) || imports.has(name)) && (member === undefined || !runsAccessor(member));
+  const holds = holdsOf(builder, runsAccessor);
   for (const { node, target, write, sources, runs } of writes) {
-    const runsSetter = write !== undefined && runsAccessor(write.member);
+    const runsSetter = write?.members.some(member => runsAccessor(member)) === true;
     const units = imports.has(target) || runsSetter ? undefined : declared.get(target);
     if (units === undefined) {
       builder.unit(node);

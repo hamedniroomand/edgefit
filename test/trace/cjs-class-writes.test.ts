@@ -24,9 +24,24 @@ describe('a statement that only adds to a class or a function when the module lo
       'Object.defineProperty on the prototype',
       'Object.defineProperty(Watcher.prototype, "a", { value: 1 });',
     ],
+    [
+      'Object.defineProperties on the class',
+      'Object.defineProperties(Watcher, { a: { value: 1 } });',
+    ],
+    ['Object.defineProperty on the class', 'Object.defineProperty(Watcher, "a", { value: 1 });'],
+    ['a chain of writes', 'Watcher.OPEN = Watcher.prototype.OPEN = 1;'],
+    [
+      'a chain of writes of a value that is computed',
+      'Watcher.OPEN = Watcher.prototype.OPEN = Symbol("open");',
+    ],
   ])('is no use of the class: %s', (_, code) => {
     expect(libOf(`${watcher}${used}${code}`)).toEqual([]);
     expect(libOf(`${watcher}${used}${code}`, 'Watcher')).toEqual(['node:fs.watch']);
+  });
+
+  it('is a use of the other class in a chain', () => {
+    const code = `${watcher}class A {}\nA.x = Watcher.x = 1;\n${used}`;
+    expect(libOf(code)).toEqual(['node:fs.watch']);
   });
 
   it('counts what a write adds once the class is used', () => {
@@ -53,6 +68,8 @@ describe('a statement that adds to a class and runs code when the module loads',
       'the function that gets the prototype',
       "setup(A.prototype);\nfunction setup() {\n  return fs.watch('.');\n}",
     ],
+    ['a descriptor of the class', "Object.defineProperties(A, fs.watch('.'));"],
+    ['the end of a chain of writes', "A.a = A.prototype.a = fs.watch('.');"],
     ['another argument of the call', "Object.assign(A.prototype, fs.watch('.'));"],
     ['a method that the statement calls', "A.run();\nA.run = function () {\n  fs.watch('.');\n};"],
   ])('counts %s', (_, code) => {
@@ -61,6 +78,11 @@ describe('a statement that adds to a class and runs code when the module loads',
 
   it.each([
     ['a static setter', "static set data(value) {\n    fs.watch('.');\n  }", 'A.data = 1;'],
+    [
+      'a setter in a chain',
+      "set data(value) {\n    fs.watch('.');\n  }",
+      'A.other = A.prototype.data = 1;',
+    ],
     ['a setter', "set data(value) {\n    fs.watch('.');\n  }", 'A.prototype.data = 1;'],
     [
       'a setter in a descriptor',

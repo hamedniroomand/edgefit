@@ -3,9 +3,9 @@ import type { Node } from 'oxc-parser';
 import { isFunction, isTypeOnly, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 
-import { ShapeBuilder, isLazyClass, rootNames } from './builder.ts';
+import { ShapeBuilder, rootNames } from './builder.ts';
 import type { ModuleShape } from './builder.ts';
-import { addClassWrites, classWrite } from './cjs-class-writes.ts';
+import { addClass, addClassWrites, classWrite } from './cjs-class-writes.ts';
 import type { ClassWrite } from './cjs-class-writes.ts';
 import { ExportWriter } from './cjs-exports.ts';
 import {
@@ -106,7 +106,7 @@ class CommonJsReader {
     const { shape } = this.#builder;
     // `settle` reads which units use the exported value, so every unit must be there.
     addClassWrites(this.#builder, this.#body, this.#classWrites);
-    const settled = this.#writer.settle();
+    const settled = this.#writer.settle(this.#body);
     joinProperties(shape);
     for (const write of this.#writesInto) {
       addWriteInto(this.#builder, write);
@@ -156,7 +156,7 @@ class CommonJsReader {
     } else if (node.type === 'FunctionDeclaration') {
       this.#builder.unit(node, node.id?.name);
     } else if (node.type === 'ClassDeclaration') {
-      this.#builder.unit(node, isLazyClass(node) ? node.id?.name : undefined);
+      addClass(this.#builder, node, node.id?.name);
     } else {
       this.#builder.unit(node);
     }
