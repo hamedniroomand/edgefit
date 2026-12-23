@@ -223,3 +223,45 @@ describe('a package that builds its classes and a table of them when it loads', 
     expect(tagsOf(api, files, 'base.js')).toEqual({ 'node:vm.runInContext': ['Page'] });
   });
 });
+
+describe('a package that fills a table of converters and a global agent when it loads', () => {
+  // The shape of undici: `global.js` makes an agent at load, and `socket.js` adds a default value
+  // that reads the agent to the table that `headers.js` reads other keys of.
+  const files: Record<string, Source> = {
+    'global.js': {
+      code: "const key = Symbol.for('agent');\nconst Agent = require('./agent.js');\nif (getAgent() === undefined) {\n  setAgent(new Agent());\n}\nfunction setAgent(agent) {\n  Object.defineProperty(globalThis, key, { value: agent, writable: true });\n}\nfunction getAgent() {\n  return globalThis[key];\n}\nmodule.exports = { getAgent, setAgent };",
+      imports: { 'require-call:./agent.js': 'agent.js' },
+    },
+    'agent.js': {
+      code: "const http2 = require('node:http2');\nclass Agent {\n  constructor(options) {\n    this.options = options;\n  }\n  dispatch(url) {\n    return http2.connect(url);\n  }\n}\nmodule.exports = Agent;",
+    },
+    'webidl.js': {
+      code: 'const webidl = { converters: {}, is: {} };\nwebidl.dictionaryConverter = function (converters) {\n  converters.sort((a, b) => (a.key > b.key) - (a.key < b.key));\n  return value => converters.map(({ defaultValue }) => value ?? defaultValue());\n};\nwebidl.converters.ByteString = value => String(value);\nmodule.exports = { webidl };',
+    },
+    'socket.js': {
+      code: "const { webidl } = require('./webidl.js');\nconst { getAgent } = require('./global.js');\nclass Socket {\n  constructor(options) {\n    webidl.converters.SocketInit(options);\n  }\n}\nwebidl.converters.SocketInit = webidl.dictionaryConverter([\n  { key: 'agent', converter: webidl.converters.any, defaultValue: () => getAgent() }\n]);\nmodule.exports = { Socket };",
+      imports: {
+        'require-call:./webidl.js': 'webidl.js',
+        'require-call:./global.js': 'global.js',
+      },
+    },
+    'headers.js': {
+      code: "const { webidl } = require('./webidl.js');\nclass Headers {\n  append(name) {\n    return webidl.converters.ByteString(name);\n  }\n}\nmodule.exports = { Headers };",
+      imports: { 'require-call:./webidl.js': 'webidl.js' },
+    },
+  };
+
+  it('names only the exports that read the agent', () => {
+    const api: Source = {
+      code: "const { getAgent } = require('./global.js');\nmodule.exports.Headers = require('./headers.js').Headers;\nmodule.exports.Socket = require('./socket.js').Socket;\nmodule.exports.errors = class extends Error {};\nmodule.exports.fetch = function (url) {\n  return getAgent().dispatch(url);\n};",
+      imports: {
+        'require-call:./global.js': 'global.js',
+        'require-call:./headers.js': 'headers.js',
+        'require-call:./socket.js': 'socket.js',
+      },
+    };
+    expect(tagsOf(api, files, 'agent.js')).toEqual({
+      'node:http2.connect': ['Socket', 'fetch'],
+    });
+  });
+});

@@ -3,9 +3,10 @@ import type { GraphModule, ModuleGraph } from '@/resolve/graph.ts';
 import type { Usage } from '@/types.ts';
 
 import { analyze } from './analyze.ts';
-import type { Demand } from './analyze.ts';
+import type { Demand, GraphRules } from './analyze.ts';
 import { printTrace } from './debug.ts';
 import { Instances } from './instances.ts';
+import { Registries } from './registries.ts';
 import type { ModuleShape, Unit } from './shape.ts';
 
 /** Whether esbuild found the link as `import … from` or as a `require` of a written-out specifier. */
@@ -70,6 +71,15 @@ class Demands {
     return true;
   }
 
+  /** Asks files for parts of their code, which count once something loads the file. */
+  public wantAll(parts: readonly { file: string; unit: string }[]): void {
+    for (const { file, unit } of parts) {
+      if (this.raise(file, new Set([unit])) && this.loaded.has(file)) {
+        this.queue.push(file);
+      }
+    }
+  }
+
   /** Loads the file, and analyzes it again when `names` asks it for something new. */
   public visit(file: string, names?: Demand, from?: string): void {
     const raised = names !== undefined && this.raise(file, names, from);
@@ -125,6 +135,11 @@ function seedLinks(
   }
 }
 
+const rulesOf = (file: string, instances: Instances, registries: Registries): GraphRules => ({
+  onlyKept: make => instances.onlyKept(file, make),
+  waits: write => registries.waits(write),
+});
+
 /**
  * Finds the units each module uses, starting from the whole entry and following only the names
  * that modules import from each other. A module left out of `traced` is used in full: its
@@ -148,6 +163,7 @@ export function traceReach(
     demands.visit(entry, 'all');
   }
   const instances = new Instances(graph, shapes);
+  const registries = new Registries(graph, shapes, instances);
   const seeded = new Set<string>();
   const traced = new Map<string, Set<Unit>>();
   for (let file = demands.queue.pop(); file !== undefined; file = demands.queue.pop()) {
@@ -160,10 +176,9 @@ export function traceReach(
     if (shape?.traceable !== true) {
       continue;
     }
-    const { live, asks } = analyze(shape, demands.get(file), make =>
-      instances.onlyKept(file, make),
-    );
+    const { live, asks } = analyze(shape, demands.get(file), rulesOf(file, instances, registries));
     traced.set(file, live);
+    demands.wantAll(registries.readBy(file, live));
     for (const link of module?.links ?? []) {
       const asked = file === ask?.entry ? ask.names : asks.get(link.original ?? '');
       const names = nodeModeAsk(

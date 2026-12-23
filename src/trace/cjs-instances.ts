@@ -5,6 +5,7 @@ import type { NodeOf } from '@/extract/ast.ts';
 
 import { rootNames } from './builder.ts';
 import type { ShapeBuilder, Unit } from './builder.ts';
+import { addRegistries } from './cjs-registries.ts';
 import { Scope } from './kept-values.ts';
 import { hasSetter } from './makers.ts';
 import type { Make } from './makers.ts';
@@ -64,6 +65,7 @@ function readersOf(
  */
 export function addKeptInstances(builder: ShapeBuilder, body: readonly Node[]): void {
   const { shape } = builder;
+  addRegistries(builder, body);
   if (shape.makers.size > 0 && hasSetter(body)) {
     // A constructor that writes into the instance can run the setter.
     shape.makers.clear();

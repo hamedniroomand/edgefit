@@ -47,14 +47,15 @@ export class Scope {
     return { parent, inner };
   }
 
-  /** Whether the node is in a function that the code holds, which does not run with it. */
-  public nested(node: Node): boolean {
+  /** The outermost function around the node that the code holds, which does not run with it. */
+  public holder(node: Node): Node | undefined {
+    let holder: Node | undefined;
     for (let at: Node | undefined = node; at !== undefined; at = this.#parents.get(at)) {
       if (at !== this.#root && isFunction(at)) {
-        return true;
+        holder = at;
       }
     }
-    return false;
+    return holder;
   }
 
   /** Every mention of the name, without the keys and the properties that are spelled the same. */
@@ -119,7 +120,7 @@ function isTested(parent: Node, node: Node): boolean {
  * from the value go to `reads`, because a getter can give them.
  */
 export function onlyKeeps(value: Node, scope: Scope, keeper: Keeper, reads: Set<string>): boolean {
-  if (scope.nested(value)) {
+  if (scope.holder(value) !== undefined) {
     return false;
   }
   const { parent, inner } = scope.outer(value);

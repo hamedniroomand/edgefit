@@ -46,7 +46,7 @@ export class Instances {
     const makers: Maker[] = [];
     const seen = new Set<string>();
     for (let at: Found | undefined = from; ;) {
-      const found: Found | undefined = this.#resolve(at, seen);
+      const found: Found | undefined = this.resolve(at, seen);
       const maker: Maker | undefined =
         found === undefined ? undefined : this.#shapes.get(found.file)?.makers.get(found.local);
       if (found === undefined || maker === undefined) {
@@ -81,7 +81,7 @@ export class Instances {
   }
 
   /** The module that declares the class that a name stands for. */
-  #resolve(from: Found, seen: Set<string>): Found | undefined {
+  public resolve(from: Found, seen = new Set<string>()): Found | undefined {
     let at = from;
     for (;;) {
       const { file, local } = at;
