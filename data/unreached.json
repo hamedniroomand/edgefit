@@ -59,6 +59,24 @@
       "source": "https://github.com/vercel/next.js/blob/v16.4.3/packages/next/src/server/lib/clone-response.ts#L5"
     },
     {
+      "package": "next",
+      "versions": { "min": "16.5.0", "max": "16.5.3" },
+      "file": "dist/esm/server/node-environment-extensions/fast-set-immediate.external.js",
+      "apis": ["setImmediate", "clearImmediate", "node:process.nextTick"],
+      "target": "vercel-edge",
+      "reason": "The file reads these at load only to keep the originals, which are missing on the Edge runtime. It never patches them there, and calls them only in functions that throw on the Edge runtime or in code for Cache Components, and Next.js turns the Edge runtime off for projects that enable Cache Components, except for Middleware.",
+      "source": "https://github.com/vercel/next.js/blob/v16.5.3/packages/next/src/server/node-environment-extensions/fast-set-immediate.external.ts#L54-L59"
+    },
+    {
+      "package": "next",
+      "versions": { "min": "16.5.0", "max": "16.5.3" },
+      "file": "dist/server/node-environment-extensions/fast-set-immediate.external.js",
+      "apis": ["setImmediate", "clearImmediate", "node:process.nextTick"],
+      "target": "vercel-edge",
+      "reason": "The file reads these at load only to keep the originals, which are missing on the Edge runtime. It never patches them there, and calls them only in functions that throw on the Edge runtime or in code for Cache Components, and Next.js turns the Edge runtime off for projects that enable Cache Components, except for Middleware.",
+      "source": "https://github.com/vercel/next.js/blob/v16.5.3/packages/next/src/server/node-environment-extensions/fast-set-immediate.external.ts#L54-L59"
+    },
+    {
       "package": "postal-mime",
       "versions": { "min": "2.7.6", "max": "2.7.6" },
       "file": "src/decode-strings.js",
