@@ -28,7 +28,7 @@ export function exportWrittenInto(node: Node): string | undefined {
 }
 
 /** Whether evaluating the value runs no code: a name, a literal, a function or a lazy class. */
-function runsNothing(value: Node): boolean {
+export function runsNothing(value: Node): boolean {
   const inner = strip(value);
   return (
     inner.type === 'Identifier' ||

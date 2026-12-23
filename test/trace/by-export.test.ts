@@ -192,3 +192,34 @@ describe('the modules that are left as they are', () => {
     expect(tagUsagesByExport(graph, modules, reached)).toEqual(reached);
   });
 });
+
+describe('a package that builds its classes and a table of them when it loads', () => {
+  // The shape of jsdom: `api.js` loads a table of wrappers, and each wrapper loads a class that
+  // code at the top level extends.
+  const files: Record<string, Source> = {
+    'table.js': {
+      code: "const wrappers = { Page: require('./wrapper.js') };\nexports.open = name => wrappers[name].create();",
+      imports: { 'require-call:./wrapper.js': 'wrapper.js' },
+    },
+    'wrapper.js': {
+      code: "exports.create = () => new Impl.implementation();\nconst Impl = require('./impl.js');",
+      imports: { 'require-call:./impl.js': 'impl.js' },
+    },
+    'impl.js': {
+      code: "const BaseImpl = require('./base.js').implementation;\nconst { mixin } = require('./mixin.js');\nclass PageImpl extends BaseImpl {}\nmixin(PageImpl.prototype, BaseImpl.prototype);\nPageImpl.registry = new Map([...BaseImpl.registry]);\nmodule.exports = { implementation: PageImpl };",
+      imports: { 'require-call:./base.js': 'base.js', 'require-call:./mixin.js': 'mixin.js' },
+    },
+    'base.js': {
+      code: "const vm = require('node:vm');\nclass BaseImpl {\n  run() {\n    return vm.runInContext('this', {});\n  }\n}\nBaseImpl.registry = new Map();\nmodule.exports = { implementation: BaseImpl };",
+    },
+    'mixin.js': { code: 'exports.mixin = (target, source) => Object.assign(target, source);' },
+  };
+
+  it('names only the export that uses the table', () => {
+    const api: Source = {
+      code: "const { open } = require('./table.js');\nexports.Page = function () {\n  return open('Page');\n};\nexports.Console = class {};",
+      imports: { 'require-call:./table.js': 'table.js' },
+    };
+    expect(tagsOf(api, files, 'base.js')).toEqual({ 'node:vm.runInContext': ['Page'] });
+  });
+});

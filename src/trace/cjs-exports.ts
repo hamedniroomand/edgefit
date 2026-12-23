@@ -17,11 +17,11 @@ import {
   requiredBy,
 } from './cjs-forms.ts';
 import type { ObjectLiteral } from './cjs-forms.ts';
+import { objectExport } from './cjs-objects.ts';
 import {
   exportedAs,
   loadTimeExport,
   moduleExportsValue,
-  objectExport,
   readProperties,
   getterExport,
   waitingExport,
@@ -232,7 +232,7 @@ export class ExportWriter {
       return true;
     }
     if (value.type === 'ObjectExpression') {
-      objectExport(this.#context.builder, name, value);
+      objectExport(this.#context, name, value);
       return true;
     }
     if (isFunction(value) || (value.type === 'ClassExpression' && isLazyClass(value))) {
