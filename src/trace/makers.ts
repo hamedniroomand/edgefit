@@ -141,13 +141,16 @@ function gettersOf(node: ClassNode): Set<string> | undefined {
   return keys;
 }
 
-/** Whether the module declares a setter, which a write into an instance can run. */
+/**
+ * Whether the module declares a setter, which a write into an instance can run. The key `set` of an
+ * object can be the setter of a property descriptor. A method `set` of a class is a plain method.
+ */
 export function hasSetter(body: readonly Node[]): boolean {
   const pending = [...body];
   for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
     if (
-      ((node.type === 'MethodDefinition' || node.type === 'Property') &&
-        (node.kind === 'set' || staticKey(node.key, node.computed) === 'set')) ||
+      ((node.type === 'MethodDefinition' || node.type === 'Property') && node.kind === 'set') ||
+      (node.type === 'Property' && staticKey(node.key, node.computed) === 'set') ||
       (node.type === 'Identifier' && node.name === '__defineSetter__')
     ) {
       return true;

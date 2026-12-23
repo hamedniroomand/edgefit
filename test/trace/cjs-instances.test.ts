@@ -108,6 +108,11 @@ describe('an instance that a module makes at load and only keeps', () => {
     expect(agentOf('other', { agent: field })).toEqual(['node:fs.watchFile']);
   });
 
+  it('has a method with the name `set`', () => {
+    const code = replaced(agentCode, 'dispatch() {', 'set(value) {}\n  dispatch() {');
+    expect(agentOf('other', { agent: code })).toEqual([]);
+  });
+
   it('is kept in a variable alone', () => {
     const code =
       "const Agent = require('./agent.js');\nlet agent;\nagent = new Agent();\nexports.getAgent = () => agent;\nexports.other = () => {};";
@@ -146,8 +151,17 @@ describe('a constructor that can run a method of the instance', () => {
   });
 });
 
+const withDescriptor: Files = {
+  agent: replaced(
+    agentCode,
+    'module.exports',
+    "Object.defineProperty(Agent.prototype, 'done', { set(value) {\n  this.dispatch();\n} });\nmodule.exports",
+  ),
+};
+
 describe('a class whose instance can run code when it is written or read', () => {
   it.each([
+    ['has a property descriptor with a setter', withDescriptor],
     [
       'has a setter',
       {
