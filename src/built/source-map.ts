@@ -108,17 +108,25 @@ export class OutputSourceMap {
     return map;
   }
 
+  /**
+   * The maps that hold the sources and the mappings: the sections of an index map, as Next.js 16.5
+   * writes for a chunk, else the map itself. An index map can leave out its own list of sources.
+   */
+  get #maps(): SourceMapPayload[] {
+    const { payload } = this.#map;
+    const { sections } = payload as { sections?: { map: SourceMapPayload }[] };
+    return sections?.map(section => section.map) ?? [payload];
+  }
+
   /** True for a map that lists sources without mapping any code to them, as Nitro writes by default. */
   public get dropsMappings(): boolean {
-    return this.#map.payload.sources.length > 0 && this.#map.payload.mappings === '';
+    const maps = this.#maps;
+    return maps.some(map => map.sources.length > 0) && maps.every(map => map.mappings === '');
   }
 
   /** The original files the output was built from. */
   public get sources(): string[] {
-    const { payload } = this.#map;
-    // An index map, as Next.js 16.5 writes for a chunk, lists its sources in its sections.
-    const { sections = [] } = payload as { sections?: { map: SourceMapPayload }[] };
-    const listed = [...payload.sources, ...sections.flatMap(section => section.map.sources)];
+    const listed = this.#maps.flatMap(map => map.sources);
     const own = listed.flatMap(source => (source === null ? [] : (this.#resolve(source) ?? [])));
     return [...new Set([...own, ...this.#chunks.flatMap(chunk => chunk.map.sources)])];
   }

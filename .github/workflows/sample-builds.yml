@@ -36,7 +36,10 @@ jobs:
           - name: Next.js on Vercel
             app: next-edge
             build: npm run build:vercel
-            cache: apps/next-edge/.vercel/output
+            # edgefit maps the Edge chunks through the maps that Next.js leaves in `.next`.
+            cache: |
+              apps/next-edge/.vercel/output
+              apps/next-edge/.next/server
           - name: SvelteKit on Netlify
             app: sveltekit-netlify
             build: npm run build:netlify
