@@ -33,7 +33,8 @@ const shown = (file: string): string => path.relative(process.cwd(), file) || fi
 function unitNames(units: Iterable<Unit>): string {
   const list = [...units];
   const atLoad = list.filter(unit => unit.name === undefined).length;
-  const names = list.flatMap(unit => (unit.name === undefined ? [] : [unit.name]));
+  // A class can have a unit for each part of its source.
+  const names = new Set(list.flatMap(unit => (unit.name === undefined ? [] : [unit.name])));
   const all = [...(atLoad === 0 ? [] : [`${atLoad} at load`]), ...names];
   return all.length === 0 ? '' : ` [${all.join(', ')}]`;
 }

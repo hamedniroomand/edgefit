@@ -1,3 +1,5 @@
+import { madeName, makeKey } from './class-units.ts';
+import type { Make } from './makers.ts';
 import type { ExportSource, ModuleShape, Unit } from './shape.ts';
 
 /** The export names asked of a module, or `all` when any of them may be used. */
@@ -15,6 +17,9 @@ function askOf(source: { specifier: string; imported: string }): [string, Demand
   return [source.specifier, source.imported === '*' ? 'all' : new Set([source.imported])];
 }
 
+/** Whether the instance that the module makes is only kept, so none of its methods run. */
+export type OnlyKept = (make: Make) => boolean;
+
 interface Analysis {
   live: Set<Unit>;
   /** What the module asks of the modules it imports, by specifier. */
@@ -26,11 +31,13 @@ class Analyzer {
   public readonly live = new Set<Unit>();
   public readonly asks = new Map<string, Demand>();
   readonly #shape: ModuleShape;
+  readonly #onlyKept: OnlyKept;
   readonly #pending: string[] = [];
   readonly #seen = new Set<string>();
 
-  public constructor(shape: ModuleShape) {
+  public constructor(shape: ModuleShape, onlyKept: OnlyKept) {
     this.#shape = shape;
+    this.#onlyKept = onlyKept;
   }
 
   public use(name: string): void {
@@ -54,6 +61,15 @@ class Analyzer {
       this.use(source.local);
     } else if (source !== undefined) {
       merge(this.asks, ...askOf(source));
+    }
+  }
+
+  /** Routes an export whose class is only made. */
+  public routeMade(source: ExportSource | undefined): void {
+    if (source !== undefined && 'local' in source) {
+      this.use(makeKey(source.local));
+    } else {
+      this.route(source);
     }
   }
 
@@ -95,19 +111,43 @@ class Analyzer {
       return;
     }
     this.#keepDeclared(name);
+    if (this.#followMade(name)) {
+      return;
+    }
     const source = this.#shape.imports.get(name);
     if (source !== undefined) {
       merge(this.asks, ...askOf(source));
     }
   }
+
+  /**
+   * Follows the mention of an instance that is only kept: what `new Name()` runs counts, without
+   * the methods. When a constructor can run a method, all of the class counts.
+   */
+  #followMade(name: string): boolean {
+    const kept = this.#shape.makes.get(name);
+    const made = kept?.name ?? madeName(name);
+    if (made === undefined) {
+      return false;
+    }
+    const source = this.#shape.imports.get(made);
+    if (!this.#onlyKept(kept ?? { name: made, into: [], reads: new Set() })) {
+      this.use(made);
+    } else if (source !== undefined) {
+      merge(this.asks, source.specifier, new Set([makeKey(source.imported)]));
+    } else if (kept !== undefined) {
+      this.use(makeKey(made));
+    }
+    return true;
+  }
 }
 
 /** Which units of a module are used, given the exports asked of it, and what they ask in turn. */
-export function analyze(shape: ModuleShape, asked: Demand): Analysis {
+export function analyze(shape: ModuleShape, asked: Demand, onlyKept: OnlyKept): Analysis {
   // A CommonJS module without a true `__esModule` mark is its own `default` export: all of it.
   const demand =
     asked !== 'all' && asked.has('default') && shape.commonJs && !shape.esModule ? 'all' : asked;
-  const analyzer = new Analyzer(shape);
+  const analyzer = new Analyzer(shape, onlyKept);
   // Code that runs when the module loads is always used.
   for (const unit of shape.units) {
     if (unit.name === undefined) {
@@ -115,9 +155,17 @@ export function analyze(shape: ModuleShape, asked: Demand): Analysis {
     }
   }
   for (const name of demand === 'all' ? shape.exports.keys() : demand) {
-    analyzer.route(shape.exports.get(name));
+    const made = madeName(name);
+    if (made === undefined) {
+      analyzer.route(shape.exports.get(name));
+    } else {
+      analyzer.routeMade(made === '*' ? shape.moduleExports : shape.exports.get(made));
+    }
   }
-  if (shape.moduleExports !== undefined && (demand === 'all' || demand.size > 0)) {
+  if (
+    shape.moduleExports !== undefined &&
+    (demand === 'all' || [...demand].some(name => madeName(name) === undefined))
+  ) {
     analyzer.route(shape.moduleExports);
   }
   for (const star of shape.stars) {

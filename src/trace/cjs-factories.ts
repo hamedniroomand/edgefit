@@ -1,13 +1,17 @@
 import type { Node } from 'oxc-parser';
 
 import { isFunction, strip } from '@/extract/ast.ts';
-import type { FunctionNode } from '@/extract/ast.ts';
+import type { FunctionNode, NodeOf } from '@/extract/ast.ts';
 import { namesSetAgain } from '@/extract/set-again.ts';
 
-import type { ShapeBuilder } from './builder.ts';
+import type { ShapeBuilder, Unit } from './builder.ts';
 import { accessorsOf } from './cjs-accessors.ts';
 import { holdsOf, onlyHolds } from './cjs-class-writes.ts';
 import { exportKey, isExportsObject } from './cjs-forms.ts';
+import type { Call } from './cjs-forms.ts';
+import { addKeptExport } from './cjs-instances.ts';
+
+type New = NodeOf<'NewExpression'>;
 
 /** Whether a call of the function only makes another function: `function f(a) { return () => a(); }`. */
 function onlyMakesFunction(node: FunctionNode): boolean {
@@ -55,49 +59,60 @@ function factoriesOf(body: readonly Node[]): Set<string> {
   return names;
 }
 
-/** The export name and the call of `exports.name = make(…)`. */
-function calledExport(statement: Node): { name: string; call: Node } | undefined {
+/** The export name and the value of `exports.name = make(…)` or `exports.name = new Name(…)`. */
+function madeExport(statement: Node): { name: string; value: Call | New } | undefined {
   const write = statement.type === 'ExpressionStatement' ? strip(statement.expression) : statement;
   if (write.type !== 'AssignmentExpression' || write.operator !== '=') {
     return undefined;
   }
   const left = strip(write.left);
-  const call = strip(write.right);
+  const value = strip(write.right);
   return left.type === 'MemberExpression' &&
     !left.computed &&
     left.property.type === 'Identifier' &&
     isExportsObject(left.object) &&
-    call.type === 'CallExpression'
-    ? { name: left.property.name, call }
+    (value.type === 'CallExpression' || value.type === 'NewExpression')
+    ? { name: left.property.name, value }
+    : undefined;
+}
+
+/** The unit of an export whose value the module computes when it loads. */
+function loadTimeUnit({ shape }: ShapeBuilder, name: string, value: Node): Unit | undefined {
+  const source = shape.exports.get(name);
+  const unit = shape.units.find(item => item.start === value.start && item.end === value.end);
+  return source !== undefined &&
+    'local' in source &&
+    source.local === exportKey(name) &&
+    unit?.name === undefined
+    ? unit
     : undefined;
 }
 
 /**
- * Lets `exports.name = make(…)` wait for the export to be used, when the call only makes a function
- * and its arguments run nothing. The call was filed as code that runs when the module loads.
+ * Lets an export that the module makes at load wait for its use. The value was filed as code that
+ * runs when the module loads. In `exports.name = make(…)`, nothing runs when the call only makes a
+ * function and its arguments run nothing. In `exports.name = new Name(…)`, the constructor runs.
  */
-export function addFactoryExports(builder: ShapeBuilder, body: readonly Node[]): void {
-  const calls = body.flatMap(statement => calledExport(statement) ?? []);
-  if (calls.length === 0) {
+export function addMadeExports(builder: ShapeBuilder, body: readonly Node[]): void {
+  const made = body.flatMap(statement => madeExport(statement) ?? []);
+  if (made.length === 0) {
     return;
   }
-  const { declared, exports, units } = builder.shape;
+  const { declared } = builder.shape;
   const factories = factoriesOf(body);
   const holds = holdsOf(builder, accessorsOf(body));
-  for (const { name, call } of calls) {
+  for (const { name, value } of made) {
     const key = exportKey(name);
-    const source = exports.get(name);
-    const unit = units.find(item => item.start === call.start && item.end === call.end);
-    if (
-      call.type === 'CallExpression' &&
-      call.callee.type === 'Identifier' &&
-      factories.has(call.callee.name) &&
-      call.arguments.every(item => item.type !== 'SpreadElement' && onlyHolds(item, holds)) &&
-      source !== undefined &&
-      'local' in source &&
-      source.local === key &&
-      unit !== undefined &&
-      unit.name === undefined
+    const unit = loadTimeUnit(builder, name, value);
+    if (unit === undefined) {
+      continue;
+    }
+    if (value.type === 'NewExpression') {
+      addKeptExport(builder, unit, key, value);
+    } else if (
+      value.callee.type === 'Identifier' &&
+      factories.has(value.callee.name) &&
+      value.arguments.every(item => item.type !== 'SpreadElement' && onlyHolds(item, holds))
     ) {
       unit.name = key;
       declared.set(key, [...(declared.get(key) ?? []), unit]);

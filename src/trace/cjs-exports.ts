@@ -3,9 +3,9 @@ import type { Node } from 'oxc-parser';
 import { isFunction, staticKey, strip, stringLiteral } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 
-import { isLazyClass, mentionsIn, rootNames, sameSource } from './builder.ts';
+import { declares, isLazyClass, mentionsIn, rootNames, sameSource } from './builder.ts';
 import { EsModuleMark } from './cjs-es-module.ts';
-import { addFactoryExports } from './cjs-factories.ts';
+import { addMadeExports } from './cjs-factories.ts';
 import {
   exportKey,
   isExportsObject,
@@ -18,6 +18,7 @@ import {
   requiredBy,
 } from './cjs-forms.ts';
 import type { ObjectLiteral } from './cjs-forms.ts';
+import { addKeptInstances } from './cjs-instances.ts';
 import { objectExport } from './cjs-objects.ts';
 import {
   exportedAs,
@@ -66,7 +67,8 @@ export class ExportWriter {
         loadTimeExport(this.#context.builder, name, value);
       }
     }
-    addFactoryExports(this.#context.builder, body);
+    addMadeExports(this.#context.builder, body);
+    addKeptInstances(this.#context.builder, body);
     const { shape } = this.#context.builder;
     const named = this.#assigned?.name;
     // What `module.exports` was set to replaces `exports`, so the only writes to `exports` that
@@ -84,9 +86,7 @@ export class ExportWriter {
     const used =
       named !== undefined &&
       ((!this.#objects.has(named) && !waiting) ||
-        shape.units.some(
-          unit => rootNames(unit).has(named) && shape.declared.get(named)?.includes(unit) !== true,
-        ));
+        shape.units.some(unit => rootNames(unit).has(named) && !declares(shape, named, unit)));
     const readable = !(this.#unreadable || mixed || used);
     if (readable && waiting) {
       shape.moduleExports = { local: named };
