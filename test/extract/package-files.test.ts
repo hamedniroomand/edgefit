@@ -85,6 +85,8 @@ describe('a read that is not of a file of the package', () => {
     ['a URL from the root', "fs.readFileSync(new URL('/etc/x', import.meta.url));"],
     ['a URL with a scheme', "fs.readFileSync(new URL('file:///etc/x', import.meta.url));"],
     ['a URL with a host', "fs.readFileSync(new URL('//host/x', import.meta.url));"],
+    ['a URL from the root after a space', "fs.readFileSync(new URL(' /etc/x', import.meta.url));"],
+    ['a scheme split by a tab', "fs.readFileSync(new URL('fi\\tle:///etc/x', import.meta.url));"],
     ['a URL from a name', 'fs.readFileSync(new URL(name, import.meta.url));'],
     ['a write', "fs.writeFileSync(path.join(__dirname, 'x'), 'y');"],
     ['existsSync, which does not throw', "fs.existsSync(path.join(__dirname, 'x'));"],

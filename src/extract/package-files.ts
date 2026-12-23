@@ -66,11 +66,12 @@ const mayBeAbsolute = (node: Node): boolean => {
 /** A string in quotes that a URL resolves against its base: no root, no scheme and no host. */
 function isRelative(node: Node): boolean {
   const value = strip(node);
-  return (
-    value.type === 'Literal' &&
-    typeof value.value === 'string' &&
-    !/^(?:[a-z][\w+.-]*:|[/\\])/iu.test(value.value)
-  );
+  if (value.type !== 'Literal' || typeof value.value !== 'string') return false;
+  // The URL parser drops leading spaces and control characters, and every tab and newline.
+  let start = 0;
+  while (start < value.value.length && (value.value.codePointAt(start) ?? 0) <= 0x20) start += 1;
+  const text = value.value.slice(start).replaceAll(/[\t\n\r]/gu, '');
+  return !/^(?:[a-z][\w+.-]*:|[/\\])/iu.test(text);
 }
 
 /** `path.join(dir, 'x')`, `path.resolve(dir, '../x')`, `fileURLToPath(url)` or `new URL('x', url)`. */
