@@ -49,6 +49,12 @@ export const vercelCandidates = [
 ];
 
 /**
+ * Globals of browsers and other runtimes that code checks for with `typeof`. The middleware's own
+ * names lack them, but only `typeof` can show that the edge function lacks them too.
+ */
+export const vercelAbsent = ['window', 'document', 'HTMLAnchorElement', 'Deno', 'Bun'];
+
+/**
  * The globals a witness measures with `typeof`. On a Vercel edge route `globalThis` is a copy that
  * lacks most globals, but a bare name resolves through the real scope, as it does in user code.
  * `typeof undefined` says nothing.
@@ -58,6 +64,7 @@ const globalsFor = {
   vercel: allowlist => [
     ...vercelGlobals(allowlist).filter(name => name !== 'undefined'),
     ...vercelCandidates,
+    ...vercelAbsent,
   ],
 };
 

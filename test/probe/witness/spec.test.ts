@@ -1,4 +1,4 @@
-import { witnessSpec } from '@scripts/probe/witness/spec.mjs';
+import { vercelAbsent, witnessSpec } from '@scripts/probe/witness/spec.mjs';
 import { describe, expect, it } from 'vite-plus/test';
 
 describe('witnessSpec', () => {
@@ -20,6 +20,11 @@ describe('witnessSpec', () => {
     expect(witnessSpec('vercel').globals).toContain('AsyncLocalStorage');
     expect(witnessSpec('netlify').globals).toEqual([]);
     expect(names).not.toContain('fs');
+  });
+
+  it('measures the globals that the Vercel data must show as absent', () => {
+    expect(vercelAbsent).toContain('window');
+    expect(witnessSpec('vercel').globals).toEqual(expect.arrayContaining(vercelAbsent));
   });
 
   it('gives each list its own stable hash', () => {
