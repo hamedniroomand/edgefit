@@ -53,6 +53,19 @@ describe('OutputSourceMap', () => {
     expect(map?.original({ file: 'index.mjs', line: 2, column: 1 })).toBeUndefined();
   });
 
+  it('reads an index map that lists sources only in its sections', () => {
+    const { version, ...map } = payload;
+    const sections = [{ offset: { line: 0, column: 0 }, map: { version, ...map } }];
+    const file = writeOutput('watch();', {
+      'index.mjs.map': JSON.stringify({ version, sections }),
+    });
+    const read = OutputSourceMap.read(file);
+    const app = path.resolve(path.dirname(file), '../src/app.ts');
+    expect(read?.dropsMappings).toBe(false);
+    expect(read?.sources).toEqual([app]);
+    expect(read?.original({ file, line: 1, column: 1 })?.file).toBe(app);
+  });
+
   it('reads an inline map and leaves virtual sources out', () => {
     const inline = Buffer.from(JSON.stringify({ ...payload, sourceRoot: '/project' })).toString(
       'base64',
