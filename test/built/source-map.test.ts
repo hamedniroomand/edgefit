@@ -53,19 +53,6 @@ describe('OutputSourceMap', () => {
     expect(map?.original({ file: 'index.mjs', line: 2, column: 1 })).toBeUndefined();
   });
 
-  it('reads an index map that lists sources only in its sections', () => {
-    const { version, ...map } = payload;
-    const sections = [{ offset: { line: 0, column: 0 }, map: { version, ...map } }];
-    const file = writeOutput('watch();', {
-      'index.mjs.map': JSON.stringify({ version, sections }),
-    });
-    const read = OutputSourceMap.read(file);
-    const app = path.resolve(path.dirname(file), '../src/app.ts');
-    expect(read?.dropsMappings).toBe(false);
-    expect(read?.sources).toEqual([app]);
-    expect(read?.original({ file, line: 1, column: 1 })?.file).toBe(app);
-  });
-
   it('reads an inline map and leaves virtual sources out', () => {
     const inline = Buffer.from(JSON.stringify({ ...payload, sourceRoot: '/project' })).toString(
       'base64',
@@ -131,5 +118,31 @@ describe('OutputSourceMap sources', () => {
       column: 1,
     });
     expect(found?.file).toBe(path.join(directory, 'node_modules/pkg@1/index.js'));
+  });
+});
+
+describe('OutputSourceMap of an index map', () => {
+  it('reads an index map that lists sources only in its sections', () => {
+    const { version, ...map } = payload;
+    const sections = [{ offset: { line: 0, column: 0 }, map: { version, ...map } }];
+    const file = writeOutput('watch();', {
+      'index.mjs.map': JSON.stringify({ version, sections }),
+    });
+    const read = OutputSourceMap.read(file);
+    const app = path.resolve(path.dirname(file), '../src/app.ts');
+    expect(read?.dropsMappings).toBe(false);
+    expect(read?.sources).toEqual([app]);
+    expect(read?.original({ file, line: 1, column: 1 })?.file).toBe(app);
+  });
+
+  it('tells an index map that maps no code in any section', () => {
+    const offset = { line: 0, column: 0 };
+    const read = (...mappings: string[]): boolean | undefined => {
+      const sections = mappings.map(text => ({ offset, map: { ...payload, mappings: text } }));
+      const map = JSON.stringify({ version: 3, sections });
+      return OutputSourceMap.read(writeOutput('watch();', { 'index.mjs.map': map }))?.dropsMappings;
+    };
+    expect(read('', '')).toBe(true);
+    expect(read('', 'AAAA')).toBe(false);
   });
 });
