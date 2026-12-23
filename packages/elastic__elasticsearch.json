@@ -2,19 +2,19 @@
   "version": 2,
   "package": "@elastic/elasticsearch",
   "resolved": "9.6.1",
-  "checkedAt": "2026-12-22T12:08:36.580Z",
-  "edgefit": "0.16.10",
+  "checkedAt": "2026-12-23T22:38:26.436Z",
+  "edgefit": "0.16.11",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
-    "workerd": "1.20261121.1",
-    "bun": "1.4.4",
+    "workerd": "1.20261217.1",
+    "bun": "1.5.0",
     "deno": "2.9.7",
     "unenv": "2.0.0-rc.24",
     "deno-deploy": "2.5.0",
     "netlify-edge": "2.3.1",
-    "vercel-edge": "2026-08-03",
-    "next": "16.3.8",
-    "@vercel/node": "17.0.0",
+    "vercel-edge": "2026-12-14",
+    "next": "16.5.3",
+    "@vercel/node": "44.0.0",
     "typescript": "5.9.3",
     "npm": "0.0.5"
   },
@@ -30,13 +30,13 @@
   },
   "context": {
     "workerd": {
-      "settings": "compatibility_date 2026-11-21, flags: nodejs_compat (from the compatibility data defaults (no wrangler config found)), entries from --entry or the config, NODE_ENV production (as the platform's build)",
+      "settings": "compatibility_date 2026-12-17, flags: nodejs_compat (from the compatibility data defaults (no wrangler config found)), entries from --entry or the config, NODE_ENV production (as the platform's build)",
       "notes": [
-        "No wrangler config was found, so compatibility_date 2026-11-21 and the flags nodejs_compat are assumed. Set `workerd.compatibilityDate` and `workerd.compatibilityFlags` in the edgefit config, or point `workerd.wranglerConfig` at your wrangler config."
+        "No wrangler config was found, so compatibility_date 2026-12-17 and the flags nodejs_compat are assumed. Set `workerd.compatibilityDate` and `workerd.compatibilityFlags` in the edgefit config, or point `workerd.wranglerConfig` at your wrangler config."
       ]
     },
     "bun": {
-      "settings": "Bun 1.4.4 (from the compatibility data; no pinned Bun version found), entries from --entry or the config, NODE_ENV not fixed, so both branches of a check are followed",
+      "settings": "Bun 1.5.0 (from the compatibility data; no pinned Bun version found), entries from --entry or the config, NODE_ENV not fixed, so both branches of a check are followed",
       "notes": []
     },
     "deno": {
@@ -126,12 +126,12 @@
     }
   ],
   "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-  "durationMs": 10110,
+  "durationMs": 7766,
   "verified": {
     "bun": {
       "outcome": "verified",
       "kind": "load",
-      "runtime": "bun 1.4.4"
+      "runtime": "bun 1.5.0"
     },
     "deno": {
       "outcome": "verified",
@@ -141,7 +141,7 @@
     "workerd": {
       "outcome": "confirmed",
       "kind": "reach",
-      "runtime": "workerd 1.20261121.1",
+      "runtime": "workerd 1.20261217.1",
       "error": "ConnectionError: The options.ALPNProtocols option is not implemented, at Connection.request (file:///bundle/bundle.mjs:31190:21)"
     }
   }

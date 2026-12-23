@@ -2,19 +2,19 @@
   "version": 2,
   "package": "@sentry/node",
   "resolved": "11.29.0",
-  "checkedAt": "2026-12-22T12:07:39.467Z",
-  "edgefit": "0.16.10",
+  "checkedAt": "2026-12-23T22:37:54.091Z",
+  "edgefit": "0.16.11",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
-    "workerd": "1.20261121.1",
-    "bun": "1.4.4",
+    "workerd": "1.20261217.1",
+    "bun": "1.5.0",
     "deno": "2.9.7",
     "unenv": "2.0.0-rc.24",
     "deno-deploy": "2.5.0",
     "netlify-edge": "2.3.1",
-    "vercel-edge": "2026-08-03",
-    "next": "16.3.8",
-    "@vercel/node": "17.0.0",
+    "vercel-edge": "2026-12-14",
+    "next": "16.5.3",
+    "@vercel/node": "44.0.0",
     "typescript": "5.9.3",
     "npm": "0.0.5"
   },
@@ -25,18 +25,18 @@
   ],
   "summary": {
     "workerd": "fail",
-    "bun": "fail",
+    "bun": "warn",
     "deno": "warn"
   },
   "context": {
     "workerd": {
-      "settings": "compatibility_date 2026-11-21, flags: nodejs_compat (from the compatibility data defaults (no wrangler config found)), entries from --entry or the config, NODE_ENV production (as the platform's build)",
+      "settings": "compatibility_date 2026-12-17, flags: nodejs_compat (from the compatibility data defaults (no wrangler config found)), entries from --entry or the config, NODE_ENV production (as the platform's build)",
       "notes": [
-        "No wrangler config was found, so compatibility_date 2026-11-21 and the flags nodejs_compat are assumed. Set `workerd.compatibilityDate` and `workerd.compatibilityFlags` in the edgefit config, or point `workerd.wranglerConfig` at your wrangler config."
+        "No wrangler config was found, so compatibility_date 2026-12-17 and the flags nodejs_compat are assumed. Set `workerd.compatibilityDate` and `workerd.compatibilityFlags` in the edgefit config, or point `workerd.wranglerConfig` at your wrangler config."
       ]
     },
     "bun": {
-      "settings": "Bun 1.4.4 (from the compatibility data; no pinned Bun version found), entries from --entry or the config, NODE_ENV not fixed, so both branches of a check are followed",
+      "settings": "Bun 1.5.0 (from the compatibility data; no pinned Bun version found), entries from --entry or the config, NODE_ENV not fixed, so both branches of a check are followed",
       "notes": []
     },
     "deno": {
@@ -159,16 +159,10 @@
           ]
         },
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 3,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -258,16 +252,10 @@
       "specifier": "@sentry/node/vite",
       "results": {
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 7,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -368,16 +356,10 @@
       "specifier": "@sentry/node/rollup",
       "results": {
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 7,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -478,16 +460,10 @@
       "specifier": "@sentry/node/webpack",
       "results": {
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 7,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -588,16 +564,10 @@
       "specifier": "@sentry/node/esbuild",
       "results": {
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 7,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -698,16 +668,10 @@
       "specifier": "@sentry/node/nitro",
       "results": {
         "bun": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 7,
           "findings": [
-            {
-              "api": "node:module.syncBuiltinESMExports",
-              "category": "mocked",
-              "level": "error",
-              "detail": "does nothing"
-            },
             {
               "api": "console[<expression>]",
               "category": "unknown",
@@ -805,12 +769,12 @@
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 165464,
+  "durationMs": 169295,
   "verified": {
     "workerd": {
       "outcome": "verified",
       "kind": "reach",
-      "runtime": "workerd 1.20261121.1",
+      "runtime": "workerd 1.20261217.1",
       "error": "ERR_METHOD_NOT_IMPLEMENTED: The process.cpuUsage method is not implemented, at process.cpuUsage (node-internal:public_process:151:11)",
       "api": "node:process.cpuUsage"
     }
