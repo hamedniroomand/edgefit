@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import { describe, expect, it } from 'vite-plus/test';
 
 import { check } from '@/core/check.ts';
@@ -48,16 +50,25 @@ describe.skipIf(!built)('next.js on vercel-edge, from the build output', () => {
   });
 
   // Edge functions lack FinalizationRegistry and WeakRef. Next checks for FinalizationRegistry itself,
-  // and calls WeakRef only inside that check, which data/unreached.json records.
+  // and calls WeakRef only inside that check, which data/unreached.json records. Since Next.js 16.5
+  // an Edge route also loads fast-set-immediate, which only reads the timers it lacks at load.
   it('keeps the guarded findings, each unreached one with a reason and a source', async () => {
     const { guarded } = (await report()) ?? { guarded: [] };
-    expect(guarded.map(finding => finding.api).toSorted()).toEqual([
-      'FinalizationRegistry',
-      'WeakRef',
-      'clearImmediate',
-      'node:process.hrtime.bigint',
-      'node:process.nextTick',
-      'setImmediate',
+    expect(
+      guarded
+        .map(finding =>
+          [finding.location, ...finding.otherLocations]
+            .map(location => `${finding.api} ${path.basename(location.file)}`)
+            .join(', '),
+        )
+        .toSorted(),
+    ).toEqual([
+      'FinalizationRegistry clone-response.js',
+      'WeakRef clone-response.js, WeakRef clone-response.js',
+      'clearImmediate cache-signal.js, clearImmediate fast-set-immediate.external.js, clearImmediate module.js',
+      'node:process.hrtime.bigint app-route.js',
+      'node:process.nextTick cache-signal.js, node:process.nextTick fast-set-immediate.external.js',
+      'setImmediate cache-signal.js, setImmediate fast-set-immediate.external.js',
     ]);
     const unreached = guarded.filter(finding => finding.api !== 'FinalizationRegistry');
     for (const finding of unreached) {
@@ -67,7 +78,8 @@ describe.skipIf(!built)('next.js on vercel-edge, from the build output', () => {
   });
 
   // Turbopack wraps each Node.js module in `e.x("node:…", () => require(…))` and loads chunks with
-  // a computed `import()`. That code is in the bundle, with no file of the project behind it.
+  // a computed `import()`. That code is in the bundle, with no file of the project behind it. The
+  // Edge routes load `node:util` for fast-set-immediate, and the middleware does not.
   it('puts the code of the bundler under build output, not under your code', async () => {
     const warnings = ((await report())?.findings ?? []).filter(finding => finding.level === 'warning');
     const owners = warnings.map(
@@ -78,6 +90,7 @@ describe.skipIf(!built)('next.js on vercel-edge, from the build output', () => {
       'import(<expression>) true 3',
       'node:async_hooks true 3',
       'node:buffer true 3',
+      'node:util true 2',
     ]);
     expect(warnings.every(finding => finding.package === undefined)).toBe(true);
   });
