@@ -463,7 +463,7 @@ Every other use is a finding when no check protects it. Examples are a call, `ne
 
 ### Browser globals by their bare name
 
-A name that no scope declares throws a `ReferenceError` where the global is missing, whatever the code does with it. Only `typeof document` is safe. edgefit follows this rule for two groups of globals. The first group is the globals that the overrides name as missing: `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun` on Workers, and `document`, `HTMLAnchorElement` and `Bun` on Netlify Edge Functions. The second group is each DOM global that the target lacks, such as `DOMParser`, `Node` and `XMLSerializer`, see [DOM globals](/targets/#dom-globals). For these globals, `!document`, `if (document)`, `document && x`, `document ?? x`, `document == null` and `document?.x` are not checks. Each one reads the name, and the read is a use of it.
+A name that no scope declares throws a `ReferenceError` where the global is missing, whatever the code does with it. Only `typeof document` is safe. edgefit follows this rule for two groups of globals. The first group is the globals that the overrides name as missing: `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun` on Workers and on Vercel Edge, and `document`, `HTMLAnchorElement` and `Bun` on Netlify Edge Functions. The second group is each DOM global that the target lacks, such as `DOMParser`, `Node` and `XMLSerializer`, see [DOM globals](/targets/#dom-globals). For these globals, `!document`, `if (document)`, `document && x`, `document ?? x`, `document == null` and `document?.x` are not checks. Each one reads the name, and the read is a use of it.
 
 Each of these two modules fails on Workers:
 

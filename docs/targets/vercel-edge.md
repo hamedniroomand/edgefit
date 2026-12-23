@@ -73,10 +73,10 @@ edgefit's [production witness](/contributing/data#production-witness) runs on Ve
 - Middleware runs `WebAssembly.compile` and `WebAssembly.instantiate` with bytes. Edge functions do not, as the documentation says, so both are still reported.
 - Middleware has `Float16Array`, `DisposableStack`, `AsyncDisposableStack` and `SuppressedError`. Edge functions do not, so a use of them is reported.
 - Both have `AsyncLocalStorage` as a global.
+- Both lack `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun`. So code behind a check such as `typeof window !== 'undefined'` is guarded. A call, a construction or a member of one of them through the global object, such as `globalThis.document.title`, is a finding when no check protects it. A read of one of them by its bare name, such as `document.title`, is a finding only when it runs as the module loads, see [Browser globals by their bare name](/guide/findings#browser-globals-by-their-bare-name).
 
 ## What is not checked
 
-- **A check of a browser global.** The data has none of `window`, `document`, `HTMLAnchorElement`, `Deno` or `Bun`, and no source measures them on the edge route. So a check such as `typeof window !== 'undefined'` guards the code behind it. A read of `window`, `document` or `HTMLAnchorElement` by its plain name as the module loads is a finding.
 - **A `require` that does not resolve, inside `try`.** esbuild keeps it as a call left for runtime and does not warn, so edgefit records nothing for it. Outside `try`, an unresolved `require` stops the check.
 - **Vercel's limits** on bundle size and execution time.
 

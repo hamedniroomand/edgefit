@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import { check } from '@/core/check.ts';
 import type { TargetReport } from '@/core/check.ts';
+import type { TargetKey } from '@/types.ts';
 import { fixture } from '~/helpers.ts';
 
-const run = async (entry: string): Promise<TargetReport | undefined> => {
+const run = async (
+  entry: string,
+  target: TargetKey = 'workerd',
+): Promise<TargetReport | undefined> => {
   const { reports } = await check({
     root: fixture('browser-guard-app'),
-    config: { targets: ['workerd'], entry, workerd: { wranglerConfig: false } },
+    config: { targets: [target], entry, workerd: { wranglerConfig: false } },
   });
   return reports[0];
 };
@@ -33,6 +37,40 @@ describe('code behind a check for a browser global on workerd', () => {
     expect(apis(report?.guarded)).toEqual(
       expect.arrayContaining(['URL.createObjectURL', 'URL.revokeObjectURL']),
     );
+  });
+});
+
+describe('a browser global on vercel-edge', () => {
+  it('guards the code that runs only where the global exists', async () => {
+    const report = await run('each-global.mjs', 'vercel-edge');
+    expect(apis(report?.findings)).toEqual(['node:fs.closeSync']);
+    expect(apis(report?.guarded).sort()).toEqual([
+      'node:fs.openSync',
+      'node:fs.readSync',
+      'node:fs.rmSync',
+      'node:fs.statSync',
+      'node:fs.writeSync',
+    ]);
+  });
+
+  it.each(['with-window.mjs', 'pinia.mjs'])(
+    'gives no finding for the browser code in %s',
+    async entry => {
+      const report = await run(entry, 'vercel-edge');
+      expect(apis(report?.findings)).toEqual([]);
+    },
+  );
+
+  it('is a finding when the code calls it, constructs it or reads a member', async () => {
+    const report = await run('failing-members.mjs', 'vercel-edge');
+    expect(apis(report?.findings).sort()).toEqual(
+      ['Bun', 'HTMLAnchorElement', 'document.visibilityState', 'window.name'].sort(),
+    );
+  });
+
+  it('is no finding when the code only tests, compares or keeps the value', async () => {
+    const report = await run('value-reads.mjs', 'vercel-edge');
+    expect(apis(report?.findings)).toEqual([]);
   });
 });
 
