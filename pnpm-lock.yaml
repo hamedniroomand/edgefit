@@ -241,6 +241,18 @@ importers:
 
   docs:
     devDependencies:
+      '@fontsource-variable/anybody':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/jost':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/commit-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/kalam':
+        specifier: ^5.3.1
+        version: 5.3.1
       vitepress:
         specifier: 2.0.0-alpha.21
         version: 2.0.0-alpha.21(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(postcss@8.5.35)(typescript@7.1.2)(yaml@2.9.1)
@@ -615,6 +627,18 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/anybody@5.3.1':
+    resolution: {integrity: sha512-xS8yhGWXhaO8YURvQYuAni0oiss0MwoPn2ipppUNvQt+di0MoByCKxP2nBvFwPc78iQcYnNL8TT0XmJHaCdc5w==}
+
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
+
+  '@fontsource/commit-mono@5.3.1':
+    resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
+
+  '@fontsource/kalam@5.3.1':
+    resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
 
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
@@ -2970,6 +2994,14 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/anybody@5.3.1': {}
+
+  '@fontsource-variable/jost@5.3.1': {}
+
+  '@fontsource/commit-mono@5.3.1': {}
+
+  '@fontsource/kalam@5.3.1': {}
 
   '@iconify-json/simple-icons@1.2.107':
     dependencies:

@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+
 import { defineConfig } from 'vitepress';
-import type { DefaultTheme } from 'vitepress';
+import type { DefaultTheme, HeadConfig } from 'vitepress';
 import llmstxt from 'vitepress-plugin-llms';
 
 import { icon } from './icons.ts';
@@ -7,6 +9,9 @@ import { icon } from './icons.ts';
 const repository = 'https://github.com/hamedniroomand/edgefit';
 const site = 'https://edgefit.kitdev.space';
 const title = 'edgefit';
+const { version } = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
 const description =
   'A Node.js compatibility checker for Cloudflare Workers, Bun, Deno, Netlify and Vercel Edge. Check your code and every npm package it imports before you deploy.';
 
@@ -26,35 +31,46 @@ export default defineConfig({
 
   sitemap: { hostname: site },
 
-  // GitHub Pages also serves each page at its `.html` path. The canonical link names the sitemap URL.
-  transformHead({ pageData }) {
+  transformHead({ assets, pageData }) {
+    // The body and heading fonts load with the page, so text does not move when they arrive.
+    const fonts = assets
+      .filter(file =>
+        /\/(?:jost-latin-wght|anybody-latin-standard)-normal\.[\w-]+\.woff2$/u.test(file),
+      )
+      .map((href): HeadConfig => [
+        'link',
+        { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' },
+      ]);
     if (pageData.isNotFound === true) {
-      return [];
+      return fonts;
     }
+    // GitHub Pages also serves each page at its `.html` path. The canonical link names the sitemap URL.
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/u, '$1').replace(/\.md$/u, '');
     const url = `${site}/${path}`;
     return [
+      ...fonts,
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:url', content: url }],
     ];
   },
 
   vite: {
+    // The pattern sheet in the hero prints the release it was drawn for.
+    define: { __EDGEFIT_VERSION__: JSON.stringify(version) },
     plugins: [llmstxt({ domain: site })],
   },
 
   head: [
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    // Fonts are bundled from npm packages by the theme, so the site makes no font requests to other hosts.
+    // When motion is allowed, the home page's word stays hidden until the hero moment starts.
     [
-      'link',
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap',
-      },
+      'script',
+      {},
+      "matchMedia('(prefers-reduced-motion: reduce)').matches||(document.documentElement.classList.add('ef-intro'),setTimeout(function(){document.documentElement.classList.remove('ef-intro')},3000))",
     ],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${site}/icon.svg` }],
-    ['meta', { name: 'theme-color', content: '#f06a2f' }],
+    ['link', { rel: 'apple-touch-icon', href: `${site}/apple-touch-icon.png` }],
+    ['meta', { name: 'theme-color', content: '#1f6b4a' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: title }],
     [
@@ -90,7 +106,8 @@ export default defineConfig({
   ],
 
   markdown: {
-    theme: { light: 'github-light', dark: 'github-dark' },
+    // Code sits on the same dark block in both colour schemes, like a chalk slate on the mat.
+    theme: { light: 'github-dark', dark: 'github-dark' },
   },
 
   themeConfig: {
