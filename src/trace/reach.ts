@@ -5,6 +5,7 @@ import type { Usage } from '@/types.ts';
 import { analyze } from './analyze.ts';
 import type { Demand } from './analyze.ts';
 import { printTrace } from './debug.ts';
+import { Instances } from './instances.ts';
 import type { ModuleShape, Unit } from './shape.ts';
 
 /** Whether esbuild found the link as `import … from` or as a `require` of a written-out specifier. */
@@ -146,6 +147,7 @@ export function traceReach(
   for (const entry of graph.entries) {
     demands.visit(entry, 'all');
   }
+  const instances = new Instances(graph, shapes);
   const seeded = new Set<string>();
   const traced = new Map<string, Set<Unit>>();
   for (let file = demands.queue.pop(); file !== undefined; file = demands.queue.pop()) {
@@ -158,7 +160,9 @@ export function traceReach(
     if (shape?.traceable !== true) {
       continue;
     }
-    const { live, asks } = analyze(shape, demands.get(file));
+    const { live, asks } = analyze(shape, demands.get(file), make =>
+      instances.onlyKept(file, make),
+    );
     traced.set(file, live);
     for (const link of module?.links ?? []) {
       const asked = file === ask?.entry ? ask.names : asks.get(link.original ?? '');

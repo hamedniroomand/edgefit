@@ -6,6 +6,7 @@ import { ownNames, parameterNames } from '@/extract/set-again.ts';
 
 import { isExportsMember, isModuleExports, isName, opaqueNames } from './cjs-forms.ts';
 import type { DynamicImports } from './dynamic-imports.ts';
+import type { Make, Maker } from './makers.ts';
 import { thisReads } from './this-reads.ts';
 
 /**
@@ -59,6 +60,10 @@ export interface ModuleShape {
   unboundRequires: Set<string>;
   /** The specifiers that a `require` outside any function loads, so the file runs when this module loads. */
   eagerRequires: Set<string>;
+  /** The classes whose constructor only fills the instance, by local name. */
+  makers: Map<string, Maker>;
+  /** The instances that the module makes at load and only keeps, by the mention that stands for each. */
+  makes: Map<string, Make>;
 }
 
 /** Whether the value is a call of `require`, whose result the declared name holds. */
@@ -225,16 +230,20 @@ export class ShapeBuilder {
     requires: new Map(),
     unboundRequires: new Set(),
     eagerRequires: new Set(),
+    makers: new Map(),
+    makes: new Map(),
   };
 
-  public unit(node: Node, name?: string, mentions = mentionsIn(node)): void {
-    if (this.shape.commonJs) {
-      // `this` can be the exports of a CommonJS module. `thisReads` says which reads count.
-      for (const read of thisReads(node)) {
-        mentions.add(read);
-      }
+  public unit(node: Node, name?: string, mentions?: Set<string>): void {
+    this.span(node.start, node.end, name, this.withThis(node, mentions));
+  }
+
+  /** What the code mentions. `this` can be the exports of a CommonJS module, and `thisReads` says which reads count. */
+  public withThis(node: Node, mentions = mentionsIn(node)): Set<string> {
+    for (const read of this.shape.commonJs ? thisReads(node) : []) {
+      mentions.add(read);
     }
-    this.span(node.start, node.end, name, mentions);
+    return mentions;
   }
 
   /** A unit for a part of the source that is not one node. */
@@ -258,6 +267,11 @@ export class ShapeBuilder {
   public importFrom(specifier: string): void {
     this.shape.specifiers.add(specifier);
   }
+}
+
+/** Whether the unit is a part of what the name declares, also of what `new name()` runs. */
+export function declares(shape: ModuleShape, name: string, unit: Unit): boolean {
+  return [name, `new:${name}`].some(key => shape.declared.get(key)?.includes(unit) === true);
 }
 
 /** The plain names a unit mentions, without the member that is read from them. */
