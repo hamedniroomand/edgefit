@@ -1,5 +1,8 @@
+import { isUnitKey } from './cjs-registries.ts';
+import type { RegistryWrite } from './cjs-registries.ts';
 import { madeName, makeKey } from './class-units.ts';
 import type { Make } from './makers.ts';
+import { deepRead } from './mentions.ts';
 import type { ExportSource, ModuleShape, Unit } from './shape.ts';
 
 /** The export names asked of a module, or `all` when any of them may be used. */
@@ -17,8 +20,13 @@ function askOf(source: { specifier: string; imported: string }): [string, Demand
   return [source.specifier, source.imported === '*' ? 'all' : new Set([source.imported])];
 }
 
-/** Whether the instance that the module makes is only kept, so none of its methods run. */
-export type OnlyKept = (make: Make) => boolean;
+/** What the other modules of the graph say about the code of a module. */
+export interface GraphRules {
+  /** Whether the instance that the module makes is only kept, so none of its methods run. */
+  onlyKept: (make: Make) => boolean;
+  /** Whether the functions that the module adds to an object of another module wait for a read of the key. */
+  waits: (write: RegistryWrite) => boolean;
+}
 
 interface Analysis {
   live: Set<Unit>;
@@ -31,13 +39,13 @@ class Analyzer {
   public readonly live = new Set<Unit>();
   public readonly asks = new Map<string, Demand>();
   readonly #shape: ModuleShape;
-  readonly #onlyKept: OnlyKept;
+  readonly #rules: GraphRules;
   readonly #pending: string[] = [];
   readonly #seen = new Set<string>();
 
-  public constructor(shape: ModuleShape, onlyKept: OnlyKept) {
+  public constructor(shape: ModuleShape, rules: GraphRules) {
     this.#shape = shape;
-    this.#onlyKept = onlyKept;
+    this.#rules = rules;
   }
 
   public use(name: string): void {
@@ -97,6 +105,11 @@ class Analyzer {
       }
       return;
     }
+    const deep = deepRead(name);
+    if (deep !== undefined) {
+      this.use(deep.member);
+      return;
+    }
     const dot = name.indexOf('.');
     if (dot > 0) {
       // `object.member`: of a module imported as a whole, only that member is used.
@@ -131,7 +144,7 @@ class Analyzer {
       return false;
     }
     const source = this.#shape.imports.get(made);
-    if (!this.#onlyKept(kept ?? { name: made, into: [], reads: new Set() })) {
+    if (!this.#rules.onlyKept(kept ?? { name: made, into: [], reads: new Set() })) {
       this.use(made);
     } else if (source !== undefined) {
       merge(this.asks, source.specifier, new Set([makeKey(source.imported)]));
@@ -142,12 +155,15 @@ class Analyzer {
   }
 }
 
+/** Whether the name that is asked of a module is one of its exports, and not a part of its code. */
+const isExportName = (name: string): boolean => madeName(name) === undefined && !isUnitKey(name);
+
 /** Which units of a module are used, given the exports asked of it, and what they ask in turn. */
-export function analyze(shape: ModuleShape, asked: Demand, onlyKept: OnlyKept): Analysis {
+export function analyze(shape: ModuleShape, asked: Demand, rules: GraphRules): Analysis {
   // A CommonJS module without a true `__esModule` mark is its own `default` export: all of it.
   const demand =
     asked !== 'all' && asked.has('default') && shape.commonJs && !shape.esModule ? 'all' : asked;
-  const analyzer = new Analyzer(shape, onlyKept);
+  const analyzer = new Analyzer(shape, rules);
   // Code that runs when the module loads is always used.
   for (const unit of shape.units) {
     if (unit.name === undefined) {
@@ -156,16 +172,22 @@ export function analyze(shape: ModuleShape, asked: Demand, onlyKept: OnlyKept): 
   }
   for (const name of demand === 'all' ? shape.exports.keys() : demand) {
     const made = madeName(name);
-    if (made === undefined) {
+    if (isUnitKey(name)) {
+      analyzer.use(name);
+    } else if (made === undefined) {
       analyzer.route(shape.exports.get(name));
     } else {
       analyzer.routeMade(made === '*' ? shape.moduleExports : shape.exports.get(made));
     }
   }
-  if (
-    shape.moduleExports !== undefined &&
-    (demand === 'all' || [...demand].some(name => madeName(name) === undefined))
-  ) {
+  const used = demand === 'all' || [...demand].some(name => isExportName(name));
+  for (const write of shape.registryWrites) {
+    // Code that uses the module can also use what the module adds to other objects.
+    if (used || !rules.waits(write)) {
+      analyzer.use(write.unit);
+    }
+  }
+  if (shape.moduleExports !== undefined && used) {
     analyzer.route(shape.moduleExports);
   }
   for (const star of shape.stars) {

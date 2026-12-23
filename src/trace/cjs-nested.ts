@@ -5,6 +5,7 @@ import { childNodes, strip } from '@/extract/ast.ts';
 import type { ModuleShape } from './builder.ts';
 import { destructuredNames, requireCall, requireCalls, requiredBy } from './cjs-forms.ts';
 import type { Helpers, RequireUse } from './cjs-forms.ts';
+import { noteRequired } from './registry-uses.ts';
 
 /** A name that a `require` gives inside a function or a block: the module, or one export of it as `*`. */
 export type NestedBinding = {
@@ -88,13 +89,16 @@ export function noteOtherRequires(
   read: ReadonlySet<Node>,
   bound: ReadonlySet<Node>,
 ): void {
+  const others = new Map<Node, string>();
   for (const call of body.flatMap(statement => requireCalls(statement))) {
     const specifier = requireCall(call)?.specifier;
     if (specifier !== undefined && !read.has(call)) {
       shape.specifiers.delete(specifier);
+      others.set(call, specifier);
     }
     if (!bound.has(call)) {
       shape.unboundRequires.add(specifier ?? '');
     }
   }
+  noteRequired(shape.registryUses, body, others);
 }

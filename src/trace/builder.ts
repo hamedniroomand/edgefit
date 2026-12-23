@@ -1,13 +1,17 @@
 import type { Node } from 'oxc-parser';
 
-import { childNodes, isFunction, isTypeOnly, strip } from '@/extract/ast.ts';
+import { childNodes } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
-import { ownNames, parameterNames } from '@/extract/set-again.ts';
 
-import { isExportsMember, isModuleExports, isName, opaqueNames } from './cjs-forms.ts';
+import type { Registry, RegistryWrite } from './cjs-registries.ts';
 import type { DynamicImports } from './dynamic-imports.ts';
 import type { Make, Maker } from './makers.ts';
+import { mentionsIn } from './mentions.ts';
+import { noRegistryUses } from './registry-uses.ts';
+import type { RegistryUses } from './registry-uses.ts';
 import { thisReads } from './this-reads.ts';
+
+export { mentionsIn } from './mentions.ts';
 
 /**
  * A top-level piece of a module. Code that runs when the module loads has no `name`. A function
@@ -64,119 +68,10 @@ export interface ModuleShape {
   makers: Map<string, Maker>;
   /** The instances that the module makes at load and only keeps, by the mention that stands for each. */
   makes: Map<string, Make>;
-}
-
-/** Whether the value is a call of `require`, whose result the declared name holds. */
-function isRequireCall(node: Node): boolean {
-  const call = strip(node);
-  return (
-    call.type === 'CallExpression' &&
-    call.callee.type === 'Identifier' &&
-    call.callee.name === 'require'
-  );
-}
-
-/** What an assignment, an update or a `delete` writes to. */
-function writeTarget(node: Node): Node | undefined {
-  if (node.type === 'AssignmentExpression') {
-    return node.left;
-  }
-  if (node.type === 'UpdateExpression') {
-    return node.argument;
-  }
-  return node.type === 'UnaryExpression' && node.operator === 'delete' ? node.argument : undefined;
-}
-
-/** Whether code writes into the exports of the module. With `local`, a write through `exports`, as `exports.a = 1`, goes to a local variable. */
-function writesExports(node: Node, local: boolean): boolean {
-  const written = writeTarget(node);
-  if (written === undefined || !isExportsMember(written)) {
-    return false;
-  }
-  const inner = strip(written);
-  return !(local && inner.type === 'MemberExpression' && isName(strip(inner.object), 'exports'));
-}
-
-/** A TypeScript parameter decorator, such as `@Inject(token) exports`, runs in the scope around the class. */
-function hasDecorators(node: Node): boolean {
-  return 'decorators' in node && Array.isArray(node.decorators) && node.decorators.length > 0;
-}
-
-/**
- * Whether `node` declares its own `exports` for `child`. A parameter or a default value does not
- * see the names that the function body declares. The name of a function declaration and the value
- * that a `switch` tests belong to the scope around them.
- */
-function declaresExports(node: Node, child: Node, own: readonly string[]): boolean {
-  if (
-    (node.type === 'FunctionDeclaration' && child === node.id) ||
-    (node.type === 'SwitchStatement' && child === node.discriminant) ||
-    (isFunction(node) && child !== node.body && hasDecorators(child))
-  ) {
-    return false;
-  }
-  return (isFunction(node) && child !== node.body ? parameterNames(node) : own).includes('exports');
-}
-
-/** The text `module.exports.a` or `a.b` for a member read with a plain name. Such a read gives no other mention. */
-function memberMention(node: Node): string | undefined {
-  if (node.type !== 'MemberExpression' || node.computed || node.property.type !== 'Identifier') {
-    return undefined;
-  }
-  if (isModuleExports(node.object)) {
-    return `module.exports.${node.property.name}`;
-  }
-  return node.object.type === 'Identifier'
-    ? `${node.object.name}.${node.property.name}`
-    : undefined;
-}
-
-/** The parts of a node that can name something. The `name` of `a.b.name` is a property, not the `name` of the module. */
-function namingNodes(node: Node): Node[] {
-  return node.type === 'MemberExpression' &&
-    !node.computed &&
-    node.property.type === 'Identifier' &&
-    !opaqueNames.has(node.property.name)
-    ? [node.object]
-    : childNodes(node);
-}
-
-/**
- * `local` is set inside a function, block, loop, `switch` or `catch` that declares its own `exports`. There, a
- * mention of `exports` is a local variable, not the exports of the module. A local `module` or
- * `eval` stays a mention: a bundle runtime declares its own `module`, and a call of a local `eval`
- * can still be a direct eval, which sees the module scope.
- */
-export function mentionsIn(node: Node, names = new Set<string>(), local = false): Set<string> {
-  if (isTypeOnly(node)) {
-    return names;
-  }
-  if (node.type === 'VariableDeclarator' && node.init !== null && isRequireCall(node.init)) {
-    // The name that a `require` declares is a use only where the code reads it.
-    return mentionsIn(node.init, names, local);
-  }
-  if (writesExports(node, local)) {
-    // Code that writes the exports changes them after the module loads: they cannot be read.
-    names.add('exports');
-  }
-  const member = memberMention(node);
-  if (member !== undefined) {
-    if (!(local && member.startsWith('exports.'))) {
-      names.add(member);
-    }
-    return names;
-  }
-  if (
-    (node.type === 'Identifier' || (node.type === 'JSXIdentifier' && node.name !== 'this')) &&
-    !(local && node.name === 'exports')
-  ) {
-    names.add(node.name);
-  }
-  const own = local ? [] : ownNames(node);
-  for (const child of namingNodes(node)) {
-    mentionsIn(child, names, local || (own.length > 0 && declaresExports(node, child, own)));
-  }
-  return names;
+  /** The objects of the module that other modules can add functions to, by local name. */
+  registries: Map<string, Registry>;
+  registryWrites: RegistryWrite[];
+  registryUses: RegistryUses;
 }
 
 function hasDecorator(node: Node): boolean {
@@ -232,6 +127,9 @@ export class ShapeBuilder {
     eagerRequires: new Set(),
     makers: new Map(),
     makes: new Map(),
+    registries: new Map(),
+    registryWrites: [],
+    registryUses: noRegistryUses(),
   };
 
   public unit(node: Node, name?: string, mentions?: Set<string>): void {
@@ -247,12 +145,13 @@ export class ShapeBuilder {
   }
 
   /** A unit for a part of the source that is not one node. */
-  public span(start: number, end: number, name: string | undefined, mentions: Set<string>): void {
-    const unit = { start, end, name, mentions };
+  public span(start: number, end: number, name: string | undefined, mentions: Set<string>): Unit {
+    const unit: Unit = { start, end, name, mentions };
     this.shape.units.push(unit);
     if (name !== undefined) {
       this.shape.declared.set(name, [...(this.shape.declared.get(name) ?? []), unit]);
     }
+    return unit;
   }
 
   /** A statement that holds no code of its own to run or to use. */
@@ -274,9 +173,13 @@ export function declares(shape: ModuleShape, name: string, unit: Unit): boolean 
   return [name, `new:${name}`].some(key => shape.declared.get(key)?.includes(unit) === true);
 }
 
+/** The name at the start of a mention: `a` of `a.b`, and of `.a.b.key` that `deepMention` gives. */
+const rootOf = (mention: string): string =>
+  (mention.startsWith('.') ? mention.slice(1) : mention).split('.', 1)[0] ?? mention;
+
 /** The plain names a unit mentions, without the member that is read from them. */
 export function rootNames(unit: Unit): Set<string> {
-  return new Set([...unit.mentions].map(name => name.split('.', 1)[0] ?? name));
+  return new Set([...unit.mentions].map(name => rootOf(name)));
 }
 
 /**
