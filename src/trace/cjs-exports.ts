@@ -5,6 +5,7 @@ import type { NodeOf } from '@/extract/ast.ts';
 
 import { isLazyClass, mentionsIn, rootNames, sameSource } from './builder.ts';
 import { EsModuleMark } from './cjs-es-module.ts';
+import { addFactoryExports } from './cjs-factories.ts';
 import {
   exportKey,
   isExportsObject,
@@ -58,13 +59,14 @@ export class ExportWriter {
   }
 
   /** Whether everything the module writes to its exports could be read. */
-  public settle(): boolean {
+  public settle(body: readonly Node[]): boolean {
     if (this.#assigned === undefined) {
       // Nothing replaced `exports`, so `exports.k = obj.k` is an export like any other.
       for (const { name, value } of this.#mirrors.splice(0)) {
         loadTimeExport(this.#context.builder, name, value);
       }
     }
+    addFactoryExports(this.#context.builder, body);
     const { shape } = this.#context.builder;
     const named = this.#assigned?.name;
     // What `module.exports` was set to replaces `exports`, so the only writes to `exports` that

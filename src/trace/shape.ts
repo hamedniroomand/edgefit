@@ -4,10 +4,11 @@ import { isFunction, isTypeOnly, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import { patternNames } from '@/extract/declarations.ts';
 
-import { ShapeBuilder, isLazyClass, rootNames } from './builder.ts';
+import { ShapeBuilder, rootNames } from './builder.ts';
 import type { ModuleShape } from './builder.ts';
 import { eagerRequires } from './cjs-forms.ts';
 import { collectCommonJsShape } from './cjs.ts';
+import { addClass } from './class-units.ts';
 import { loadsOf } from './dynamic-imports.ts';
 
 export type { ExportSource, ModuleShape, Unit } from './builder.ts';
@@ -75,9 +76,11 @@ function addDeclaration(builder: ShapeBuilder, node: Node, exported: boolean): v
     return;
   }
   const name = 'id' in node && node.id?.type === 'Identifier' ? node.id.name : undefined;
-  const lazy =
-    node.type === 'FunctionDeclaration' || (node.type === 'ClassDeclaration' && isLazyClass(node));
-  builder.unit(node, lazy ? name : undefined);
+  if (node.type === 'ClassDeclaration') {
+    addClass(builder, node, name);
+  } else {
+    builder.unit(node, node.type === 'FunctionDeclaration' ? name : undefined);
+  }
   if (exported && name !== undefined) {
     builder.export(name, { local: name });
   }
@@ -85,13 +88,16 @@ function addDeclaration(builder: ShapeBuilder, node: Node, exported: boolean): v
 
 function addDefault(builder: ShapeBuilder, node: NodeOf<'ExportDefaultDeclaration'>): void {
   const { declaration } = node;
-  const lazy =
-    declaration.type === 'FunctionDeclaration' ||
-    (declaration.type === 'ClassDeclaration' && isLazyClass(declaration));
   const name =
-    'id' in declaration && declaration.id?.type === 'Identifier' ? declaration.id.name : undefined;
-  builder.unit(declaration, lazy ? (name ?? exportedDefault) : undefined);
-  builder.export('default', { local: name ?? exportedDefault });
+    'id' in declaration && declaration.id?.type === 'Identifier'
+      ? declaration.id.name
+      : exportedDefault;
+  if (declaration.type === 'ClassDeclaration') {
+    addClass(builder, declaration, name);
+  } else {
+    builder.unit(declaration, declaration.type === 'FunctionDeclaration' ? name : undefined);
+  }
+  builder.export('default', { local: name });
 }
 
 function addExportNamed(builder: ShapeBuilder, node: NodeOf<'ExportNamedDeclaration'>): void {

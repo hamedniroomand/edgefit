@@ -136,6 +136,23 @@ describe('modules that pass exports on', () => {
   });
 });
 
+describe('a property with the name of a function', () => {
+  const watch = "function watch() {\n  return fs.watch('.');\n}\n";
+  it.each([
+    ['of a member', 'registry.is.watch = 1;'],
+    ['of a call', 'registry.of().watch;'],
+    ['of this', 'class A {\n  run() {\n    this.watch();\n  }\n}\nnew A();'],
+  ])('%s is no use of the function', (_, code) => {
+    const found = (body: string): string[] | undefined =>
+      reached({
+        'index.js': entry("import './lib.js';", { './lib.js': 'lib.js' }),
+        'lib.js': lib(`${watch}const registry = {};\n${body}`),
+      })['lib.js'];
+    expect(found(code)).toEqual([]);
+    expect(found(`${code}\nregistry[watch];`)).toEqual(['node:fs.watch']);
+  });
+});
+
 describe('modules that pass exports on with export *', () => {
   it('follows export * and export * as', () => {
     const star = (declaration: string): Record<string, Source> => ({

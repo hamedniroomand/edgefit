@@ -4,7 +4,7 @@ import { childNodes, isFunction, isTypeOnly, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import { ownNames, parameterNames } from '@/extract/set-again.ts';
 
-import { isExportsMember, isModuleExports, isName } from './cjs-forms.ts';
+import { isExportsMember, isModuleExports, isName, opaqueNames } from './cjs-forms.ts';
 import type { DynamicImports } from './dynamic-imports.ts';
 import { thisReads } from './this-reads.ts';
 
@@ -126,6 +126,16 @@ function memberMention(node: Node): string | undefined {
     : undefined;
 }
 
+/** The parts of a node that can name something. The `name` of `a.b.name` is a property, not the `name` of the module. */
+function namingNodes(node: Node): Node[] {
+  return node.type === 'MemberExpression' &&
+    !node.computed &&
+    node.property.type === 'Identifier' &&
+    !opaqueNames.has(node.property.name)
+    ? [node.object]
+    : childNodes(node);
+}
+
 /**
  * `local` is set inside a function, block, loop, `switch` or `catch` that declares its own `exports`. There, a
  * mention of `exports` is a local variable, not the exports of the module. A local `module` or
@@ -158,7 +168,7 @@ export function mentionsIn(node: Node, names = new Set<string>(), local = false)
     names.add(node.name);
   }
   const own = local ? [] : ownNames(node);
-  for (const child of childNodes(node)) {
+  for (const child of namingNodes(node)) {
     mentionsIn(child, names, local || (own.length > 0 && declaresExports(node, child, own)));
   }
   return names;
@@ -217,14 +227,19 @@ export class ShapeBuilder {
     eagerRequires: new Set(),
   };
 
-  public unit(node: Node, name?: string, mentions?: Set<string>): void {
-    const unit = { start: node.start, end: node.end, name, mentions: mentions ?? mentionsIn(node) };
+  public unit(node: Node, name?: string, mentions = mentionsIn(node)): void {
     if (this.shape.commonJs) {
       // `this` can be the exports of a CommonJS module. `thisReads` says which reads count.
       for (const read of thisReads(node)) {
-        unit.mentions.add(read);
+        mentions.add(read);
       }
     }
+    this.span(node.start, node.end, name, mentions);
+  }
+
+  /** A unit for a part of the source that is not one node. */
+  public span(start: number, end: number, name: string | undefined, mentions: Set<string>): void {
+    const unit = { start, end, name, mentions };
     this.shape.units.push(unit);
     if (name !== undefined) {
       this.shape.declared.set(name, [...(this.shape.declared.get(name) ?? []), unit]);
