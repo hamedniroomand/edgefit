@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.16.11
+
+### Patch Changes
+
+- [#557](https://github.com/hamedniroomand/edgefit/pull/557) [`b6cdc7b`](https://github.com/hamedniroomand/edgefit/commit/b6cdc7bed1c4acf6cb7dca283160778a0ef4fa85) - Follow the order of the code for a `let` that holds an options object: after `let o = options; o = {}; o.host = 'a'`, edgefit reads the keys of `options` again, since the change is of another object. A new value in a branch, a loop, a `try` or a function keeps the object in the name. A write such as `o ??= options` or `o ||= options` now counts as giving the name the object, so a change through it after that is seen.
+
+- [#561](https://github.com/hamedniroomand/edgefit/pull/561) [`b4ae54f`](https://github.com/hamedniroomand/edgefit/commit/b4ae54f66dac9d6e0c1145467c232ddd7fb5af93) - The note of the `async_hooks.createHook` finding on bun now says what Bun does: it calls `init` for `process.nextTick` callbacks, and no other hook. Before, it said that the hook is never called.
+
+- [#569](https://github.com/hamedniroomand/edgefit/pull/569) [`df7a682`](https://github.com/hamedniroomand/edgefit/commit/df7a682f41066669f799e0a9e44d8308b3bea96d) - Report fewer findings that an import cannot reach in CommonJS packages. These statements no longer count as a use of what they name when a module loads:
+
+  - a write into a class, such as `Foo.registry = new Map()` or `Foo.prototype.run = function () { … }`
+  - a call that extends a class, such as `mixin(Foo.prototype, Bar.prototype)`
+  - an object of modules, such as `const wrappers = { Page: require('./page.js') }`
+  - `const Foo = require('./foo.js').Foo`, which now asks for `Foo` only
+
+  For example, `import { VirtualConsole } from 'jsdom'` no longer reports `node:vm.runInContext` and `node:worker_threads.Worker`. They are listed under `JSDOM`.
+
+- [#568](https://github.com/hamedniroomand/edgefit/pull/568) [`0e778fa`](https://github.com/hamedniroomand/edgefit/commit/0e778fa5eba79adc38c0f61942d8be03ceea09f1) - Bump the workerd data to 1.20261217.1, with compatibility date 2026-12-17, and the Bun data to 1.5.0.
+
+  - On workerd, `fs.mkdtempDisposableSync`, `fs.promises.mkdtempDisposable`, `bytes` of `stream/consumers`, `url.URLPattern` and `url.fileURLToPathBuffer` now exist. `perf_hooks.createHistogram`, `module.wrap`, `v8.isStringOneByteRepresentation`, `util._errnoException` and `util._exceptionWithHostPort` now work. A use of them is no longer reported.
+  - On Bun, `util.diff` and `resolveTlsa` of `dns` and `dns/promises` now exist, and `module.syncBuiltinESMExports` now works.
+  - On Bun, `node:repl` and `node:trace_events` are no longer reported as stubs. They work on Bun 1.4.4 too, so those findings were wrong.
+  - The Vercel Edge data follows Vercel's documentation of 2026-12-14. No result changes.
+
+- [#548](https://github.com/hamedniroomand/edgefit/pull/548) [`5208d3f`](https://github.com/hamedniroomand/edgefit/commit/5208d3f44327eac9800fdab1261a218dffd6437d) - Count the `this` reads of a function that a CommonJS getter export only returns, as SWC writes each export (`_export(exports, { other: function () { return other; } })`), and as `Object.defineProperty(exports, 'other', { get })` and `exports.__defineGetter__` can. `lib.other()` that calls `this.used()` now keeps the findings of `used`.
+
+- [#567](https://github.com/hamedniroomand/edgefit/pull/567) [`1dcda59`](https://github.com/hamedniroomand/edgefit/commit/1dcda59c286e758b2e39d8fc4a3917438c12cf05) - Read an index source map that lists its sources only in its sections, which the source map specification allows. Before, `edgefit check --built` stopped with a `TypeError` on a build output with such a map.
+
+- [#547](https://github.com/hamedniroomand/edgefit/pull/547) [`14a079a`](https://github.com/hamedniroomand/edgefit/commit/14a079a3a86167ddd3926b6bcfb1021e9e67f323) - Report two code forms that hid a finding. A list that a method changes, as in `names.push('watch')`, is no longer read as its first strings, so `fs[name]` in a loop over it gives the `unknown` warning. A static member that a class inherits from a runtime class, as in `class Link extends URL {}` and then `Link.createObjectURL(blob)`, is checked as `URL.createObjectURL`.
+
+- [#566](https://github.com/hamedniroomand/edgefit/pull/566) [`97884b8`](https://github.com/hamedniroomand/edgefit/commit/97884b80ef9701a30d87d68faaf1ce79bb439691) - Map the Edge functions that `vercel build` writes for Next.js 16.5 back to their sources. Since 16.5, Turbopack writes the map of a chunk as an index map, and the map Vercel writes for the function leaves those chunks out, so the findings in `next` were reported in the build output and the guarded ones failed the check. edgefit now maps those lines through the map of the chunk that Next.js leaves in `.next`. `data/unreached.json` also covers `fast-set-immediate`, which an Edge route loads since Next.js 16.5.0: it only reads `setImmediate`, `clearImmediate` and `process.nextTick` there, and calls them only where the Edge runtime never runs it.
+
+- [#553](https://github.com/hamedniroomand/edgefit/pull/553) [`4cf4ef5`](https://github.com/hamedniroomand/edgefit/commit/4cf4ef56acc9472ff685958bac1804d0b5304e78) - Read `module.exports = { … }` by export when a value is a call or another computed value, such as `Symbol('close')` or `Object.freeze([…])`, as `exports.name = value` already was. The value counts when the module loads. This makes `undici/lib/core/util.js` and `undici/lib/core/symbols.js` traceable. A `this` read in a function inside such a value, as in `exports.a = wrap(function () { return this.b(); })`, now counts as a read of the exports, so `b` is kept.
+
+- [#554](https://github.com/hamedniroomand/edgefit/pull/554) [`9ac8dae`](https://github.com/hamedniroomand/edgefit/commit/9ac8dae32c0c4faa8c3b0f84cab18cd4695e2149) - See a change of an options object through another name for it, such as `const o = options; o.host = 'a'`, or through a name that may hold it, such as `const o = other || options`. edgefit then reads no keys of the object, as it already did for a change through the object's own name. A destructuring into a member, such as `[options.host] = ['a']`, counts too.
+
+- [#560](https://github.com/hamedniroomand/edgefit/pull/560) [`401e902`](https://github.com/hamedniroomand/edgefit/commit/401e9026a9cc6d156bcffeba22f531e3c3f428f2) - Report a read of a file that a package ships, such as `fs.readFileSync(path.join(__dirname, 'style.css'))` in `jsdom`, as an error on workerd and netlify-edge. The deployed code there is the bundle, which holds no other file of the package, so the read fails with `ENOENT`. The finding is `node:fs.readFileSync(<package file>)`. Bun, Deno and Deno Deploy give no finding, and on vercel-edge the finding for `node:fs` covers it.
+
+- [#559](https://github.com/hamedniroomand/edgefit/pull/559) [`c15e5b0`](https://github.com/hamedniroomand/edgefit/commit/c15e5b0255b02dfbdd0105c3a45bf24476ac3833) - Read a list that a function of another file keeps by presence, as `available-typed-arrays` does with `typeof g[name] === 'function'`. A read of the global object with a key from such a list, as in `new g[name]()` in `which-typed-array`, is now guarded where the global is missing, instead of a `globalThis[<expression>]` warning. `edgefit package is-typed-array` passes on every target.
+
+- [#558](https://github.com/hamedniroomand/edgefit/pull/558) [`eaca1c9`](https://github.com/hamedniroomand/edgefit/commit/eaca1c9879d84d7a589739708d11d4ffdb8d0bc6) - Read a computed key over a list of strings that another file exports as `module.exports = ['a', 'b']`, through `require`, and over a list walked with the `for-each` package, as in `forEach(list, name => globalThis[name])`. Before, each of these gave a `<expression>` warning; now each string is checked by name.
+
+- [#549](https://github.com/hamedniroomand/edgefit/pull/549) [`d0403bd`](https://github.com/hamedniroomand/edgefit/commit/d0403bde7c801fc7708928ce3f5751b2b09ef910) - Check a CommonJS module in full when it writes the same export name twice with different values, as in `exports.X = a; exports.X(); exports.X = b;`. Before, only the last value counted, so a use of the first one at load time, such as `fs.watch` in `a`, was lost. Writing the same name again, or an inline function each time, keeps the module read by export.
+
+- [#550](https://github.com/hamedniroomand/edgefit/pull/550) [`cc8cdf1`](https://github.com/hamedniroomand/edgefit/commit/cc8cdf1c7dd5933677237c8b79b8a56fd3614b50) - Add the newest releases to the data about code that a target never runs and modules that a package stores: `postal-mime` 4.2.2, `@supabase/realtime-js` 2.121.0, and `puppeteer-core` 26.3.0.
+
+- [#571](https://github.com/hamedniroomand/edgefit/pull/571) [`dad30f8`](https://github.com/hamedniroomand/edgefit/commit/dad30f8cfa63210b852fd95d843442577aaa82f3) - Report a use of `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun` on `vercel-edge`, as on `workerd`. The production witness shows that Vercel middleware and edge functions both lack them. `globalThis.document.title` is now a finding when no check protects it, and so is `Deno.version` when it runs as the module loads. Code behind a check such as `typeof window !== 'undefined'` stays guarded.
+
+- [#556](https://github.com/hamedniroomand/edgefit/pull/556) [`e52f927`](https://github.com/hamedniroomand/edgefit/commit/e52f9275435582aa102e1e83c6fa4ad49043c481) - Guard a signal handler whose event comes from a `const` list that the code only walks, as in `const signals = ['SIGINT', 'SIGTERM']; signals.forEach(signal => process.on(signal, shutdown))`. Before, the code of `shutdown` stayed a finding on Cloudflare Workers and Vercel Edge. Any other use of the name, such as `signals.push('exit')`, an argument of a call or an export, keeps the findings.
+
+- [#552](https://github.com/hamedniroomand/edgefit/pull/552) [`d64ff5d`](https://github.com/hamedniroomand/edgefit/commit/d64ff5d0bc628622b3e85ec1af2c2d5379a030d3) - A write that may leave a global missing, as in `globalThis.fetch = undefined`, now ends the checks of that global after it. So `globalThis.fetch ??= value`, `globalThis.fetch ?? value`, `globalThis.fetch || value` and `if (!globalThis.fetch)` no longer guard their code on a target that has `fetch`, because the code runs there. A value that is a function, an object or a literal other than `null` or `undefined` keeps the guard.
+
 ## 0.16.10
 
 ### Patch Changes
