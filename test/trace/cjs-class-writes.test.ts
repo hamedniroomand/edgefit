@@ -62,10 +62,49 @@ describe('a statement that adds to a class and runs code when the module loads',
   it.each([
     ['a static setter', "static set data(value) {\n    fs.watch('.');\n  }", 'A.data = 1;'],
     ['a setter', "set data(value) {\n    fs.watch('.');\n  }", 'A.prototype.data = 1;'],
+    [
+      'a setter in a descriptor',
+      "stop() {\n    fs.watch('.');\n  }",
+      "Object.defineProperty(A, 'data', { set: A.prototype.stop });\nA.data = 1;",
+    ],
   ])('counts %s that a write runs', (_, member, code) => {
     expect(loadedOf(`class A {\n  ${member}\n}\nexports.A = A;\n${code}`)).toEqual([
       'node:fs.watch',
     ]);
+  });
+});
+
+describe('a write of a member that a getter gives', () => {
+  const body = "return fs.watch('.');";
+  it.each([
+    ['a class', `class B {\n  static get x() {\n    ${body}\n  }\n}\nA.x = B.x;`],
+    [
+      'a class it inherits from',
+      `class C {\n  static get x() {\n    ${body}\n  }\n}\nclass B extends C {}\nA.x = B.x;`,
+    ],
+    ['an object', `const b = {\n  get x() {\n    ${body}\n  },\n};\nA.x = b.x;`],
+    [
+      'another name of the class',
+      `class C {\n  static get x() {\n    ${body}\n  }\n}\nconst B = C;\nA.x = B.x;`,
+    ],
+    [
+      'a member in a list',
+      `class B {\n  static get x() {\n    ${body}\n  }\n}\nA.x = new Map([...B.x]);`,
+    ],
+    [
+      'a descriptor',
+      `class B {}\nObject.defineProperty(B, 'x', { get: () => {\n    ${body}\n  } });\nA.x = B.x;`,
+    ],
+  ])('runs the getter of %s when the module loads', (_, code) => {
+    expect(loadedOf(`class A {}\nexports.A = A;\n${code}`)).toEqual(['node:fs.watch']);
+  });
+});
+
+describe('a write into a class that inherits a setter', () => {
+  it('runs the setter when the module loads', () => {
+    const code =
+      "class B {\n  static set data(value) {\n    fs.watch('.');\n  }\n}\nclass A extends B {}\nexports.A = A;\nA.data = 1;";
+    expect(loadedOf(code)).toEqual(['node:fs.watch']);
   });
 });
 

@@ -4,6 +4,7 @@ import { strip } from '@/extract/ast.ts';
 
 import { mentionsIn } from './builder.ts';
 import type { ShapeBuilder } from './builder.ts';
+import { accessorsOf } from './cjs-accessors.ts';
 import { runsNothing } from './cjs-own-exports.ts';
 
 /** A statement at the top level that only adds to a class or a function: a write, or a call with its prototype. */
@@ -11,8 +12,8 @@ export interface ClassWrite {
   node: Node;
   /** The class or the function. */
   target: string;
-  /** The value of `target.key = value`. */
-  value?: Node;
+  /** The two sides of `target.key = value`. */
+  write?: { member: Node; value: Node };
   /** The other classes whose prototypes the call gets, as in `mixin(target.prototype, source.prototype)`. */
   sources: string[];
   /** The parts that run when the module loads. */
@@ -50,7 +51,13 @@ export function classWrite(statement: Node, expression: Node): ClassWrite | unde
     const value = expression.right;
     return target === undefined
       ? undefined
-      : { node: statement, target, value, sources: [], runs: [value] };
+      : {
+          node: statement,
+          target,
+          write: { member: expression.left, value },
+          sources: [],
+          runs: [value],
+        };
   }
   if (expression.type !== 'CallExpression') {
     return undefined;
@@ -74,22 +81,23 @@ const collections = new Set(['Map', 'Set', 'WeakMap', 'WeakSet']);
 
 /**
  * Whether evaluating the value runs no code of a package: a function, a lazy class, a literal, a
- * name that the module declares or imports, or a member of one, and an array or a built-in
- * collection of such values. Any other name can be a global that the target lacks, which throws.
+ * name that the module declares or imports, or a member of one that is no getter, and an array or
+ * a built-in collection of such values. Any other name can be a global that the target lacks,
+ * which throws.
  */
-function onlyHolds(node: Node, known: (name: string) => boolean): boolean {
+function onlyHolds(node: Node, holds: (name: string, member?: Node) => boolean): boolean {
   const value = strip(node);
   if (value.type === 'Identifier') {
-    return known(value.name);
+    return holds(value.name);
   }
   if (value.type === 'MemberExpression') {
     const owner = ownerOf(value);
-    return owner !== undefined && known(owner);
+    return owner !== undefined && holds(owner, value);
   }
   if (value.type === 'ArrayExpression') {
     return value.elements.every(
       item =>
-        item === null || onlyHolds(item.type === 'SpreadElement' ? item.argument : item, known),
+        item === null || onlyHolds(item.type === 'SpreadElement' ? item.argument : item, holds),
     );
   }
   if (value.type === 'NewExpression') {
@@ -97,24 +105,11 @@ function onlyHolds(node: Node, known: (name: string) => boolean): boolean {
     return (
       callee.type === 'Identifier' &&
       collections.has(callee.name) &&
-      !known(callee.name) &&
-      value.arguments.every(item => item.type !== 'SpreadElement' && onlyHolds(item, known))
+      !holds(callee.name) &&
+      value.arguments.every(item => item.type !== 'SpreadElement' && onlyHolds(item, holds))
     );
   }
   return runsNothing(value);
-}
-
-/** The classes at the top level that have a setter, which a write such as `target.key = value` can run. */
-function classesWithSetters(body: readonly Node[]): Set<string> {
-  return new Set(
-    body.flatMap(node =>
-      node.type === 'ClassDeclaration' &&
-      node.id !== null &&
-      node.body.body.some(member => member.type === 'MethodDefinition' && member.kind === 'set')
-        ? [node.id.name]
-        : [],
-    ),
-  );
 }
 
 /** Files what a write adds under the class. `this` in an added function is the class or an instance, not the exports. */
@@ -141,15 +136,19 @@ export function addClassWrites(
   body: readonly Node[],
   writes: readonly ClassWrite[],
 ): void {
+  if (writes.length === 0) {
+    return;
+  }
   const { declared, imports } = builder.shape;
-  const setters = classesWithSetters(body);
-  const known = (name: string): boolean => declared.has(name) || imports.has(name);
-  for (const { node, target, value, sources, runs } of writes) {
-    const runsSetter = value !== undefined && setters.has(target);
+  const runsAccessor = accessorsOf(body);
+  const holds = (name: string, member?: Node): boolean =>
+    (declared.has(name) || imports.has(name)) && (member === undefined || !runsAccessor(member));
+  for (const { node, target, write, sources, runs } of writes) {
+    const runsSetter = write !== undefined && runsAccessor(write.member);
     const units = imports.has(target) || runsSetter ? undefined : declared.get(target);
     if (units === undefined) {
       builder.unit(node);
-    } else if (value !== undefined && onlyHolds(value, known)) {
+    } else if (write !== undefined && onlyHolds(write.value, holds)) {
       addHeld(builder, node, target);
     } else {
       const mentions = new Set<string>();
