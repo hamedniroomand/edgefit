@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.16.12
+
+### Patch Changes
+
+- [#572](https://github.com/hamedniroomand/edgefit/pull/572) [`b9daae6`](https://github.com/hamedniroomand/edgefit/commit/b9daae698cf9b0520779432327ea1d5e89501380) - Report fewer findings that an import cannot reach. These no longer count as a use of a class or a function when a module loads:
+
+  - a class with static fields or static blocks. Only the static parts run at load, and the methods wait until the class is used
+  - the `Foo` of a property such as `registry.is.Foo` or `this.Foo`
+  - in CommonJS, `Foo.OPEN = Foo.prototype.OPEN = 1` and `Object.defineProperties(Foo, { … })`
+  - in CommonJS, `exports.name = make(run)`, when `make` only returns a function
+
+- [#574](https://github.com/hamedniroomand/edgefit/pull/574) [`9134b93`](https://github.com/hamedniroomand/edgefit/commit/9134b9306495171e99472f4262ec70d6a6081b44) - Report fewer findings that an import cannot reach in CommonJS packages that make an instance when they load and only keep it, such as `exports.caches = new CacheStorage()` or `if (getAgent() === undefined) setAgent(new Agent())`. The constructor counts at load. The methods count with the export, or with the functions that read the instance.
+
+- [#575](https://github.com/hamedniroomand/edgefit/pull/575) [`650d752`](https://github.com/hamedniroomand/edgefit/commit/650d752f41ef84eb58265aae2d4d8ddc916dac41) - Report fewer findings that an import cannot reach in CommonJS packages whose modules add functions to a shared object, such as `registry.handlers.open = function () { … }` or `registry.handlers.open = registry.list([{ run: () => … }])`. The functions count with the module that adds them, or with the code that reads the key. For example, `errors` and `Headers` from `undici` no longer report `node:http2.connect`.
+
 ## 0.16.11
 
 ### Patch Changes
