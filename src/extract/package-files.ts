@@ -63,6 +63,17 @@ const mayBeAbsolute = (node: Node): boolean => {
   return value.type !== 'Literal' || typeof value.value !== 'string' || value.value.startsWith('/');
 };
 
+/** A string in quotes that a URL resolves against its base: no root, no scheme and no host. */
+function isRelative(node: Node): boolean {
+  const value = strip(node);
+  if (value.type !== 'Literal' || typeof value.value !== 'string') return false;
+  // The URL parser drops leading spaces and control characters, and every tab and newline.
+  let start = 0;
+  while (start < value.value.length && (value.value.codePointAt(start) ?? 0) <= 0x20) start += 1;
+  const text = value.value.slice(start).replaceAll(/[\t\n\r]/gu, '');
+  return !/^(?:[a-z][\w+.-]*:|[/\\])/iu.test(text);
+}
+
 /** `path.join(dir, 'x')`, `path.resolve(dir, '../x')`, `fileURLToPath(url)` or `new URL('x', url)`. */
 function isOwnCall(
   value: NodeOf<'CallExpression'> | NodeOf<'NewExpression'>,
@@ -76,8 +87,13 @@ function isOwnCall(
     const [, base] = value.arguments;
     const isUrl =
       callee.type === 'Identifier' && callee.name === 'URL' && lookup(scope, 'URL') === undefined;
+    // `new URL('/x', base)` and `new URL('file:///x', base)` leave the directory of `base`.
     return (
-      isUrl && base !== undefined && base.type !== 'SpreadElement' && isOwnPath(base, scope, depth)
+      isUrl &&
+      isRelative(first) &&
+      base !== undefined &&
+      base.type !== 'SpreadElement' &&
+      isOwnPath(base, scope, depth)
     );
   }
   const ref = calledFunction(value, scope);
