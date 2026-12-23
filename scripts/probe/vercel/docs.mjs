@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto';
 
-/** A section's lines: from its heading to the next heading of the same or a higher level. */
+/**
+ * A section's lines: from its heading to the next heading of the same or a higher level. Letter
+ * case does not count, since the page writes both `Edge Runtime` and `Edge runtime`.
+ */
 export function section(markdown, heading) {
   const lines = markdown.split('\n');
-  const start = lines.findIndex(line => line.trim() === heading);
+  const wanted = heading.toLowerCase();
+  const start = lines.findIndex(line => line.trim().toLowerCase() === wanted);
   if (start === -1) {
     return [];
   }
@@ -40,7 +44,8 @@ const withoutCall = name => name.replace(/\(.*\)$/u, '');
  * description, and the disabled language features.
  */
 export function parseEdgeDocs(markdown) {
-  const lastUpdated = /^last_updated:\s*(\S+)/mu.exec(markdown)?.[1];
+  // The page wrote `last_updated` until December 2026.
+  const lastUpdated = /^(?:lastUpdated|last_updated):\s*(\S+)/mu.exec(markdown)?.[1];
   return {
     lastUpdated,
     globals: [

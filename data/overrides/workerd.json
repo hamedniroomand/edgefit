@@ -276,25 +276,10 @@
       "note": "throws not implemented",
       "source": "util.ts"
     },
-    "util._errnoException": {
-      "status": "unsupported",
-      "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
-      "source": "util.ts"
-    },
-    "util._exceptionWithHostPort": {
-      "status": "unsupported",
-      "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
-      "source": "util.ts"
-    },
     "timers.enroll": {
       "status": "unsupported",
       "note": "throws Not implemented; use setTimeout",
       "source": "internal/internal_timers.ts"
-    },
-    "perf_hooks.createHistogram": {
-      "status": "unsupported",
-      "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
-      "source": "perf_hooks.ts"
     },
     "perf_hooks.monitorEventLoopDelay": {
       "status": "unsupported",
@@ -322,11 +307,6 @@
       "source": "module.ts"
     },
     "module.syncBuiltinESMExports": {
-      "status": "unsupported",
-      "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
-      "source": "module.ts"
-    },
-    "module.wrap": {
       "status": "unsupported",
       "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
       "source": "module.ts"
@@ -576,10 +556,9 @@
       "validatesFirst": true
     },
     "v8.isStringOneByteRepresentation": {
-      "status": "unsupported",
-      "note": "throws ERR_METHOD_NOT_IMPLEMENTED",
-      "source": "v8.ts",
-      "validatesFirst": true
+      "status": "supported",
+      "note": "implemented; the compatibility matrix does not cover node:v8",
+      "source": "v8.ts"
     },
     "v8.queryObjects": {
       "status": "unsupported",
@@ -676,45 +655,47 @@
     "*globals*.URL.createObjectURL": {
       "status": "unsupported",
       "note": "exists, but throws: not implemented",
-      "source": "../workerd/api/url-standard.c++"
+      "source": "../per_isolate/url/url.ts",
+      "validatesFirst": true
     },
     "*globals*.URL.revokeObjectURL": {
       "status": "unsupported",
       "note": "exists, but throws: not implemented",
-      "source": "../workerd/api/url-standard.c++"
+      "source": "../per_isolate/url/url.ts",
+      "validatesFirst": true
     },
     "*globals*.window": {
       "status": "unsupported",
       "note": "workerd has no window global",
-      "source": "../workerd/api/global-scope.h#L866-L1185",
+      "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
     },
     "*globals*.document": {
       "status": "unsupported",
       "note": "workerd has no document global",
-      "source": "../workerd/api/global-scope.h#L866-L1185",
+      "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
     },
     "*globals*.HTMLAnchorElement": {
       "status": "unsupported",
       "note": "workerd has no HTMLAnchorElement global",
-      "source": "../workerd/api/global-scope.h#L866-L1185",
+      "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
     },
     "*globals*.Deno": {
       "status": "unsupported",
       "note": "workerd has no Deno global",
-      "source": "../workerd/api/global-scope.h#L866-L1185",
+      "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
     },
     "*globals*.Bun": {
       "status": "unsupported",
       "note": "workerd has no Bun global",
-      "source": "../workerd/api/global-scope.h#L866-L1185",
+      "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
     }

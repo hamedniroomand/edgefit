@@ -91,7 +91,7 @@ Some rules of thumb from past bumps:
 - A stub that throws `ERR_METHOD_NOT_IMPLEMENTED` **after** validation is still `unsupported`.
 - `inconclusive` proves nothing. It means the call returned or threw something else.
 - A class whose constructor works but whose methods throw is `unsupported` with a note that says so (workerd's `vm.Script`).
-- Entries under `"modules"` are not checked by the probe. Review them by hand when a runtime changes a module (Bun's `repl`, `trace_events`, Deno's `cluster`, `wasi`). The probe looks up each `present` module. It lists one that no longer loads.
+- Entries under `"modules"` are not checked by the probe. Review them by hand when a runtime changes a module (Bun's `repl` and `tty`, Deno's `cluster`, `wasi`). The probe looks up each `present` module. It lists one that no longer loads.
 
 ## Bumping the data
 
@@ -114,7 +114,7 @@ The Node baseline (`baseline.json`) stays as it is. Only the runtimes change, an
 Run the **Dump data** workflow, which does this with the provider's own scripts at the commit in `source.json`:
 
 ```sh
-gh workflow run dump-data.yml -f workerd=1.20261121.1 -f bun=1.4.4 -f deno=2.9.7
+gh workflow run dump-data.yml -f workerd=1.20261217.1 -f bun=1.5.0 -f deno=2.9.7
 gh run download <run id> -n runtime-dumps -D /tmp/dumps
 ```
 

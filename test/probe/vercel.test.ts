@@ -63,6 +63,14 @@ describe('parseEdgeDocs', () => {
     expect(parsed.blocked).toEqual(['eval', 'new Function']);
   });
 
+  // Since December 2026 the page writes `lastUpdated` and `Edge runtime`.
+  it('reads the page with its newer date field and heading', () => {
+    const newer = page
+      .replace('last_updated: 2026-08-03', 'lastUpdated: 2026-12-14')
+      .replace('## Edge Runtime supported APIs', '## Edge runtime supported APIs');
+    expect(parseEdgeDocs(newer)).toEqual({ ...parseEdgeDocs(page), lastUpdated: '2026-12-14' });
+  });
+
   it('ignores links and spacing when it hashes a description', () => {
     expect(normalize('A [link](https://x)  and\n text')).toBe('A link and text');
     expect(hash('See [this](https://a) page')).toBe(hash('See this   page'));

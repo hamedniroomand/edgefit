@@ -140,8 +140,8 @@ describe('vercel-edge target info', () => {
   });
 
   it('names the docs date and says where the witness corrects it', () => {
-    expect(target.info.data).toContain('allowlist/vercel-edge (vercel-edge 2026-08-03)');
-    expect(target.info.settings).toBe('Vercel Edge runtime as documented on 2026-08-03');
+    expect(target.info.data).toContain('allowlist/vercel-edge (vercel-edge 2026-12-14)');
+    expect(target.info.settings).toBe('Vercel Edge runtime as documented on 2026-12-14');
     expect(target.info.notes.join('\n')).toContain("corrected by edgefit's production witness");
     expect(target.info.notes.join('\n')).toContain('recommends the Node.js runtime');
   });

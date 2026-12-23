@@ -62,7 +62,7 @@ describe('edgefit check on bun', () => {
     expect(await run(['check', '--target', 'bun', '--entry', 'src/index.ts'], io)).toBe(1);
     expect(io.output()).toContain('edgefit · bun (Bun)');
     expect(io.output()).toContain('error    mocked  node:async_hooks.createHook  (bun)');
-    expect(io.output()).toContain('note: Bun 1.2.0 is older than the data (1.4.4)');
+    expect(io.output()).toContain('note: Bun 1.2.0 is older than the data (1.5.0)');
   });
 
   it('checks several targets in one run', async () => {
@@ -105,9 +105,9 @@ describe('edgefit targets and help', () => {
     expect(await run(['targets'], io)).toBe(0);
     expect(io.output()).toContain('workerd  Cloudflare Workers');
     expect(io.output()).toContain('workers-nodejs-compat-matrix@ee58120');
-    expect(io.output()).toContain('overrides/workerd (workerd 1.20261121.1)');
+    expect(io.output()).toContain('overrides/workerd (workerd 1.20261217.1)');
     expect(io.output()).toContain('bun  Bun');
-    expect(io.output()).toContain('overrides/bun (bun 1.4.4)');
+    expect(io.output()).toContain('overrides/bun (bun 1.5.0)');
     expect(io.output()).toContain('deno  Deno');
     expect(io.output()).toContain('deno-deploy  Deno Deploy');
     expect(io.output()).toContain('overrides/deno (deno 2.9.7)');
@@ -118,7 +118,7 @@ describe('edgefit targets and help', () => {
     expect(await run(['targets'], io)).toBe(0);
     expect(io.output()).toContain('netlify-edge  Netlify Edge Functions');
     expect(io.output()).toContain('vercel-edge  Vercel Edge');
-    expect(io.output()).toContain('allowlist/vercel-edge (vercel-edge 2026-08-03)');
+    expect(io.output()).toContain('allowlist/vercel-edge (vercel-edge 2026-12-14)');
     expect(io.output()).toContain(
       'no license, facts only, https://vercel.com/docs/functions/runtimes/edge',
     );

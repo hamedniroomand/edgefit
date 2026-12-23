@@ -44,15 +44,9 @@
       "except": []
     },
     "repl": {
-      "status": "unsupported",
-      "note": "node:repl is a stub: repl.start does not exist and the other members throws a NotImplementedError",
-      "source": "src/js/node/repl.js",
-      "except": ["builtinModules"]
-    },
-    "trace_events": {
-      "status": "mocked",
-      "note": "is a stub: createTracing returns an object without enable or disable, and getEnabledCategories always returns an empty string",
-      "source": "src/js/node/trace_events.ts",
+      "status": "supported",
+      "note": "implemented, except result previews; the compatibility matrix does not cover node:repl",
+      "source": "docs/runtime/nodejs-compat.mdx",
       "except": []
     }
   },
@@ -191,11 +185,6 @@
       "note": "does nothing; use Bun.plugin for loader hooks",
       "source": "src/jsc/modules/NodeModuleModule.cpp"
     },
-    "module.syncBuiltinESMExports": {
-      "status": "mocked",
-      "note": "does nothing",
-      "source": "src/jsc/modules/NodeModuleModule.cpp"
-    },
     "process.getActiveResourcesInfo": {
       "status": "mocked",
       "note": "always returns an empty array",
@@ -254,7 +243,7 @@
     "*globals*.AbortSignal.any": {
       "status": "supported",
       "note": "the Web API data lists it as missing, but it exists on Bun",
-      "source": "src/jsc/bindings/webcore/AbortSignal.idl"
+      "source": "src/jsc/webcore/EventTarget.bind.ts"
     },
     "*globals*.ReadableStream.from": {
       "status": "supported",

@@ -83,7 +83,7 @@
       "apis": ["FileReader"],
       "target": "workerd",
       "reason": "Runs only when `blob.arrayBuffer` is missing. workerd has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/cloudflare/workerd/blob/v1.20261121.1/src/workerd/api/blob.h#L64"
+      "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/api/blob.h#L64"
     },
     {
       "package": "postal-mime",
@@ -92,7 +92,7 @@
       "apis": ["FileReader"],
       "target": "bun",
       "reason": "Runs only when `blob.arrayBuffer` is missing. Bun has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/oven-sh/bun/blob/bun-v1.4.4/packages/bun-types/globals.d.ts#L1560"
+      "source": "https://github.com/oven-sh/bun/blob/bun-v1.5.0/packages/bun-types/globals.d.ts#L1687"
     },
     {
       "package": "postal-mime",
@@ -101,7 +101,7 @@
       "apis": ["FileReader"],
       "target": "workerd",
       "reason": "Runs only when `blob.arrayBuffer` is missing. workerd has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/cloudflare/workerd/blob/v1.20261121.1/src/workerd/api/blob.h#L64"
+      "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/api/blob.h#L64"
     },
     {
       "package": "postal-mime",
@@ -110,7 +110,7 @@
       "apis": ["FileReader"],
       "target": "bun",
       "reason": "Runs only when `blob.arrayBuffer` is missing. Bun has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/oven-sh/bun/blob/bun-v1.4.4/packages/bun-types/globals.d.ts#L1560"
+      "source": "https://github.com/oven-sh/bun/blob/bun-v1.5.0/packages/bun-types/globals.d.ts#L1687"
     },
     {
       "package": "postal-mime",
@@ -119,7 +119,7 @@
       "apis": ["FileReader"],
       "target": "workerd",
       "reason": "Runs only when `blob.arrayBuffer` is missing. workerd has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/cloudflare/workerd/blob/v1.20261121.1/src/workerd/api/blob.h#L64"
+      "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/api/blob.h#L64"
     },
     {
       "package": "postal-mime",
@@ -128,7 +128,7 @@
       "apis": ["FileReader"],
       "target": "bun",
       "reason": "Runs only when `blob.arrayBuffer` is missing. Bun has `Blob.prototype.arrayBuffer`, so the function always returns before it reaches `FileReader`.",
-      "source": "https://github.com/oven-sh/bun/blob/bun-v1.4.4/packages/bun-types/globals.d.ts#L1560"
+      "source": "https://github.com/oven-sh/bun/blob/bun-v1.5.0/packages/bun-types/globals.d.ts#L1687"
     },
     {
       "package": "nodemailer",
