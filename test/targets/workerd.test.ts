@@ -188,9 +188,18 @@ describe('workerd Web APIs', () => {
     expect(target.lookup({ module: '*globals*', path: ['URL', 'createObjectURL'] })).toEqual({
       status: 'unsupported',
       note: 'exists, but throws: not implemented',
-      source:
-        'https://github.com/cloudflare/workerd/tree/v1.20261121.1/src/workerd/api/url-standard.c++',
+      source: 'https://github.com/cloudflare/workerd/tree/v1.20261217.1/src/per_isolate/url/url.ts',
     });
+  });
+
+  it.each([
+    ['perf_hooks', 'createHistogram'],
+    ['module', 'wrap'],
+    ['v8', 'isStringOneByteRepresentation'],
+    ['util', '_errnoException'],
+    ['url', 'URLPattern'],
+  ])('no longer reports %s.%s, which works since 1.20261217.1', (module, member) => {
+    expect(target.lookup({ module, path: [member] }).status).not.toBe('unsupported');
   });
 
   it('supports a Web API that the data marks missing but workerd has', () => {
@@ -231,7 +240,7 @@ const notesOf = (root: string, options: WorkerdOptions = {}): readonly string[] 
 describe('workerd settings that were assumed', () => {
   it('says so when there is no wrangler config', () => {
     expect(notesOf('bun-app')).toEqual([
-      'No wrangler config was found, so compatibility_date 2026-11-21 and the flags nodejs_compat are assumed. ' +
+      'No wrangler config was found, so compatibility_date 2026-12-17 and the flags nodejs_compat are assumed. ' +
         'Set `workerd.compatibilityDate` and `workerd.compatibilityFlags` in the edgefit config, ' +
         'or point `workerd.wranglerConfig` at your wrangler config.',
     ]);
@@ -258,7 +267,7 @@ describe('workerd settings that are only partly assumed', () => {
     const target = createWorkerdTarget(fixture('wrangler-bare'));
     expect(target.info.settings).toContain('flags: none (from wrangler.jsonc)');
     expect(target.info.notes[0]).toContain(
-      'wrangler.jsonc has no compatibility_date, so 2026-11-21 is assumed.',
+      'wrangler.jsonc has no compatibility_date, so 2026-12-17 is assumed.',
     );
     // From 2026-08-04 nodejs_compat is on without a flag, so the assumed date needs no note.
     expect(target.info.notes.join(' ')).not.toContain('nodejs_compat is not enabled');
