@@ -2,7 +2,8 @@ import type { Node } from 'oxc-parser';
 
 import { childNodes, strip } from '@/extract/ast.ts';
 
-import { destructuredNames, requiredBy } from './cjs-forms.ts';
+import type { ModuleShape } from './builder.ts';
+import { destructuredNames, requireCall, requireCalls, requiredBy } from './cjs-forms.ts';
 import type { Helpers, RequireUse } from './cjs-forms.ts';
 
 /** A name that a `require` gives inside a function or a block: the module, or one export of it as `*`. */
@@ -75,4 +76,25 @@ export function readableNestedBindings(
     const top = topLevel.get(binding.local);
     return keys.get(binding.local)?.size === 1 && (top === undefined || top === keyOf(binding));
   });
+}
+
+/**
+ * Notes the modules that are required in a way that is not read, which are asked for all of their
+ * exports, and those whose result no name holds.
+ */
+export function noteOtherRequires(
+  shape: ModuleShape,
+  body: readonly Node[],
+  read: ReadonlySet<Node>,
+  bound: ReadonlySet<Node>,
+): void {
+  for (const call of body.flatMap(statement => requireCalls(statement))) {
+    const specifier = requireCall(call)?.specifier;
+    if (specifier !== undefined && !read.has(call)) {
+      shape.specifiers.delete(specifier);
+    }
+    if (!bound.has(call)) {
+      shape.unboundRequires.add(specifier ?? '');
+    }
+  }
 }

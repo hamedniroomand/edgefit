@@ -181,7 +181,7 @@ describe('a module that sets its exports to a function or a class that is declar
 
   it('keeps the module in full when another statement names the function', () => {
     const lib = cjs(
-      "function run() {\n  return fs.watch('.');\n}\nrun.extra = fs.watchFile;\nmodule.exports = run;",
+      "function run() {\n  return fs.watch('.');\n}\nregister(run);\nmodule.exports = run;",
     );
     const found = reached({
       'index.js': entry("import './lib.js';", { './lib.js': 'lib.js' }),

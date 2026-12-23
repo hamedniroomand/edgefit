@@ -2,10 +2,11 @@ import type { Node } from 'oxc-parser';
 
 import { isFunction, isTypeOnly, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
-import { patternNames } from '@/extract/declarations.ts';
 
 import { ShapeBuilder, isLazyClass, rootNames } from './builder.ts';
 import type { ModuleShape } from './builder.ts';
+import { addClassWrites, classWrite } from './cjs-class-writes.ts';
+import type { ClassWrite } from './cjs-class-writes.ts';
 import { ExportWriter } from './cjs-exports.ts';
 import {
   destructuredNames,
@@ -14,13 +15,13 @@ import {
   isName,
   opaqueNames,
   requireCall,
-  requireCalls,
   requiredBy,
   starHelpers,
   topLevelFunctions,
 } from './cjs-forms.ts';
 import type { Call, Helpers, RequireUse } from './cjs-forms.ts';
-import { readableNestedBindings } from './cjs-nested.ts';
+import { noteOtherRequires, readableNestedBindings } from './cjs-nested.ts';
+import { readRequires } from './cjs-objects.ts';
 import {
   addWriteInto,
   exportWrittenInto,
@@ -29,7 +30,8 @@ import {
   resolveThisReads,
 } from './cjs-own-exports.ts';
 import type { WriteInto } from './cjs-own-exports.ts';
-import { moduleExportsValue, selfReach } from './cjs-values.ts';
+import { selfReach, setsModuleExportsTo } from './cjs-values.ts';
+import type { ExportContext } from './cjs-values.ts';
 
 class CommonJsReader {
   readonly #builder = new ShapeBuilder();
@@ -38,22 +40,26 @@ class CommonJsReader {
   readonly #read = new Set<Node>();
   /** The `require` calls that are the whole value of a declarator that binds or destructures the result. */
   readonly #bound = new Set<Node>();
+  readonly #context: ExportContext;
   readonly #writer: ExportWriter;
   readonly #body: readonly Node[];
   /** The statements that write into an export, filed once the exports are known. */
   readonly #writesInto: WriteInto[] = [];
+  /** The statements that add to a class or a function, filed once all of them are known. */
+  readonly #classWrites: ClassWrite[] = [];
 
   public constructor(body: readonly Node[]) {
     this.#body = body;
     this.#helpers = topLevelFunctions(body);
-    this.#writer = new ExportWriter({
+    this.#context = {
       builder: this.#builder,
       helpers: this.#helpers,
       load: (found: RequireUse): void => {
         this.#load(found);
       },
       reaches: selfReach(body),
-    });
+    };
+    this.#writer = new ExportWriter(this.#context);
   }
 
   public get shape(): ModuleShape {
@@ -98,6 +104,8 @@ class CommonJsReader {
 
   #finish(): void {
     const { shape } = this.#builder;
+    // `settle` reads which units use the exported value, so every unit must be there.
+    addClassWrites(this.#builder, this.#body, this.#classWrites);
     const settled = this.#writer.settle();
     joinProperties(shape);
     for (const write of this.#writesInto) {
@@ -108,23 +116,7 @@ class CommonJsReader {
     // as a use for settle().
     resolveOwnReads(shape);
     shape.units.sort((left, right) => left.start - right.start);
-    // A module that is required in a way that is not read asks for all of it.
-    const unread = new Set(
-      this.#body
-        .flatMap(statement => requireCalls(statement))
-        .filter(call => !this.#read.has(call))
-        .map(call => requireCall(call)?.specifier),
-    );
-    for (const specifier of unread) {
-      if (specifier !== undefined) {
-        shape.specifiers.delete(specifier);
-      }
-    }
-    for (const call of this.#body.flatMap(statement => requireCalls(statement))) {
-      if (!this.#bound.has(call)) {
-        shape.unboundRequires.add(requireCall(call)?.specifier ?? '');
-      }
-    }
+    noteOtherRequires(shape, this.#body, this.#read, this.#bound);
     // Compiler helpers need no exception here. `mentionsIn` does not count an `exports` that a helper
     // declares as a parameter, as in tsc's `__exportStar(m, exports)`.
     shape.traceable =
@@ -155,7 +147,7 @@ class CommonJsReader {
       if (name !== undefined && expression.type === 'AssignmentExpression') {
         this.#writesInto.push({ node, name, value: expression.right });
       } else if (!this.#expression(expression)) {
-        this.#builder.unit(node);
+        this.#plainStatement(node, expression);
       }
     } else if (node.type === 'VariableDeclaration') {
       for (const declarator of node.declarations) {
@@ -170,16 +162,30 @@ class CommonJsReader {
     }
   }
 
+  /** A statement that sets no export: it can add to a class or a function, or it only runs. */
+  #plainStatement(node: Node, expression: Node): void {
+    const write = classWrite(node, expression);
+    if (write === undefined) {
+      this.#builder.unit(node);
+    } else {
+      this.#classWrites.push(write);
+    }
+  }
+
   #declarator(node: NodeOf<'VariableDeclarator'>): void {
     const { id, init } = node;
     const required = init === null ? undefined : requiredBy(init, this.#helpers);
-    if (required !== undefined && required.member === undefined && id.type === 'Identifier') {
-      // `const x = require('s')`: what is read from `x` is what is asked of `s`.
+    if (required !== undefined && id.type === 'Identifier') {
+      // `const x = require('s')`: what is read from `x` is what is asked of `s`. After
+      // `const x = require('s').a`, only `a` is asked, once `x` is used.
+      const { specifier, member } = required;
       this.#load(required);
       this.#markBound(required, init);
       this.#builder.unit(node, id.name, new Set());
-      this.#builder.shape.imports.set(id.name, { specifier: required.specifier, imported: '*' });
-      this.#builder.shape.bindings.add(id.name);
+      this.#builder.shape.imports.set(id.name, { specifier, imported: member ?? '*' });
+      if (member === undefined) {
+        this.#builder.shape.bindings.add(id.name);
+      }
       return;
     }
     if (required !== undefined && required.member === undefined && id.type === 'ObjectPattern') {
@@ -194,37 +200,31 @@ class CommonJsReader {
         return;
       }
     }
-    if (id.type === 'Identifier' && init !== null && this.#exportedValue(node, id.name, init)) {
-      return;
+    if (id.type === 'Identifier' && init !== null) {
+      if (!this.#exportedValue(node, id.name, init)) {
+        this.#namedValue(node, id.name, strip(init));
+      }
+    } else {
+      this.#builder.unit(node);
     }
-    const lazy =
-      id.type === 'Identifier' &&
-      init !== null &&
-      (isFunction(strip(init)) || this.#helpers.all.has(id.name));
-    this.#builder.unit(node, lazy ? patternNames(id)[0] : undefined);
+  }
+
+  /** `const name = value`: a function, a helper and `{ a: require('s') }` wait to be used. Any other value runs when the module loads. */
+  #namedValue(node: Node, name: string, value: Node): void {
+    const requires =
+      value.type === 'ObjectExpression' ? readRequires(this.#context, value) : undefined;
+    const lazy = requires !== undefined || isFunction(value) || this.#helpers.all.has(name);
+    this.#builder.unit(node, lazy ? name : undefined, requires);
   }
 
   /** `const name = value`, where `value` is the object that `module.exports` is set to, or is `exports.key = function …` (or `module.exports.key =`, or a lazy class). */
   #exportedValue(node: Node, name: string, init: Node): boolean {
     const value = strip(init);
-    if (value.type === 'ObjectExpression' && this.#isModuleExportsTarget(name)) {
+    if (value.type === 'ObjectExpression' && setsModuleExportsTo(this.#body, name)) {
       this.#writer.readObject(name, value);
       return true;
     }
     return this.#writer.alias(name, init, node);
-  }
-
-  /** Whether the module sets `module.exports` to this name somewhere. */
-  #isModuleExportsTarget(name: string): boolean {
-    return this.#body.some(
-      statement =>
-        statement.type === 'ExpressionStatement' &&
-        strip(statement.expression).type === 'AssignmentExpression' &&
-        isName(
-          moduleExportsValue(strip(statement.expression) as NodeOf<'AssignmentExpression'>),
-          name,
-        ),
-    );
   }
 
   /** Reads the expression of a statement, and says whether it was understood. */

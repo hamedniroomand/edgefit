@@ -134,23 +134,6 @@ function loadTimeUnit(builder: ShapeBuilder, value: Node): void {
 /** Keys that change what the exports object is, so the module cannot be read by export. */
 const objectKeys = new Set(['__proto__', '__esModule']);
 
-/** Only a function or a lazy class in the object waits for the export to be used. The rest runs when the module loads. */
-export function objectExport(builder: ShapeBuilder, name: string, object: ObjectLiteral): void {
-  for (const property of object.properties) {
-    const value =
-      property.type === 'Property' && !property.computed ? strip(property.value) : undefined;
-    if (
-      value !== undefined &&
-      (isFunction(value) || (value.type === 'ClassExpression' && isLazyClass(value)))
-    ) {
-      builder.unit(property, exportKey(name), mentionsIn(value));
-    } else {
-      builder.unit(property);
-    }
-  }
-  builder.export(name, { local: exportKey(name) });
-}
-
 /**
  * Whether `exports.__esModule` is set to a value that is known to be true, such as `true`, `1` or
  * `!0`. Any other value, such as `false`, a name, a regular expression or a bigint, is not a mark,
@@ -281,4 +264,12 @@ export function getterExport(
   } else {
     builder.export(name, { local: returned });
   }
+}
+
+/** Whether the module sets `module.exports` to this name somewhere. */
+export function setsModuleExportsTo(body: readonly Node[], name: string): boolean {
+  return body.some(statement => {
+    const node = statement.type === 'ExpressionStatement' ? strip(statement.expression) : statement;
+    return node.type === 'AssignmentExpression' && isName(moduleExportsValue(node), name);
+  });
 }
