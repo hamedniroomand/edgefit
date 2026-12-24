@@ -2,8 +2,8 @@
   "version": 2,
   "package": "nanoid",
   "resolved": "6.0.2",
-  "checkedAt": "2026-12-23T22:35:11.368Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:42.555Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 550,
+  "durationMs": 737,
   "verified": {
     "bun": {
       "outcome": "verified",

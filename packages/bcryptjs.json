@@ -2,8 +2,8 @@
   "version": 2,
   "package": "bcryptjs",
   "resolved": "3.0.3",
-  "checkedAt": "2026-12-23T22:35:03.284Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:28:30.900Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 645,
+  "durationMs": 678,
   "verified": {
     "bun": {
       "outcome": "verified",

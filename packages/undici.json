@@ -2,8 +2,8 @@
   "version": 2,
   "package": "undici",
   "resolved": "8.14.1",
-  "checkedAt": "2026-12-23T22:38:01.012Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:29:16.050Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,9 +24,16 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
+  },
+  "worstExport": {
+    "workerd": {
+      "subpath": ".",
+      "name": "Agent",
+      "status": "fail"
+    }
   },
   "context": {
     "workerd": {
@@ -50,22 +57,10 @@
       "specifier": "undici",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
+          "status": "warn",
+          "errors": 0,
           "warnings": 1,
           "findings": [
-            {
-              "api": "node:tls.connect",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
-            },
-            {
-              "api": "node:http2.connect",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
-            },
             {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
@@ -75,9 +70,231 @@
           ],
           "exports": [
             {
+              "name": "Agent",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "BalancedPool",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "buildConnector",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                }
+              ]
+            },
+            {
+              "name": "caches",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "Client",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "connect",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "EnvHttpProxyAgent",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "EventSource",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "fetch",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "getGlobalDispatcher",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "H2CClient",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "install",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
               "name": "MockAgent",
               "level": "error",
               "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                },
                 {
                   "api": "node:console.Console",
                   "category": "unsupported",
@@ -87,14 +304,278 @@
               ]
             },
             {
+              "name": "MockClient",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "MockPool",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "ping",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "pipeline",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "Pool",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "ProxyAgent",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "request",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "RoundRobinPool",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "setGlobalDispatcher",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
               "name": "SnapshotAgent",
               "level": "error",
               "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                },
                 {
                   "api": "node:console.Console",
                   "category": "unsupported",
                   "level": "error",
                   "detail": "the Console constructor throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "Socks5ProxyAgent",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "stream",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "upgrade",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "WebSocket",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+                }
+              ]
+            },
+            {
+              "name": "WebSocketStream",
+              "level": "error",
+              "findings": [
+                {
+                  "api": "node:tls.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+                },
+                {
+                  "api": "node:http2.connect",
+                  "category": "unsupported",
+                  "level": "error",
+                  "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
                 }
               ]
             }
@@ -114,7 +595,7 @@
     }
   ],
   "notes": "undici fails on workerd because node:tls.connect rejects its ALPNProtocols option; use the global fetch on Workers.",
-  "durationMs": 4835,
+  "durationMs": 5274,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -125,13 +606,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "reach",
-      "runtime": "workerd 1.20261217.1",
-      "error": "ERR_OPTION_NOT_IMPLEMENTED: The options.ALPNProtocols option is not implemented, at new TLSSocket (node-internal:internal_tls_wrap:86:15)",
-      "api": "node:tls.connect"
     }
   }
 }

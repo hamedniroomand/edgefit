@@ -2,8 +2,8 @@
   "version": 2,
   "package": "drizzle-orm",
   "resolved": "0.45.4",
-  "checkedAt": "2026-12-23T22:38:26.902Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:41.604Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -9925,7 +9925,7 @@
       }
     }
   ],
-  "durationMs": 197143,
+  "durationMs": 197300,
   "verified": {
     "bun": {
       "outcome": "verified",

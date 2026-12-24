@@ -2,8 +2,8 @@
   "version": 2,
   "package": "qs",
   "resolved": "6.17.2",
-  "checkedAt": "2026-12-23T22:36:20.952Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:35.337Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1207,
+  "durationMs": 1341,
   "verified": {
     "bun": {
       "outcome": "verified",

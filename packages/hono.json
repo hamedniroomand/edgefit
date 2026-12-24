@@ -2,8 +2,8 @@
   "version": 2,
   "package": "hono",
   "resolved": "5.0.5",
-  "checkedAt": "2026-12-23T22:34:59.816Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:28:49.780Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -1495,7 +1495,7 @@
       }
     }
   ],
-  "durationMs": 11661,
+  "durationMs": 10262,
   "verified": {
     "bun": {
       "outcome": "verified",

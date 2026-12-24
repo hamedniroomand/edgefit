@@ -2,8 +2,8 @@
   "version": 2,
   "package": "graphql",
   "resolved": "17.1.0",
-  "checkedAt": "2026-12-23T22:35:28.651Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:28:52.287Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -193,7 +193,7 @@
       }
     }
   ],
-  "durationMs": 9027,
+  "durationMs": 9454,
   "verified": {
     "bun": {
       "outcome": "verified",

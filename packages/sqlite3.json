@@ -2,8 +2,8 @@
   "version": 2,
   "package": "sqlite3",
   "resolved": "6.0.1",
-  "checkedAt": "2026-12-23T22:37:59.165Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:09.954Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -76,7 +76,7 @@
     }
   ],
   "notes": "Native addon.",
-  "durationMs": 1443,
+  "durationMs": 1447,
   "verified": {
     "bun": {
       "outcome": "verified",

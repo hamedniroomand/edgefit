@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@noble/hashes",
   "resolved": "2.5.1",
-  "checkedAt": "2026-12-23T22:38:11.118Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:18.254Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -405,7 +405,7 @@
     }
   ],
   "notes": "The root entry throws on purpose and asks for an import of a submodule, so the row checks sha2, the most used one.",
-  "durationMs": 4216,
+  "durationMs": 3527,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "jose",
   "resolved": "6.3.1",
-  "checkedAt": "2026-12-23T22:35:02.637Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:28:23.374Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -235,7 +235,7 @@
       }
     }
   ],
-  "durationMs": 2107,
+  "durationMs": 2880,
   "verified": {
     "bun": {
       "outcome": "verified",

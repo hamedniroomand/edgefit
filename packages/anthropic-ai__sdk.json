@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@anthropic-ai/sdk",
   "resolved": "1.25.0",
-  "checkedAt": "2026-12-23T22:36:29.281Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:30:02.296Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -1592,7 +1592,7 @@
       }
     }
   ],
-  "durationMs": 54881,
+  "durationMs": 48215,
   "verified": {
     "workerd": {
       "outcome": "verified",

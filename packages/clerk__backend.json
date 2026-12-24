@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@clerk/backend",
   "resolved": "3.41.0",
-  "checkedAt": "2026-12-23T22:37:54.568Z",
-  "edgefit": "0.16.11",
+  "checkedAt": "2026-12-24T23:31:03.586Z",
+  "edgefit": "0.16.12",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -172,7 +172,7 @@
       }
     }
   ],
-  "durationMs": 4813,
+  "durationMs": 4344,
   "verified": {
     "bun": {
       "outcome": "verified",
