@@ -2,6 +2,9 @@
 
 export { inRange } from '../../src/data/version-range.ts';
 
+/** `Function` where it is called, or where a name takes it: `const F = Function; new F(code)`. */
+const functionConstructor = /(?<![\w$.])Function\s*\(|=\s*Function\s*[;,\n]/u;
+
 /**
  * Whether the file uses the API as the code writes it. A member of a Node.js module may be read
  * as `module.member`, or imported by its name: `import { spawn } from 'node:child_process'` and
@@ -9,7 +12,7 @@ export { inRange } from '../../src/data/version-range.ts';
  * holds its object, such as `report.excludeNetwork` for `node:process.report.excludeNetwork`. A
  * report shows a computed read or call as
  * `globalThis[<expression>]` or `require(<expression>)`. The check looks for the text before
- * `<expression>`.
+ * `<expression>`. The report also shows a call of the `Function` constructor as `Function(string)`.
  */
 export function uses(text, api) {
   // The file must hold the text before `<expression>` as the report shows it. The match ignores
@@ -17,6 +20,9 @@ export function uses(text, api) {
   const computed = /^(?<start>.+[[(])<expression>[\])]$/u.exec(api)?.groups?.start;
   if (computed !== undefined) {
     return text.toLowerCase().includes(computed.toLowerCase());
+  }
+  if (api === 'Function(string)') {
+    return functionConstructor.test(text);
   }
   const name = api.replace(/^node:/u, '');
   if (!api.startsWith('node:')) {

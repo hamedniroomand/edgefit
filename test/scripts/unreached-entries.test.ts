@@ -57,6 +57,17 @@ describe('the weekly check of the data entries', () => {
     ]);
   });
 
+  it.each([
+    ["Function('binder', code)", true],
+    ['const F = Function;\nnew F(code);', true],
+    ['var $Function = Function;', true],
+    ['isAsyncFunction(fn);', false],
+    ['type = Function.prototype;', false],
+    ['// where a new Function is not available', false],
+  ])('reads the constructor of functions in %s', (code, found) => {
+    expect(uses(code, 'Function(string)')).toBe(found);
+  });
+
   it('reads a range without a max as open', () => {
     expect(inRange('9.0.0', { min: '1.14.0' })).toBe(true);
     expect(inRange('1.13.0', { min: '1.14.0' })).toBe(false);
