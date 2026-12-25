@@ -71,8 +71,9 @@ error    unsupported  Deno.serve  (workerd)
 - **`Deno.*`, "workerd has no Deno global".** This code has to change. The `fix:` line says what to use, and `why` links the Cloudflare page it comes from. A storage or a schedule change is a decision for you: read that page first.
 - **A Node.js API**, such as `node:fs.watch`. Your code or a package calls something that Workers do not fully support. See [Reading findings](/guide/findings).
 - **`unknown` on a `jsr:` package.** edgefit does not read that package, so it cannot say whether it works.
+- **`unknown` on a URL**, such as `https://deno.land/std/path/mod.ts`. Workers do not load modules from a URL. Use the npm or the `jsr:` package in its place.
 - **A note that the imports of `deno.json` were applied.** edgefit follows your import map so that it can check the code. A Workers build does not read it.
-- **`Could not resolve`.** A package is not in `node_modules`, or an import points to something that Workers cannot load, such as a URL.
+- **`Could not resolve`.** A package is not in `node_modules`. The message says what to run.
 
 A finding without a `fix:` line has no reviewed fix yet. A clean report does not prove that the project works, see [Limitations](/guide/limitations).
 
