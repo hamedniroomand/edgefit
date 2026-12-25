@@ -34,6 +34,7 @@ function check(options?: CheckOptions): Promise<CheckResult>;
 | `built`            | `string`        | Scan build output: its entry file or directory, relative to the root                              |
 | `includeSupported` | `boolean`       | Also list the reached APIs each target supports, in `supported`                                   |
 | `byExport`         | `boolean`       | For a check of one package entry: set `Finding.exports` on a finding that only some exports reach |
+| `partialConfig`    | `boolean`       | The run leaves out a part of the config, so no `ignore` rule is listed as unused                  |
 
 ```ts
 interface CheckResult {
@@ -41,6 +42,10 @@ interface CheckResult {
   reports: TargetReport[];
   /** Targets whose module graph could not be resolved while others were checked. Left out when none failed. */
   failed?: { key: TargetKey; message: string; hint?: string; error: Error }[];
+  /** Each `ignore` rule of the config with the findings it hides. Left out without rules. */
+  ignoreRules?: { rule: IgnoreRule; hidden: number }[];
+  /** The rules that match no finding, when the run can judge them. */
+  unusedIgnoreRules?: IgnoreRule[];
 }
 
 interface TargetReport {

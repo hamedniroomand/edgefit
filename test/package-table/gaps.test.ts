@@ -1,4 +1,4 @@
-import { coverageOf, failingRows, formatGaps } from '@scripts/package-table/gaps.mjs';
+import { coverageOf, failingRows, formatGaps, rowResult } from '@scripts/package-table/gaps.mjs';
 import { describe, expect, it } from 'vite-plus/test';
 
 describe('the rows of the table without a suggested fix', () => {
@@ -18,6 +18,24 @@ describe('the rows of the table without a suggested fix', () => {
       { level: 'warning', suggestion: { text: 'y' } },
     ];
     expect(coverageOf({ targets: [{ findings }] })).toEqual({ errors: 2, fixed: 1 });
+  });
+});
+
+describe('the report of the gaps', () => {
+  it('names the problem of a row that has no report', () => {
+    const report = JSON.stringify({ targets: [{ findings: [{ level: 'error' }] }] });
+    const failed = JSON.stringify({ version: 2, error: { kind: 'input', message: 'No entry' } });
+    const stderr = 'edgefit: No entry\n  more';
+    expect(rowResult('a', { stdout: report, stderr: '' })).toEqual({
+      name: 'a',
+      errors: 1,
+      fixed: 0,
+    });
+    expect(rowResult('b', { stdout: failed, stderr })).toEqual({
+      name: 'b',
+      problem: 'edgefit: No entry',
+    });
+    expect(rowResult('c', { stdout: '', stderr: '' })).toEqual({ name: 'c', problem: 'no result' });
   });
 
   it('lists the rows with no fix, with part of one, and with no result', () => {

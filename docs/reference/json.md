@@ -96,6 +96,12 @@ edgefit check --format json
 
 `skipped` lists the targets left out because they have no entry, each as `{ key, searched }`, where `searched` names the places the target looked. It is empty when every target ran. `failed` lists the targets whose module graph could not be resolved while other targets were checked, each as `{ target, message, hint? }`. It is left out when every target was checked, and the exit code is 2 when it is there.
 
+`unusedIgnoreRules` lists the `ignore` rules of the config that match no finding on any target, each as `{ package?, api?, reason? }`. It is left out when there are none, and when the run [cannot judge the rules](/guide/configuration#rules-that-match-nothing). It never changes the exit code, so a script that wants to fail on an old rule reads it:
+
+```sh
+edgefit check --format json | jq -e '.unusedIgnoreRules == null'
+```
+
 `entries` lists every entry the target was checked from, relative to the root, sorted. A target that has no entry of its own and uses another target's lists those. The list is empty when the target has nothing to scan, such as a Pages output folder that holds static files only. Then `notes` says why.
 
 `guarded` has the same shape as `findings` and holds usages that do not fail the check because the code guards them: it only runs when the API exists, catches the error of its absence, or only runs on another runtime (see [guarded usages](/guide/findings#guarded-usages)). They are not counted in `summary` and never fail a check.

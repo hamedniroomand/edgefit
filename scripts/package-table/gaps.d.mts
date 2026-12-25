@@ -16,3 +16,5 @@ export function coverageOf(report: { targets: { findings: object[] }[] }): {
   fixed: number;
 };
 export function formatGaps(rows: Coverage[]): string;
+
+export function rowResult(name: string, run: { stdout: string; stderr: string }): Coverage;
