@@ -6,12 +6,14 @@ import { createDenoTarget } from './deno/index.ts';
 import { createNetlifyEdgeTarget } from './netlify/index.ts';
 import type { Target } from './target.ts';
 import { createVercelEdgeTarget } from './vercel/index.ts';
+import { loadCloudflareConfig } from './workerd/cloudflare-config.ts';
+import type { CloudflareConfig } from './workerd/cloudflare-config.ts';
 import { createWorkerdTarget } from './workerd/index.ts';
 
-type TargetFactory = (root: string, config: EdgefitConfig) => Target;
+type TargetFactory = (root: string, config: EdgefitConfig, cloudflare?: CloudflareConfig) => Target;
 
 const factories: Record<TargetKey, TargetFactory> = {
-  workerd: (root, config) => createWorkerdTarget(root, config.workerd),
+  workerd: (root, config, cloudflare) => createWorkerdTarget(root, config.workerd, cloudflare),
   bun: (root, config) => createBunTarget(root, config.bun),
   deno: (root, config) => createDenoTarget(root, config.deno),
   'deno-deploy': (root, config) => createDenoTarget(root, { ...config.deno, deploy: true }),
@@ -32,8 +34,26 @@ export function isTargetKey(value: string): value is TargetKey {
   return Object.hasOwn(factories, value);
 }
 
-export function createTarget(key: TargetKey, root: string, config: EdgefitConfig): Target {
-  return factories[key](root, config);
+/** `cloudflare` is the loaded `cloudflare.config.ts`, which only `createTargets` reads. */
+export function createTarget(
+  key: TargetKey,
+  root: string,
+  config: EdgefitConfig,
+  cloudflare?: CloudflareConfig,
+): Target {
+  return factories[key](root, config, cloudflare);
+}
+
+/** The targets of a run. `cloudflare.config.ts` is run code, so it is loaded once, and only for workerd. */
+export async function createTargets(
+  keys: readonly TargetKey[],
+  root: string,
+  config: EdgefitConfig,
+): Promise<Target[]> {
+  const cloudflare = keys.includes('workerd')
+    ? await loadCloudflareConfig(root, config.workerd)
+    : undefined;
+  return keys.map(key => createTarget(key, root, config, cloudflare));
 }
 
 /**

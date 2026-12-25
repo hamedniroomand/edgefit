@@ -29,7 +29,7 @@ export async function loadProject(
     // Only the workerd target reads it, so another run would ignore it without a word.
     if (args.env !== '' && !(config.targets ?? ['workerd']).includes('workerd')) {
       throw new EdgefitError(
-        '--env names a wrangler environment, and this run does not check workerd.',
+        '--env names a wrangler environment or a mode, and this run does not check workerd.',
         'Add the workerd target, or leave out --env.',
       );
     }

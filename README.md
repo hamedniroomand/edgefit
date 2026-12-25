@@ -44,7 +44,7 @@ edgefit follows your code and every dependency from the entry point, finds the N
 ## Quick start
 
 ```sh
-npx edgefit check  # entry and settings from wrangler.jsonc
+npx edgefit check  # entry and settings from your wrangler config or cloudflare.config.ts
 npx edgefit check --entry src/index.ts --target bun
 npx edgefit compare --entry src/index.ts  # every runtime side by side
 ```

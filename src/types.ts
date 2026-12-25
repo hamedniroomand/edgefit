@@ -217,9 +217,15 @@ export interface WorkerdOptions {
   /** Defaults to the value in the wrangler config, then to the compatibility data's own settings. */
   compatibilityDate?: string;
   compatibilityFlags?: string[];
-  /** Path to a wrangler config. Found automatically next to the project root when omitted. */
+  /**
+   * Path to a wrangler config. When omitted, `cloudflare.config.ts` or a wrangler config next to
+   * the project root is used. `false` reads neither.
+   */
   wranglerConfig?: string | false;
-  /** The wrangler environment to check, as `--env` of wrangler. The top level when omitted. */
+  /**
+   * The wrangler environment to check, as `--env` of wrangler, or the mode of
+   * `cloudflare.config.ts`. The top level or the default mode when omitted.
+   */
   environment?: string;
 }
 

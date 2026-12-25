@@ -13,7 +13,7 @@ inputs:
     description: "Entry points, one per line, globs allowed. Default: the config file's entry, then each target's own"
     default: ''
   environment:
-    description: "Wrangler environment to check on workerd. Default: the config file's workerd.environment, then the top level"
+    description: "Wrangler environment to check on workerd, or the mode of cloudflare.config.ts. Default: the config file's workerd.environment"
     default: ''
   working-directory:
     description: Project root, relative to the repository root

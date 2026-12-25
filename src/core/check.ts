@@ -3,7 +3,7 @@ import process from 'node:process';
 
 import { builtEntries, isBuildOutput } from '@/built/entry.ts';
 import { missingPeersOf, resolveGraph } from '@/resolve/graph.ts';
-import { createTarget, globalScopeOf, loadOnlyGlobals } from '@/targets/index.ts';
+import { createTargets, globalScopeOf, loadOnlyGlobals } from '@/targets/index.ts';
 import type { Target, TargetInfo } from '@/targets/index.ts';
 import type { EdgefitConfig, Finding, TargetKey } from '@/types.ts';
 
@@ -191,7 +191,7 @@ async function checkTarget(
 export async function check(options: CheckOptions = {}): Promise<CheckResult> {
   const root = path.resolve(options.root ?? process.cwd());
   const config = options.config ?? {};
-  const targets = (config.targets ?? ['workerd']).map(key => createTarget(key, root, config));
+  const targets = await createTargets(config.targets ?? ['workerd'], root, config);
   const built = options.built;
   const entries: (TargetEntries | undefined)[] =
     built === undefined

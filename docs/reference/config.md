@@ -58,12 +58,14 @@ Each rule needs `package`, `api`, or both.
 
 ## `workerd`
 
-| Field                | Type              | Default                                                                            |
-| -------------------- | ----------------- | ---------------------------------------------------------------------------------- |
-| `compatibilityDate`  | `string`          | wrangler `compatibility_date`, then the data's                                     |
-| `compatibilityFlags` | `string[]`        | wrangler `compatibility_flags`, then the data's                                    |
-| `wranglerConfig`     | `string \| false` | `wrangler.jsonc`, `wrangler.json` or `wrangler.toml` in the root. `false` skips it |
-| `environment`        | `string`          | none, the top level. `--env` wins over it                                          |
+| Field                | Type              | Default                                                       |
+| -------------------- | ----------------- | ------------------------------------------------------------- |
+| `compatibilityDate`  | `string`          | the project config's, then the data's                         |
+| `compatibilityFlags` | `string[]`        | the project config's, then the data's                         |
+| `wranglerConfig`     | `string \| false` | see below. `false` reads no project config                    |
+| `environment`        | `string`          | none, the top level or the default mode. `--env` wins over it |
+
+The project config is [`cloudflare.config.ts`](/targets/workerd#cloudflare-config-ts) in the root, else `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`. A path in `wranglerConfig` names a wrangler config, which then wins over `cloudflare.config.ts`. With a `cloudflare.config.ts`, `environment` is its mode. edgefit runs that file, see [cloudflare.config.ts](/targets/workerd#cloudflare-config-ts).
 
 ## `bun`
 

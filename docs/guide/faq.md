@@ -6,7 +6,7 @@ description: 'edgefit FAQ: Node.js errors on Cloudflare Workers and Vercel Edge,
 
 ## `No such module "node:fs"` or `Could not resolve "fs"` on Cloudflare Workers
 
-Workers has no Node built-in modules when the `nodejs_compat` flag is off. From compatibility date 2026-08-04, the flag is on by default. edgefit reads `compatibility_date` and `compatibility_flags` from your wrangler config. When the flag is off, edgefit reports each use of a Node module with the fix `Add nodejs_compat to compatibility_flags`. The `via` line shows the package that imports the module.
+Workers has no Node built-in modules when the `nodejs_compat` flag is off. From compatibility date 2026-08-04, the flag is on by default. edgefit reads `compatibility_date` and `compatibility_flags` from your wrangler config, or `compatibilityDate` and `compatibilityFlags` from `cloudflare.config.ts`. When the flag is off, edgefit reports each use of a Node module with the fix `Add nodejs_compat to compatibility_flags`. The `via` line shows the package that imports the module.
 
 ```sh
 npx edgefit check --target workerd
@@ -68,13 +68,17 @@ Look at the `via` line. It is the import chain from your entry to that package. 
 
 Yes. On `workerd`, edgefit reads `alias` and `define` from your wrangler config, so it checks your replacement and not the package. See [alias and define](/targets/workerd#alias-and-define).
 
+## I use the `cf` CLI. Does edgefit read `cloudflare.config.ts`?
+
+Yes. On `workerd`, edgefit takes the entry, the compatibility date and the flags from `cloudflare.config.ts`, and `--env <name>` gives the mode. To do that it runs the file. See [cloudflare.config.ts](/targets/workerd#cloudflare-config-ts).
+
 ## wrangler builds my project fine. Why does edgefit report errors?
 
 wrangler replaces Node modules that are not native at your compatibility date with polyfills, and some Node functions exist on Workers but throw when called. Both build without complaint. edgefit reports what happens when the code runs.
 
 ## A newer compatibility date fixes it. Does edgefit know?
 
-Yes. The compatibility date and flags are read from your wrangler config and decide which Node modules are native. Bump the date in wrangler and run the check again.
+Yes. The compatibility date and flags are read from your wrangler config or `cloudflare.config.ts` and decide which Node modules are native. Bump the date in wrangler and run the check again.
 
 ## A finding is wrong. What do I do?
 

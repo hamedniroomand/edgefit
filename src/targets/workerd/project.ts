@@ -2,6 +2,9 @@ import path from 'node:path';
 
 import type { WorkerdOptions } from '@/types.ts';
 
+import { namedMode } from './cloudflare-config.ts';
+import type { CloudflareConfig } from './cloudflare-config.ts';
+import { cloudflareNotes, settingsOf } from './cloudflare-project.ts';
 import { environmentsNote, selectEnvironment } from './environment.ts';
 import type { AssumedSettings, DataSettings, WorkerdSettings } from './settings.ts';
 import {
@@ -28,7 +31,8 @@ function resolveSettings(
   options: WorkerdOptions,
   wrangler: WranglerConfig | undefined,
   defaults: DataSettings,
-  environment: string | undefined,
+  /** The environment or the mode that was asked for, as the report names it. */
+  selected: string | undefined,
 ): { settings: WorkerdSettings; assumed: AssumedSettings } {
   const date = options.compatibilityDate ?? wrangler?.compatibilityDate;
   // A wrangler config without flags enables none; only a missing config falls back to the data.
@@ -46,15 +50,16 @@ function resolveSettings(
     settings: {
       compatibilityDate: date ?? defaults.compatibilityDate,
       compatibilityFlags: flags ?? defaults.compatibilityFlags,
-      origin: environment === undefined ? origin : `${origin}, env ${environment}`,
+      origin: selected === undefined ? origin : `${origin}, ${selected}`,
     },
     assumed: { date: date === undefined, flags: flags === undefined },
   };
 }
 
 export interface WorkerdProject {
+  /** The config that was read, also for `cloudflare.config.ts`. */
   wrangler: WranglerConfig | undefined;
-  /** The wrangler config as a path from the root. */
+  /** That config as a path from the root. */
   wranglerFile: string | undefined;
   settings: WorkerdSettings;
   assumed: AssumedSettings;
@@ -65,12 +70,15 @@ export interface WorkerdProject {
   notes: string[];
 }
 
-/** What the wrangler config and the edgefit config say about the project. */
-export function readProject(
-  root: string,
-  options: WorkerdOptions,
-  defaults: DataSettings,
-): WorkerdProject {
+interface Source {
+  wrangler: WranglerConfig | undefined;
+  selected: string | undefined;
+  /** Whether edgefit looked for the config itself. */
+  found: boolean;
+  notes: string[];
+}
+
+function wranglerSource(root: string, options: WorkerdOptions, defaults: DataSettings): Source {
   const read = loadWrangler(root, options.wranglerConfig);
   const found = options.wranglerConfig === undefined;
   const redirected = read !== undefined && isRedirected(root, read, found);
@@ -83,7 +91,40 @@ export function readProject(
     });
     notes.push(...(note === undefined ? [] : [note]));
   }
-  const { settings, assumed } = resolveSettings(root, options, wrangler, defaults, name);
+  const selected = name === undefined ? undefined : `env ${name}`;
+  return { wrangler, selected, found, notes };
+}
+
+/** `cloudflare.config.ts` has modes, and `--env` names one. An empty name is the default mode. */
+function cloudflareSource(
+  root: string,
+  options: WorkerdOptions,
+  cloudflare: CloudflareConfig,
+): Source {
+  const name = namedMode(options);
+  return {
+    wrangler: settingsOf(cloudflare),
+    selected: name === undefined ? undefined : `mode ${name}`,
+    found: true,
+    notes: cloudflareNotes(root, cloudflare, name),
+  };
+}
+
+/**
+ * What the config of the project and the edgefit config say about the project. The config is
+ * `cloudflare` when it was loaded, else the wrangler config.
+ */
+export function readProject(
+  root: string,
+  options: WorkerdOptions,
+  defaults: DataSettings,
+  cloudflare?: CloudflareConfig,
+): WorkerdProject {
+  const { wrangler, selected, found, notes } =
+    cloudflare === undefined
+      ? wranglerSource(root, options, defaults)
+      : cloudflareSource(root, options, cloudflare);
+  const { settings, assumed } = resolveSettings(root, options, wrangler, defaults, selected);
   const wranglerFile = wrangler === undefined ? undefined : path.relative(root, wrangler.file);
   const { used, ...bundler } = bundlerOptions(root, wrangler, found);
   const flags = settings.compatibilityFlags.join(', ') || 'none';
