@@ -178,13 +178,14 @@ export function bundlerOptions(
   found: boolean,
 ): BundlerOptions {
   const none = { nodeEnv: 'production', used: undefined };
-  if (config === undefined) {
+  // A Pages build does not read the fields at all, so a wrong value does not stop it.
+  if (config === undefined || config.pagesBuildOutputDir !== undefined) {
     return none;
   }
   const file = path.relative(root, config.file);
   const alias = stringTable(file, 'alias', config.alias);
   const define = stringTable(file, config.defineField, config.define);
-  if (config.noBundle || config.pagesBuildOutputDir !== undefined) {
+  if (config.noBundle) {
     return none;
   }
   // With the config of a build, a relative alias still starts at the project's own folder.

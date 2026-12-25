@@ -97,8 +97,12 @@ describe('the places that a define leaves', () => {
   });
 
   it('replaces a shorthand property value, not its key', () => {
-    const source = `${fs}const o = { IS_NODE }; if (o.IS_NODE) fs.watch('x');`;
-    expect(uses(source, { IS_NODE: 'false' })).toContain('node:fs.watch');
+    const { program } = parseSync('input.js', 'run({ IS_NODE });');
+    applyDefines(program, isNode);
+    const property = { key: { name: 'IS_NODE' }, value: { type: 'Literal', value: false } };
+    expect(program.body[0]).toMatchObject({
+      expression: { arguments: [{ properties: [property] }] },
+    });
   });
 
   it('gives a string to a computed require', () => {
