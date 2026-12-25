@@ -1,3 +1,4 @@
+import { statSync } from 'node:fs';
 import path from 'node:path';
 
 import type { CliIo } from '@/cli/io.ts';
@@ -19,6 +20,9 @@ export async function loadProject(
   io: CliIo,
 ): Promise<{ root: string; config: EdgefitConfig }> {
   const root = path.resolve(io.cwd, args.root ?? '.');
+  if (statSync(root, { throwIfNoEntry: false })?.isDirectory() !== true) {
+    throw new EdgefitError(`The root ${root} is not a directory.`, 'Check the --root path.');
+  }
   const loaded = await loadConfig(root, args.config);
   const config: EdgefitConfig = {
     ...loaded.config,

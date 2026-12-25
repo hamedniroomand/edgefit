@@ -3,10 +3,20 @@ import path from 'node:path';
 
 import { parsePackageArgs } from '@/cli/args.ts';
 import type { CliIo } from '@/cli/io.ts';
+import { EdgefitError } from '@/errors.ts';
 import { renderBadge } from '@/package/badge.ts';
 import { checkPackage } from '@/package/check-package.ts';
 import { formatPackageJson } from '@/package/result.ts';
 import { formatPackageText } from '@/package/text.ts';
+
+/** A path that cannot be written is a problem of the input, not a bug. */
+async function writeBadge(file: string, badge: string): Promise<void> {
+  try {
+    await writeFile(file, badge);
+  } catch (error) {
+    throw new EdgefitError(`Cannot write the badge: ${(error as Error).message}`);
+  }
+}
 
 export async function runPackage(argv: string[], io: CliIo): Promise<number> {
   const args = parsePackageArgs(argv);
@@ -26,7 +36,7 @@ export async function runPackage(argv: string[], io: CliIo): Promise<number> {
     },
   });
   if (args.badge !== undefined) {
-    await writeFile(path.resolve(io.cwd, args.badge), renderBadge(result));
+    await writeBadge(path.resolve(io.cwd, args.badge), renderBadge(result));
   }
   io.stdout(
     args.format === 'json'

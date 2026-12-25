@@ -48,3 +48,23 @@ describe('the environment input', () => {
     },
   );
 });
+
+describe('the exit code of edgefit', () => {
+  it.each([
+    [0, 0],
+    [1, 0],
+    [2, 2],
+    [3, 3],
+  ])('of %i ends the script with %i', (code, status) => {
+    const root = temporaryDirectory();
+    const cli = path.join(root, 'cli.cjs');
+    write(cli, `process.exitCode = ${code};`);
+    const run = runScript(
+      'check.sh',
+      root,
+      { EDGEFIT: cli, TARGETS: '', ENTRY: '', WORKING_DIRECTORY: '.', INSTALL_COMMAND: '' },
+      [root, path.join(root, 'report.json')],
+    );
+    expect(run.status).toBe(status);
+  });
+});

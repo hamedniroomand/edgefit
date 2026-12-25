@@ -52,6 +52,10 @@ const cli = write(
   path.join(root, 'cli.mjs'),
   `const name = process.argv[3];
 if (name === 'broken') process.exit(1);
+if (name === 'refused') {
+  process.stdout.write(JSON.stringify({ version: 2, error: { kind: 'input', message: 'npm failed' } }));
+  process.exit(2);
+}
 process.stdout.write(JSON.stringify({ version: 2, package: name, resolved: '1.0.0', checkedAt: 'now', targets: ['workerd'], summary: { workerd: 'pass' }, entries: [] }));
 `,
 );
@@ -156,6 +160,15 @@ describe('the output of a shard', () => {
     }
     const failed = JSON.parse(readFileSync(path.join(out, 'broken.json'), 'utf8')) as Row;
     expect(failed.error).toBe('no result');
+  });
+
+  it('writes the error document of the CLI as a failed package', () => {
+    const out = folder();
+    execFileSync(process.execPath, [path.join(scripts, 'run.mjs'), cli, out], {
+      env: envFor(listOf(['refused'])),
+    });
+    const result = JSON.parse(readFileSync(path.join(out, 'refused.json'), 'utf8')) as Row;
+    expect(result).toMatchObject({ error: 'npm failed', summary: {}, entries: [] });
   });
 
   it.each([

@@ -1,46 +1,66 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://edgefit.kitdev.space/schema/report-v2.json",
-  "title": "edgefit check report",
-  "description": "The output of `edgefit check --format json`, version 2.",
+  "title": "edgefit check report or error",
+  "description": "The output of `edgefit check --format json`, version 2: the report, or the error that stopped the run.",
   "type": "object",
-  "required": ["version", "summary", "skipped", "targets"],
-  "properties": {
-    "version": { "const": 2 },
-    "summary": {
-      "type": "object",
-      "required": ["errors", "warnings"],
-      "properties": {
-        "errors": { "type": "integer", "minimum": 0 },
-        "warnings": { "type": "integer", "minimum": 0 }
-      }
-    },
-    "skipped": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["key", "searched"],
-        "properties": {
-          "key": { "$ref": "#/definitions/targetKey" },
-          "searched": { "type": "array", "items": { "type": "string" } }
-        }
-      }
-    },
-    "failed": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["target", "message"],
-        "properties": {
-          "target": { "$ref": "#/definitions/targetKey" },
-          "message": { "type": "string" },
-          "hint": { "type": "string" }
-        }
-      }
-    },
-    "targets": { "type": "array", "items": { "$ref": "#/definitions/target" } }
-  },
+  "anyOf": [{ "$ref": "#/definitions/report" }, { "$ref": "#/definitions/errorDocument" }],
   "definitions": {
+    "report": {
+      "type": "object",
+      "required": ["version", "summary", "skipped", "targets"],
+      "properties": {
+        "version": { "const": 2 },
+        "summary": {
+          "type": "object",
+          "required": ["errors", "warnings"],
+          "properties": {
+            "errors": { "type": "integer", "minimum": 0 },
+            "warnings": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "searched"],
+            "properties": {
+              "key": { "$ref": "#/definitions/targetKey" },
+              "searched": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "message"],
+            "properties": {
+              "target": { "$ref": "#/definitions/targetKey" },
+              "message": { "type": "string" },
+              "hint": { "type": "string" }
+            }
+          }
+        },
+        "targets": { "type": "array", "items": { "$ref": "#/definitions/target" } }
+      }
+    },
+    "errorDocument": {
+      "type": "object",
+      "required": ["version", "error"],
+      "properties": {
+        "version": { "const": 2 },
+        "error": {
+          "type": "object",
+          "required": ["kind", "message"],
+          "properties": {
+            "kind": { "enum": ["input", "internal"] },
+            "message": { "type": "string" },
+            "hint": { "type": "string" }
+          }
+        }
+      }
+    },
     "targetKey": {
       "enum": ["workerd", "bun", "deno", "deno-deploy", "netlify-edge", "vercel-edge"]
     },

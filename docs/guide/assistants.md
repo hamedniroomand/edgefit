@@ -40,10 +40,11 @@ npx edgefit diff base.json head.json
 | `0`  | No error-level findings.                                            |
 | `1`  | Error-level findings. Read the report.                              |
 | `2`  | Invalid arguments or config, or edgefit cannot resolve the project. |
+| `3`  | An unexpected error in edgefit. It is a bug.                        |
 
 A warning does not change the exit code. A result of `0` does not mean that the project is safe. It means edgefit found no error. See [limitations](/guide/limitations).
 
-Exit code `1` also happens when edgefit crashes. Then stdout is empty and stderr has a stack trace. Parse the report only when stdout is not empty.
+With `--format json`, exit codes `2` and `3` print an [error document](/reference/json#errors) on stdout, with `kind`, `message` and often a `hint`. For `input`, follow the hint. For `internal`, do not change the code of the project. Tell the user.
 
 ## Read a finding
 
@@ -78,6 +79,8 @@ This project deploys to the edge. Use edgefit to check it.
 
 - Run `npx edgefit check --format json` after you add or update a dependency, or change the entry file or the deploy config.
 - Exit code `1` means error-level findings. Fix them or tell the user. Do not hide them.
+- Exit code `2` means edgefit could not run the check. Read `error.message` and `error.hint`.
+- Exit code `3` means a bug in edgefit. Do not change the code for it. Tell the user.
 - Use `suggestion` in a finding when it is present. If it is absent, do not guess a fix.
 - Ignore a finding only when the user confirms it. Add the rule to the edgefit config with a `reason`.
 - A result of `0` does not prove that the project is safe.
