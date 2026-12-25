@@ -46,6 +46,11 @@ describe('parsePackageArgs', () => {
     expect(() => parsePackageArgs(['a', 'b'])).toThrow(EdgefitError);
   });
 
+  it('reads --verbose', () => {
+    expect(parsePackageArgs(['a', '--verbose']).verbose).toBe(true);
+    expect(parsePackageArgs(['a']).verbose).toBe(false);
+  });
+
   it('rejects the github format', () => {
     expect(() => parsePackageArgs(['a', '--format', 'github'])).toThrow(EdgefitError);
   });

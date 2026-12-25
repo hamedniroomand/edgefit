@@ -137,7 +137,15 @@ describe('a package whose findings every export reaches', { timeout: packageFlow
       ['error', 'node:fs.watch'],
       ['warning', 'node:fs[<expression>]'],
     ]);
-    expect(Object.keys(found?.findings?.[0] ?? {})).toEqual(['api', 'category', 'level', 'detail']);
+    expect(Object.keys(found?.findings?.[0] ?? {})).toEqual([
+      'api',
+      'category',
+      'level',
+      'detail',
+      'location',
+      'chain',
+      'suggestion',
+    ]);
     expect(found?.findings?.[0]?.category).toBe('unsupported');
     expect(found?.exports?.map(item => item.name)).toEqual(['statAll']);
   }, 30_000);

@@ -1,6 +1,7 @@
 import { painter } from '@/report/text.ts';
 import type { Paint } from '@/report/text.ts';
 
+import { problemLines } from './problems.ts';
 import type { PackageResult, PackageStatus } from './result.ts';
 
 export const packagesGuideUrl = 'https://edgefit.kitdev.space/guide/packages';
@@ -109,35 +110,6 @@ function exportLines(result: PackageResult, paint: Paint): string[] {
   return lines.length === 0 ? [] : ['', ...lines.map(line => paint('dim', line))];
 }
 
-function problemLines(result: PackageResult, paint: Paint): string[] {
-  const problems = result.entries.flatMap(entry =>
-    result.targets.flatMap(key => {
-      const found = entry.results[key];
-      if (found === undefined || found.status === 'pass') {
-        return [];
-      }
-      const plural = (count: number, word: string): string =>
-        `${count} ${word}${count === 1 ? '' : 's'}`;
-      const detailByStatus: Partial<Record<PackageStatus, string>> = {
-        error: `could not be checked: ${found.message ?? 'unknown error'}`,
-        unchecked: `not checked: ${found.message ?? 'unknown reason'}`,
-      };
-      const detail =
-        detailByStatus[found.status] ??
-        `${plural(found.errors, 'error')}, ${plural(found.warnings, 'warning')}`;
-      return [`  ${entry.subpath} on ${key}: ${detail}`];
-    }),
-  );
-  if (problems.length === 0) {
-    return [];
-  }
-  return [
-    '',
-    ...problems,
-    paint('dim', '  Run `edgefit check` on a project that imports it for the findings.'),
-  ];
-}
-
 function footerLines(result: PackageResult, paint: Paint): string[] {
   const lines: string[] = [''];
   for (const key of result.targets) {
@@ -159,7 +131,10 @@ function footerLines(result: PackageResult, paint: Paint): string[] {
 }
 
 /** A subpath × target grid, then what the grid does and does not claim. */
-export function formatPackageText(result: PackageResult, options: { color: boolean }): string {
+export function formatPackageText(
+  result: PackageResult,
+  options: { color: boolean; verbose?: boolean },
+): string {
   const paint = painter(options);
   const lines = [
     paint('bold', `edgefit · ${result.package}@${result.resolved}`),
@@ -171,7 +146,7 @@ export function formatPackageText(result: PackageResult, options: { color: boole
     ...worstExportLines(result, paint),
     ...noteLines(result).map(line => paint('dim', line)),
     ...skippedLines(result).map(line => paint('dim', line)),
-    ...problemLines(result, paint),
+    ...problemLines(result, { paint, verbose: options.verbose === true }),
     ...exportLines(result, paint),
     ...footerLines(result, paint),
   ];

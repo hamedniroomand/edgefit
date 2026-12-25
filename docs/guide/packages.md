@@ -24,6 +24,40 @@ The result of a target is the result of the main entry (`.`), because that is wh
 
 A package that has no `.` entry, such as `firebase`, can name the subpath that stands for it: `edgefit package firebase --main ./app`. The result of a target then comes from that subpath, `edgefit package` prints `main entry: ./app`, and the worst subpath is still named when it is worse. A row of the table does the same with a `main` field in `table/packages.json`. The subpath has to be one that is checked, so it cannot be one that `--skip` or `--export` leaves out. A subpath that edgefit skips is not checked, so it cannot be the main entry either.
 
+## Reading the result
+
+Under the grid, the text report says why a target does not pass:
+
+```
+$ edgefit package sharp --target workerd
+subpath  workerd
+.        ✗
+overall  ✗
+
+  . on workerd: 3 errors, 1 warning
+    unsupported  native addon sharp  is a native addon, which this target cannot load
+    unsupported  node:child_process.exec  every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes
+      fix: Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.
+    unsupported  node:child_process.spawnSync  every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes
+      fix: Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.
+    mismatch  node:process.report.getReport  returns an empty object, so a report has no header or other field
+```
+
+Each line has the category, the API and what is wrong. A `fix:` line follows when edgefit has a suggestion. Errors come first.
+
+The subpaths that fail or warn on a target share one list, and their names are on the line above it. A finding that several subpaths have is printed once. When not all of them have it, an `only in` line names the ones that do. The counts on the first line count such a finding once.
+
+The report shows 5 findings for each target, then a line such as `and 4 more, use --verbose`. With `--verbose` it lists all of them, each with its file and, for a dependency, the `via` chain of imports:
+
+```
+    unsupported  node:child_process.exec  every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes
+      fix: Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.
+      node_modules/detect-libc/lib/detect-libc.js:21:20
+      via sharp > detect-libc
+```
+
+The [JSON result](/reference/json#package) has the same findings, with `location`, `chain` and `suggestion`.
+
 ## What a pass means
 
 A static check found no API that the target lacks or stubs, in the code that a public entry point of the package runs when it loads, or that every export of it reaches. A finding that only some exports reach is listed under them. Code that runs only when the project sets an option of the package's API counts when the project sets it, so run `edgefit check` on your app. An entry of the [list of code that a target does not run](/guide/findings#code-a-package-ships-and-the-target-does-not-run) that names an option hides its finding only when the project does not set that option. It was checked against [pinned data](/guide/status), for the resolved version on the check date.
