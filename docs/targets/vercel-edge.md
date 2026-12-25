@@ -73,7 +73,7 @@ edgefit's [production witness](/contributing/data#production-witness) runs on Ve
 - Middleware runs `WebAssembly.compile` and `WebAssembly.instantiate` with bytes. Edge functions do not, as the documentation says, so both are still reported.
 - Middleware has `Float16Array`, `DisposableStack`, `AsyncDisposableStack` and `SuppressedError`. Edge functions do not, so a use of them is reported.
 - Both have `AsyncLocalStorage` as a global.
-- Both lack `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun`. So code behind a check such as `typeof window !== 'undefined'` is guarded. A call, a construction or a member of one of them through the global object, such as `globalThis.document.title`, is a finding when no check protects it. A read of one of them by its bare name, such as `document.title`, is a finding only when it runs as the module loads, see [Browser globals by their bare name](/guide/findings#browser-globals-by-their-bare-name).
+- Both lack `window`, `document`, `HTMLAnchorElement`, `Deno` and `Bun`. So code behind a check such as `typeof window !== 'undefined'` is guarded. A call, a construction or a member of one of them through the global object, such as `globalThis.document.title`, is a finding when no check protects it. A read of one of them by its bare name, such as `document.title`, is a finding only when it runs as the module loads, see [Browser globals by their bare name](/guide/findings#browser-globals-by-their-bare-name). In your own code, a bare read of `Deno` or `Bun` is a finding also in a function, see [Deno and Bun in your own code](/guide/findings#deno-and-bun-in-your-own-code).
 
 ## What is not checked
 

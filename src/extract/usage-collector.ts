@@ -93,6 +93,8 @@ export class UsageCollector {
   readonly #globalScope: GlobalScopeData | undefined;
   /** The names that the file has set on the global object so far, such as `globalThis.document = {}`. */
   public readonly written = new Set<string>();
+  /** Every name that the file sets on the global object, also in a function. */
+  public readonly setAnywhere = new Set<string>();
   /** The ancestors of the node that the walker visits, from the program down. The walker sets it. */
   public stack: readonly Node[] = [];
   /** See `ExtractOptions.bundled` and `ExtractOptions.broken`. */

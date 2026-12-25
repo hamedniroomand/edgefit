@@ -255,6 +255,13 @@
       "note": "Bun has no FileList global",
       "source": "src/jsc/bindings/ZigGlobalObject.lut.txt",
       "absent": true
+    },
+    "*globals*.Deno": {
+      "status": "unsupported",
+      "note": "Bun has no Deno global",
+      "source": "src/jsc/bindings/ZigGlobalObject.lut.txt",
+      "absent": true,
+      "loadOnly": "bare"
     }
   }
 }

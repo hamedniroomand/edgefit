@@ -279,13 +279,14 @@ export function collectFindings(
 export function collectSupported(modules: readonly ModuleUsages[], target: Target): SupportedApi[] {
   const supported = new Map<string, SupportedApi>();
   for (const module of modules) {
+    const own = isOwnCode(module);
     for (const usage of module.usages) {
       const key = `${usage.display}\0${module.package?.name ?? '.'}`;
       if (
         (usage.kind === 'api' || usage.kind === 'module') &&
         !supported.has(key) &&
-        !dependsOnOptions(usage, target) &&
-        classify(usage, target, isOwnCode(module)) === undefined
+        !dependsOnOptions(usage, target, own) &&
+        classify(usage, target, own) === undefined
       ) {
         supported.set(key, {
           api: usage.display,

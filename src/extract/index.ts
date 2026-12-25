@@ -1,7 +1,7 @@
 import { collectShape } from '@/trace/shape.ts';
 import type { ModuleShape } from '@/trace/shape.ts';
 
-import { findAssigned, findAssignedOptions } from './assigned.ts';
+import { findAssigned, findAssignedOptions, markHandledGlobals } from './assigned.ts';
 import { findFunctions } from './call-keys.ts';
 import { findImportWrappers } from './import-wrappers.ts';
 import { isTypeScript, parse } from './parse.ts';
@@ -91,6 +91,11 @@ function droppedImports(file: string, body: Body, keepUnused: boolean): Readonly
   return keepUnused || !isTypeScript(file) ? new Set<string>() : typeOnlyImports(body);
 }
 
+/** The globals to follow: those of the target's data, and those that only fail by the place of a call. */
+function trackedGlobals({ globals, globalScope }: ExtractOptions): ReadonlySet<string> {
+  return globalScope === undefined ? globals : new Set([...globals, ...globalScope.globals]);
+}
+
 /** Parses a file and returns every runtime API use in it, and where each one is. */
 export function extractModule(
   file: string,
@@ -119,10 +124,9 @@ export function extractModule(
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
-  const scoped = options.globalScope?.globals;
   const walker = new Walker(
     collector,
-    scoped === undefined ? options.globals : new Set([...options.globals, ...scoped]),
+    trackedGlobals(options),
     options.nodeEnv,
     dropped,
     findAssigned(body),
@@ -136,6 +140,7 @@ export function extractModule(
   walker.visit(result.program);
   collector.omitMainFunctions(body, functions, walker.mainOnlyNodes);
   collector.guardFunctions(body, named, walker.functionReads);
+  markHandledGlobals(collector.usages, result.program, collector.setAnywhere);
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));

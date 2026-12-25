@@ -1,5 +1,6 @@
 import { isSyntheticLeaf, schemeOf } from '@/data/builtins.ts';
 import type { LookupResult, OptionMatch, Status } from '@/data/dump.ts';
+import { isRuntimeGlobal } from '@/extract/kept-checks.ts';
 import type { Target } from '@/targets/index.ts';
 import type { Category, PassedKey, Suggestion, Usage } from '@/types.ts';
 
@@ -68,9 +69,10 @@ function alwaysFails(usage: Usage, result: LookupResult): boolean {
 /**
  * Whether a usage says nothing about support: a call that only counts for options, or an API
  * that fails only for some options, so a call that passes none of them is not a proof. A read of a
- * global that only counts at load says nothing when it does not run at load.
+ * global that only counts at load says nothing when it does not run at load. `own` says that the
+ * usage is in the project's own code.
  */
-export function dependsOnOptions(usage: Usage, target: Target): boolean {
+export function dependsOnOptions(usage: Usage, target: Target, own = false): boolean {
   if (usage.api === undefined) {
     return usage.onlyForOptions === true;
   }
@@ -79,7 +81,7 @@ export function dependsOnOptions(usage: Usage, target: Target): boolean {
     usage.onlyForOptions === true ||
     usage.onlyGlobalScope === true ||
     result.options !== undefined ||
-    isLazyRead(usage, result)
+    isLazyRead(usage, result, own)
   );
 }
 
@@ -89,12 +91,14 @@ export function dependsOnOptions(usage: Usage, target: Target): boolean {
  * edgefit cannot read: the module loads, and the read runs only on a runtime that has the global.
  * `loadOnly: 'bare'` limits a read of the plain name to a read at load. `loadOnly: true` also
  * limits every other read, because a read through the global object gives `undefined` and does
- * not throw.
+ * not throw. In the project's own code, `loadOnly: 'bare'` does not limit a read of `Deno` or
+ * `Bun`, unless the file sets that global itself or keeps a check of it, see `handledByFile`.
  */
-function isLazyRead(usage: Usage, result: LookupResult): boolean {
+function isLazyRead(usage: Usage, result: LookupResult, own: boolean): boolean {
   const { loadOnly } = result;
   if (loadOnly === 'bare') {
-    return usage.bare === true && usage.atLoad !== true;
+    const reported = own && isRuntimeGlobal(usage.api?.path[0]) && usage.handledByFile !== true;
+    return usage.bare === true && usage.atLoad !== true && !reported;
   }
   return loadOnly === true && !(usage.bare === true && usage.atLoad === true);
 }
@@ -159,7 +163,11 @@ function classifyApi(usage: Usage, target: Target, own: boolean): Classification
     return undefined;
   }
   const statusCategory = categoryByStatus[result.status];
-  if (statusCategory === undefined || isOptionMiss(usage, result) || isLazyRead(usage, result)) {
+  if (
+    statusCategory === undefined ||
+    isOptionMiss(usage, result) ||
+    isLazyRead(usage, result, own)
+  ) {
     return undefined;
   }
   const category = alwaysFails(usage, result) ? 'unsupported' : (result.category ?? statusCategory);

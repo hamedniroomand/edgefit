@@ -319,6 +319,13 @@
       "status": "supported",
       "note": "the Web API data lists it as missing, but it exists on Deno",
       "source": "../../cache/01_cache.js"
+    },
+    "*globals*.Bun": {
+      "status": "unsupported",
+      "note": "Deno has no Bun global",
+      "source": "../../../runtime/js/98_global_scope_shared.js",
+      "absent": true,
+      "loadOnly": "bare"
     }
   }
 }
