@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sinclair/typebox",
   "resolved": "0.34.52",
-  "checkedAt": "2026-12-24T23:29:32.717Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:04:13.885Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -27,6 +27,12 @@
     "workerd": "pass",
     "bun": "pass",
     "deno": "pass"
+  },
+  "worst": {
+    "workerd": {
+      "subpath": "./compiler",
+      "status": "warn"
+    }
   },
   "context": {
     "workerd": {
@@ -71,9 +77,17 @@
       "specifier": "@sinclair/typebox/compiler",
       "results": {
         "workerd": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -155,9 +169,17 @@
       "specifier": "@sinclair/typebox/system",
       "results": {
         "workerd": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -214,7 +236,7 @@
       }
     }
   ],
-  "durationMs": 5476,
+  "durationMs": 4522,
   "verified": {
     "bun": {
       "outcome": "verified",

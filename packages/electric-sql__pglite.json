@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@electric-sql/pglite",
   "resolved": "0.6.4",
-  "checkedAt": "2026-12-24T23:31:52.579Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:05:52.126Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -72,13 +72,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -130,13 +148,19 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -159,7 +183,7 @@
         "workerd": {
           "status": "fail",
           "errors": 3,
-          "warnings": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
@@ -178,6 +202,12 @@
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -208,13 +238,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -237,13 +285,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -266,13 +332,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -295,13 +379,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -324,13 +426,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -353,13 +473,31 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
               "detail": "does not exist on the target"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "eval",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -385,7 +523,7 @@
     }
   ],
   "notes": "PGlite calls WebAssembly.instantiateStreaming only in its browser branch. With nodejs_compat at the date of the table, PGlite takes its Node branch on workerd, so this call does not run. The Node branch reads its files from disk, and the Worker bundle has none, so PGlite.create() fails before it uses WebAssembly or reaches node:process.binding. The multi-tab worker of PGlite uses navigator.locks, which Bun and workerd do not have.",
-  "durationMs": 12503,
+  "durationMs": 11279,
   "verified": {
     "bun": {
       "outcome": "verified",

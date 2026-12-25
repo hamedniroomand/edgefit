@@ -2,8 +2,8 @@
   "version": 2,
   "package": "ky",
   "resolved": "2.3.0",
-  "checkedAt": "2026-12-24T23:30:14.765Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:15.997Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 911,
+  "durationMs": 1328,
   "verified": {
     "bun": {
       "outcome": "verified",

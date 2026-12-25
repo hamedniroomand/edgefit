@@ -2,8 +2,8 @@
   "version": 2,
   "package": "better-auth",
   "resolved": "1.7.32",
-  "checkedAt": "2026-12-24T23:32:17.101Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:36.382Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -27,6 +27,12 @@
     "workerd": "pass",
     "bun": "pass",
     "deno": "pass"
+  },
+  "worst": {
+    "workerd": {
+      "subpath": "./test",
+      "status": "fail"
+    }
   },
   "context": {
     "workerd": {
@@ -350,9 +356,17 @@
       "specifier": "better-auth/test",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
+          "status": "fail",
+          "errors": 1,
           "warnings": 0,
+          "findings": [
+            {
+              "api": "node:crypto.randomUUID",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is not allowed in global scope; the Worker does not start"
+            }
+          ],
           "notes": [
             "peer mongodb not installed, checked in your project",
             "peer mysql2 not installed, checked in your project",
@@ -1333,7 +1347,7 @@
       }
     }
   ],
-  "durationMs": 164602,
+  "durationMs": 202719,
   "verified": {
     "bun": {
       "outcome": "verified",

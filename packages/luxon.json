@@ -2,8 +2,8 @@
   "version": 2,
   "package": "luxon",
   "resolved": "3.7.2",
-  "checkedAt": "2026-12-24T23:30:38.216Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:04:51.966Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1371,
+  "durationMs": 1471,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "markdown-it",
   "resolved": "15.2.1",
-  "checkedAt": "2026-12-24T23:31:08.636Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:04:50.514Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 2556,
+  "durationMs": 1996,
   "verified": {
     "bun": {
       "outcome": "verified",

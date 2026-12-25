@@ -2,8 +2,8 @@
   "version": 2,
   "package": "mongodb",
   "resolved": "8.0.0",
-  "checkedAt": "2026-12-24T23:31:55.301Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:27.437Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -75,7 +75,7 @@
       }
     }
   ],
-  "durationMs": 8621,
+  "durationMs": 9184,
   "verified": {
     "bun": {
       "outcome": "verified",

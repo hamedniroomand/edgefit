@@ -2,8 +2,8 @@
   "version": 2,
   "package": "drizzle-orm",
   "resolved": "0.45.4",
-  "checkedAt": "2026-12-24T23:31:41.604Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:10.886Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -27,6 +27,16 @@
     "workerd": "pass",
     "bun": "pass",
     "deno": "pass"
+  },
+  "worst": {
+    "workerd": {
+      "subpath": "./bun-sql/driver",
+      "status": "fail"
+    },
+    "deno": {
+      "subpath": "./bun-sql/driver",
+      "status": "fail"
+    }
   },
   "context": {
     "workerd": {
@@ -677,9 +687,17 @@
       "specifier": "drizzle-orm/bun-sql/driver",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -687,9 +705,17 @@
           "warnings": 0
         },
         "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Deno does not have"
+            }
+          ]
         }
       }
     },
@@ -698,9 +724,17 @@
       "specifier": "drizzle-orm/bun-sql",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -708,9 +742,17 @@
           "warnings": 0
         },
         "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Deno does not have"
+            }
+          ]
         }
       }
     },
@@ -761,9 +803,17 @@
       "specifier": "drizzle-orm/bun-sqlite/driver",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun:sqlite",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -771,9 +821,17 @@
           "warnings": 0
         },
         "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun:sqlite",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Deno does not have"
+            }
+          ]
         }
       }
     },
@@ -782,9 +840,17 @@
       "specifier": "drizzle-orm/bun-sqlite",
       "results": {
         "workerd": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun:sqlite",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -792,9 +858,17 @@
           "warnings": 0
         },
         "deno": {
-          "status": "pass",
-          "errors": 0,
-          "warnings": 0
+          "status": "fail",
+          "errors": 1,
+          "warnings": 0,
+          "findings": [
+            {
+              "api": "bun:sqlite",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "is a Bun module, which Deno does not have"
+            }
+          ]
         }
       }
     },
@@ -9925,7 +9999,7 @@
       }
     }
   ],
-  "durationMs": 197300,
+  "durationMs": 200136,
   "verified": {
     "bun": {
       "outcome": "verified",

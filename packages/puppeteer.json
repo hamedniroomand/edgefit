@@ -2,8 +2,8 @@
   "version": 2,
   "package": "puppeteer",
   "resolved": "26.3.0",
-  "checkedAt": "2026-12-24T23:29:14.313Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:05:29.803Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,7 +52,7 @@
         "workerd": {
           "status": "fail",
           "errors": 9,
-          "warnings": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "node:child_process.execSync",
@@ -107,6 +107,12 @@
               "category": "unsupported",
               "level": "error",
               "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ],
           "notes": [
@@ -133,7 +139,7 @@
     }
   ],
   "notes": "puppeteer starts the browser as a child process, which workerd does not implement; use @cloudflare/puppeteer with Browser Run on Workers.",
-  "durationMs": 7905,
+  "durationMs": 6261,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "jsdom",
   "resolved": "31.3.0",
-  "checkedAt": "2026-12-24T23:30:44.001Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:05:23.426Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,7 +52,7 @@
         "workerd": {
           "status": "fail",
           "errors": 4,
-          "warnings": 6,
+          "warnings": 7,
           "findings": [
             {
               "api": "node:vm.runInContext",
@@ -109,6 +109,12 @@
               "detail": "is not covered by the compatibility data"
             },
             {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
               "level": "warning",
@@ -160,7 +166,7 @@
     }
   ],
   "notes": "jsdom runs scripts with node:vm and starts workers with node:worker_threads, which workerd does not implement; use cheerio or linkedom on Workers.",
-  "durationMs": 35586,
+  "durationMs": 35592,
   "verified": {
     "workerd": {
       "outcome": "confirmed",

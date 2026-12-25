@@ -2,8 +2,8 @@
   "version": 2,
   "package": "axios",
   "resolved": "1.23.0",
-  "checkedAt": "2026-12-24T23:29:04.133Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:30.711Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -349,7 +349,7 @@
       }
     }
   ],
-  "durationMs": 9656,
+  "durationMs": 6867,
   "verified": {
     "bun": {
       "outcome": "verified",

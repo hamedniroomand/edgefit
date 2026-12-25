@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@auth/core",
   "resolved": "0.41.3",
-  "checkedAt": "2026-12-24T23:30:42.027Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:06.877Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -140,7 +140,7 @@
       }
     }
   ],
-  "durationMs": 3171,
+  "durationMs": 3865,
   "verified": {
     "bun": {
       "outcome": "verified",

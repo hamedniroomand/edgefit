@@ -2,8 +2,8 @@
   "version": 2,
   "package": "fastify",
   "resolved": "5.12.10",
-  "checkedAt": "2026-12-24T23:29:14.105Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:21.278Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "pass",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,9 +50,35 @@
       "specifier": "fastify",
       "results": {
         "workerd": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 4,
+          "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -67,7 +93,7 @@
       }
     }
   ],
-  "durationMs": 7360,
+  "durationMs": 8407,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -78,11 +104,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "load",
-      "runtime": "workerd 1.20261217.1"
     }
   }
 }

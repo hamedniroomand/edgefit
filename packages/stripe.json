@@ -2,8 +2,8 @@
   "version": 2,
   "package": "stripe",
   "resolved": "23.4.0",
-  "checkedAt": "2026-12-24T23:28:21.624Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:02:54.223Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1993,
+  "durationMs": 2045,
   "verified": {
     "bun": {
       "outcome": "verified",

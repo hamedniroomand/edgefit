@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@elastic/elasticsearch",
   "resolved": "9.6.1",
-  "checkedAt": "2026-12-24T23:32:45.525Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:07:07.187Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,7 +52,7 @@
         "workerd": {
           "status": "fail",
           "errors": 2,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:tls.connect",
@@ -65,6 +65,12 @@
               "category": "unsupported",
               "level": "error",
               "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+            },
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             },
             {
               "api": "node:worker_threads.markAsUncloneable",
@@ -126,7 +132,7 @@
     }
   ],
   "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-  "durationMs": 8815,
+  "durationMs": 11172,
   "verified": {
     "bun": {
       "outcome": "verified",

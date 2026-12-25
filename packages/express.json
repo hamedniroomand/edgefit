@@ -2,8 +2,8 @@
   "version": 2,
   "package": "express",
   "resolved": "5.3.0",
-  "checkedAt": "2026-12-24T23:29:05.902Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:04:46.019Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -76,7 +76,7 @@
       }
     }
   ],
-  "durationMs": 3490,
+  "durationMs": 2954,
   "verified": {
     "bun": {
       "outcome": "verified",

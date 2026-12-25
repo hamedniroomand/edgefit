@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@azure/storage-blob",
   "resolved": "12.34.0",
-  "checkedAt": "2026-12-24T23:31:18.669Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:10.118Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,13 +52,25 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "document",
               "category": "unsupported",
               "level": "error",
               "detail": "workerd has no document global"
+            },
+            {
+              "api": "WebAssembly.instantiate(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -76,7 +88,7 @@
     }
   ],
   "notes": "On Workers, @azure/core-xml loads its browser build, which needs document, DOMParser, Node and XMLSerializer as it loads, and workerd has none of them; use the Blob REST API with fetch on Workers.",
-  "durationMs": 6357,
+  "durationMs": 6395,
   "verified": {
     "bun": {
       "outcome": "verified",

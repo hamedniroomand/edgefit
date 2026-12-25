@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "bullmq",
-  "resolved": "6.9.1",
-  "checkedAt": "2026-12-24T23:31:33.981Z",
-  "edgefit": "0.16.12",
+  "resolved": "6.9.2",
+  "checkedAt": "2026-12-25T19:07:20.921Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -97,7 +97,7 @@
     }
   ],
   "notes": "bullmq runs a processor file in a child process or a worker thread, which workerd does not implement; use Cloudflare Queues on Workers.",
-  "durationMs": 4561,
+  "durationMs": 6760,
   "verified": {
     "bun": {
       "outcome": "verified",

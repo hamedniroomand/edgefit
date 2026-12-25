@@ -2,8 +2,8 @@
   "version": 2,
   "package": "postgres",
   "resolved": "4.3.0",
-  "checkedAt": "2026-12-24T23:28:33.893Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:02:50.887Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,13 +52,19 @@
         "workerd": {
           "status": "fail",
           "errors": 1,
-          "warnings": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "node:tls.connect",
               "category": "unsupported",
               "level": "error",
               "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -75,7 +81,7 @@
       }
     }
   ],
-  "durationMs": 1555,
+  "durationMs": 2240,
   "verified": {
     "bun": {
       "outcome": "verified",

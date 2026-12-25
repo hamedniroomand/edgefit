@@ -2,8 +2,8 @@
   "version": 2,
   "package": "dotenv",
   "resolved": "18.0.10",
-  "checkedAt": "2026-12-24T23:30:38.985Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:07:41.262Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "durationMs": 750,
+  "durationMs": 1219,
   "verified": {
     "bun": {
       "outcome": "verified",

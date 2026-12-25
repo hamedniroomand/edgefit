@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sentry/cloudflare",
   "resolved": "11.29.0",
-  "checkedAt": "2026-12-24T23:31:08.446Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:05:11.154Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -259,7 +259,7 @@
       }
     }
   ],
-  "durationMs": 47180,
+  "durationMs": 59847,
   "verified": {
     "deno": {
       "outcome": "verified",

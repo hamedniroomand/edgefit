@@ -2,8 +2,8 @@
   "version": 2,
   "package": "posthog-node",
   "resolved": "6.13.5",
-  "checkedAt": "2026-12-24T23:31:10.397Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:47.327Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -26,7 +26,7 @@
   "summary": {
     "workerd": "pass",
     "bun": "warn",
-    "deno": "warn"
+    "deno": "fail"
   },
   "context": {
     "workerd": {
@@ -74,10 +74,16 @@
           ]
         },
         "deno": {
-          "status": "warn",
-          "errors": 0,
+          "status": "fail",
+          "errors": 1,
           "warnings": 1,
           "findings": [
+            {
+              "api": "Bun",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "Deno has no Bun global"
+            },
             {
               "api": "node:zlib",
               "category": "unknown",
@@ -203,7 +209,7 @@
       }
     }
   ],
-  "durationMs": 6798,
+  "durationMs": 10831,
   "verified": {
     "workerd": {
       "outcome": "verified",

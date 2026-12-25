@@ -2,8 +2,8 @@
   "version": 2,
   "package": "multer",
   "resolved": "2.5.0",
-  "checkedAt": "2026-12-24T23:31:11.431Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:42.197Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1011,
+  "durationMs": 1412,
   "verified": {
     "bun": {
       "outcome": "verified",

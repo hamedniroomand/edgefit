@@ -2,8 +2,8 @@
   "version": 2,
   "package": "undici",
   "resolved": "8.14.1",
-  "checkedAt": "2026-12-24T23:29:16.050Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:24.107Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -59,8 +59,14 @@
         "workerd": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
+            {
+              "api": "WebAssembly.Module(bytes)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
+            },
             {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
@@ -595,7 +601,7 @@
     }
   ],
   "notes": "undici fails on workerd because node:tls.connect rejects its ALPNProtocols option; use the global fetch on Workers.",
-  "durationMs": 5274,
+  "durationMs": 5682,
   "verified": {
     "bun": {
       "outcome": "verified",

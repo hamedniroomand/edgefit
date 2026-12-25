@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@supabase/supabase-js",
   "resolved": "2.121.0",
-  "checkedAt": "2026-12-24T23:30:48.996Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:34.467Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -134,7 +134,7 @@
       }
     }
   ],
-  "durationMs": 2894,
+  "durationMs": 2622,
   "verified": {
     "deno": {
       "outcome": "verified",

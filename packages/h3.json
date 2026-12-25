@@ -2,8 +2,8 @@
   "version": 2,
   "package": "h3",
   "resolved": "2.1.2",
-  "checkedAt": "2026-12-24T23:28:30.200Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:03:44.066Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -32,6 +32,13 @@
     "workerd": {
       "subpath": "./node",
       "status": "fail"
+    }
+  },
+  "worstExport": {
+    "workerd": {
+      "subpath": "./rules/compiler",
+      "name": "compileFindRouteRules",
+      "status": "warn"
     }
   },
   "context": {
@@ -306,7 +313,33 @@
         "workerd": {
           "status": "pass",
           "errors": 0,
-          "warnings": 0
+          "warnings": 0,
+          "exports": [
+            {
+              "name": "compileFindRouteRules",
+              "level": "warning",
+              "findings": [
+                {
+                  "api": "Function(string)",
+                  "category": "mismatch",
+                  "level": "warning",
+                  "detail": "works only in a call as a module loads, and throws in a request"
+                }
+              ]
+            },
+            {
+              "name": "compileRouteRules",
+              "level": "warning",
+              "findings": [
+                {
+                  "api": "Function(string)",
+                  "category": "mismatch",
+                  "level": "warning",
+                  "detail": "works only in a call as a module loads, and throws in a request"
+                }
+              ]
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -321,7 +354,7 @@
       }
     }
   ],
-  "durationMs": 11638,
+  "durationMs": 16462,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "firebase-admin",
   "resolved": "14.7.0",
-  "checkedAt": "2026-12-24T23:32:31.276Z",
-  "edgefit": "0.16.12",
+  "checkedAt": "2026-12-25T19:06:10.397Z",
+  "edgefit": "0.16.13",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -367,7 +367,7 @@
         "workerd": {
           "status": "fail",
           "errors": 6,
-          "warnings": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "node:http2.createSecureServer",
@@ -404,6 +404,12 @@
               "category": "unsupported",
               "level": "error",
               "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+            },
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request"
             }
           ]
         },
@@ -707,7 +713,7 @@
     }
   ],
   "notes": "On Workers the default credentials of google-auth-library start the gcloud command with child_process.",
-  "durationMs": 83010,
+  "durationMs": 74784,
   "verified": {
     "bun": {
       "outcome": "verified",
