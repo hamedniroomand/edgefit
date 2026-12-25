@@ -110,6 +110,24 @@ describe('a run that cannot judge the ignore rules', () => {
     expect(output).not.toContain('matches no finding');
   });
 
+  it('gives no note for build output that it finds by itself, which has no package names', async () => {
+    const root = project({ ignore: [unused] });
+    const files = {
+      '.wrangler/deploy/config.json': '{ "configPath": "../../dist/wrangler.json" }',
+      'dist/wrangler.json': JSON.stringify({ ...wrangler, main: 'index.js', no_bundle: true }),
+      'dist/index.js': source,
+    };
+    for (const [file, text] of Object.entries(files)) {
+      mkdirSync(path.join(root, path.dirname(file)), { recursive: true });
+      writeFileSync(path.join(root, file), text);
+    }
+    const io = captureIo(root);
+    await run(['check', '--no-color'], io);
+
+    expect(io.output()).toContain('entry dist/index.js');
+    expect(io.output()).not.toContain('matches no finding');
+  });
+
   it.each<[string, EdgefitConfig, string[]]>([
     ['--target names every configured target', two, ['--target', 'bun', '--target', 'workerd']],
     ['--entry names every configured entry', entry, ['--entry', './src/index.ts']],

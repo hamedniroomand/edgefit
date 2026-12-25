@@ -101,7 +101,7 @@ A rule that matches only [guarded findings](/guide/findings#guarded-usages), or 
 - `--target` leaves out a target of the config.
 - `--entry` leaves out an entry of the config, or the config has no `entry`.
 - `--env` names another environment than the config.
-- The run scans build output with `--built`.
+- The run scans build output, with `--built` or because edgefit found it. Build output does not say which package its code is from.
 
 ## Levels
 
