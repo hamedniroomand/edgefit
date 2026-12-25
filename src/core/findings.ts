@@ -18,6 +18,8 @@ import type {
 import { classify, dependsOnOptions } from './classify.ts';
 import type { Classification } from './classify.ts';
 import { group } from './finding-groups.ts';
+import { dropIgnored, noteMatches } from './ignore-rules.ts';
+import type { RuleMatches } from './ignore-rules.ts';
 import {
   isAfterMissingModule,
   isAfterThrowingCall,
@@ -32,6 +34,8 @@ export { loadSuggestions } from '@/data/suggestions.ts';
 export { loadUnreached, unreachedOptionPaths } from '@/data/unreached.ts';
 export { readStoredModules } from './stored-modules.ts';
 export { findingKey } from './finding-groups.ts';
+export { ruleResults } from './ignore-rules.ts';
+export type { IgnoreRuleUse, RuleMatches } from './ignore-rules.ts';
 
 export const defaultLevels: Record<Category, Level> = {
   unsupported: 'error',
@@ -58,6 +62,8 @@ export interface FindingOptions {
   target: Target;
   levels: Record<Category, Level>;
   ignore: readonly IgnoreRule[];
+  /** Filled with the rules of `ignore` that match, over every call that shares it. */
+  ruleMatches?: RuleMatches;
   /** Reviewed fixes for packages and APIs. Findings get none without them. */
   suggestions?: SuggestionData;
   /** Cases of code a package ships that the target never runs. Matching findings are guarded. */
@@ -82,20 +88,6 @@ export interface FindingSet {
   /** Findings in code that only runs when the API exists. They never fail a check. */
   guarded: Finding[];
   ignored: number;
-}
-
-function matchesPattern(pattern: string | undefined, value: string): boolean {
-  if (pattern === undefined) {
-    return true;
-  }
-  return pattern.endsWith('*') ? value.startsWith(pattern.slice(0, -1)) : pattern === value;
-}
-
-function isIgnored(finding: Finding, rules: readonly IgnoreRule[]): boolean {
-  const owner = finding.package?.name ?? '.';
-  return rules.some(
-    rule => matchesPattern(rule.package, owner) && matchesPattern(rule.api, finding.api),
-  );
 }
 
 /**
@@ -206,6 +198,7 @@ function toFinding(
   if (classification === undefined) {
     return undefined;
   }
+  noteMatches(options.ruleMatches, options.ignore, module.package?.name ?? '.', usage.display);
   const level = options.levels[classification.category];
   if (level === 'off') {
     return undefined;
@@ -267,7 +260,7 @@ export function collectFindings(
     });
     return withoutRedundantModules(findings, moduleRoots);
   });
-  const kept = raw.filter(finding => !isIgnored(finding, options.ignore));
+  const kept = dropIgnored(raw, options.ignore, options.ruleMatches);
   return {
     findings: group(kept.filter(finding => finding.guarded !== true)).toSorted(compareFindings),
     guarded: group(kept.filter(finding => finding.guarded === true)).toSorted(compareFindings),

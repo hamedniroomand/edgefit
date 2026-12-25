@@ -6,6 +6,7 @@ import type { FailedTarget } from '@/core/run-targets.ts';
 import { suppliedNote } from '@/core/supplied.ts';
 import type { Finding } from '@/types.ts';
 
+import { hiddenRuleLines, unusedRuleMessage } from './ignore-rules.ts';
 import {
   chainLine,
   fixLine,
@@ -163,6 +164,16 @@ export function formatFailed(failed: readonly FailedTarget[], paint: Paint): str
   );
 }
 
+/** The notes on the `ignore` rules, after the lines of what each one hides with `--verbose`. */
+function formatRules(result: CheckResult, paint: Paint, verbose: boolean): string[] {
+  const hidden = verbose ? hiddenRuleLines(result).map(line => paint('dim', line)) : [];
+  const unused = (result.unusedIgnoreRules ?? []).map(rule =>
+    paint('yellow', `note: ${unusedRuleMessage(rule)}`),
+  );
+  const lines = [...hidden, ...unused];
+  return lines.length > 0 ? [lines.join('\n')] : [];
+}
+
 export function formatText(result: CheckResult, options: TextOptions): string {
   const paint = painter(options);
   const sections = result.reports.map(report => {
@@ -186,6 +197,7 @@ export function formatText(result: CheckResult, options: TextOptions): string {
     ...sections,
     ...(skipped.length > 0 ? [skipped.join('\n')] : []),
     ...formatFailed(result.failed ?? [], paint),
+    ...formatRules(result, paint, options.verbose === true),
   ];
   return `${all.join('\n\n')}\n\n${summaryLine(result)}\n`;
 }

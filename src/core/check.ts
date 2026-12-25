@@ -5,7 +5,7 @@ import { builtEntries, isBuildOutput } from '@/built/entry.ts';
 import { missingPeersOf, resolveGraph } from '@/resolve/graph.ts';
 import { createTargets, globalScopeOf, loadOnlyGlobals } from '@/targets/index.ts';
 import type { Target, TargetInfo } from '@/targets/index.ts';
-import type { EdgefitConfig, Finding, TargetKey } from '@/types.ts';
+import type { EdgefitConfig, Finding, IgnoreRule, TargetKey } from '@/types.ts';
 
 import { entriesFor } from './entries.ts';
 import type { TargetEntries } from './entries.ts';
@@ -15,9 +15,10 @@ import {
   defaultLevels,
   loadSuggestions,
   loadUnreached,
+  ruleResults,
   unreachedOptionPaths,
 } from './findings.ts';
-import type { FindingOptions, SupportedApi } from './findings.ts';
+import type { FindingOptions, IgnoreRuleUse, RuleMatches, SupportedApi } from './findings.ts';
 import { shownModules, settleTargets } from './run-targets.ts';
 import type { FailedTarget } from './run-targets.ts';
 import { scanModules, toPosix } from './scan.ts';
@@ -40,6 +41,8 @@ export interface CheckOptions {
   missingPeersAsNotes?: boolean;
   /** Name the exports of the package that the entry imports on a finding that only some of them reach, as `Finding.exports`. */
   byExport?: boolean;
+  /** The run leaves out a part of the config, so no `ignore` rule is reported as unused. */
+  partialConfig?: boolean;
 }
 
 export interface TargetReport {
@@ -71,6 +74,14 @@ export interface CheckResult {
   skipped: SkippedTarget[];
   /** The targets that failed while others were checked. Left out when every target was checked. */
   failed?: FailedTarget[];
+  /** Each `ignore` rule of the config with what it hides. Left out without rules. */
+  ignoreRules?: IgnoreRuleUse[];
+  /**
+   * The `ignore` rules that match no finding. Left out when there are none, and for a run that
+   * cannot tell: `partialConfig`, or a target that was skipped, was not checked, or whose entries are
+   * build output.
+   */
+  unusedIgnoreRules?: IgnoreRule[];
 }
 
 function describeNodeEnv(target: Target, fromConfig: string | undefined): string {
@@ -104,11 +115,13 @@ function findingOptions(
   target: Target,
   config: EdgefitConfig,
   optionsSet: NonNullable<FindingOptions['optionsSet']>,
+  ruleMatches: RuleMatches,
 ): FindingOptions {
   return {
     target,
     levels: { ...defaultLevels, ...config.levels },
     ignore: config.ignore ?? [],
+    ruleMatches,
     suggestions: loadSuggestions(),
     unreached: loadUnreached(),
     optionsSet,
@@ -136,11 +149,36 @@ function scanOptionsOf(
   };
 }
 
+/**
+ * Build output holds the code of the project and of its packages in the same files, so an option
+ * name that a file sets can come from a package.
+ */
+const optionsSetOf = (
+  scanned: ReturnType<typeof scanModules>,
+  isBuilt: boolean,
+): NonNullable<FindingOptions['optionsSet']> => (isBuilt ? new Set<string>() : scanned.optionsSet);
+
+/**
+ * Whether a target is checked from source code. Build output does not say which package its code
+ * is from, so an `ignore` rule for a package cannot match there. A wrangler config with `no_bundle`,
+ * as the Vite plugin writes it next to its output, uploads code that is built already.
+ */
+function readsSource(target: Target, own: TargetEntries | undefined, root: string): boolean {
+  return (
+    own !== undefined &&
+    own.entries.length > 0 &&
+    !own.built &&
+    target.failsBuildOnMissing !== false &&
+    !own.entries.some(entry => isBuildOutput(root, entry))
+  );
+}
+
 async function checkTarget(
   target: Target,
   { entries, source, notes: entryNotes, built }: TargetEntries,
   root: string,
   options: CheckOptions,
+  ruleMatches: RuleMatches,
 ): Promise<TargetReport> {
   const config = options.config ?? {};
   const conditions = [...(config.conditions ?? []), ...target.info.conditions];
@@ -162,12 +200,10 @@ async function checkTarget(
     scanOptionsOf(target, bundling, isBuilt, options),
   );
   const { modules, notes, supplied } = shownModules(scanned.modules, root, isBuilt);
-  // Build output holds the code of the project and of its packages in the same files, so an option
-  // name that a file sets can come from a package.
-  const optionsSet = isBuilt ? new Set<string>() : scanned.optionsSet;
+  const optionsSet = optionsSetOf(scanned, isBuilt);
   const { findings, guarded, ignored } = collectFindings(
     modules,
-    findingOptions(target, config, optionsSet),
+    findingOptions(target, config, optionsSet, ruleMatches),
   );
   return {
     target: {
@@ -199,16 +235,28 @@ export async function check(options: CheckOptions = {}): Promise<CheckResult> {
       : targets.map(() => ({ ...builtEntries(root, built), source: '--built', built: true }));
   const pending: { key: TargetKey; report: Promise<TargetReport> }[] = [];
   const skipped: SkippedTarget[] = [];
+  const matches: RuleMatches = new Map();
   for (const [index, target] of targets.entries()) {
     const own = entries[index];
     if (own === undefined) {
       skipped.push({ key: target.info.key, searched: target.entries.searched });
     } else {
-      pending.push({ key: target.info.key, report: checkTarget(target, own, root, options) });
+      const report = checkTarget(target, own, root, options, matches);
+      pending.push({ key: target.info.key, report });
     }
   }
   const { reports, failed } = await settleTargets(pending);
-  return { root, reports, skipped, ...(failed.length > 0 ? { failed } : {}) };
+  const judged =
+    options.partialConfig !== true &&
+    failed.length === 0 &&
+    targets.every((target, index) => readsSource(target, entries[index], root));
+  return {
+    root,
+    reports,
+    skipped,
+    ...(failed.length > 0 ? { failed } : {}),
+    ...ruleResults(config.ignore ?? [], matches, judged),
+  };
 }
 
 /** 2 when a target could not be checked, 1 when there are errors, else 0. */

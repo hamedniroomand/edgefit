@@ -85,6 +85,24 @@ export default defineConfig({
 
 Ignored findings are counted in the report header and in the JSON output as `ignored`, so they do not disappear without a trace.
 
+### Rules that match nothing
+
+A rule can stay after its reason is gone, and a rule with a typing error never works. `edgefit check` prints a note for each rule that matches no finding on any target:
+
+```
+note: ignore rule { package: 'chokidar' } matches no finding. Remove it, or check its spelling.
+```
+
+It is a note only, so the exit code does not change. With `--format json` the rules are in [`unusedIgnoreRules`](/reference/json#check), and a script can fail on that field. With `--verbose`, the report also shows how many findings each rule hides, with its `reason`.
+
+A rule that matches only [guarded findings](/guide/findings#guarded-usages), or findings of a category that is `off`, is in use. There is no note when the run cannot judge the rules:
+
+- A target was skipped or could not be checked.
+- `--target` leaves out a target of the config.
+- `--entry` leaves out an entry of the config, or the config has no `entry`.
+- `--env` names another environment than the config.
+- The run scans build output, with `--built` or because edgefit found it. Build output does not say which package its code is from.
+
 ## Levels
 
 Each category has a default level. Set any of them to `error`, `warning` or `off`.
