@@ -20,10 +20,12 @@ describe('unchecked imports', () => {
     });
   });
 
-  it('locates an import map key by the package name', () => {
-    const source = "import { join } from '@std/path';\n";
-    const [usage] = uncheckedImports('src/main.ts', source, ['jsr:/@std/path@^1']);
-    expect(usage?.location).toEqual({ file: 'src/main.ts', line: 1, column: 23 });
+  it('locates an import map key where the code imports it, not where the word is used', () => {
+    const source = "const path = 'a path';\nimport { join } from 'path';\n";
+    const jsr = 'jsr:/@std/path@^1';
+    const written = new Map([[jsr, 'path']]);
+    const [usage] = uncheckedImports('src/main.ts', source, [jsr], [], [], written);
+    expect(usage?.location).toEqual({ file: 'src/main.ts', line: 2, column: 23 });
   });
 
   it('reports a module from a URL as an unknown usage', () => {
