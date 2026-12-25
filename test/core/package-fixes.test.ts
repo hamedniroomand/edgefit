@@ -6,8 +6,8 @@ import type { TargetKey } from '@/types.ts';
 import { fixture } from '~/helpers.ts';
 
 /** Stubs that make the calls of the real packages, so the check does not need them installed. */
-async function fixLines(target: TargetKey): Promise<string[]> {
-  const config = { targets: [target], entry: 'src/index.js' };
+async function fixLines(target: TargetKey, entry = 'src/index.js'): Promise<string[]> {
+  const config = { targets: [target], entry };
   const [report] = (await check({ root: fixture('fix-lines-app'), config })).reports;
   return (report?.findings ?? []).map(
     finding => `${finding.api}: ${finding.suggestion?.text.split(' ').slice(0, 3).join(' ')}`,
@@ -27,6 +27,17 @@ describe('the fixes for packages that fail on workerd', () => {
     ]);
   });
 
+  it('prints one for the findings of storage and scheduling packages', async () => {
+    const lines = await fixLines('workerd', 'src/storage.js');
+    expect(lines.toSorted()).toEqual([
+      "document: The Azure SDK's",
+      'native addon better-sqlite3: better-sqlite3 is a',
+      'native addon sqlite3: sqlite3 is a',
+      'node:child_process.fork: To run code',
+      'node:tls.connect: Make the Elasticsearch',
+    ]);
+  });
+
   it.each(['netlify-edge', 'vercel-edge'] as const)('gives none of them for %s', async target => {
     const lines = await fixLines(target);
     expect(lines.filter(line => /bcrypt is|sharp does|jsdom does|have fetch/u.test(line))).toEqual(
@@ -38,8 +49,12 @@ describe('the fixes for packages that fail on workerd', () => {
     ['undici', 'node:child_process.exec'],
     ['sharp', 'node:fs.watch'],
     ['jsdom', 'node:tls.connect'],
+    ['@elastic/transport', 'node:http2.connect'],
+    ['node-cron', 'node:worker_threads.Worker'],
   ])('keeps the fix of %s away from %s', (name, api) => {
     const found = findSuggestion(loadSuggestions(), { api, package: name, target: 'workerd' });
-    expect(found?.text ?? '').not.toMatch(/fetch built in|sharp does|jsdom does/u);
+    expect(found?.text ?? '').not.toMatch(
+      /fetch built in|sharp does|jsdom does|Elasticsearch|Cron Trigger/u,
+    );
   });
 });
