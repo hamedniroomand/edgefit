@@ -74,6 +74,17 @@ describe('no entry at a workspace root', () => {
     expect(listed(errors)).toStrictEqual(lines);
     expect(errors).not.toContain('Pass --entry');
   });
+
+  it('reads the members from the object form of `workspaces`', async () => {
+    const root = folder({
+      'package.json': JSON.stringify({ workspaces: { packages: ['apps/*', '!apps/old'] } }),
+      'apps/a/wrangler.json': wrangler,
+      'apps/old/wrangler.json': wrangler,
+    });
+    const { errors } = await edgefit(['check'], root);
+
+    expect(listed(errors)).toEqual(['npx edgefit check --root apps/a (wrangler.json)']);
+  });
 });
 
 describe('the commands for the members', () => {
@@ -176,5 +187,18 @@ describe('--entry into a member with its own config', () => {
 
     expect(code).toBe(0);
     expect(output).not.toContain('has its own');
+  });
+
+  it('is checked as before when a file that names the members is broken', async () => {
+    const files = { 'package.json': manifest, 'deno.json': '{ "workspace": [ x' };
+    const root = folder({
+      ...files,
+      'apps/a/wrangler.json': wrangler,
+      'apps/a/index.ts': 'export default {};',
+    });
+    const { code, errors } = await edgefit(['check', '--entry', 'apps/a/index.ts'], root);
+
+    expect(errors).toBe('');
+    expect(code).toBe(0);
   });
 });
