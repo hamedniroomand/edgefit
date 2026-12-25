@@ -8,7 +8,7 @@ export interface ImportMap {
 
 const packageSchemes = ['npm:', 'jsr:'];
 
-function isPackageSpecifier(value: string): boolean {
+export function isPackageSpecifier(value: string): boolean {
   return packageSchemes.some(scheme => value.startsWith(scheme));
 }
 

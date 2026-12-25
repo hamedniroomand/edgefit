@@ -149,6 +149,22 @@ function scanOptionsOf(
   };
 }
 
+async function resolveFor(
+  target: Target,
+  options: Omit<Parameters<typeof resolveGraph>[0], 'platform' | 'plugins' | 'runtimeSchemes'>,
+): ReturnType<typeof resolveGraph> {
+  try {
+    return await resolveGraph({
+      ...options,
+      platform: target.resolvePlatform,
+      plugins: target.resolvePlugins,
+      runtimeSchemes: target.runtimeSchemes,
+    });
+  } catch (error) {
+    throw target.resolveReport?.explain(error) ?? error;
+  }
+}
+
 /**
  * Build output holds the code of the project and of its packages in the same files, so an option
  * name that a file sets can come from a package.
@@ -183,15 +199,7 @@ async function checkTarget(
   const config = options.config ?? {};
   const conditions = [...(config.conditions ?? []), ...target.info.conditions];
   const bundling = bundlingOf(target, config);
-  const graph = await resolveGraph({
-    root,
-    entries,
-    conditions,
-    platform: target.resolvePlatform,
-    ...bundling,
-    plugins: target.resolvePlugins,
-    runtimeSchemes: target.runtimeSchemes,
-  });
+  const graph = await resolveFor(target, { root, entries, conditions, ...bundling });
   const isBuilt = built || entries.some(entry => isBuildOutput(root, entry));
   const scanned = scanModules(
     graph,
@@ -210,7 +218,12 @@ async function checkTarget(
       ...target.info,
       settings: `${target.info.settings}, entries from ${source}, ${describeNodeEnv(target, config.env?.NODE_ENV)}`,
       conditions,
-      notes: [...target.info.notes, ...entryNotes, ...notes],
+      notes: [
+        ...target.info.notes,
+        ...entryNotes,
+        ...(target.resolveReport?.notes() ?? []),
+        ...notes,
+      ],
     },
     entries: graph.entries.map(toPosix),
     modules: graph.modules.size,

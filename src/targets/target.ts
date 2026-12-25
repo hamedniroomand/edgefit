@@ -33,6 +33,11 @@ export interface Target {
   readonly resolvePlatform: 'browser' | 'node';
   /** esbuild plugins for specifiers only this target understands, such as Deno's `npm:`. */
   readonly resolvePlugins?: readonly Plugin[];
+  /** What `resolvePlugins` has to say after the module graph was resolved, or why it failed. */
+  readonly resolveReport?: {
+    notes: () => string[];
+    explain: (error: unknown) => unknown;
+  };
   /** What the platform's build replaces `process.env.NODE_ENV` with, or `undefined` when it sets none. */
   readonly nodeEnv: string | undefined;
   /** Where `nodeEnv` comes from when the project's bundler config sets it. */

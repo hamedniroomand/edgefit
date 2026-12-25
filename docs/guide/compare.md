@@ -36,6 +36,10 @@ Only APIs with a finding on at least one target are shown. Two flags add more:
 - `--all` also lists the APIs every target supports, which gives you the full picture of what your project touches.
 - `--verbose` lists the packages and findings behind each row.
 
+## A target that cannot be checked
+
+When the imports of a target do not resolve, the other targets are still compared. The report names the target that is missing, and the run exits with `2`.
+
 ## What `–` means
 
 A dash means the target never reaches the API, or the finding was ignored or turned off in your config. The first case is real and common: a package can export a different file per runtime through export conditions, so one target may never load the code that uses the API.

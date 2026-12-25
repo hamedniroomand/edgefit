@@ -75,9 +75,9 @@ The project config is [`cloudflare.config.ts`](/targets/workerd#cloudflare-confi
 
 ## `deno`
 
-| Field        | Type              | Default                                                      |
-| ------------ | ----------------- | ------------------------------------------------------------ |
-| `configFile` | `string \| false` | `deno.json`, then `deno.jsonc` in the root. `false` skips it |
+| Field        | Type              | Default                                                                                                                                                |
+| ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `configFile` | `string \| false` | `deno.json`, then `deno.jsonc` in the root. `false` skips it. Also [read by the targets that are not Deno](/targets/deno#on-targets-that-are-not-deno) |
 
 ## `netlify`
 

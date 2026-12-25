@@ -20,16 +20,32 @@ describe('unchecked imports', () => {
     });
   });
 
-  it('locates an import map key by the package name', () => {
-    const source = "import { join } from '@std/path';\n";
-    const [usage] = uncheckedImports('src/main.ts', source, ['jsr:/@std/path@^1']);
-    expect(usage?.location).toEqual({ file: 'src/main.ts', line: 1, column: 23 });
+  it('locates an import map key where the code imports it, not where the word is used', () => {
+    const source = "const path = 'a path';\nimport { join } from 'path';\n";
+    const jsr = 'jsr:/@std/path@^1';
+    const written = new Map([[jsr, 'path']]);
+    const [usage] = uncheckedImports('src/main.ts', source, [jsr], [], [], written);
+    expect(usage?.location).toEqual({ file: 'src/main.ts', line: 2, column: 23 });
   });
 
-  it('ignores specifiers that are not jsr: packages', () => {
+  it('reports a module from a URL as an unknown usage', () => {
+    const url = 'https://esm.sh/x@1';
+    const [usage, ...rest] = uncheckedImports('src/main.ts', `\nimport '${url}';\n`, [url]);
+    expect(rest).toEqual([]);
+    expect(usage).toMatchObject({
+      kind: 'dynamic',
+      display: url,
+      reason: 'a module from a URL is not read, so what it uses is not checked',
+      location: { line: 2 },
+    });
+  });
+
+  it('ignores specifiers that are not jsr: packages or URLs', () => {
     expect(uncheckedImports('a.ts', '', ['npm:chalk', 'node:fs', 'jsr:unscoped'])).toEqual([]);
   });
+});
 
+describe('modules that are not installed', () => {
   it('reports a missing optional peer as an unknown usage', () => {
     const [usage] = uncheckedImports(
       'a.js',

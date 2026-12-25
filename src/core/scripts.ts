@@ -138,6 +138,7 @@ function uncheckedOf(
     module.externals,
     peers(module, options),
     module.missingRequires,
+    module.written,
   );
 }
 

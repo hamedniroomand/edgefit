@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import type { Message, OnResolveArgs, OnResolveResult, Plugin } from 'esbuild';
+import type { Message, OnResolveArgs, OnResolveResult, Plugin, PluginBuild } from 'esbuild';
 
 import { builtinName, schemeOf } from '@/data/builtins.ts';
 import type { RuntimeScheme } from '@/data/builtins.ts';
@@ -55,4 +55,40 @@ export function acceptMissingModules(
     accepted.add(key);
   }
   return added;
+}
+
+/**
+ * Records how the code writes an import that a plugin maps to another name and keeps out of the
+ * graph, such as `std/path.ts` for a URL. esbuild's metafile has only the name after the mapping.
+ */
+export function recordWritten(plugin: Plugin, written: Map<string, string>): Plugin {
+  return {
+    name: plugin.name,
+    async setup(build): Promise<void> {
+      const onResolve: PluginBuild['onResolve'] = (options, callback) => {
+        build.onResolve(options, async args => {
+          const result = await callback(args);
+          if (result?.external === true && result.path !== undefined && result.path !== args.path) {
+            written.set(importKey(args.importer, result.path), args.path);
+          }
+          return result;
+        });
+      };
+      await plugin.setup({ ...build, onResolve });
+    },
+  };
+}
+
+/** How the module writes those of its externals that `recordWritten` saw, by external. */
+export function writtenIn(
+  importer: string,
+  externals: readonly string[],
+  written: ReadonlyMap<string, string>,
+): Map<string, string> {
+  return new Map(
+    externals.flatMap(item => {
+      const specifier = written.get(importKey(importer, item));
+      return specifier === undefined ? [] : [[item, specifier]];
+    }),
+  );
 }
