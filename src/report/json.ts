@@ -3,7 +3,7 @@ import type { CheckResult, SkippedTarget } from '@/core/check.ts';
 import type { FailedTarget } from '@/core/run-targets.ts';
 import { EdgefitError } from '@/errors.ts';
 import { findingId } from '@/report/finding-id.ts';
-import type { Finding, TargetKey } from '@/types.ts';
+import type { Finding, IgnoreRule, TargetKey } from '@/types.ts';
 
 /** Bumped on any breaking change to the JSON shape. */
 export const jsonReportVersion = 2;
@@ -52,12 +52,19 @@ export interface FailedJson {
   hint?: string;
 }
 
+/** Only the fields of a rule that the schema lists. */
+function ruleJson({ package: owner, api, reason }: IgnoreRule): IgnoreRule {
+  return { package: owner, api, reason };
+}
+
 export function formatJson(result: CheckResult): string {
+  const unused = result.unusedIgnoreRules;
   const report = {
     version: jsonReportVersion,
     summary: countLevels(result),
     skipped: result.skipped,
     ...failedJson(result),
+    ...(unused === undefined ? {} : { unusedIgnoreRules: unused.map(rule => ruleJson(rule)) }),
     targets: result.reports.map(targetReport => ({
       ...targetReport.target,
       entries: targetReport.entries,
