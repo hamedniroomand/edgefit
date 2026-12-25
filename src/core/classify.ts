@@ -13,6 +13,8 @@ export interface Classification {
   suggestion?: Omit<Suggestion, 'target'>;
   /** The API fails because the call is in global scope. */
   globalScope?: true;
+  /** The call throws where it fails, whatever the category, so a `catch` around it takes the error. */
+  throws?: true;
 }
 
 const categoryByStatus: Partial<Record<Status, Category>> = {
@@ -97,7 +99,50 @@ function isLazyRead(usage: Usage, result: LookupResult): boolean {
   return loadOnly === true && !(usage.bare === true && usage.atLoad === true);
 }
 
-function classifyApi(usage: Usage, target: Target): Classification | undefined {
+/**
+ * A call that works only while the module loads fails in a request. As the module loads it fails
+ * while the gate is closed, and a top-level `await` of work on the event loop never finishes.
+ *
+ * A function of a package may run either way, as `ajv.compile(schema)` does: it works at the top of
+ * a module and throws in a handler. The user of the package decides, so that is only a warning.
+ */
+function classifyStartup(
+  usage: Usage,
+  result: LookupResult,
+  own: boolean,
+): Classification | undefined {
+  const { startup } = result;
+  const { startupCall } = usage;
+  if (startup === undefined || startupCall === undefined) {
+    return undefined;
+  }
+  const open = startup.open === true;
+  const later = startupCall === 'function' || startupCall === 'request';
+  const hangs = startupCall === 'await' && startup.gate.asynchronous === true;
+  if (open && !later && !hangs) {
+    return undefined;
+  }
+  const { source, suggestion, gate, note } = startup;
+  const failure = { source, absent: false, throws: true as const };
+  if (open && startupCall === 'function' && !own) {
+    const detail = 'works only in a call as a module loads, and throws in a request';
+    return { ...failure, category: 'mismatch', detail };
+  }
+  if (later) {
+    return { ...failure, category: startup.status, detail: note };
+  }
+  const detail = open
+    ? 'does not finish in a top-level await as the module loads'
+    : `is not allowed before compatibility date ${gate.date}, also as the module loads`;
+  return {
+    ...failure,
+    category: startup.status,
+    detail,
+    ...(suggestion === undefined ? {} : { suggestion }),
+  };
+}
+
+function classifyApi(usage: Usage, target: Target, own: boolean): Classification | undefined {
   if (usage.api === undefined) {
     return undefined;
   }
@@ -105,6 +150,10 @@ function classifyApi(usage: Usage, target: Target): Classification | undefined {
   if (usage.globalScope === true && result.globalScope !== undefined) {
     const { note: detail, source } = result.globalScope;
     return { category: 'unsupported', detail, source, absent: false, globalScope: true };
+  }
+  const late = classifyStartup(usage, result, own);
+  if (late !== undefined) {
+    return late;
   }
   if (usage.onlyGlobalScope === true) {
     return undefined;
@@ -127,7 +176,7 @@ function classifyApi(usage: Usage, target: Target): Classification | undefined {
  * A dynamic access is only worth reporting when it could reach something unsupported,
  * and only once: if the API it starts from is itself unsupported, that finding covers it.
  */
-function classifyDynamic(usage: Usage, target: Target): Classification | undefined {
+function classifyDynamic(usage: Usage, target: Target, own: boolean): Classification | undefined {
   const reason = usage.reason ?? 'it cannot be analyzed statically';
   // An export adds no way to reach a global that any code does not already have. The use site is checked.
   if (
@@ -140,13 +189,13 @@ function classifyDynamic(usage: Usage, target: Target): Classification | undefin
   if (usage.api !== undefined) {
     const result = target.lookup(usage.api);
     // A leaf such as `(dynamic)` names this very usage, so no other finding covers it.
-    const own = isSyntheticLeaf(usage.api.path);
-    if (own && result.status !== 'supported') {
-      return classifyApi(usage, target);
+    const leaf = isSyntheticLeaf(usage.api.path);
+    if (leaf && result.status !== 'supported') {
+      return classifyApi(usage, target, own);
     }
     // An API that fails only for some options has a finding only for a call that passes one.
     const covered = result.status !== 'supported' && result.options === undefined;
-    if (!own && (covered || !target.hasProblemsBelow(usage.api))) {
+    if (!leaf && (covered || !target.hasProblemsBelow(usage.api))) {
       return undefined;
     }
   }
@@ -175,13 +224,14 @@ function classifyFile(usage: Usage, target: Target): Classification | undefined 
       };
 }
 
-export function classify(usage: Usage, target: Target): Classification | undefined {
+/** `own` says that the usage is in the project's own code, not in a package or in build output. */
+export function classify(usage: Usage, target: Target, own = false): Classification | undefined {
   switch (usage.kind) {
     case 'api': {
-      return classifyApi(usage, target);
+      return classifyApi(usage, target, own);
     }
     case 'dynamic': {
-      return classifyDynamic(usage, target);
+      return classifyDynamic(usage, target, own);
     }
     case 'mocked': {
       return {

@@ -6,7 +6,7 @@ import { moduleRef } from '@/extract/refs.ts';
 import { isTracked } from '@/extract/scope.ts';
 import { recordBranches } from '@/extract/specifier-branches.ts';
 
-import { recordCallUses, recordDynamicFunction } from './call-uses.ts';
+import { recordCallUses, recordDynamicFunction, recordWasmModule } from './call-uses.ts';
 import { visitOptionalCallee } from './guards.ts';
 import { visitInherits } from './inheritance.ts';
 
@@ -203,5 +203,6 @@ export const visitImportExpression: Visitor<NodeOf<'ImportExpression'>> = (node,
 
 export const visitNew: Visitor<NodeOf<'NewExpression'>> = (node, context) => {
   recordDynamicFunction(node, context);
+  recordWasmModule(node, context);
   context.visitChildren(node);
 };

@@ -12,6 +12,8 @@ export interface OverrideEntry {
   loadOnly?: 'bare';
   /** The API works, but a call in global scope throws. Only with status `supported`. */
   globalScope?: 'call' | 'await' | 'callWithoutCallback' | 'callWithId';
+  /** A call works only while the module loads, from this gate. */
+  startup?: { flag: string; date: string; disableFlag?: string; asynchronous?: true };
   /** The options that make a call fail. Only with status `mismatch`. */
   options?: (
     | string

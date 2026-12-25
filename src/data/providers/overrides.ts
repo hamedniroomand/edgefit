@@ -2,7 +2,7 @@ import { URL } from 'node:url';
 
 import { readDataFile } from '@/data/data-directory.ts';
 import { globalScopeForms } from '@/data/dump.ts';
-import type { GlobalScopeForm, OptionMatch } from '@/data/dump.ts';
+import type { GlobalScopeForm, OptionMatch, StartupGate } from '@/data/dump.ts';
 import { findSource } from '@/data/manifest.ts';
 import type { TargetKey } from '@/types.ts';
 
@@ -31,6 +31,8 @@ interface OverrideEntry {
   options?: OptionMatch[];
   /** The API works, but a call in global scope throws. Only with status `supported`, on `apis`. */
   globalScope?: GlobalScopeForm;
+  /** A call works only while the module loads, from this gate. Only with status `unsupported` or `mismatch`, on `apis`. */
+  startup?: StartupGate;
 }
 
 /** A module that the matrix does not list but that loads on the target. Its members are not measured. */
@@ -134,6 +136,20 @@ function globalScopeOf(
   return globalScope;
 }
 
+/** The hand-written `startup` of an entry, after a check of its type and its status. */
+function startupOf(file: string, key: string, entry: OverrideEntry): StartupGate | undefined {
+  const { startup, status } = entry;
+  if (startup === undefined) {
+    return undefined;
+  }
+  if (!isGate(startup) || (status !== 'unsupported' && status !== 'mismatch')) {
+    throw new Error(
+      `${file}: the startup of ${key} must be a gate with a flag and a date, and only with the status unsupported or mismatch.`,
+    );
+  }
+  return startup;
+}
+
 type Origin = { target: TargetKey; name: string; version: string; url: string };
 
 /** The entry of the compatibility data for one hand-written override. */
@@ -148,11 +164,13 @@ function entryOf(
   const options = optionsOf(`overrides/${target}.json`, key, entry);
   const loadOnly = loadOnlyOf(`overrides/${target}.json`, key, entry);
   const globalScope = globalScopeOf(`overrides/${target}.json`, key, entry);
+  const startup = startupOf(`overrides/${target}.json`, key, entry);
   return {
     target,
     module,
     path,
     status,
+    ...(startup === undefined ? {} : { startup }),
     ...(status === 'supported' && globalScope === undefined ? {} : { note: entry.note }),
     ...(globalScope === undefined ? {} : { globalScope }),
     ...(status === 'unsupported' && entry.absent === true ? { absent: true as const } : {}),

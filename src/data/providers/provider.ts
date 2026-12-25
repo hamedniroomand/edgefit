@@ -1,4 +1,4 @@
-import type { Dump, GlobalScopeForm, OptionMatch, Status } from '@/data/dump.ts';
+import type { Dump, GlobalScopeForm, OptionMatch, StartupGate, Status } from '@/data/dump.ts';
 import type { Category, TargetKey } from '@/types.ts';
 
 export interface CompatSource {
@@ -25,6 +25,11 @@ export interface CompatEntry {
   options?: readonly OptionMatch[];
   /** The API throws only in global scope. Such an entry adds to the result, and replaces nothing. */
   globalScope?: GlobalScopeForm;
+  /**
+   * A call works only while the module loads, and `status` says what it does in a request. Such an
+   * entry adds to the result, and replaces nothing.
+   */
+  startup?: StartupGate;
   /** Applies to this API alone. What is below it is not described, so a member stays uncovered. */
   exact?: true;
   source: CompatSource;

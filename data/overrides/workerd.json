@@ -69,6 +69,58 @@
     }
   },
   "apis": {
+    "*globals*.eval": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers generates code from strings only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L938-L995",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.Function.(string)": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers generates code from strings only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L938-L995",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.WebAssembly.compile": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers compiles WebAssembly from bytes only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01",
+        "asynchronous": true
+      }
+    },
+    "*globals*.WebAssembly.Module.(bytes)": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers compiles WebAssembly from bytes only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.WebAssembly.instantiate.(bytes)": {
+      "status": "mismatch",
+      "note": "is not allowed in a request for a buffer source: import the .wasm file and pass the module",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01",
+        "asynchronous": true
+      }
+    },
     "fs.watch": {
       "status": "unsupported",
       "note": "file watching is not implemented; throws ERR_UNSUPPORTED_OPERATION",

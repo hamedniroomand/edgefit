@@ -93,6 +93,34 @@ These are the calls:
 
 A call runs in global scope when it is at the top of a module, or in a static part of a class. A module that is loaded only by `import()` or `require()` in a function runs when the function does, so its calls are not reported. What is not seen is in [Limitations](/guide/limitations#calls-in-global-scope).
 
+## Code from a string or from bytes
+
+Workers does not run code from a string, or compile WebAssembly from bytes, in a request:
+
+```
+Code generation from strings disallowed for this context
+WebAssembly.Module(): Wasm code generation disallowed by embedder
+```
+
+Both work while a module loads, from compatibility date 2025-06-01 or with the `allow_eval_during_startup` flag. `disallow_eval_during_startup` turns them off.
+
+```js
+const add = new Function('a', 'b', 'return a + b'); // no finding
+export default { fetch: () => new Response(eval('1 + 1')) }; // error
+```
+
+| Call                                                          | In a request                         |
+| ------------------------------------------------------------- | ------------------------------------ |
+| `eval`, `Function(string)`, `(async () => {}).constructor(x)` | `unsupported`                        |
+| `WebAssembly.compile`, `new WebAssembly.Module(bytes)`        | `unsupported`                        |
+| `WebAssembly.instantiate(bytes)`                              | `mismatch`, as a module instantiates |
+
+edgefit reports `WebAssembly.instantiate` when its source is not an imported `.wasm` file, but it cannot tell whether a parameter holds bytes or a module, so that is a warning. Import the `.wasm` file and pass the module.
+
+A call is not a finding as a module loads when no function is around it, so a branch, a loop or a `try` does not matter. A function that is called where it is written, such as `(() => eval('1'))()`, counts as the module too. In a module that only a function loads, by `import()` or `require()`, each call is a finding. So is each call in any other function, and a field of a class instance. In a function of a package, the finding is a warning (`mismatch`) while the date and the flags allow the call at load: `new Ajv().compile(schema)` works at the top of your module and throws in a handler, and edgefit cannot tell where you call it. In your own code, and in a module that only a function of your own code loads, it is an error. A compile that a top-level `await` waits for does not finish, so `await WebAssembly.compile(bytes)` at the top of a module is a finding at each date.
+
+`Function('return this')`, `new Function()` and `eval()` give no finding. A call in a `try` whose `catch` does not throw again is [guarded](/guide/findings#guarded-usages), as in a test for `eval`. What is not seen is in [Limitations](/guide/limitations#code-from-a-string-or-from-bytes).
+
 ## Export conditions
 
 Packages are resolved with `workerd`, `worker` and `browser`, then `import`, `require` and `default`. A package with a Workers-specific build is checked on that build.

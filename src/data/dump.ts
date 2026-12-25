@@ -42,6 +42,27 @@ export interface GlobalScope {
   source: string | undefined;
 }
 
+/**
+ * A call that workerd allows only while the module loads, and only while the gate is open. In a
+ * request it always fails.
+ */
+export interface Startup {
+  status: 'unsupported' | 'mismatch';
+  note: string;
+  source: string | undefined;
+  gate: StartupGate;
+  /** The target sets it: the gate is open at the settings of the project. */
+  open?: boolean;
+  /** A change that opens the gate, set by the target when it is closed. */
+  suggestion?: Omit<Suggestion, 'target'>;
+}
+
+/** The gate of a call that works while the module loads. It does not need `nodejs_compat`. */
+export type StartupGate = FlagGate & {
+  /** The work needs the event loop, so a top-level `await` of the call does not finish. */
+  asynchronous?: true;
+};
+
 export interface LookupResult {
   status: Status;
   note?: string;
@@ -61,6 +82,8 @@ export interface LookupResult {
   options?: readonly OptionMatch[];
   /** A call of the API fails in global scope. It says nothing about a call anywhere else. */
   globalScope?: GlobalScope;
+  /** A call of the API works only while the module loads. A read says nothing. */
+  startup?: Startup;
   /** A change to a setting that makes the result go away. The caller adds the target. */
   suggestion?: Omit<Suggestion, 'target'>;
 }

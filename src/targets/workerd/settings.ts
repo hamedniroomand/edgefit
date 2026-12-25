@@ -3,6 +3,7 @@ import { isUnenvConstant } from '@/data/unenv.ts';
 import type { ApiRef } from '@/types.ts';
 
 import {
+  disableFlagOf,
   flagsSource,
   gatedFlags,
   gatesFor,
@@ -70,11 +71,11 @@ function withoutFlag(note: string, settings: WorkerdSettings): LookupResult {
  * to start, so a `disable_` flag is taken out, and swapped for the `enable_` flag when the
  * compatibility date alone would not open the gate.
  */
-function gateSuggestion(
+export function gateSuggestion(
   gate: Gate,
   settings: WorkerdSettings,
 ): NonNullable<LookupResult['suggestion']> {
-  const disable = gate.flag.replace(/^enable_/u, 'disable_');
+  const disable = disableFlagOf(gate);
   if (!settings.compatibilityFlags.includes(disable)) {
     return {
       kind: 'setting',

@@ -4,11 +4,12 @@
  */
 import type { Node, Program } from 'oxc-parser';
 
+import { isSyntheticLeaf } from '@/data/builtins.ts';
 import type { GlobalScopeForm } from '@/data/dump.ts';
-import type { ApiRef } from '@/types.ts';
+import type { ApiRef, StartupCall } from '@/types.ts';
 
 import { childNodes, staticString, strip, unwrap } from './ast.ts';
-import { defers, runsAtLoad } from './load-time.ts';
+import { defers, insideFunction, runsAtLoad, runsWhileLoading } from './load-time.ts';
 import { passesOn } from './refs.ts';
 
 export { runsAtLoad } from './load-time.ts';
@@ -16,7 +17,9 @@ export { runsAtLoad } from './load-time.ts';
 /** What the data says about calls in global scope. Only a target with such data has it. */
 export interface GlobalScopeData {
   formOf: (api: ApiRef) => GlobalScopeForm | undefined;
-  /** The globals that are tracked only for their calls in global scope. A read of one is no use. */
+  /** Whether a call of the API works only while the module loads. */
+  startupOnly: (api: ApiRef) => boolean;
+  /** The globals that are tracked only for their calls. A read of one is no use. */
   globals: ReadonlySet<string>;
 }
 
@@ -117,7 +120,61 @@ function failsAs(form: GlobalScopeForm, { args, awaited }: Call): boolean {
   }
 }
 
-/** Whether only a call in global scope says something about this API. */
+/**
+ * The API of the data that `api` is about. A read of a member of what a call gives, such as
+ * `.then` of `WebAssembly.instantiate(bytes)`, is about the call.
+ */
+export function startupApi(data: GlobalScopeData | undefined, api: ApiRef): ApiRef {
+  const end = api.path.findIndex(segment => segment.startsWith('(')) + 1;
+  const call = end === 0 ? api : { ...api, path: api.path.slice(0, end) };
+  return data?.startupOnly(call) === true ? call : api;
+}
+
+/** Whether the call gives code to run: `eval()` and `eval(undefined)` give none. */
+function givesCode({ args: [first] }: Call): boolean {
+  return first !== undefined && !(first.type === 'Identifier' && first.name === 'undefined');
+}
+
+/**
+ * When a call of an API that works only while the module loads runs, or `undefined` when this is
+ * no such call. An `await` at the top level is apart, because work that needs the event loop does
+ * not finish while the module loads.
+ */
+export function startupCallOf(
+  data: GlobalScopeData | undefined,
+  api: ApiRef,
+  call: Call | undefined,
+  { stack, written }: Place,
+): StartupCall | undefined {
+  // A leaf such as `(string)` is recorded on the call, which is then at the top of the stack.
+  const leaf = isSyntheticLeaf(api.path);
+  const top = stack.at(-1);
+  if (data?.startupOnly(api) !== true || written.has(api.path[0] ?? '') || top === undefined) {
+    return undefined;
+  }
+  if (!leaf && (call === undefined || !givesCode(call))) {
+    return undefined;
+  }
+  if (!runsWhileLoading(stack)) {
+    return 'function';
+  }
+  const awaited = leaf ? isAwaited(top, stack.slice(0, -1).reverse()) : call?.awaited === true;
+  return awaited && !insideFunction(stack) ? 'await' : 'load';
+}
+
+/** The marks of a usage for both rules, or `undefined` when there is nothing to record. */
+export function callMarks(
+  data: GlobalScopeData | undefined,
+  api: ApiRef,
+  call: Call | undefined,
+  place: Place,
+): { globalScope?: true; onlyGlobalScope?: true; startupCall?: StartupCall } | undefined {
+  const startupCall = startupCallOf(data, api, call, place);
+  const marks = globalScopeMarks(data, api, call, place);
+  return startupCall === undefined ? marks : { ...marks, startupCall };
+}
+
+/** Whether only a call says something about this API. */
 export function isOnlyCalls(data: GlobalScopeData | undefined, api: ApiRef): boolean {
   // A module of the runtime, such as `cloudflare:sockets`, has no data about its members.
   return api.module === '*globals*'
@@ -129,7 +186,7 @@ export function isOnlyCalls(data: GlobalScopeData | undefined, api: ApiRef): boo
 interface Place {
   stack: readonly Node[];
   written: ReadonlySet<string>;
-  defaults: number;
+  defaults?: number;
 }
 
 /**
@@ -179,22 +236,26 @@ function loadedBy(node: Node): string | undefined {
 }
 
 /**
- * The specifiers that a file loads with `require()` or `import()` in its global scope. A module
- * that is loaded only in a function runs when the function does, which may be in a request.
+ * The specifiers that a file loads with `require()` or `import()`: in `global` scope those that
+ * surely load with the module, and in `loading` those that may, such as one in a branch.
  */
-export function globalScopeLoads(program: Program): Set<string> {
-  const loads = new Set<string>();
-  const pending: Node[] = [program];
-  for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+export function moduleLoads(program: Program): { global: Set<string>; loading: Set<string> } {
+  const loads = { global: new Set<string>(), loading: new Set<string>() };
+  const stack: Node[] = [];
+  const walk = (node: Node, deferred: boolean): void => {
+    stack.push(node);
     const specifier = loadedBy(node);
-    if (specifier !== undefined) {
-      loads.add(specifier);
-    }
-    for (const child of childNodes(node)) {
-      if (!defers(node, child)) {
-        pending.push(child);
+    if (specifier !== undefined && runsWhileLoading(stack)) {
+      loads.loading.add(specifier);
+      if (!deferred) {
+        loads.global.add(specifier);
       }
     }
-  }
+    for (const child of childNodes(node)) {
+      walk(child, deferred || defers(node, child));
+    }
+    stack.pop();
+  };
+  walk(program, false);
   return loads;
 }
