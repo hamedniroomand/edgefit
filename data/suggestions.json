@@ -66,7 +66,7 @@
       {
         "targets": ["workerd"],
         "kind": "change",
-        "text": "Workers have fetch built in. Where your code uses undici to send a request, call the global fetch instead.",
+        "text": "Workers have fetch built in. If your own code calls undici, call the global fetch instead. If a dependency calls it, look for an option of that dependency.",
         "apis": ["node:tls.connect", "node:http2.connect"],
         "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/",
         "reviewed": "2026-12-25"
