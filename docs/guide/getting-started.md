@@ -121,6 +121,7 @@ To see the results side by side, use [`edgefit compare`](/guide/compare).
 | `0`  | No error-level findings                                |
 | `1`  | At least one error-level finding                       |
 | `2`  | Invalid input, or a project that could not be resolved |
+| `3`  | An unexpected error in edgefit                         |
 
 Warnings never fail the run. You can raise or lower any category with [`levels`](/guide/configuration#levels).
 

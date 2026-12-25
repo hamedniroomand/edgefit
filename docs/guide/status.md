@@ -50,8 +50,8 @@ What it does not do is listed on the [limitations](/guide/limitations) page.
 
 edgefit is a 0.x release. What you can rely on:
 
-- The **JSON report** carries a `version` field (currently `1`) that changes on any breaking change to its shape.
-- **Exit codes** are documented and stable: `0` no errors, `1` findings at error level, `2` invalid input or project.
+- The **JSON report** carries a `version` field (currently `2`) that changes on any breaking change to its shape.
+- **Exit codes** are documented and stable: `0` no errors, `1` findings at error level, `2` invalid input or project, `3` an unexpected error in edgefit.
 - The **text report** and the JavaScript API can still change between minor releases. The [changelog](https://github.com/hamedniroomand/edgefit/blob/main/CHANGELOG.md) lists every change.
 
 ## How precision is kept

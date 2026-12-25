@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import type { CheckResult } from '@/core/check.ts';
 import { check } from '@/core/check.ts';
-import { formatJson } from '@/report/json.ts';
+import { formatErrorJson, formatJson } from '@/report/json.ts';
 import { fixture, makeFinding } from '~/helpers.ts';
 
 const schema = JSON.parse(readFileSync('docs/public/schema/report-v2.json', 'utf8')) as object;
@@ -115,5 +115,24 @@ describe('the JSON report schema', () => {
       delete finding.id;
     }
     expect(validate(report)).toBe(false);
+  });
+});
+
+describe('the error document in the JSON report schema', () => {
+  it.each([
+    ['an input error with a hint', { kind: 'input', message: 'No entry.', hint: 'Pass one.' }],
+    ['an internal error without a hint', { kind: 'internal', message: 'boom' }],
+  ] as const)('accepts %s', (_name, failure) => {
+    const document = JSON.parse(formatErrorJson(failure)) as object;
+    expect(validateStrict(document)).toBe(true);
+    expect(validate(document)).toBe(true);
+  });
+
+  it.each([
+    ['another kind', { version: 2, error: { kind: 'other', message: 'm' } }],
+    ['no message', { version: 2, error: { kind: 'input' } }],
+    ['neither a report nor an error', { version: 2 }],
+  ])('rejects %s', (_name, document) => {
+    expect(validate(document)).toBe(false);
   });
 });

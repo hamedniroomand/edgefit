@@ -148,6 +148,18 @@ describe('the cell that decides the mark', () => {
   });
 });
 
+describe('an error document of the CLI', () => {
+  it('gives the message of an error document of the CLI as the problem', () => {
+    const document = { version: 2, error: { kind: 'input', message: 'npm failed' } };
+    const advice =
+      'A notes field cannot clear this. Run the job again, and open an issue if it fails again.';
+    const directory = folderWith({ 'a.json': JSON.stringify(document) });
+    expect(resultOf(directory, 'a')).toEqual({
+      problem: `edgefit could not check it: \`npm failed\`. ${advice}`,
+    });
+  });
+});
+
 describe('the result files', () => {
   const advice =
     'A notes field cannot clear this. Run the job again, and open an issue if it fails again.';

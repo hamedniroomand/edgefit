@@ -1,4 +1,4 @@
-import type { Category, TargetKey } from '@/types.ts';
+import type { Category, Location, Suggestion, TargetKey } from '@/types.ts';
 
 import type { SkippedSubpath } from './entry.ts';
 
@@ -8,13 +8,22 @@ export const packageResultVersion = 2;
 /** `unchecked`: the entry needs a module that the package does not declare, so it was left out of the summary. */
 export type PackageStatus = 'pass' | 'warn' | 'fail' | 'error' | 'unchecked';
 
-/** A finding that only some exports of an entry reach. */
+/** The part of a finding that a package result always has. */
 export interface ExportFinding {
   api: string;
   category: Category;
   level: 'error' | 'warning';
   /** What is wrong, without repeating the API. */
   detail: string;
+}
+
+/** A finding that counts for an entry, with what the text report shows about it. */
+export interface EntryFinding extends ExportFinding {
+  /** Where the code is, relative to the temporary project. */
+  location?: Location;
+  /** The import chain from the entry of the package to the module. */
+  chain?: string[];
+  suggestion?: Suggestion;
 }
 
 /** The findings that an entry has only when its export `name` is used. */
@@ -31,7 +40,7 @@ export interface EntryStatus {
   errors: number;
   warnings: number;
   /** The findings that count in `errors` and `warnings`, in the order the CLI prints them. */
-  findings?: ExportFinding[];
+  findings?: EntryFinding[];
   /** The findings that only some exports reach, by export. They do not change `status`. */
   exports?: ExportResult[];
   /** Why the entry could not be checked. Only with `status: "error"` or `"unchecked"`. */

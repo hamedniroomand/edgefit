@@ -54,7 +54,7 @@ A setting always wins, because it is the smallest change. A finding in code that
 - `globalScope: true` makes the entry the fix for a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), and for no other finding. Such a finding takes no entry without it.
 - `targets` lists the targets the fix is true for: `workerd`, `bun`, `deno`, `deno-deploy`, `netlify-edge` or `vercel-edge`.
 - `kind` is `replace` (use another package, named in `package`) or `change` (change the code or its configuration). `setting` is for the hints edgefit works out itself, and the data file does not accept it.
-- `text` is one sentence that says what to do. It must be true without reading anything else.
+- `text` is one or two short sentences that say what to do. It must be true without reading anything else.
 - `source` is an `https` link to the code or documentation that supports the text. **An entry without a source is not accepted.** The file is checked when it loads and by a test.
 - `reviewed` is the date someone last checked the source.
 

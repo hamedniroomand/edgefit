@@ -12,13 +12,37 @@ Every command that takes `--format json` prints a versioned object. `version` ch
 
 ## Schema and stability
 
-The schema of the `check` report, version 2, is at [`/schema/report-v2.json`](https://edgefit.kitdev.space/schema/report-v2.json). It is JSON Schema draft-07. A later report version gets its own file, so this URL never changes meaning. The schema lists the required fields and allows unknown fields, so a report with a new field still validates.
+The schema of the `check` report, version 2, and of the [error document](#errors), is at [`/schema/report-v2.json`](https://edgefit.kitdev.space/schema/report-v2.json). It is JSON Schema draft-07. A later report version gets its own file, so this URL never changes meaning. The schema lists the required fields and allows unknown fields, so a report with a new field still validates.
 
 The npm package includes the schema of the version you install. Import it as `edgefit/schema/report-v2.json` to validate a report offline.
 
 A test in the edgefit repository checks reports from real fixture projects against a strict copy of the schema that rejects unknown fields. A change to the report fails the build unless the schema changes with it.
 
 A change is breaking when it removes a field, renames a field, changes the type of a field, or changes what a value means. A breaking change raises `version`. Adding a field, adding a value to `category` or `suggestion.kind`, and adding a target is not breaking. Read a report with code that ignores fields it does not know.
+
+## Errors
+
+With `--format json`, `check`, `compare`, `diff` and `package` print one document on stdout when they stop with exit code `2` or `3`. stderr has the message and the hint as plain text, with a stack trace for exit code `3`.
+
+```json
+{
+  "version": 2,
+  "error": {
+    "kind": "input",
+    "message": "Could not resolve the module graph: …",
+    "hint": "Install the project dependencies first, and check the entry and tsconfig paths."
+  }
+}
+```
+
+| Code | `kind`     | Meaning                                                                                                                          |
+| ---- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | none       | A report without error-level findings                                                                                            |
+| `1`  | none       | A report with error-level findings                                                                                               |
+| `2`  | `input`    | Invalid arguments or config, or edgefit cannot resolve the project                                                               |
+| `3`  | `internal` | An unexpected error in edgefit. Please [report it](https://github.com/hamedniroomand/edgefit/issues/new?template=bug-report.yml) |
+
+`hint` is the next step to take. It is left out when there is none. A run where some targets were checked and others failed exits with `2` and prints its report, with a [`failed`](#check) list.
 
 ## check
 
@@ -185,7 +209,7 @@ edgefit check --format json
 }
 ```
 
-`status` is `pass`, `warn` (warnings only), `fail` (an error), `error` (the entry could not be checked, with a `message`) or `unchecked` (the entry needs a module that the package does not declare, with a `message`). `summary` is the status of the main entry for each target, or of the worst entry for a package without a checked main entry. `worst` names the worst entry of a target, and is only there when it is worse than `summary`. `main` is the subpath that decides `summary` when it was named with `--main`, and is left out otherwise. `findings` lists the findings that `errors` and `warnings` count, in the order that `edgefit check` prints them, with the same fields as an export finding. It is left out when there are none. A native addon finding has the category `unsupported` and an `api` that starts with `native addon `. `exports` lists the findings that only some exports of the entry reach, by export. They do not change `status` or the counts. `worstExport` names the export with the worst findings among all entries of a target, with the status of its worst finding, and is only there when it is worse than `summary`. `skipped` lists the subpaths of `exports` that edgefit does not check, each as `{ subpath, reason }`. `reason` is a sentence for a person. A skipped subpath has no item in `entries`. edgefit skips a subpath when it maps only to files that are not script files, such as a sourcemap or a JSON file. See [How it works](/guide/packages#how-it-works) for the files that count as script files. `skipped` is only there when edgefit skips a subpath. It does not list a pattern such as `./*`, `./package.json`, or a subpath that the package blocks with `null`. It does not list a subpath that `--skip` removes, or that `--export` does not name. The `skipped` list of `check` is another list: it holds the runtimes that have no entry. `resolved` is the installed version, never the requested range.
+`status` is `pass`, `warn` (warnings only), `fail` (an error), `error` (the entry could not be checked, with a `message`) or `unchecked` (the entry needs a module that the package does not declare, with a `message`). `summary` is the status of the main entry for each target, or of the worst entry for a package without a checked main entry. `worst` names the worst entry of a target, and is only there when it is worse than `summary`. `main` is the subpath that decides `summary` when it was named with `--main`, and is left out otherwise. `findings` lists the findings that `errors` and `warnings` count, in the order that `edgefit check` prints them, with the same fields as an export finding. It is left out when there are none. A finding in `findings` can also have `location` (`{ file, line, column }`, relative to the temporary project of the package), `chain` (the import chain from the entry of the package) and `suggestion`, with the shapes of the `check` report. `location` is left out when the place is only in the entry file that edgefit writes, such as for an import of a native addon, and `chain` is then empty. The findings under `exports` do not have these fields. A native addon finding has the category `unsupported` and an `api` that starts with `native addon `. `exports` lists the findings that only some exports of the entry reach, by export. They do not change `status` or the counts. `worstExport` names the export with the worst findings among all entries of a target, with the status of its worst finding, and is only there when it is worse than `summary`. `skipped` lists the subpaths of `exports` that edgefit does not check, each as `{ subpath, reason }`. `reason` is a sentence for a person. A skipped subpath has no item in `entries`. edgefit skips a subpath when it maps only to files that are not script files, such as a sourcemap or a JSON file. See [How it works](/guide/packages#how-it-works) for the files that count as script files. `skipped` is only there when edgefit skips a subpath. It does not list a pattern such as `./*`, `./package.json`, or a subpath that the package blocks with `null`. It does not list a subpath that `--skip` removes, or that `--export` does not name. The `skipped` list of `check` is another list: it holds the runtimes that have no entry. `resolved` is the installed version, never the requested range.
 
 The table's `results.json` lists one row per package with `name`, `file`, `resolved`, `summary`, `worst`, `worstExport`, `subpaths`, `durationMs` (the milliseconds of the check, with the install) when a run has timed the package, `main` when the row names one, and `error` when the package could not be installed or checked.
 

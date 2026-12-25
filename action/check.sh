@@ -34,6 +34,8 @@ if [ -n "${ENVIRONMENT:-}" ]; then
 fi
 
 # Exit code 1 only means the report has errors; `edgefit diff` decides whether they fail the run.
+# With 2 (bad input) or 3 (a bug in edgefit) the file holds an error, or with 2 a report that lacks
+# a target that could not be checked. Neither can be compared, so stop.
 status=0
 node "$EDGEFIT" "${args[@]}" > "$report" || status=$?
 if [ "$status" -gt 1 ]; then
