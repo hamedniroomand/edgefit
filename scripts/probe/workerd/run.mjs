@@ -110,7 +110,7 @@ async function startInGlobalScope({ api, form }, index) {
   if (errors.includes(globalScopeError)) {
     return 'stops';
   }
-  return answer === undefined ? (errors.trim().split('\n')[0] ?? 'no answer') : 'starts';
+  return answer === undefined ? errors.trim().split('\n')[0] || 'no answer' : 'starts';
 }
 
 /** What the call does with the flag of the data on and off, see `startupOutcome`. */
