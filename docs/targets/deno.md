@@ -32,7 +32,7 @@ To use a different config file, set `deno: { configFile: 'path/to/deno.jsonc' }`
 
 - The target resolves an import of your own code first, with `tsconfig.json` paths and `node_modules`. The import map, `npm:` and `jsr:` apply only to what is left.
 - Packages are resolved with the export conditions of the target.
-- Other `jsr:` packages than workspace members are `unknown`.
+- Other `jsr:` packages than workspace members are `unknown`, and so are modules from a URL.
 - When an import of `deno.json` was applied, the report has a note. The build of that platform does not read these imports, so change them before you move.
 - A package must be in `node_modules`. Set `"nodeModulesDir": "auto"` and run `deno install`. For an `npm:` specifier that only your code names, run `deno install --entrypoint` with your entry file.
 - A `deno.json` that cannot be read does not stop these targets. If an import then fails, the error says so.

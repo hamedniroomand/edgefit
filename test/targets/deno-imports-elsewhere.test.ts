@@ -95,6 +95,24 @@ describe('the imports of deno.json on other targets', () => {
   });
 });
 
+describe('a module from a URL', () => {
+  it.each(['workerd', 'deno'] as const)(
+    'is unknown on %s, by its name in the map',
+    async target => {
+      const root = project({
+        'deno.json': JSON.stringify({ imports: { 'std/': 'https://deno.land/std@0.224.0/' } }),
+        'src/index.ts': worker("import { join } from 'std/path/mod.ts';", 'join("a");'),
+      });
+
+      const report = await reportOf(root, target);
+
+      expect(report.findings.map(finding => [finding.category, finding.api])).toEqual([
+        ['unknown', 'https://deno.land/std@0.224.0/path/mod.ts'],
+      ]);
+    },
+  );
+});
+
 describe('a deno.json that does not help', () => {
   it('names a package that is not installed, and what to run', async () => {
     const root = project({

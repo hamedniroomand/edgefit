@@ -13,8 +13,8 @@ function importOffset(source: string, specifier: string, name: string): number {
 }
 
 /**
- * `jsr:` packages, which the Deno target keeps out of the graph, and optional peer dependencies
- * that are not installed, as unknown usages.
+ * `jsr:` packages and modules from a URL, which are kept out of the graph, and optional peer
+ * dependencies that are not installed, as unknown usages.
  */
 export function uncheckedImports(
   file: string,
@@ -30,6 +30,9 @@ export function uncheckedImports(
       const offset = importOffset(source, specifier, name);
       const reason = `jsr:${name} is not read, because edgefit does not read the Deno cache or the vendor directory`;
       collector.dynamic(undefined, specifier, reason, offset);
+    } else if (/^https?:\/\//u.test(specifier)) {
+      const reason = 'a module from a URL is not read, so what it uses is not checked';
+      collector.dynamic(undefined, specifier, reason, importOffset(source, specifier, specifier));
     }
   }
   for (const specifier of missingPeers) {
