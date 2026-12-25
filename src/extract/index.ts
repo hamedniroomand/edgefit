@@ -20,6 +20,10 @@ export interface ExtractOptions {
   imported?: boolean;
   /** What `process.env.NODE_ENV` is replaced with, or `undefined` when it is not fixed. */
   nodeEnv: string | undefined;
+  /** The `define` of the target's bundler config, without what `nodeEnv` covers. */
+  define?: Readonly<Record<string, string>> | undefined;
+  /** The specifiers of the file that the `alias` of the bundler config replaces. */
+  aliased?: ReadonlySet<string>;
   /** Also split the module into the pieces that run on load and the pieces that wait to be used. */
   shape?: boolean;
   /** The target's platform stubs out a Node.js module it lacks, so only reading from one fails. */
@@ -109,7 +113,7 @@ export function extractModule(
     options.nativeSpecifiers,
     options,
   );
-  const result = parse(file, source);
+  const result = parse(file, source, options);
   const [error] = result.errors;
   if (error !== undefined && result.program.body.length === 0) {
     collector.dynamic(

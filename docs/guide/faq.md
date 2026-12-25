@@ -64,6 +64,10 @@ The report cannot tell which package a finding belongs to without a sourcemap. B
 
 Look at the `via` line. It is the import chain from your entry to that package. A dependency of a dependency is still code you ship.
 
+## I replaced a module with `alias` in wrangler. Does edgefit see it?
+
+Yes. On `workerd`, edgefit reads `alias` and `define` from your wrangler config, so it checks your replacement and not the package. See [alias and define](/targets/workerd#alias-and-define).
+
 ## wrangler builds my project fine. Why does edgefit report errors?
 
 wrangler replaces Node modules that are not native at your compatibility date with polyfills, and some Node functions exist on Workers but throw when called. Both build without complaint. edgefit reports what happens when the code runs.

@@ -1,6 +1,8 @@
 import { parseSync } from 'oxc-parser';
 import type { ParseResult, ParserOptions } from 'oxc-parser';
 
+import { markAliased } from './aliased.ts';
+import { applyDefines } from './defines.ts';
 import { restoreChains } from './lowered-chains.ts';
 
 function languageFor(file: string): ParserOptions['lang'] {
@@ -39,9 +41,30 @@ function parseSource(file: string, source: string): ParseResult {
   return retry.errors.length === 0 ? retry : result;
 }
 
-/** Parses a file. A `?.` or `??` that a compiler wrote for an older target is restored to its source form. */
-export function parse(file: string, source: string): ParseResult {
+/** What the bundler config changes in the code of a file. */
+export interface Bundling {
+  /** See `ExtractOptions.define`. */
+  define?: Readonly<Record<string, string>> | undefined;
+  /** See `ExtractOptions.aliased`. */
+  aliased?: ReadonlySet<string> | undefined;
+}
+
+/**
+ * Parses a file. A `?.` or `??` that a compiler wrote for an older target is restored to its source
+ * form, and each name of `define` is replaced with its value.
+ */
+export function parse(
+  file: string,
+  source: string,
+  { define, aliased }: Bundling = {},
+): ParseResult {
   const result = parseSource(file, source);
   restoreChains(result.program);
+  if (define !== undefined) {
+    applyDefines(result.program, define);
+  }
+  if (aliased !== undefined && aliased.size > 0) {
+    markAliased(result.program, aliased);
+  }
   return result;
 }

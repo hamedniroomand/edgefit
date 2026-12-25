@@ -10,7 +10,7 @@ import { openOptions } from './gates.ts';
 import { assumedNotes, checkSettings, settingsNotes } from './settings.ts';
 import type { AssumedSettings, DataSettings, WorkerdSettings } from './settings.ts';
 import { openStartup } from './startup.ts';
-import { findWranglerConfig, readWranglerConfig } from './wrangler.ts';
+import { bundlerOptions, findWranglerConfig, readWranglerConfig } from './wrangler.ts';
 import type { WranglerConfig } from './wrangler.ts';
 
 export const workerdConditions = ['workerd', 'worker', 'browser'];
@@ -59,10 +59,15 @@ function resolveSettings(
   };
 }
 
-function describeSettings(settings: WorkerdSettings): string {
+function describeSettings(
+  settings: WorkerdSettings,
+  used: string | undefined,
+  wranglerFile: string | undefined,
+): string {
   const flags =
     settings.compatibilityFlags.length > 0 ? settings.compatibilityFlags.join(', ') : 'none';
-  return `compatibility_date ${settings.compatibilityDate}, flags: ${flags} (from ${settings.origin})`;
+  const bundled = used === undefined ? '' : `, ${used} from ${wranglerFile}`;
+  return `compatibility_date ${settings.compatibilityDate}, flags: ${flags} (from ${settings.origin})${bundled}`;
 }
 
 export function createWorkerdTarget(root: string, options: WorkerdOptions = {}): Target {
@@ -71,6 +76,8 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
   const wrangler = loadWrangler(root, options.wranglerConfig);
   const { settings, assumed } = resolveSettings(root, options, wrangler, dataSettings);
   const wranglerFile = wrangler === undefined ? undefined : path.relative(root, wrangler.file);
+  const found = options.wranglerConfig === undefined;
+  const { used, ...bundler } = bundlerOptions(root, wrangler, found);
   const lookup = (api: ApiRef): LookupResult =>
     checkSettings(api, settings) ?? openStartup(openOptions(index.lookup(api), settings), settings);
 
@@ -80,7 +87,7 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
       platform: 'Cloudflare Workers',
       conditions: workerdConditions,
       data: description,
-      settings: describeSettings(settings),
+      settings: describeSettings(settings, used, wranglerFile),
       notes: [
         ...assumedNotes(assumed, settings, wranglerFile),
         ...settingsNotes(settings, dataSettings),
@@ -93,7 +100,7 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
     resolvePlatform: 'browser',
     // A Worker holds the modules of its bundle, without the other files of its packages.
     hasPackageFiles: false,
-    nodeEnv: 'production',
+    ...bundler,
     entries: workerdEntries(root, wrangler),
     globals,
     globalScopeGlobals: new Set(index.calledGlobals()),

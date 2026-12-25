@@ -17,6 +17,7 @@ If the project root has a `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`, 
 - `main` as the entry point, when no `--entry` or config `entry` is given. It is read relative to the config it is written in
 - `compatibility_date`
 - `compatibility_flags`
+- `alias` and `define`, see [alias and define](#alias-and-define)
 
 A build can leave a deploy config for wrangler to use instead: `.wrangler/deploy/config.json` points to it. Nitro 3 does this and writes no config in the project root. edgefit follows the redirect first, like wrangler, so a Nitro build needs no `--entry` and its compatibility date and flags are read from `.output/server/wrangler.json`.
 
@@ -27,6 +28,33 @@ settings compatibility_date 2026-12-17, flags: nodejs_compat (from wrangler.json
 ```
 
 Without a wrangler config, edgefit uses the settings the compatibility data was generated with (its date and `nodejs_compat`), and says so in a note in the report and in the JSON `notes`. A wrangler config that has no `compatibility_flags` enables none, as on Workers. One with no `compatibility_date` gets the data's date, with a note. You can override any of this in the [config file](/guide/configuration#cloudflare-workers).
+
+## alias and define
+
+wrangler gives `alias` and `define` to its bundler, so edgefit uses them too. They apply to your code and to packages, on the `workerd` target only. The settings line says when the config has one, as `alias and define from wrangler.jsonc`.
+
+```jsonc
+{
+  "alias": { "bad-lib": "./src/shim.ts" },
+  "define": { "IS_NODE": "false" },
+}
+```
+
+With this config, `import 'bad-lib'` is checked as `src/shim.ts`, and `if (IS_NODE) { ... }` is not checked. The `via` line of a finding in the replaced module shows the alias: `src/index.ts > bad-lib (alias src/shim.ts)`.
+
+`alias` follows wrangler:
+
+- A key matches a whole specifier. `lib` does not match `lib/sub`, and `fs` does not match `node:fs`.
+- A key can be a Node.js module. `nodejs_compat` makes no difference.
+- A relative path starts at the folder of the wrangler config. With the config that a build wrote for `.wrangler/deploy/config.json`, it starts at the project root.
+- The value is resolved as `require()` resolves it in Node.js. So a path needs its extension when the file is TypeScript, and a package gives its `require` or `node` export, not its `workerd` export.
+- The check fails when an imported alias cannot be resolved, or points to a Node.js module. wrangler does not build these.
+
+`define` replaces a name that no code declares, such as `IS_NODE` or `process.env.MODE`. A local variable, parameter or import with that name stays as it is, and so does `globalThis.IS_NODE`. edgefit decides a test on a value that is a string, a number, a boolean or `null`. A value that is another name or an object does not decide a test.
+
+A `define` of `process.env.NODE_ENV` replaces the default `production`. [`env.NODE_ENV`](/guide/configuration#environment) of the edgefit config wins over it.
+
+edgefit does not use either field when the config sets `no_bundle: true`, or for a Pages project, because wrangler does not use them there. It reads the top-level fields only, not those of an `env` section.
 
 ## Cloudflare Pages
 

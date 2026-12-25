@@ -2,6 +2,7 @@ import type { Plugin } from 'esbuild';
 
 import type { RuntimeScheme } from '@/data/builtins.ts';
 import type { LookupResult } from '@/data/dump.ts';
+import type { AliasOptions } from '@/resolve/alias.ts';
 import type { EntryDetection } from '@/targets/entries.ts';
 import type { ApiRef, Runtime, TargetKey } from '@/types.ts';
 
@@ -34,6 +35,12 @@ export interface Target {
   readonly resolvePlugins?: readonly Plugin[];
   /** What the platform's build replaces `process.env.NODE_ENV` with, or `undefined` when it sets none. */
   readonly nodeEnv: string | undefined;
+  /** Where `nodeEnv` comes from when the project's bundler config sets it. */
+  readonly nodeEnvFrom?: string | undefined;
+  /** The `alias` of the project's bundler config. Left out, imports are resolved as written. */
+  readonly alias?: AliasOptions | undefined;
+  /** The `define` of the project's bundler config: the text that replaces each name. */
+  readonly define?: Readonly<Record<string, string>> | undefined;
   /** Where the target finds entries without `--entry`, and where it looked. */
   readonly entries: EntryDetection;
   /**

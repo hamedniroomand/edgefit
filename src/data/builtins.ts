@@ -21,6 +21,22 @@ export function builtinName(specifier: string): string | undefined {
   return unprefixed.has(specifier) ? specifier : undefined;
 }
 
+const aliasMark = '\0alias';
+
+/**
+ * A specifier that an alias of the bundler config replaces, as the graph and the extractor hold it.
+ * The name of a runtime module gets a mark, so it is not read as that module.
+ */
+export function aliasedSpecifier(specifier: string): string {
+  const runtime = builtinName(specifier) !== undefined || schemeOf(specifier) !== undefined;
+  return runtime ? `${specifier}${aliasMark}` : specifier;
+}
+
+/** The specifier as the source writes it, without the mark of `aliasedSpecifier`. */
+export function writtenSpecifier(specifier: string): string {
+  return specifier.endsWith(aliasMark) ? specifier.slice(0, -aliasMark.length) : specifier;
+}
+
 /** The modules that only one runtime has: `bun` with `bun:*`, and `cloudflare:*`. */
 export type RuntimeScheme = 'bun' | 'cloudflare';
 
