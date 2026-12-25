@@ -21,6 +21,16 @@ export function builtinName(specifier: string): string | undefined {
   return unprefixed.has(specifier) ? specifier : undefined;
 }
 
+/** The modules that only one runtime has: `bun` with `bun:*`, and `cloudflare:*`. */
+export type RuntimeScheme = 'bun' | 'cloudflare';
+
+export function schemeOf(specifier: string): RuntimeScheme | undefined {
+  if (specifier.startsWith('cloudflare:')) {
+    return 'cloudflare';
+  }
+  return specifier === 'bun' || specifier.startsWith('bun:') ? 'bun' : undefined;
+}
+
 /** A leaf such as `(string)` or `(dynamic)`: it names a way of calling the API, not a member. */
 export function isSyntheticLeaf(path: readonly string[]): boolean {
   return path.at(-1)?.startsWith('(') === true;

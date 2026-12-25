@@ -176,6 +176,10 @@ function isGuarded(
   target: Target,
   unreached: boolean,
 ): boolean {
+  // A build that fails has no code to guard.
+  if (usage.breaksBuild === true) {
+    return false;
+  }
   return (
     // A `catch` that does not throw again takes the throw of an API that exists and fails.
     (usage.caught === true &&
@@ -278,7 +282,7 @@ export function collectSupported(modules: readonly ModuleUsages[], target: Targe
     for (const usage of module.usages) {
       const key = `${usage.display}\0${module.package?.name ?? '.'}`;
       if (
-        usage.kind === 'api' &&
+        (usage.kind === 'api' || usage.kind === 'module') &&
         !supported.has(key) &&
         !dependsOnOptions(usage, target) &&
         classify(usage, target, isOwnCode(module)) === undefined

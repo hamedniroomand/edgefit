@@ -25,6 +25,7 @@ export function createBunTarget(root: string, options: BunOptions = {}): Target 
       notes: versionNotes('Bun', version, dataVersion),
     },
     runtimes: ['bun'],
+    runtimeSchemes: ['bun'],
     resolvePlatform: 'node',
     nodeEnv: undefined,
     loadsNativeAddons: true,

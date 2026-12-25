@@ -42,6 +42,8 @@ The Node data can lack a member, such as `navigator.locks.zzz`. When the Web API
 
 The clearest case. Either the module or member is not there, or it is there and throws, for example `ERR_METHOD_NOT_IMPLEMENTED`. Code that reaches it will fail.
 
+An import of a module that only one runtime has is also `unsupported` on the targets that lack it. Only Workers has `cloudflare:*`, and only Bun has `bun` and `bun:*`. The api of the finding is the module, such as `bun:sqlite`, so an `ignore` rule uses that name. An import that is used only as a type gives no finding. A package in `node_modules` named `bun` is resolved as any package is. edgefit does not check the members of these modules. For the guards of such a load, see [Modules of one runtime](#modules-of-one-runtime).
+
 On Workers, a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), such as `crypto.randomUUID()` at the top of a module, is also `unsupported`: the Worker does not start. The same call in a handler is supported. See [what edgefit does not see](/guide/limitations#calls-in-global-scope). The reverse also happens: [code from a string or from bytes](/targets/workerd#code-from-a-string-or-from-bytes), such as `eval`, works as a module loads and fails in a request.
 
 A reachable native addon (a `.node` file) is also `unsupported` on Workers, Vercel Edge, Netlify Edge and Deno Deploy. The finding shows the import chain to the addon. edgefit does not look inside the addon. Bun and Deno load native addons, so they give no finding. To ignore one, use an `ignore` rule with its `api`, which is `native addon <file>.node`.
@@ -323,6 +325,16 @@ if (ENVIRONMENT_IS_NODE) {
 On Workers with `nodejs_compat`, `process.versions.node` exists, so the `else` branch is guarded. Without the flag, `process` is missing, and the branch is reported. A check that the data cannot decide, such as a call of a helper (`!h()`) or a test of an option, ends this, so the `else` branch is reported. The same holds for a true `||` chain, as above: it runs when any one of the checks holds.
 
 These checks also work through a `const` that holds the global object, as in `const g = globalThis; if (typeof g.Bun !== 'undefined') { … }`. The `const` can hold `globalThis`, `self`, `global`, another such `const`, or a conditional of them, where `window` can be one of the results, as in `typeof window !== 'undefined' ? window : globalThis`. A `let`, a `var`, a parameter, a name from another file, a name from a destructuring and `window` on its own are not read as the global object, so a check through them guards nothing. A `let` or a `var` does not count even when the code never writes it again. A `const` that copies one of them does not count either. See [Limitations](/guide/limitations).
+
+### Modules of one runtime
+
+A `require()` or `import()` of `bun:sqlite` or `cloudflare:sockets` is guarded in the same way as a load of a Node module that is missing: by a [runtime check](#runtime-checks) or a [`try` block](#try-blocks). A `.catch()`, or a `.then()` with two arguments, guards an `import()` of these modules too. A static `import` cannot be guarded.
+
+On Workers, wrangler must also be able to build the code. Its bundler, esbuild, stops the build when it cannot resolve a module, even in code that never runs. A runtime check does not help, so `if (typeof Bun !== 'undefined') await import('bun:sqlite')` is an error on workerd, and the detail ends with `so the build fails`. The build passes when the load is in the `try` block itself (not in a function inside it, and an `import()` there needs `await`), or when the `import()` has a rejection handler. This also applies to the code of a package. It does not apply to `cloudflare:*`, which wrangler leaves in the bundle.
+
+The rule does not apply when the wrangler config sets `no_bundle: true`, or to build output, because wrangler can then deploy the files as they are. There, a runtime check guards the load as on the other targets.
+
+edgefit applies the build rule to workerd only. On the other targets, a runtime check guards the load.
 
 ### Signal handlers
 

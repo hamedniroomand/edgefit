@@ -6,7 +6,12 @@ import { moduleRef } from '@/extract/refs.ts';
 import { isTracked } from '@/extract/scope.ts';
 import { recordBranches } from '@/extract/specifier-branches.ts';
 
-import { recordCallUses, recordDynamicFunction, recordWasmModule } from './call-uses.ts';
+import {
+  handlesRejection,
+  recordCallUses,
+  recordDynamicFunction,
+  recordWasmModule,
+} from './call-uses.ts';
 import { visitOptionalCallee } from './guards.ts';
 import { visitInherits } from './inheritance.ts';
 
@@ -47,7 +52,7 @@ function recordMissing(
 /** Records the load of `specifier` that a `require` call makes. */
 function recordRequire(specifier: string, offset: number, context: VisitContext): void {
   recordMissing(specifier, 'require', context, () => {
-    context.collector.native(specifier, offset);
+    context.collector.load(specifier, offset);
     const module = builtinName(specifier);
     if (module !== undefined) {
       context.useRef(moduleRef(module), offset);
@@ -95,7 +100,7 @@ function recordRequired(
 ): void {
   const module = builtinName(loaded.specifier);
   const record = (): void => {
-    context.collector.native(loaded.specifier, offset);
+    context.collector.load(loaded.specifier, offset);
     if (module !== undefined) {
       context.useRef(moduleRef(module), offset);
     }
@@ -155,9 +160,16 @@ export const visitCall: Visitor<NodeOf<'CallExpression'>> = (node, context) => {
 /** Records the load of `specifier`, as `import()` of it does. */
 function recordImport(specifier: string, offset: number, context: VisitContext): void {
   const module = builtinName(specifier);
+  const handled = handlesRejection(specifier, context);
   // Only an awaited import can be caught by a `try`; a promise nothing awaits fails on its own.
   const record = (): void => {
-    context.collector.native(specifier, offset);
+    if (handled) {
+      context.collector.guards.caught(() => {
+        context.collector.load(specifier, offset);
+      });
+    } else {
+      context.collector.load(specifier, offset);
+    }
     if (module !== undefined) {
       context.useRef(moduleRef(module), offset);
     }

@@ -1,6 +1,6 @@
 import type { Class, Node } from 'oxc-parser';
 
-import { displayApi } from '@/data/builtins.ts';
+import { displayApi, schemeOf } from '@/data/builtins.ts';
 import type { ApiRef, Location, PassedKey, Usage } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
@@ -95,6 +95,9 @@ export class UsageCollector {
   public readonly written = new Set<string>();
   /** The ancestors of the node that the walker visits, from the program down. The walker sets it. */
   public stack: readonly Node[] = [];
+  /** See `ExtractOptions.bundled` and `ExtractOptions.broken`. */
+  public readonly bundled: ReadonlySet<string>;
+  public readonly broken: ReadonlySet<string>;
   /** How many default values of a pattern are around the visit. A default may not be used. */
   public defaults = 0;
   /** Specifiers that resolve to a native addon. */
@@ -110,7 +113,12 @@ export class UsageCollector {
     imported: Partial<
       Pick<
         UsageCollector,
-        'importedModules' | 'importedStrings' | 'importedChecks' | 'loadOnlyGlobals'
+        | 'importedModules'
+        | 'importedStrings'
+        | 'importedChecks'
+        | 'loadOnlyGlobals'
+        | 'bundled'
+        | 'broken'
       >
     > & { globalScope?: GlobalScopeData } = {},
   ) {
@@ -118,6 +126,8 @@ export class UsageCollector {
     this.importedStrings = imported.importedStrings ?? new Map();
     this.importedChecks = imported.importedChecks ?? new Map();
     this.loadOnlyGlobals = imported.loadOnlyGlobals ?? new Set();
+    this.bundled = imported.bundled ?? new Set();
+    this.broken = imported.broken ?? new Set();
     this.#globalScope = imported.globalScope;
     this.#file = file;
     this.#nativeSpecifiers = nativeSpecifiers;
@@ -236,20 +246,22 @@ export class UsageCollector {
     }
   }
 
-  /** Records the import of a native addon, if `specifier` resolves to one. */
-  public native(specifier: string, offset: number): void {
-    const name = this.#nativeSpecifiers.get(specifier);
-    if (this.guards.dead() || name === undefined) {
+  /** Records a load of a native addon or of a module that only some runtimes have. */
+  public load(specifier: string, offset: number): void {
+    const addon = this.#nativeSpecifiers.get(specifier);
+    const runtime = schemeOf(specifier) !== undefined && !this.bundled.has(specifier);
+    if (this.guards.dead() || (addon === undefined && !runtime)) {
       return;
     }
     this.offsets.push(offset);
     this.usages.push({
-      kind: 'native',
+      kind: addon === undefined ? 'module' : 'native',
       api: undefined,
-      display: `native addon ${name}`,
+      display: addon === undefined ? specifier : `native addon ${addon}`,
       location: this.location(offset),
-      // A `try` that catches the error of a missing addon guards the import.
+      // A `try` that catches the error of a missing module guards the load.
       ...(this.guards.isCaught() ? { guarded: true as const } : {}),
+      ...(this.broken.has(specifier) ? { breaksBuild: true as const } : {}),
       ...conditionsOf(this.guards),
     });
   }

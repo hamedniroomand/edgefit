@@ -1,4 +1,4 @@
-import { isSyntheticLeaf } from '@/data/builtins.ts';
+import { isSyntheticLeaf, schemeOf } from '@/data/builtins.ts';
 import type { LookupResult, OptionMatch, Status } from '@/data/dump.ts';
 import type { Target } from '@/targets/index.ts';
 import type { Category, PassedKey, Suggestion, Usage } from '@/types.ts';
@@ -224,6 +224,22 @@ function classifyFile(usage: Usage, target: Target): Classification | undefined 
       };
 }
 
+const schemeOwners = { bun: 'Bun', cloudflare: 'Cloudflare Workers' } as const;
+
+function classifyModule(usage: Usage, target: Target): Classification | undefined {
+  const scheme = schemeOf(usage.display);
+  if (scheme === undefined || target.runtimeSchemes.includes(scheme)) {
+    return undefined;
+  }
+  const broken = usage.breaksBuild === true ? ', so the build fails' : '';
+  return {
+    category: 'unsupported',
+    detail: `is a ${schemeOwners[scheme]} module, which ${target.info.platform} does not have${broken}`,
+    source: undefined,
+    absent: true,
+  };
+}
+
 /** `own` says that the usage is in the project's own code, not in a package or in build output. */
 export function classify(usage: Usage, target: Target, own = false): Classification | undefined {
   switch (usage.kind) {
@@ -240,6 +256,9 @@ export function classify(usage: Usage, target: Target, own = false): Classificat
         source: undefined,
         absent: false,
       };
+    }
+    case 'module': {
+      return classifyModule(usage, target);
     }
     case 'file': {
       return classifyFile(usage, target);

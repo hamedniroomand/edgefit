@@ -67,8 +67,9 @@ export interface Usage {
   /**
    * `mocked` marks a polyfill the build injected in place of the API, found through sourcemaps.
    * `file` marks a read of a file that the package ships, such as `fs.readFileSync(__dirname + '/x')`.
+   * `module` is a load of a module that only some runtimes have, such as `bun:sqlite`.
    */
-  kind: 'api' | 'dynamic' | 'mocked' | 'native' | 'file';
+  kind: 'api' | 'dynamic' | 'mocked' | 'native' | 'file' | 'module';
   /** The API used. For dynamic usages this is the closest API edgefit could see, if any. */
   api: ApiRef | undefined;
   /** Human-readable name of what was used, e.g. `node:fs.watch` or `require(<expression>)`. */
@@ -91,6 +92,8 @@ export interface Usage {
   exports?: string[];
   /** Set when the code only runs if the API exists, for example inside `if (x.y)`. */
   guarded?: true;
+  /** Set for a load that fails the target's build, so nothing around it guards it. */
+  breaksBuild?: true;
   /**
    * Set for a read of a global that only a read at load fails (`loadOnly` in the data), when the
    * read runs as the module loads: no function, branch, loop body, `try` or `switch` case sits

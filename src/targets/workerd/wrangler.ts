@@ -12,6 +12,8 @@ export interface WranglerConfig {
   pagesBuildOutputDir: string | undefined;
   compatibilityDate: string | undefined;
   compatibilityFlags: string[] | undefined;
+  /** Set when wrangler deploys the files as they are, as for the output of Cloudflare's Vite plugin. */
+  noBundle: boolean;
 }
 
 const configNames = ['wrangler.jsonc', 'wrangler.json', 'wrangler.toml'];
@@ -77,5 +79,6 @@ export function readWranglerConfig(file: string): WranglerConfig {
     compatibilityFlags: Array.isArray(flags)
       ? flags.filter((flag): flag is string => typeof flag === 'string')
       : undefined,
+    noBundle: config.no_bundle === true,
   };
 }

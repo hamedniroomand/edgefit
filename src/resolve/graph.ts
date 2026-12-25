@@ -9,6 +9,7 @@ import { acceptMissingRequires } from './missing-requires.ts';
 import { isNodeMode } from './node-mode.ts';
 import { acceptMissingPeers, importKey, moduleName } from './optional-peers.ts';
 import { graphPlugins } from './plugins.ts';
+import { acceptMissingModules } from './runtime-externals.ts';
 import { tsconfigRawFor } from './tsconfig.ts';
 
 /** An import of a module in the graph, as esbuild resolved it. */
@@ -29,6 +30,10 @@ export interface GraphModule {
   /** The externals that are optional peer dependencies which are not installed. */
   missingPeers: string[];
   missingRequires?: string[];
+  /** The externals of another runtime that esbuild cannot resolve, so its build fails. */
+  brokenImports?: string[];
+  /** Specifiers that the `browser` field maps to an empty module. */
+  disabled?: string[];
   /** Whether esbuild can read the file in node mode. See `isNodeMode`. */
   nodeMode?: boolean;
   /** The bundler leaves the whole module out, as for an unused one of a package without side effects. */
@@ -50,6 +55,8 @@ export interface ResolveOptions {
   platform: 'browser' | 'node';
   /** What `process.env.NODE_ENV` is replaced with, so an import in a removed branch is not followed. */
   nodeEnv: string | undefined;
+  /** The runtime modules the target provides. Left out, it provides none. */
+  runtimeSchemes?: Parameters<typeof graphPlugins>[0]['runtimeSchemes'];
   /** Target resolvers that run before edgefit's own. */
   plugins?: readonly Plugin[];
 }
@@ -97,6 +104,7 @@ async function bundleMetafile(
   options: ResolveOptions,
   accepted: Set<string>,
   missingRequires: Set<string>,
+  broken: Set<string>,
 ): Promise<Metafile> {
   const define: Record<string, string> = {};
   if (options.nodeEnv !== undefined) {
@@ -120,16 +128,17 @@ async function bundleMetafile(
       tsconfigRaw: tsconfigRawFor(options.root),
       define,
       logLevel: 'silent',
-      plugins: graphPlugins(options, new Set([...accepted, ...missingRequires])),
+      plugins: graphPlugins(options, new Set([...accepted, ...missingRequires, ...broken])),
     });
     return result.metafile;
   } catch (error) {
     if (
       isBuildFailure(error) &&
-      (acceptMissingPeers(options.root, error.errors, accepted) ||
+      (acceptMissingModules(options.root, error.errors, broken) ||
+        acceptMissingPeers(options.root, error.errors, accepted) ||
         acceptMissingRequires(options.root, error.errors, missingRequires))
     ) {
-      return bundleMetafile(options, accepted, missingRequires);
+      return bundleMetafile(options, accepted, missingRequires, broken);
     }
     throw isBuildFailure(error) ? toResolveError(error.errors) : error;
   }
@@ -144,21 +153,27 @@ export function missingPeersOf(graph: ModuleGraph): string[] {
 /** esbuild names a module that the `browser` field maps to `false` with this prefix. It is an empty module, not a file. */
 const disabledPrefix = '(disabled):';
 
-/** Resolves the module graph from an entry the way the target's bundler would. */
-export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGraph> {
-  // esbuild reports importers by real path, so the root must be a real path too.
-  const options = { ...requested, root: realpathSync(requested.root) };
-  const accepted = new Set<string>();
-  const missingRequires = new Set<string>();
-  const metafile = await bundleMetafile(options, accepted, missingRequires);
-  const modules = new Map<string, GraphModule>();
-  const emitted = new Set(
+/** The files with code in the output. The bundler drops the others. */
+function emittedFiles(metafile: Metafile): Set<string> {
+  return new Set(
     Object.values(metafile.outputs).flatMap(output =>
       Object.entries(output.inputs).flatMap(([file, { bytesInOutput }]) =>
         bytesInOutput > 0 ? [file] : [],
       ),
     ),
   );
+}
+
+/** Resolves the module graph from an entry the way the target's bundler would. */
+export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGraph> {
+  // esbuild reports importers by real path, so the root must be a real path too.
+  const options = { ...requested, root: realpathSync(requested.root) };
+  const accepted = new Set<string>();
+  const missingRequires = new Set<string>();
+  const broken = new Set<string>();
+  const metafile = await bundleMetafile(options, accepted, missingRequires, broken);
+  const modules = new Map<string, GraphModule>();
+  const emitted = emittedFiles(metafile);
   const scopes = new Map<string, boolean>();
   for (const [file, input] of Object.entries(metafile.inputs)) {
     if (file.startsWith(disabledPrefix)) {
@@ -183,6 +198,12 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
       ),
       missingRequires: externals.filter(item =>
         missingRequires.has(importKey(path.resolve(options.root, file), item)),
+      ),
+      brokenImports: externals.filter(item =>
+        broken.has(importKey(path.resolve(options.root, file), item)),
+      ),
+      disabled: input.imports.flatMap(item =>
+        item.path.startsWith(disabledPrefix) ? (item.original ?? []) : [],
       ),
       nodeMode: isNodeMode(path.resolve(options.root, file), scopes),
       ...(emitted.has(file) ? {} : { dropped: true as const }),

@@ -163,14 +163,14 @@ describe('a call in global scope in other files and on other targets', () => {
   });
 
   it.each(['bun', 'deno', 'netlify-edge', 'vercel-edge'] as const)(
-    'says nothing on %s',
+    'reports the import of the Workers module on %s, and not the calls',
     async t => {
       const body = `crypto.randomUUID(); setTimeout(() => {}, 1); await fetch('http://example.com');
       import { connect } from 'cloudflare:sockets'; connect('example.com:80');`;
       const { findings, supported } = await report(body, t);
       expect(findings.filter(finding => finding.detail === detail)).toEqual([]);
       const names = [...findings, ...supported].map(entry => entry.api);
-      expect(names.filter(api => api.startsWith('cloudflare:'))).toEqual([]);
+      expect(names.filter(api => api.startsWith('cloudflare:'))).toEqual(['cloudflare:sockets']);
     },
   );
 });

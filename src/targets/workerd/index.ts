@@ -87,6 +87,9 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
       ],
     },
     runtimes: ['workerd'],
+    runtimeSchemes: ['cloudflare'],
+    // wrangler bundles with esbuild, unless the config turns that off.
+    failsBuildOnMissing: wrangler?.noBundle !== true,
     resolvePlatform: 'browser',
     // A Worker holds the modules of its bundle, without the other files of its packages.
     hasPackageFiles: false,
