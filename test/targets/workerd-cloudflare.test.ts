@@ -58,6 +58,14 @@ describe('cloudflare.config.ts', () => {
     expect((await report(root)).entries).toEqual([entry]);
   });
 
+  it('takes the date and the flags of a Worker with assets only', async () => {
+    const root = project({
+      'cloudflare.config.ts': `export default { worker: { ${oldSettings} } };`,
+    });
+    const result = await check({ root, config: { entry } });
+    expect(result.reports[0]?.target.settings).toContain(header);
+  });
+
   it('runs the config, and not the Worker', async () => {
     const root = project({
       'cloudflare.config.ts': `${imported}export default { worker: ${worker} };`,
@@ -168,6 +176,12 @@ describe('cloudflare.config.ts next to a wrangler config', () => {
 });
 
 describe('cloudflare.config.ts and the other settings', () => {
+  it('does not stop at a wrangler config that cannot be read', async () => {
+    const result = await report(both({}, { 'wrangler.json': '{' }));
+    expect(result.target.settings).toContain(header);
+    expect(result.target.notes.join()).not.toContain('wrangler.json');
+  });
+
   it('loses to workerd.wranglerConfig', async () => {
     const root = both({ compatibility_flags: ['nodejs_compat'] });
     const named = await report(root, { wranglerConfig: 'wrangler.json' });
@@ -186,11 +200,10 @@ describe('cloudflare.config.ts and the other settings', () => {
       'cloudflare.config.ts': objectConfig(newSettings),
       'wrangler.config.ts': "export default { alias: { a: './b' } };",
     };
-    const note =
-      'wrangler.config.ts is not read, so its alias, define and noBundle are not applied.';
-    expect((await report(project(files))).target.notes).toContain(note);
+    const note = 'wrangler.config.ts is not read, so its alias, define and noBundle';
+    expect((await report(project(files))).target.notes.join()).toContain(note);
     const vite = project({ ...files, 'package.json': vitePlugin });
-    expect((await report(vite)).target.notes).not.toContain(note);
+    expect((await report(vite)).target.notes.join()).not.toContain(note);
   });
 });
 
