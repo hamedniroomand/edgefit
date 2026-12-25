@@ -58,6 +58,7 @@ export interface PackageArgs {
   registry: string | undefined;
   /** Where to write the badge SVG. */
   badge: string | undefined;
+  verbose: boolean;
 }
 
 export type CompareFormat = Extract<ReportFormat, 'text' | 'json'>;
@@ -211,6 +212,7 @@ export function parsePackageArgs(argv: string[]): PackageArgs {
       keep: { type: 'boolean' },
       registry: { type: 'string' },
       badge: { type: 'string' },
+      verbose: { type: 'boolean' },
     },
   });
   const [spec, ...extra] = positionals;
@@ -235,5 +237,6 @@ export function parsePackageArgs(argv: string[]): PackageArgs {
     keep: values.keep ?? false,
     registry: values.registry,
     badge: values.badge,
+    verbose: values.verbose ?? false,
   };
 }

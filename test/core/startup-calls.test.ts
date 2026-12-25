@@ -1,57 +1,9 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vite-plus/test';
 
-import { check } from '@/core/check.ts';
-import type { TargetReport } from '@/core/check.ts';
-import type { TargetKey } from '@/types.ts';
+import { apis, handler, report, top } from './startup-project.ts';
+import type { Settings } from './startup-project.ts';
 
 const bytes = 'new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])';
-const handler = (body: string): string =>
-  `export default { async fetch() { ${body}; return new Response('ok') } };\n`;
-const top = (body: string): string => `${body};\n${handler('')}`;
-
-interface Settings {
-  target?: TargetKey;
-  date?: string;
-  flags?: string[];
-}
-
-async function report(
-  files: string | Record<string, string>,
-  { target = 'workerd', date = '2026-12-01', flags = [] }: Settings = {},
-): Promise<TargetReport> {
-  const root = mkdtempSync(path.join(tmpdir(), 'edgefit-startup-'));
-  const all = typeof files === 'string' ? { 'index.js': files } : files;
-  for (const [file, text] of Object.entries(all)) {
-    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
-    writeFileSync(path.join(root, file), text);
-  }
-  const workerd = { wranglerConfig: false as const, compatibilityDate: date };
-  const { reports } = await check({
-    root,
-    config: {
-      targets: [target],
-      entry: 'index.js',
-      workerd: { ...workerd, compatibilityFlags: flags },
-    },
-  });
-  const [found] = reports;
-  if (found === undefined) {
-    throw new Error('no report');
-  }
-  return found;
-}
-
-async function apis(
-  files: string | Record<string, string>,
-  settings?: Settings,
-): Promise<string[]> {
-  const { findings } = await report(files, settings);
-  return findings.map(finding => finding.api);
-}
 
 // Each of these was run on workerd 1.20261217.1, and each throws in a request.
 const inRequest: [string, string][] = [

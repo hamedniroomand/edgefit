@@ -58,6 +58,10 @@ list.forEach((entry, position) => {
   let result;
   try {
     result = JSON.parse(run.stdout);
+    // An error document of the CLI is not a result, and the merge reads `error` as text.
+    if (result.error !== undefined) {
+      result = failed(entry.name, result.error.message);
+    }
   } catch {
     const detail = run.error?.message ?? run.stderr.trim().split('\n').slice(-2).join(' ');
     result = failed(entry.name, detail || 'no result');

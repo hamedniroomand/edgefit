@@ -54,6 +54,10 @@ export function resultOf(directory, name) {
   }
   try {
     const result = JSON.parse(text);
+    // The CLI prints this shape instead of a result when it stops.
+    if (typeof result?.error?.message === 'string') {
+      return problem(`edgefit could not check it: ${asCode(result.error.message)}.`);
+    }
     if (typeof result?.summary !== 'object' || result.summary === null) {
       return problem('the result has no summary.');
     }

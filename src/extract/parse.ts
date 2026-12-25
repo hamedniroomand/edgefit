@@ -3,7 +3,7 @@ import type { ParseResult, ParserOptions } from 'oxc-parser';
 
 import { markAliased } from './aliased.ts';
 import { applyDefines } from './defines.ts';
-import { restoreChains } from './lowered-chains.ts';
+import { restoreChains } from './long-chains.ts';
 
 function languageFor(file: string): ParserOptions['lang'] {
   if (/\.[cm]?tsx$/u.test(file)) {

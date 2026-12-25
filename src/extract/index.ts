@@ -100,29 +100,28 @@ function trackedGlobals({ globals, globalScope }: ExtractOptions): ReadonlySet<s
   return globalScope === undefined ? globals : new Set([...globals, ...globalScope.globals]);
 }
 
-/** Parses a file and returns every runtime API use in it, and where each one is. */
-export function extractModule(
-  file: string,
-  source: string,
-  options: ExtractOptions,
-): ExtractedModule {
-  const collector = new UsageCollector(
-    file,
-    source,
-    options.lazyNodeImports === true,
-    options.nativeSpecifiers,
-    options,
+function collectorFor(file: string, source: string, options: ExtractOptions): UsageCollector {
+  const lazy = options.lazyNodeImports === true;
+  return new UsageCollector(file, source, lazy, options.nativeSpecifiers, options);
+}
+
+/** What a file that cannot be read gives: one finding that says why, so the file is not passed over in silence. */
+function unread(collector: UsageCollector, reason: string, offset = 0): ExtractedModule {
+  collector.dynamic(
+    undefined,
+    '<unparsed file>',
+    `the file could not be parsed: ${reason}`,
+    offset,
   );
+  return finish(collector);
+}
+
+function readModule(file: string, source: string, options: ExtractOptions): ExtractedModule {
+  const collector = collectorFor(file, source, options);
   const result = parse(file, source, options);
   const [error] = result.errors;
   if (error !== undefined && result.program.body.length === 0) {
-    collector.dynamic(
-      undefined,
-      '<unparsed file>',
-      `the file could not be parsed: ${error.message}`,
-      error.labels[0]?.start ?? 0,
-    );
-    return finish(collector);
+    return unread(collector, error.message, error.labels[0]?.start);
   }
   const { body } = result.program;
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
@@ -150,6 +149,23 @@ export function extractModule(
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
   const loads = options.globalScope && { moduleLoads: moduleLoads(result.program) };
   return { ...found, ...loads, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
+}
+
+/** Parses a file and returns every runtime API use in it, and where each one is. */
+export function extractModule(
+  file: string,
+  source: string,
+  options: ExtractOptions,
+): ExtractedModule {
+  try {
+    return readModule(file, source, options);
+  } catch (error) {
+    // Some walks call themselves once for each level, such as that of a long chain of calls.
+    if (!(error instanceof RangeError && error.message.includes('call stack'))) {
+      throw error;
+    }
+    return unread(collectorFor(file, source, options), 'its code is nested too deeply');
+  }
 }
 
 /** Parses a file and returns every runtime API use in it. */

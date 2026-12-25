@@ -8,6 +8,18 @@ import type { Finding, TargetKey } from '@/types.ts';
 /** Bumped on any breaking change to the JSON shape. */
 export const jsonReportVersion = 2;
 
+/** What `--format json` prints instead of a report when the command stops with exit code 2 or 3. */
+export interface ReportError {
+  kind: 'input' | 'internal';
+  message: string;
+  hint?: string | undefined;
+}
+
+export function formatErrorJson({ kind, message, hint }: ReportError): string {
+  const document = { version: jsonReportVersion, error: { kind, message, hint } };
+  return `${JSON.stringify(document, null, 2)}\n`;
+}
+
 /** The versions `parseJsonReport` reads. Version 1 has `entry` where version 2 has `entries`. */
 const readableVersions: readonly number[] = [1, jsonReportVersion];
 
@@ -77,6 +89,29 @@ function isJsonReport(value: unknown): value is JsonReport {
   );
 }
 
+/** The error of an error document, when `value` is one. */
+function errorOf(value: unknown): { message: string; hint?: string } | undefined {
+  const error = (value as { error?: { message?: unknown; hint?: unknown } } | null)?.error;
+  if (typeof error?.message !== 'string') {
+    return undefined;
+  }
+  const { message, hint } = error;
+  return typeof hint === 'string' ? { message, hint } : { message };
+}
+
+function notAReport(value: unknown, source: string): EdgefitError {
+  const failure = errorOf(value);
+  return failure === undefined
+    ? new EdgefitError(
+        `${source} is not an edgefit JSON report.`,
+        'Write one with `edgefit check --format json`.',
+      )
+    : new EdgefitError(
+        `${source} is not a report. It holds an error of edgefit: ${failure.message}`,
+        failure.hint,
+      );
+}
+
 /** Reads back a report written by `check --format json`. `source` names it in errors. */
 export function parseJsonReport(text: string, source: string): JsonReport {
   let value: unknown;
@@ -86,10 +121,7 @@ export function parseJsonReport(text: string, source: string): JsonReport {
     throw new EdgefitError(`${source} is not valid JSON.`);
   }
   if (!isJsonReport(value)) {
-    throw new EdgefitError(
-      `${source} is not an edgefit JSON report.`,
-      'Write one with `edgefit check --format json`.',
-    );
+    throw notAReport(value, source);
   }
   if (!readableVersions.includes(value.version)) {
     throw new EdgefitError(

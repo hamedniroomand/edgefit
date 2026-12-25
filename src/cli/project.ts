@@ -1,3 +1,4 @@
+import { statSync } from 'node:fs';
 import path from 'node:path';
 
 import type { CliIo } from '@/cli/io.ts';
@@ -13,12 +14,24 @@ export interface ProjectArgs {
   env: string | undefined;
 }
 
+/** An error other than a missing path, such as no permission, also means that it cannot be used. */
+function isDirectory(directory: string): boolean {
+  try {
+    return statSync(directory).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
 /** The project root and its config file, with command-line flags taking precedence. */
 export async function loadProject(
   args: ProjectArgs,
   io: CliIo,
 ): Promise<{ root: string; config: EdgefitConfig }> {
   const root = path.resolve(io.cwd, args.root ?? '.');
+  if (!isDirectory(root)) {
+    throw new EdgefitError(`The root ${root} is not a directory.`, 'Check the --root path.');
+  }
   const loaded = await loadConfig(root, args.config);
   const config: EdgefitConfig = {
     ...loaded.config,
