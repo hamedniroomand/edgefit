@@ -15,7 +15,7 @@ The [Deno blog of 2026-10-09](https://deno.com/blog/cloudflare) says: "Deno Depl
 
 It also says about the runtime: "We will support the Deno runtime for another year with monthly releases containing bug fixes and security updates." and "After that year we will end our development of the Deno runtime." Deno stays open source.
 
-To move to Cloudflare Workers, check your project for [`workerd`](/targets/workerd).
+To move to Cloudflare Workers, see [Move from Deno Deploy to Workers](/guide/move-from-deno-deploy).
 :::
 
 `check` and `package` print a note for `deno-deploy`. They print none for `deno`, which still gets fixes. `edgefit targets` names both. The note does not change the counts or the exit code.
