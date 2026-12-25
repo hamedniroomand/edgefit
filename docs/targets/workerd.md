@@ -19,6 +19,8 @@ If the project root has a `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`, 
 - `compatibility_flags`
 - `alias` and `define`, see [alias and define](#alias-and-define)
 
+edgefit reads the top level, unless you name an [environment](#environments).
+
 A build can leave a deploy config for wrangler to use instead: `.wrangler/deploy/config.json` points to it. Nitro 3 does this and writes no config in the project root. edgefit follows the redirect first, like wrangler, so a Nitro build needs no `--entry` and its compatibility date and flags are read from `.output/server/wrangler.json`.
 
 The report header shows where the settings came from:
@@ -54,7 +56,47 @@ With this config, `import 'bad-lib'` is checked as `src/shim.ts`, and `if (IS_NO
 
 A `define` of `process.env.NODE_ENV` replaces the default `production`. [`env.NODE_ENV`](/guide/configuration#environment) of the edgefit config wins over it.
 
-edgefit does not use either field when the config sets `no_bundle: true`, or for a Pages project, because wrangler does not use them there. It reads the top-level fields only, not those of an `env` section.
+edgefit does not use either field when the config sets `no_bundle: true`, or for a Pages project, because wrangler does not use them there. For an [environment](#environments), `define` comes from the environment only, and `alias` from the top level only.
+
+## Environments
+
+A wrangler config can have [environments](https://developers.cloudflare.com/workers/wrangler/environments/). Pass `--env <name>` to check one, as you pass it to wrangler. You can also set [`workerd.environment`](/reference/config#workerd) in the config file. The flag wins, and `--env=""` means the top level.
+
+```sh
+edgefit check --env production
+```
+
+edgefit reads each field as wrangler does:
+
+| Field                    | In an environment                                     |
+| ------------------------ | ----------------------------------------------------- |
+| `main`                   | Its own, else the top level                           |
+| `compatibility_date`     | Its own, else the top level                           |
+| `compatibility_flags`    | Its own, else the top level. `[]` turns all flags off |
+| `no_bundle`              | Its own, else the top level                           |
+| `define`                 | Its own only. The top level's `define` does not apply |
+| `alias`                  | The top level only                                    |
+| `pages_build_output_dir` | The top level only                                    |
+
+The settings line names the environment:
+
+```
+settings compatibility_date 2024-01-01, flags: none (from wrangler.jsonc, env production)
+```
+
+With no environment, edgefit checks the top level. It adds a note when an environment changes one of the values above and so changes the check:
+
+```
+wrangler.jsonc sets other values for production. Pass --env production to check them.
+```
+
+An environment that changes only bindings or variables gets no note. A `compatibilityDate` or `compatibilityFlags` in the edgefit config wins over every environment.
+
+- An unknown name stops the run with exit code 2, and the message lists the names in the config. A config with no `env` section has no names to check against. wrangler then warns and deploys the top level, so edgefit checks the top level and adds a note.
+- `--env` stops the run when there is no wrangler config, or when the run does not check the `workerd` target.
+- edgefit does not read the `CLOUDFLARE_ENV` variable, which wrangler uses when it has no `--env`. Pass `--env` with the same name.
+- A config that a build wrote for `.wrangler/deploy/config.json` has its environment applied already. `--env` works only with the name that the build was for. For another one, build with that environment. Cloudflare's Vite plugin takes it from `CLOUDFLARE_ENV`.
+- A Pages project has only `preview` and `production`. Pages picks one from the branch that you deploy, so `wrangler pages deploy` has no `--env`. When the config does not have the environment you name, Pages uses the top level.
 
 ## Cloudflare Pages
 

@@ -28,6 +28,10 @@ while IFS= read -r entry; do
     args+=(--entry "$entry")
   fi
 done <<< "$ENTRY"
+# One argument with `=`, so a name that starts with a dash stays a value.
+if [ -n "${ENVIRONMENT:-}" ]; then
+  args+=("--env=$ENVIRONMENT")
+fi
 
 # Exit code 1 only means the report has errors; `edgefit diff` decides whether they fail the run.
 status=0

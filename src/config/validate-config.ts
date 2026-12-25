@@ -52,6 +52,15 @@ function validateIgnore(value: unknown, file: string): void {
   }
 }
 
+function validateWorkerd(value: unknown, file: string): void {
+  if (!isRecord(value)) {
+    fail(file, '`workerd` must be an object');
+  }
+  if (value.environment !== undefined && typeof value.environment !== 'string') {
+    fail(file, '`workerd.environment` must be a string');
+  }
+}
+
 function validateBun(value: unknown, file: string): void {
   if (!isRecord(value)) {
     fail(file, '`bun` must be an object');
@@ -110,8 +119,8 @@ export function validateConfig(value: unknown, file: string): EdgefitConfig {
   if (value.ignore !== undefined) {
     validateIgnore(value.ignore, file);
   }
-  if (value.workerd !== undefined && !isRecord(value.workerd)) {
-    fail(file, '`workerd` must be an object');
+  if (value.workerd !== undefined) {
+    validateWorkerd(value.workerd, file);
   }
   if (value.bun !== undefined) {
     validateBun(value.bun, file);

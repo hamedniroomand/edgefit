@@ -63,6 +63,7 @@ Each rule needs `package`, `api`, or both.
 | `compatibilityDate`  | `string`          | wrangler `compatibility_date`, then the data's                                     |
 | `compatibilityFlags` | `string[]`        | wrangler `compatibility_flags`, then the data's                                    |
 | `wranglerConfig`     | `string \| false` | `wrangler.jsonc`, `wrangler.json` or `wrangler.toml` in the root. `false` skips it |
+| `environment`        | `string`          | none, the top level. `--env` wins over it                                          |
 
 ## `bun`
 

@@ -15,7 +15,7 @@ import type { WranglerConfig } from './wrangler.ts';
 export function workerdEntries(root: string, wrangler: WranglerConfig | undefined): EntryDetection {
   const wranglerFile = wrangler === undefined ? undefined : path.relative(root, wrangler.file);
   const main: EntrySource = {
-    label: `${wranglerFile ?? 'wrangler config'} "main"`,
+    label: `${wranglerFile ?? 'wrangler config'} "${wrangler?.mainField ?? 'main'}"`,
     guessed: false,
     find: () =>
       [wrangler === undefined ? undefined : mainFrom(root, wrangler)].flatMap(file => file ?? []),

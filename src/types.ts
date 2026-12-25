@@ -219,6 +219,8 @@ export interface WorkerdOptions {
   compatibilityFlags?: string[];
   /** Path to a wrangler config. Found automatically next to the project root when omitted. */
   wranglerConfig?: string | false;
+  /** The wrangler environment to check, as `--env` of wrangler. The top level when omitted. */
+  environment?: string;
 }
 
 export interface BunOptions {

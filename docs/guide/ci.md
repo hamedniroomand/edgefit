@@ -65,6 +65,7 @@ A comment is only created once there is something new or fixed. On a quiet pull 
 - If the base cannot be checked, for example because edgefit is being set up in this very pull request, every finding counts as new and the action logs a warning.
 - `fetch-depth: 0` is optional. Without it, the action fetches the history it needs itself.
 - For a monorepo, add one step per project with its own `working-directory`. Each gets its own comment.
+- If you deploy a wrangler [environment](/targets/workerd#environments), name it in the `environment` input.
 
 All inputs are listed in the [action reference](/reference/action).
 

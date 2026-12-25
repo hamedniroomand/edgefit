@@ -15,6 +15,7 @@ export interface CheckArgs {
   targets: TargetKey[] | undefined;
   entry: string[] | undefined;
   built: string | undefined;
+  env: string | undefined;
   root: string | undefined;
   config: string | undefined;
   format: ReportFormat;
@@ -26,6 +27,7 @@ export interface CompareArgs {
   /** From positionals. `undefined` compares the default set. */
   targets: TargetKey[] | undefined;
   entry: string[] | undefined;
+  env: string | undefined;
   root: string | undefined;
   config: string | undefined;
   format: CompareFormat;
@@ -64,6 +66,7 @@ const usageHint = 'Run `edgefit help` for usage.';
 
 const projectOptions = {
   entry: { type: 'string', multiple: true },
+  env: { type: 'string' },
   root: { type: 'string' },
   config: { type: 'string' },
   format: { type: 'string' },
@@ -132,6 +135,7 @@ export function parseCheckArgs(argv: string[]): CheckArgs {
     targets: parseTargets(values.target),
     entry: values.entry,
     built: values.built,
+    env: values.env,
     root: values.root,
     config: values.config,
     format: parseFormat(values.format),
@@ -158,6 +162,7 @@ export function parseCompareArgs(argv: string[]): CompareArgs {
   return {
     targets: parseTargets(positionals.length > 0 ? positionals : undefined),
     entry: values.entry,
+    env: values.env,
     root: values.root,
     config: values.config,
     format,
