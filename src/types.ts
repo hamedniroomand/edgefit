@@ -161,7 +161,8 @@ export interface Suggestion {
   /** For `replace`: the package to use instead. */
   package?: string;
   /**
-   * For `setting`: the exact key and value, such as `compatibility_date` and `2025-09-15`.
+   * For `setting`: the exact key and value, such as `compatibility_date` and `2025-09-15`. With
+   * settings from `cloudflare.config.ts`, the key is as in that file: `compatibilityDate`.
    * With `remove`, the value is to be taken out of the setting, as `no_nodejs_compat` is.
    */
   setting?: { name: string; value: string; remove?: true };
@@ -217,9 +218,15 @@ export interface WorkerdOptions {
   /** Defaults to the value in the wrangler config, then to the compatibility data's own settings. */
   compatibilityDate?: string;
   compatibilityFlags?: string[];
-  /** Path to a wrangler config. Found automatically next to the project root when omitted. */
+  /**
+   * Path to a wrangler config. When omitted, `cloudflare.config.ts` or a wrangler config next to
+   * the project root is used. `false` reads neither.
+   */
   wranglerConfig?: string | false;
-  /** The wrangler environment to check, as `--env` of wrangler. The top level when omitted. */
+  /**
+   * The wrangler environment to check, as `--env` of wrangler, or the mode of
+   * `cloudflare.config.ts`. The top level or the default mode when omitted.
+   */
   environment?: string;
 }
 

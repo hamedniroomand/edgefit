@@ -22,8 +22,8 @@ Options for check:
                      target's own, such as wrangler \`main\`
   --built <path>     Scan build output instead: its entry file or directory, e.g.
                      .output/server. Sourcemaps map findings to the original files
-  --env <name>       Wrangler environment to check on workerd. Default: config
-                     \`workerd.environment\`, then the top level
+  --env <name>       Wrangler environment to check on workerd, or the mode of
+                     cloudflare.config.ts. Default: config \`workerd.environment\`
   --root <dir>       Project root. Default: the current directory
   --config <file>    Config file. Default: edgefit.config.{ts,mts,js,mjs} in the root
   --format <format>  Output format: ${reportFormats.join(', ')}. Default: text

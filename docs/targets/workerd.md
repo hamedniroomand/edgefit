@@ -1,5 +1,5 @@
 ---
-description: 'Cloudflare Workers Node.js compatibility with edgefit: your wrangler compatibility date and nodejs_compat flag, checked against workerd data.'
+description: 'Cloudflare Workers Node.js compatibility with edgefit: your compatibility date and nodejs_compat flag from wrangler or cloudflare.config.ts, checked against workerd data.'
 ---
 
 # Cloudflare Workers Node.js compatibility
@@ -10,9 +10,47 @@ Target name: `workerd`. This is the default target.
 npx edgefit check --target workerd
 ```
 
+## cloudflare.config.ts
+
+The [`cf` CLI](https://developers.cloudflare.com/cf/projects/cloudflare-config/) of Cloudflare reads `cloudflare.config.ts`, and no wrangler config. When the project root has that file, edgefit reads it too:
+
+- `worker.entrypoint` as the entry point, when no `--entry` or config `entry` is given. It is a path, or an import with `type: 'cf-worker'`
+- `worker.compatibilityDate`
+- `worker.compatibilityFlags`
+
+The settings line says `(from cloudflare.config.ts)`, and the fixes name `compatibilityDate` and `compatibilityFlags`, the keys of this file. Only this name in the project root counts, as for `cf`.
+
+**edgefit runs this file.** It is a TypeScript module, so edgefit bundles it and imports it, with everything that it imports. The Worker that a `cf-worker` import names is not run. The project's dependencies must be installed, because the file usually imports `cf/config`. Check a project only when you trust its code. The file is loaded only for the `workerd` target, and [`edgefit package`](/guide/packages) never loads it.
+
+The default export can be an object, a promise or a function, and `worker` can be one of the three too. A function gets `isPreview: false` and the mode of a production deploy. `--env <name>`, or [`workerd.environment`](/reference/config#workerd), gives the mode in its place:
+
+```sh
+edgefit check --env staging
+```
+
+```
+settings compatibility_date 2026-12-01, flags: nodejs_compat (from cloudflare.config.ts, mode staging)
+```
+
+Without a name, the mode is what `cf deploy` gives:
+
+- `production` when `package.json` lists `@cloudflare/vite-plugin`, because Vite builds the project then.
+- No mode in any other project, where wrangler builds it.
+
+edgefit does not read the `CLOUDFLARE_ENV` variable. Without Vite, `cf` takes the mode from it when you give no `--mode`, so pass `--env` with the same name. A file that does not read the mode gets a note when you pass `--env`.
+
+A config that cannot be loaded, has no default export, or has a value of a wrong type stops the run with exit code 2. edgefit does not fall back to other settings.
+
+With `cloudflare.config.ts` and a wrangler config in the root, `cloudflare.config.ts` wins, also over `.wrangler/deploy/config.json`. No value of the wrangler config is used, and a note says when its date or flags differ. To check the wrangler config, set [`workerd.wranglerConfig`](/reference/config#workerd) to its path. `wranglerConfig: false` reads neither file.
+
+edgefit does not read the build settings:
+
+- `wrangler.config.ts`, where `cf migrate` puts `alias`, `define` and `noBundle`. A note says so when the file exists. For a module that an alias replaces, add an [`ignore`](/reference/config#ignore) rule, or set [`workerd.wranglerConfig`](/reference/config#workerd) to a wrangler config with the same alias.
+- `vite.config.ts`. The `config` option of the Cloudflare Vite plugin can change the Worker there.
+
 ## Wrangler integration
 
-If the project root has a `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`, edgefit reads:
+If the project root has a `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`, and no [`cloudflare.config.ts`](#cloudflare-config-ts), edgefit reads:
 
 - `main` as the entry point, when no `--entry` or config `entry` is given. It is read relative to the config it is written in
 - `compatibility_date`
@@ -29,7 +67,7 @@ The report header shows where the settings came from:
 settings compatibility_date 2026-12-17, flags: nodejs_compat (from wrangler.jsonc)
 ```
 
-Without a wrangler config, edgefit uses the settings the compatibility data was generated with (its date and `nodejs_compat`), and says so in a note in the report and in the JSON `notes`. A wrangler config that has no `compatibility_flags` enables none, as on Workers. One with no `compatibility_date` gets the data's date, with a note. You can override any of this in the [config file](/guide/configuration#cloudflare-workers).
+Without a wrangler config or a `cloudflare.config.ts`, edgefit uses the settings the compatibility data was generated with (its date and `nodejs_compat`), and says so in a note in the report and in the JSON `notes`. A wrangler config that has no `compatibility_flags` enables none, as on Workers. One with no `compatibility_date` gets the data's date, with a note. You can override any of this in the [config file](/guide/configuration#cloudflare-workers).
 
 ## alias and define
 

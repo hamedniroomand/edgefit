@@ -14,6 +14,12 @@ description: 'edgefit GitHub Action reference: inputs, events, permissions, cach
 
 The action is made for `pull_request` events: it checks the merge base and the head, comments with the difference and annotates new findings. It also works on other events, see [Other events](#other-events). See [Pull request checks](/guide/ci) for a full workflow.
 
+## Code that the action runs
+
+The action installs the project's dependencies, with their install scripts. edgefit then runs `edgefit.config.ts` and, for `workerd`, [`cloudflare.config.ts`](/targets/workerd#cloudflare-config-ts), with everything that they import. It does so for the head and for the base.
+
+So be careful with `pull_request_target`. A workflow on this event has your secrets and a token that can write. Do not check out the code of a pull request from a fork there: its code then runs with them. Use `pull_request`.
+
 ## Other events
 
 | Event                                                                            | What it compares with                             | Where the result goes                   |
@@ -31,7 +37,7 @@ With no base, `fail-on: new-errors` fails on any error, since every finding is n
 | `targets`           | the config's `targets`, then `workerd`   | Targets, separated by commas or spaces                                       |
 | `entry`             | the config's `entry`, then each target's | Entry points, one per line. Globs are allowed                                |
 | `working-directory` | `.`                                      | Project root, relative to the repository root                                |
-| `environment`       | the config's `workerd.environment`       | Wrangler [environment](/targets/workerd#environments) to check on `workerd`  |
+| `environment`       | the config's `workerd.environment`       | Wrangler environment or `cf` mode to check on `workerd`                      |
 | `fail-on`           | `new-errors`                             | `new-errors`, `errors` or `never`                                            |
 | `install-command`   | chosen from the lockfile                 | Installs dependencies in the repository root, for both the base and the head |
 | `edgefit-version`   | the version the action was released with | edgefit version to run, for example `0.4.0`                                  |
@@ -93,7 +99,7 @@ Each combination of working directory, targets and environment gets its own comm
 
 ## Environments
 
-Set `environment` to check a wrangler [environment](/targets/workerd#environments). The base and the head are both checked for it:
+Set `environment` to check a wrangler [environment](/targets/workerd#environments), or a mode of [`cloudflare.config.ts`](/targets/workerd#cloudflare-config-ts). The base and the head are both checked for it:
 
 ```yaml
 - uses: hamedniroomand/edgefit@v0

@@ -1,14 +1,10 @@
 import { existsSync } from 'node:fs';
-import { rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import process from 'node:process';
-import { pathToFileURL } from 'node:url';
-
-import { build } from 'esbuild';
 
 import { EdgefitError } from '@/errors.ts';
 import type { EdgefitConfig } from '@/types.ts';
 
+import { importConfig } from './import-config.ts';
 import { validateConfig } from './validate-config.ts';
 
 export const configNames = [
@@ -25,38 +21,6 @@ export interface LoadedConfig {
 
 export function findConfig(root: string): string | undefined {
   return configNames.map(name => path.join(root, name)).find(file => existsSync(file));
-}
-
-async function bundleConfig(file: string): Promise<string> {
-  const result = await build({
-    entryPoints: [file],
-    bundle: true,
-    write: false,
-    platform: 'node',
-    format: 'esm',
-    // Dependencies such as `edgefit` itself resolve from the project's node_modules at import time.
-    packages: 'external',
-    logLevel: 'silent',
-  });
-  return result.outputFiles[0]?.text ?? '';
-}
-
-/**
- * Bundles the config to a temporary module next to it, so TypeScript configs load on any
- * supported Node version and relative imports keep resolving, then imports it.
- */
-async function importConfig(file: string): Promise<unknown> {
-  const temporary = path.join(
-    path.dirname(file),
-    `.edgefit.config.${process.pid}.${Date.now()}.mjs`,
-  );
-  await writeFile(temporary, await bundleConfig(file));
-  try {
-    const module = (await import(pathToFileURL(temporary).href)) as { default?: unknown };
-    return module.default;
-  } finally {
-    await rm(temporary, { force: true });
-  }
 }
 
 export async function loadConfig(root: string, explicitFile?: string): Promise<LoadedConfig> {
