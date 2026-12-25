@@ -190,12 +190,9 @@ describe('an environment the config does not have', () => {
     await expect(report(root, { environment: 'toString' })).rejects.toThrow('has no environment');
   });
 
-  it('is the top level with a note when the config has no `env`, as for wrangler', async () => {
-    const found = await report(json({ define: { A: '1' } }), { environment: 'production' });
-    expect(found.target.settings).toContain('(from wrangler.json, env production)');
-    expect(found.target.settings).toContain('define from wrangler.json');
-    expect(found.target.notes).toContain(
-      'wrangler.json has no environments, so wrangler deploys the top level for production.',
+  it('stops when the config has no `env`, where wrangler only warns', async () => {
+    await expect(report(json({}), { environment: 'production' })).rejects.toThrow(
+      'wrangler.json has no environment "production". It has: none.',
     );
   });
 

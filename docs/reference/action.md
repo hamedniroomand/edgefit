@@ -89,7 +89,7 @@ Use one step per project:
     targets: workerd, bun
 ```
 
-Each combination of working directory, targets and environment gets its own comment.
+Each combination of working directory, targets and environment gets its own comment. A new finding with a [suggested fix](/guide/findings#suggested-fixes) shows it under the finding, in the comment and in the annotation.
 
 ## Environments
 
@@ -101,4 +101,4 @@ Set `environment` to check a wrangler [environment](/targets/workerd#environment
     environment: production
 ```
 
-A base whose wrangler config has other environments, but not this one, cannot be checked. Then every finding counts as new, and the action logs a warning. The input needs an edgefit version that has `--env`. A new finding with a [suggested fix](/guide/findings#suggested-fixes) shows it under the finding, in the comment and in the annotation.
+A base whose wrangler config does not have this environment cannot be checked. Then every finding counts as new, and the action logs a warning. The input needs an edgefit version that has `--env`.

@@ -83,13 +83,10 @@ export function selectEnvironment(
     const note = `${file} has no env.${name}, so Pages uses the top level for it.`;
     return { wrangler: config, name, notes: [note] };
   }
-  // Without an `env` table wrangler warns and deploys the top level. With one, it stops.
-  if (config.environments === undefined) {
-    const note = `${file} has no environments, so wrangler deploys the top level for ${name}.`;
-    return { wrangler: config, name, notes: [note] };
-  }
+  // Without an `env` table wrangler only warns and deploys the top level. A wrong name must not pass.
   throw new EdgefitError(
     `${file} has no environment "${name}". It has: ${names.join(', ') || 'none'}.`,
+    names.length === 0 ? 'Leave out the environment to check the top level.' : undefined,
   );
 }
 

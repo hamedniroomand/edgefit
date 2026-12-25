@@ -92,7 +92,7 @@ wrangler.jsonc sets other values for production. Pass --env production to check 
 
 An environment that changes only bindings or variables gets no note. A `compatibilityDate` or `compatibilityFlags` in the edgefit config wins over every environment.
 
-- An unknown name stops the run with exit code 2, and the message lists the names in the config. A config with no `env` section has no names to check against. wrangler then warns and deploys the top level, so edgefit checks the top level and adds a note.
+- An unknown name stops the run with exit code 2, and the message lists the names in the config. This is also so for a config with no `env` section, where wrangler only warns and deploys the top level.
 - `--env` stops the run when there is no wrangler config, or when the run does not check the `workerd` target.
 - edgefit does not read the `CLOUDFLARE_ENV` variable, which wrangler uses when it has no `--env`. Pass `--env` with the same name.
 - A config that a build wrote for `.wrangler/deploy/config.json` has its environment applied already. `--env` works only with the name that the build was for. For another one, build with that environment. Cloudflare's Vite plugin takes it from `CLOUDFLARE_ENV`.
