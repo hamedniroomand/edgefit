@@ -39,10 +39,9 @@ describe('the fixes for packages that fail on workerd', () => {
   });
 
   it.each(['netlify-edge', 'vercel-edge'] as const)('gives none of them for %s', async target => {
-    const lines = await fixLines(target);
-    expect(lines.filter(line => /bcrypt is|sharp does|jsdom does|have fetch/u.test(line))).toEqual(
-      [],
-    );
+    const [onWorkers, lines] = await Promise.all([fixLines('workerd'), fixLines(target)]);
+    expect(lines).not.toEqual([]);
+    expect(lines.filter(line => onWorkers.includes(line))).toEqual([]);
   });
 
   it.each([

@@ -95,6 +95,15 @@ Use one step per project:
     targets: workerd, bun
 ```
 
+On your machine, `--root` does what `working-directory` does:
+
+```sh
+npx edgefit check --root apps/api
+npx edgefit check --root apps/worker --target workerd --target bun
+```
+
+At the workspace root, `npx edgefit check` [lists the projects and their commands](/guide/getting-started#in-a-monorepo).
+
 Each combination of working directory, targets and environment gets its own comment. A new finding with a [suggested fix](/guide/findings#suggested-fixes) shows it under the finding, in the comment and in the annotation.
 
 ## Environments
