@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
@@ -16,6 +16,7 @@ const emptyReport = path.join(scratch, 'empty.json');
 writeFileSync(emptyReport, '{ "version": 2, "targets": [] }');
 writeFileSync(path.join(scratch, 'edgefit.config.ts'), 'export default { targets: ["nope"] };\n');
 writeFileSync(path.join(scratch, 'index.js'), "import 'not-installed';\n");
+symlinkSync('loop', path.join(scratch, 'loop'));
 afterAll(() => {
   rmSync(scratch, { recursive: true, force: true });
 });
@@ -54,6 +55,8 @@ describe('exit code 2 with --format json', () => {
   it.each([
     [['check', '--entry', 'missing.ts'], 'missing.ts'],
     [['check', '--root', 'missing-root'], 'missing-root is not a directory'],
+    // A link to itself: the system cannot read it, which is not the same as a missing file.
+    [['check', '--root', path.join(scratch, 'loop')], 'loop is not a directory'],
     [['compare', '--entry', 'missing.ts'], 'missing.ts'],
     [['diff', 'missing.json', 'missing.json'], 'Cannot read missing.json.'],
     [['package', './missing-directory'], 'missing-directory'],
@@ -201,5 +204,30 @@ describe('a throw that no command catches', () => {
     expect(io.output()).toBe('{}\n');
     expect(io.errors()).toContain('unexpected error');
     vi.restoreAllMocks();
+  });
+});
+
+describe('a config file of the project that cannot be used', () => {
+  it.each([
+    ['workerd', 'wrangler.jsonc', '{ "main": [ index'],
+    ['workerd', 'wrangler.toml', 'main = = "index.js"'],
+    ['deno', 'deno.json', '{ "imports": [ x'],
+  ])(
+    'reports a broken config of %s as a problem of the project: %s',
+    async (target, file, text) => {
+      const root = mkdtempSync(path.join(scratch, 'broken-'));
+      writeFileSync(path.join(root, file), text);
+      const failure = await failureOf(['check', '--target', target], captureIo(root));
+      expect(failure).toMatchObject({ code: 2, kind: 'input' });
+      expect(failure.message).toContain(`Could not parse ${path.join(root, file)}`);
+    },
+  );
+
+  it('reports a config that cannot be read as a problem of the project', async () => {
+    const root = mkdtempSync(path.join(scratch, 'folder-'));
+    mkdirSync(path.join(root, 'wrangler.jsonc'));
+    const failure = await failureOf(['check'], captureIo(root));
+    expect(failure).toMatchObject({ code: 2, kind: 'input' });
+    expect(failure.message).toContain(`Could not read ${path.join(root, 'wrangler.jsonc')}`);
   });
 });
