@@ -42,6 +42,17 @@
             }
           }
         },
+        "unusedIgnoreRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "package": { "type": "string" },
+              "api": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        },
         "targets": { "type": "array", "items": { "$ref": "#/definitions/target" } }
       }
     },
