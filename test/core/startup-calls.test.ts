@@ -169,20 +169,21 @@ describe('the date and the flags of code from a string', () => {
   });
 });
 
-describe('a function of a package that builds code from a string', () => {
-  const files = (
-    code: string,
-    use = "import { run } from 'lib';\nrun('1');\n",
-  ): Record<string, string> => ({
-    'index.js': `${use}${handler('')}`,
-    'node_modules/lib/package.json':
-      '{ "name": "lib", "version": "1.0.0", "type": "module", "exports": "./index.js" }',
-    'node_modules/lib/index.js': code,
-  });
-  const run = 'export function run(code) { return new Function(code); }\n';
+/** A project that uses the package `lib`, which holds `code`. */
+const withLib = (
+  code: string,
+  use = "import { run } from 'lib';\nrun('1');\n",
+): Record<string, string> => ({
+  'index.js': `${use}${handler('')}`,
+  'node_modules/lib/package.json':
+    '{ "name": "lib", "version": "1.0.0", "type": "module", "exports": "./index.js" }',
+  'node_modules/lib/index.js': code,
+});
+const runsCode = 'export function run(code) { return new Function(code); }\n';
 
+describe('a function of a package that builds code from a string', () => {
   it('is a warning, because the project may call it as a module loads', async () => {
-    const [finding] = (await report(files(run))).findings;
+    const [finding] = (await report(withLib(runsCode))).findings;
     expect(finding).toMatchObject({
       api: 'Function(string)',
       category: 'mismatch',
@@ -195,17 +196,36 @@ describe('a function of a package that builds code from a string', () => {
   it('is an error where it always fails', async () => {
     const levels = async (all: Record<string, string>, settings?: Settings): Promise<string[]> =>
       (await report(all, settings)).findings.map(finding => finding.level);
-    expect(await levels(files(run), { date: '2025-05-31' })).toEqual(['error']);
-    const late = { ...files(run, ''), 'index.js': handler("(await import('lib')).run('1')") };
+    expect(await levels(withLib(runsCode), { date: '2025-05-31' })).toEqual(['error']);
+    const late = {
+      ...withLib(runsCode, ''),
+      'index.js': handler("(await import('lib')).run('1')"),
+    };
     expect(await levels(late)).toEqual(['error']);
   });
 
   it('stays guarded in a try', async () => {
     const code =
       "export function run() { try { new Function(''); return true; } catch { return false; } }";
-    const found = await report(files(code));
+    const found = await report(withLib(code));
     expect(found.findings).toEqual([]);
     expect(found.guarded.map(finding => finding.api)).toEqual(['Function(string)']);
+  });
+});
+
+describe('a module that a function of a package loads', () => {
+  it('is a warning when a function of the package loads the module', async () => {
+    const lazy = {
+      ...withLib("export function run(code) { return require('./compile.cjs')(code); }"),
+      'node_modules/lib/compile.cjs': 'module.exports = code => new Function(code);',
+      'node_modules/lib/package.json': '{ "name": "lib", "version": "1.0.0", "main": "index.js" }',
+    };
+    const levels = async (all: Record<string, string>): Promise<string[]> =>
+      (await report(all)).findings.map(finding => finding.level);
+    expect(await levels(lazy)).toEqual(['warning']);
+    // A handler that loads the package runs all of it in a request.
+    const late = { ...lazy, 'index.js': handler("(await import('lib')).run('1')") };
+    expect(await levels(late)).toEqual(['error']);
   });
 });
 
