@@ -143,7 +143,9 @@ describe('vercel-edge target info', () => {
     expect(target.info.data).toContain('allowlist/vercel-edge (vercel-edge 2026-12-14)');
     expect(target.info.settings).toBe('Vercel Edge runtime as documented on 2026-12-14');
     expect(target.info.notes.join('\n')).toContain("corrected by edgefit's production witness");
-    expect(target.info.notes.join('\n')).toContain('recommends the Node.js runtime');
+    expect(target.info.notes.join('\n')).toContain(
+      'Middleware for TypeScript and JavaScript runs on Node.js',
+    );
   });
 
   it('uses middleware.ts as the entry', () => {

@@ -99,9 +99,9 @@ describe('the other places of a lifecycle note', { timeout: packageFlowTimeout }
   });
 
   it('is not on a check of deno or netlify-edge', async () => {
-    for (const target of ['deno', 'netlify-edge'] as const) {
-      // eslint-disable-next-line no-await-in-loop -- one report at a time
-      const { output } = await check(target, 'text');
+    const runs = await Promise.all([check('deno', 'text'), check('netlify-edge', 'text')]);
+    for (const { output } of runs) {
+      expect(output).toContain('entry src/index.ts');
       expect(output).not.toMatch(/shutting down|deno\.com\/blog/u);
     }
   });
