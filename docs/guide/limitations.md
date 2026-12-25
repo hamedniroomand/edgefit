@@ -191,9 +191,11 @@ Mapping findings to packages needs sourcemaps. Without them, edgefit reads the `
 
 A class that extends a Node.js class, or that is set up with `util.inherits`, counts as a use of that class and its instance members. A helper of the same file that sets `Child.prototype` and reads `parent.prototype`, such as the `extend(Child, parent)` that CoffeeScript writes, counts the same way, whatever its name. So does a parameter of a function that the code calls at once with the module, when the parameter or a member of it is the parent class. A helper that only copies members, such as with `Object.assign`, passes the module on. A `.call`, `.apply` or `.bind` of the parameter is a use of the parameter itself. The rest of the module is not reported as `unknown`. A static member that a class inherits from its parent, as in `class Link extends URL {}` and then `Link.createObjectURL(blob)`, is checked as the member of the parent class. This holds for a class declaration and for a class expression in a `const`. The member is not checked when the file gives the class a member with that name, in its body or with `Link.name = value`, or when the class has a static block, a static member with a computed key, or a call such as `Object.assign(Link, more)`. A read with a computed key, such as `Link[name]`, is not checked either. `util.inherits` links only the prototypes, so a function that it sets up inherits no static member.
 
-## Deno: `jsr:` packages
+## `jsr:` packages and modules from a URL
 
 `jsr:` imports of Deno workspace members are followed. Other `jsr:` imports are not read, because edgefit does not read the Deno cache or the `vendor` directory. They are reported as `unknown`, with the package name.
+
+A module from a URL, such as `https://esm.sh/x`, is not read either. It is `unknown` on every target, also on Workers, where the module does not load.
 
 ## Vercel Edge is documented, not measured
 
