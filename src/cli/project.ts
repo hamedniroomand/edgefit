@@ -14,11 +14,29 @@ export interface ProjectArgs {
   env: string | undefined;
 }
 
+/**
+ * Whether a flag leaves out a part of what the config file asks to check: a target, an entry, or
+ * the environment. `--entry` without `entry` in the file replaces what the targets would find.
+ */
+function leavesOut(args: ProjectArgs, file: EdgefitConfig): boolean {
+  const { targets, entry, env } = args;
+  const entries = entry?.map(item => path.normalize(item));
+  const configured = [file.entry ?? []].flat();
+  return (
+    (targets !== undefined &&
+      (file.targets ?? ['workerd']).some(target => !targets.includes(target))) ||
+    (entries !== undefined &&
+      (configured.length === 0 ||
+        configured.some(item => !entries.includes(path.normalize(item))))) ||
+    (env !== undefined && env !== (file.workerd?.environment ?? ''))
+  );
+}
+
 /** The project root and its config file, with command-line flags taking precedence. */
 export async function loadProject(
   args: ProjectArgs,
   io: CliIo,
-): Promise<{ root: string; config: EdgefitConfig }> {
+): Promise<{ root: string; config: EdgefitConfig; partialConfig: boolean }> {
   const root = path.resolve(io.cwd, args.root ?? '.');
   if (statSync(root, { throwIfNoEntry: false })?.isDirectory() !== true) {
     throw new EdgefitError(`The root ${root} is not a directory.`, 'Check the --root path.');
@@ -39,5 +57,5 @@ export async function loadProject(
     }
     config.workerd = { ...config.workerd, environment: args.env };
   }
-  return { root, config };
+  return { root, config, partialConfig: leavesOut(args, loaded.config) };
 }

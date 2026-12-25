@@ -6,8 +6,8 @@ import { formatReport } from '@/report/index.ts';
 
 export async function runCheck(argv: string[], io: CliIo): Promise<number> {
   const args = parseCheckArgs(argv);
-  const { root, config } = await loadProject(args, io);
-  const result = await check({ root, config, built: args.built });
+  const { root, config, partialConfig } = await loadProject(args, io);
+  const result = await check({ root, config, built: args.built, partialConfig });
   io.stdout(
     formatReport(result, args.format, { color: args.color && io.color, verbose: args.verbose }),
   );
