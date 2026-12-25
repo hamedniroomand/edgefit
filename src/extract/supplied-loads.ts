@@ -1,6 +1,6 @@
 import type { ArrowFunctionExpression, Function as FunctionNode, Node } from 'oxc-parser';
 
-import { childNodes, pushChildNodes, staticKey, strip } from './ast.ts';
+import { append, childNodes, pushChildNodes, staticKey, strip } from './ast.ts';
 import { patternNames } from './declarations.ts';
 
 export type LocalFunction = FunctionNode | ArrowFunctionExpression;
@@ -13,34 +13,33 @@ function isFunction(node: Node): node is LocalFunction {
   );
 }
 
-/** The values that a name or a `this` member is set to in a function: its declarations, its assignments, and the ones of `this.name`. */
-function valuesSetIn(root: LocalFunction, target: Node): Node[] {
-  const values: Node[] = [];
+/** A plain name, or a member of `this` as `this.name`: what a value can be set to. */
+function targetName(node: Node): string | undefined {
+  if (node.type === 'Identifier') {
+    return node.name;
+  }
+  if (node.type !== 'MemberExpression' || node.object.type !== 'ThisExpression') {
+    return undefined;
+  }
+  const key = staticKey(node.property, node.computed);
+  return key === undefined ? undefined : `this.${key}`;
+}
+
+/** The values that each name and `this` member is set to in a function: by its declarations and its assignments. */
+function valuesSetIn(root: LocalFunction): Map<string, Node[]> {
+  const values = new Map<string, Node[]>();
   const pending: Node[] = root.body === null ? [] : [root.body];
   for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-    if (node.type === 'VariableDeclarator' && node.init !== null && sameTarget(node.id, target)) {
-      values.push(node.init);
-    } else if (node.type === 'AssignmentExpression' && sameTarget(node.left, target)) {
-      values.push(node.right);
+    if (node.type === 'VariableDeclarator' && node.init !== null) {
+      const name = targetName(node.id);
+      if (name !== undefined) append(values, name, node.init);
+    } else if (node.type === 'AssignmentExpression') {
+      const name = targetName(node.left);
+      if (name !== undefined) append(values, name, node.right);
     }
     pushChildNodes(pending, node);
   }
   return values;
-}
-
-/** Whether two nodes name the same variable, or the same member of `this`. */
-function sameTarget(node: Node, target: Node): boolean {
-  if (node.type === 'Identifier' && target.type === 'Identifier') {
-    return node.name === target.name;
-  }
-  return (
-    node.type === 'MemberExpression' &&
-    target.type === 'MemberExpression' &&
-    node.object.type === 'ThisExpression' &&
-    target.object.type === 'ThisExpression' &&
-    staticKey(node.property, node.computed) === staticKey(target.property, target.computed) &&
-    staticKey(node.property, node.computed) !== undefined
-  );
 }
 
 /** Whether an expression joins a string it spells out with other values: a path prefix, not a module name. */
@@ -55,39 +54,49 @@ function joinsLiteral(node: Node): boolean {
   );
 }
 
-type Chain = { functions: readonly LocalFunction[]; seen: Set<Node> };
+type Chain = {
+  functions: readonly LocalFunction[];
+  /** `valuesSetIn` of the outermost function, which is read once for the whole file. */
+  set: ReadonlyMap<string, readonly Node[]>;
+};
+
+/** The expressions that the value of `node` comes from. */
+function sourcesOf(node: Node, set: Chain['set']): readonly Node[] {
+  if (node.type === 'Identifier') {
+    return set.get(node.name) ?? [];
+  }
+  if (node.type === 'MemberExpression') {
+    const name = targetName(node);
+    return [node.object, ...(name === undefined ? [] : (set.get(name) ?? []))];
+  }
+  if (node.type === 'CallExpression') {
+    const callee = strip(node.callee);
+    const parts = callee.type === 'MemberExpression' ? [callee.object] : [];
+    return [...parts, ...node.arguments];
+  }
+  if (node.type === 'LogicalExpression') {
+    return [node.left, node.right];
+  }
+  return node.type === 'ConditionalExpression' ? [node.consequent, node.alternate] : [];
+}
 
 /**
  * Whether the value of an expression comes from what the caller gives a function: a parameter, a
- * member or a call result of one, or a name that is set from such a value in the function.
+ * member or a call result of one, or a name that is set from such a value in the function. A name
+ * can be set from a long row of other names, so the walk keeps its own stack.
  */
-function isSupplied(node: Node, chain: Chain): boolean {
-  const inner = strip(node);
-  const [outermost] = chain.functions;
-  if (outermost === undefined || chain.seen.has(inner) || joinsLiteral(inner)) {
-    return false;
-  }
-  chain.seen.add(inner);
-  if (inner.type === 'Identifier') {
-    const isParameter = chain.functions.some(fn =>
-      fn.params.some(param => patternNames(param).includes(inner.name)),
-    );
-    return isParameter || valuesSetIn(outermost, inner).some(value => isSupplied(value, chain));
-  }
-  if (inner.type === 'MemberExpression') {
-    const set = inner.object.type === 'ThisExpression' ? valuesSetIn(outermost, inner) : [];
-    return isSupplied(inner.object, chain) || set.some(value => isSupplied(value, chain));
-  }
-  if (inner.type === 'CallExpression') {
-    const callee = strip(inner.callee);
-    const parts = callee.type === 'MemberExpression' ? [callee.object] : [];
-    return [...parts, ...inner.arguments].some(part => isSupplied(part, chain));
-  }
-  if (inner.type === 'LogicalExpression') {
-    return isSupplied(inner.left, chain) || isSupplied(inner.right, chain);
-  }
-  if (inner.type === 'ConditionalExpression') {
-    return isSupplied(inner.consequent, chain) || isSupplied(inner.alternate, chain);
+function isSupplied(node: Node, { functions, set }: Chain): boolean {
+  const seen = new Set<Node>();
+  const pending = [node];
+  for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+    const inner = strip(next);
+    if (seen.has(inner) || joinsLiteral(inner)) continue;
+    seen.add(inner);
+    const isParameter =
+      inner.type === 'Identifier' &&
+      functions.some(fn => fn.params.some(param => patternNames(param).includes(inner.name)));
+    if (isParameter) return true;
+    for (const source of sourcesOf(inner, set)) pending.push(source);
   }
   return false;
 }
@@ -124,6 +133,12 @@ export function findSuppliedLoads(
   const called = calledNames(body);
   const isCalledHere = (fn: LocalFunction): boolean =>
     [...functions].some(([name, other]) => other === fn && called.has(name));
+  const indexes = new Map<LocalFunction, Chain['set']>();
+  const setIn = (fn: LocalFunction): Chain['set'] => {
+    const known = indexes.get(fn) ?? valuesSetIn(fn);
+    indexes.set(fn, known);
+    return known;
+  };
   const visit = (node: Node, functions: readonly LocalFunction[]): void => {
     const scope = isFunction(node) ? [...functions, node] : functions;
     const load =
@@ -139,7 +154,7 @@ export function findSuppliedLoads(
       load !== undefined &&
       outermost !== undefined &&
       !isCalledHere(outermost) &&
-      isSupplied(load, { functions: scope, seen: new Set() })
+      isSupplied(load, { functions: scope, set: setIn(outermost) })
     ) {
       found.add(node);
     }
