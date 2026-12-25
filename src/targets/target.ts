@@ -42,7 +42,7 @@ export interface Target {
   readonly loadsNativeAddons?: boolean | undefined;
   /** Global names worth tracking because something at or below them is not fully supported. */
   readonly globals: ReadonlySet<string>;
-  /** The globals with an API that fails in global scope. Left out, the target has no such API. */
+  /** The globals with an API that fails by the place of its call. Left out, the target has no such API. */
   readonly globalScopeGlobals?: ReadonlySet<string>;
   /** Whether the target's data names this global, as opposed to a name nothing defines. */
   hasGlobal: (name: string) => boolean;

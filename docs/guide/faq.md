@@ -28,6 +28,10 @@ export default {
 
 edgefit does not see every form, such as a local function that is called at load. See [Calls in global scope](/targets/workerd#calls-in-global-scope).
 
+## `Code generation from strings disallowed for this context`
+
+workerd throws this when `eval` or `new Function` runs in a request. Template engines and schema compilers do that. `Wasm code generation disallowed by embedder` is the same rule for WebAssembly from bytes. edgefit reports the call with the package and the import chain. Compile as the module loads or before you deploy, and import a `.wasm` file instead of its bytes. See [Code from a string or from bytes](/targets/workerd#code-from-a-string-or-from-bytes).
+
 ## `[unenv] fs.readFile is not implemented yet!`
 
 wrangler builds the Worker, but it puts an [unenv](https://github.com/unjs/unenv) polyfill in place of each Node module that is not native at your compatibility date. Some polyfill functions throw this error when you call them. edgefit reports a use of such a module as `mocked`, with the package and the import chain. A later compatibility date often makes the module native. See [Compatibility date and flags](/targets/workerd#compatibility-date-and-flags).

@@ -234,3 +234,32 @@ describe('globalScope overrides', () => {
     );
   });
 });
+
+describe('startup overrides', () => {
+  const startup = { flag: 'allow_it', date: '2025-06-01' };
+
+  it('adds to the result of the API, and replaces nothing', () => {
+    const directory = scoped({ status: 'unsupported', startup });
+    const tree = {
+      baseline: { crypto: { randomUUID: 'function' } },
+      runtime: { crypto: { randomUUID: 'function' } },
+      source: { provider: 'matrix', version: '1' },
+    };
+    const index = new CompatIndex(tree, overridesProvider('workerd').load(directory));
+    expect(index.lookup({ module: 'crypto', path: ['randomUUID'] })).toEqual({
+      status: 'supported',
+      startup: { status: 'unsupported', gate: startup, note: 'no', source: `${url}/crypto.ts` },
+    });
+    expect(index.hasProblemsBelow({ module: 'crypto', path: [] })).toBe(false);
+  });
+
+  it.each([
+    { status: 'supported', startup },
+    { status: 'unsupported', startup: true },
+    { status: 'unsupported', startup: { flag: 'allow_it' } },
+  ])('stops on $startup with the status $status', entry => {
+    expect(() => overridesProvider('workerd').load(scoped(entry))).toThrow(
+      'the startup of crypto.randomUUID must be a gate',
+    );
+  });
+});

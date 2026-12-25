@@ -4,7 +4,14 @@ import { displayApi } from '@/data/builtins.ts';
 import type { ApiRef, Location, PassedKey, Usage } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
-import { globalScopeMarks, isOnlyCalls, runsAtLoad } from './global-scope.ts';
+import {
+  callMarks,
+  globalScopeMarks,
+  isOnlyCalls,
+  runsAtLoad,
+  startupApi,
+  startupCallOf,
+} from './global-scope.ts';
 import type { Call, GlobalScopeData } from './global-scope.ts';
 import { codeOf, functionGuards } from './guarded-functions.ts';
 import type { LocalFunction } from './local-functions.ts';
@@ -13,7 +20,7 @@ import { isBareGlobal, isPromiseApi, normalizeRef } from './refs.ts';
 import { addGuards, conditionsOf, GuardStack } from './usage-conditions.ts';
 import type { Guard, HeldGuards } from './usage-conditions.ts';
 
-export { globalScopeLoads } from './global-scope.ts';
+export { moduleLoads } from './global-scope.ts';
 export type { GlobalScopeData } from './global-scope.ts';
 
 /** Adds the keys of a call to its usage. A name imported once may be called more than once. */
@@ -152,8 +159,8 @@ export class UsageCollector {
     if (this.lazyNodeImports && ref.module !== '*globals*' && ref.path.length === 0) {
       return undefined;
     }
-    const api = normalizeRef(ref);
-    const marks = globalScopeMarks(this.#globalScope, api, call, this);
+    const api = startupApi(this.#globalScope, normalizeRef(ref));
+    const marks = callMarks(this.#globalScope, api, call, this);
     if (marks === undefined) {
       return undefined;
     }
@@ -209,11 +216,23 @@ export class UsageCollector {
     if (keys !== undefined) {
       this.optionCall(ref, offset, keys);
     }
-    if (globalScopeMarks(this.#globalScope, normalizeRef(ref), call, this)?.globalScope === true) {
+    const api = normalizeRef(ref);
+    const fails = globalScopeMarks(this.#globalScope, api, call, this)?.globalScope === true;
+    if (fails || startupCallOf(this.#globalScope, api, call, this) !== undefined) {
       const usage = this.api(ref, offset, false, undefined, call);
-      if (usage !== undefined) {
+      if (usage !== undefined && fails) {
         usage.onlyGlobalScope = true;
       }
+    }
+  }
+
+  /**
+   * Records a form of a call that only the data about calls after load knows, such as
+   * `new WebAssembly.Module(bytes)`, so the results of the other targets stay the same.
+   */
+  public startupOnly(ref: ApiRef, offset: number): void {
+    if (this.#globalScope?.startupOnly(ref) === true) {
+      this.api(ref, offset);
     }
   }
 

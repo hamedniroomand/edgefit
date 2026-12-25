@@ -57,6 +57,12 @@ export interface PackageInfo {
 /** An option key that a call passes, with its value when the value is a literal. */
 export type PassedKey = { key: string; value?: boolean | number | string };
 
+/**
+ * When a call runs: with the module, at a top-level `await`, when some code calls the function
+ * around it, or surely in a request, in a module that only a function loads.
+ */
+export type StartupCall = 'load' | 'await' | 'function' | 'request';
+
 export interface Usage {
   /**
    * `mocked` marks a polyfill the build injected in place of the API, found through sourcemaps.
@@ -93,6 +99,8 @@ export interface Usage {
   atLoad?: true;
   /** Set for a call that runs in global scope, of an API that fails there. */
   globalScope?: true;
+  /** A call that works only while the module loads, and when it runs. */
+  startupCall?: StartupCall;
   /**
    * Set for a record that exists only for such a call, such as the call of a name that is recorded
    * at its import. It says nothing about support.

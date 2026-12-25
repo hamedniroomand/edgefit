@@ -42,7 +42,7 @@ The Node data can lack a member, such as `navigator.locks.zzz`. When the Web API
 
 The clearest case. Either the module or member is not there, or it is there and throws, for example `ERR_METHOD_NOT_IMPLEMENTED`. Code that reaches it will fail.
 
-On Workers, a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), such as `crypto.randomUUID()` at the top of a module, is also `unsupported`: the Worker does not start. The same call in a handler is supported. See [what edgefit does not see](/guide/limitations#calls-in-global-scope).
+On Workers, a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), such as `crypto.randomUUID()` at the top of a module, is also `unsupported`: the Worker does not start. The same call in a handler is supported. See [what edgefit does not see](/guide/limitations#calls-in-global-scope). The reverse also happens: [code from a string or from bytes](/targets/workerd#code-from-a-string-or-from-bytes), such as `eval`, works as a module loads and fails in a request.
 
 A reachable native addon (a `.node` file) is also `unsupported` on Workers, Vercel Edge, Netlify Edge and Deno Deploy. The finding shows the import chain to the addon. edgefit does not look inside the addon. Bun and Deno load native addons, so they give no finding. To ignore one, use an `ignore` rule with its `api`, which is `native addon <file>.node`.
 

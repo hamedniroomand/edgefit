@@ -55,6 +55,7 @@ export function globalScopeOf(target: Target): GlobalScopeData | undefined {
     ? undefined
     : {
         formOf: api => target.lookup(api).globalScope?.form,
+        startupOnly: api => target.lookup(api).startup !== undefined,
         globals: new Set([...names].filter(name => !target.globals.has(name))),
       };
 }

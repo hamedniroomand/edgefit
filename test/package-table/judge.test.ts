@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { judge, matchOf } from '@scripts/package-table/verify/judge.mjs';
+import { judge, matches, matchOf } from '@scripts/package-table/verify/judge.mjs';
 import type { RowFinding, Run, RunError } from '@scripts/package-table/verify/judge.mjs';
 import { describe, expect, it } from 'vite-plus/test';
 
@@ -190,5 +190,21 @@ describe('a fail row whose reach script finishes', () => {
       finding({ api: 'node:v8.getHeapStatistics', category: 'unsupported', level: 'warning' }),
     ];
     expect(judge({ status: 'fail', run: finished, findings }).outcome).toBe('absent');
+  });
+});
+
+describe('the refusal of generated code', () => {
+  it.each([
+    ['Function(string)', 'Code generation from strings disallowed for this context'],
+    ['eval', 'Code generation from strings disallowed for this context'],
+    [
+      'WebAssembly.Module(bytes)',
+      'WebAssembly.Module(): Wasm code generation disallowed by embedder',
+    ],
+    ['WebAssembly.compile', 'WebAssembly.compile(): Wasm code generation disallowed by embedder'],
+  ])('matches the finding %s', (api, message) => {
+    const finding = { api, level: 'error' as const, category: 'unsupported', detail: '' };
+    expect(matches({ ok: false, name: 'EvalError', message }, finding)).toBe(true);
+    expect(matches({ ok: false, name: 'Error', message: `${api} failed` }, finding)).toBe(false);
   });
 });

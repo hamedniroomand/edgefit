@@ -8,7 +8,7 @@ import { isTypeScript, parse } from './parse.ts';
 import { exportedLists } from './present-lists.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
 import { typeOnlyImports } from './type-only-imports.ts';
-import { globalScopeLoads, UsageCollector } from './usage-collector.ts';
+import { moduleLoads, UsageCollector } from './usage-collector.ts';
 import type { GlobalScopeData } from './usage-collector.ts';
 import { Walker } from './walker.ts';
 
@@ -66,8 +66,8 @@ export interface ExtractedModule {
   exportedList?: readonly string[];
   /** The module of the list that the function of `module.exports` filters, see `presentSource`. */
   presentFrom?: string;
-  /** With `globalScope`, the specifiers that the file loads in its global scope. */
-  globalScopeLoads?: ReadonlySet<string>;
+  /** With `globalScope`, the specifiers that the file loads with its global scope, see `moduleLoads`. */
+  moduleLoads?: ReturnType<typeof moduleLoads>;
 }
 
 function finish(
@@ -135,7 +135,7 @@ export function extractModule(
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
-  const loads = options.globalScope && { globalScopeLoads: globalScopeLoads(result.program) };
+  const loads = options.globalScope && { moduleLoads: moduleLoads(result.program) };
   return { ...found, ...loads, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
 }
 

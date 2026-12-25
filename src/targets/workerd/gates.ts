@@ -77,18 +77,27 @@ export function hasNodeCompat(settings: WorkerdSettings): boolean {
   return !flags.includes('no_nodejs_compat') && settings.compatibilityDate >= nodeCompatDefaultDate;
 }
 
-export function isGateOpen(gate: Gate, settings: WorkerdSettings): boolean {
+/** The flag that turns the gate off. */
+export function disableFlagOf(gate: Gate): string {
+  return gate.disableFlag ?? gate.flag.replace(/^enable_/u, 'disable_');
+}
+
+/** Whether the flag of the gate is on by its flags and date, whatever `nodejs_compat` says. */
+export function isDateGateOpen(gate: Gate, settings: WorkerdSettings): boolean {
   if (settings.compatibilityFlags.includes(gate.flag)) {
     return true;
   }
-  if (
-    settings.compatibilityFlags.includes(
-      gate.disableFlag ?? gate.flag.replace(/^enable_/u, 'disable_'),
-    )
-  ) {
-    return false;
-  }
-  return hasNodeCompat(settings) && settings.compatibilityDate >= gate.date;
+  return (
+    !settings.compatibilityFlags.includes(disableFlagOf(gate)) &&
+    settings.compatibilityDate >= gate.date
+  );
+}
+
+export function isGateOpen(gate: Gate, settings: WorkerdSettings): boolean {
+  return (
+    isDateGateOpen(gate, settings) &&
+    (settings.compatibilityFlags.includes(gate.flag) || hasNodeCompat(settings))
+  );
 }
 
 /** Gates that must all be open for this API to be native: its module's, then its member's. */

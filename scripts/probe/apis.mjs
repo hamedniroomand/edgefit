@@ -60,13 +60,22 @@ export function buildSpec(
         .map(api => ({ api, lookup: true })),
       mocked: [],
       globalScope: [],
+      startup: [],
     };
   }
   // A call in a request says nothing about global scope, so those entries are checked on their own.
   const globalScope = Object.entries(overrides).flatMap(([api, { globalScope: form }]) =>
     form === undefined ? [] : [{ api, form }],
   );
-  const names = new Set(Object.keys(overrides).filter(api => !overrides[api].globalScope));
+  // Nor does it say anything about a call as a module loads.
+  const startup = Object.entries(overrides).flatMap(([api, entry]) =>
+    entry.startup === undefined ? [] : [{ api }],
+  );
+  const names = new Set(
+    Object.keys(overrides).filter(
+      api => !overrides[api].globalScope && overrides[api].startup === undefined,
+    ),
+  );
   if (discover) {
     for (const api of kinds.keys()) {
       names.add(api);
@@ -90,5 +99,6 @@ export function buildSpec(
     ],
     mocked: mocked ? Object.keys(overrides).filter(api => overrides[api].status === 'mocked') : [],
     globalScope,
+    startup,
   };
 }

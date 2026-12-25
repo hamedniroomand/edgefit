@@ -15,6 +15,7 @@ const {
   outcomes,
   mocked,
   globalScope = {},
+  startup = {},
 } = JSON.parse(readFileSync(resultsFile, 'utf8'));
 // The netlify-min run checks the Deno version netlify-edge records, so its layer applies too.
 const overrides =
@@ -39,6 +40,10 @@ const globalTitle = 'Entries that no longer stop a Worker in global scope';
 const notStopped = Object.entries(globalScope)
   .filter(([, outcome]) => outcome !== 'stops')
   .map(([api, outcome]) => `${api}: ${outcome}`);
+const startupTitle = 'Entries that no longer work only while a module loads';
+const notGated = Object.entries(startup)
+  .filter(([, outcome]) => outcome !== 'gated')
+  .map(([api, outcome]) => `${api}: ${outcome}`);
 const proposed = section('Proposed overrides', proposeOverrides(outcomes, overrides).map(code));
 let lines;
 
@@ -51,8 +56,12 @@ if (channel === 'latest') {
     mocked,
     overrides,
   });
-  if (notStopped.length > 0) {
-    drift.sections = [{ title: globalTitle, items: notStopped }];
+  const sections = [
+    { title: globalTitle, items: notStopped },
+    { title: startupTitle, items: notGated },
+  ].filter(({ items }) => items.length > 0);
+  if (sections.length > 0) {
+    drift.sections = sections;
   }
   writeFileSync('drift.json', `${JSON.stringify(drift, null, 2)}\n`);
   lines = [
@@ -66,6 +75,7 @@ if (channel === 'latest') {
     ...section('Mocked entries that are now implemented', drift.mocksImplemented.map(code)),
     ...section('Recorded as loading, but missing in this release', drift.modulesGone.map(code)),
     ...section(globalTitle, notStopped.map(code)),
+    ...section(startupTitle, notGated.map(code)),
     ...proposed,
   ];
 } else {
@@ -82,6 +92,7 @@ if (channel === 'latest') {
     ...intro,
     ...summarizeDisagreements(disagreements, outcomes),
     ...section(globalTitle, notStopped.map(code)),
+    ...section(startupTitle, notGated.map(code)),
     ...proposed,
   ];
 }

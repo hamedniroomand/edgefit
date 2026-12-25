@@ -9,12 +9,15 @@ import path from 'node:path';
 import { workerdSettings } from '../data.mjs';
 import { compatibilityDateFor } from '../drift.mjs';
 import { globalScopeError, globalScopeWorker } from './global-scope.mjs';
+import { startupOutcome, startupWorker } from './startup.mjs';
 
 const [specFile, resultsFile] = process.argv.slice(2);
-const { globalScope = [] } = JSON.parse(readFileSync(specFile, 'utf8'));
+const { globalScope = [], startup = [] } = JSON.parse(readFileSync(specFile, 'utf8'));
 const parent = path.join(import.meta.dirname, '..');
 const directory = mkdtempSync(path.join(tmpdir(), 'edgefit-workerd-'));
 const port = 8787;
+/** The port of the last Worker that was served on its own. */
+let lastPort = port;
 const installed = createRequire(path.join(process.cwd(), 'noop.js'));
 const { version } = installed('workerd/package.json');
 const pinned = workerdSettings();
@@ -60,14 +63,14 @@ const listening = async address => {
 };
 
 /**
- * Starts a Worker that calls the API as it loads. `stops` when workerd refuses the call, `starts`
- * when the Worker answers, else the first line of what workerd said.
+ * Serves a Worker of one module in a workerd of its own, and gives what it answers to a request,
+ * or `undefined` when it does not start, with what workerd said.
  */
-async function startInGlobalScope({ api, form }, index) {
-  const own = path.join(directory, `global-${index}`);
+async function serveOwn(source, name, flags = compatibilityFlags) {
+  const own = path.join(directory, name);
   mkdirSync(own);
-  writeFileSync(path.join(own, 'worker.mjs'), globalScopeWorker(api, form));
-  const address = `127.0.0.1:${port + 1 + index}`;
+  writeFileSync(path.join(own, 'worker.mjs'), source);
+  const address = `127.0.0.1:${++lastPort}`;
   writeFileSync(
     path.join(own, 'config.capnp'),
     `using Workerd = import "/workerd/workerd.capnp";
@@ -75,7 +78,7 @@ const config :Workerd.Config = (
   services = [(name = "main", worker = (
     modules = [(name = "worker.mjs", esModule = embed "worker.mjs")],
     compatibilityDate = "${compatibilityDate}",
-    compatibilityFlags = ${JSON.stringify(compatibilityFlags)},
+    compatibilityFlags = ${JSON.stringify(flags)},
   ))],
   sockets = [(name = "http", address = "${address}", http = (), service = "main")],
 );
@@ -95,10 +98,41 @@ const config :Workerd.Config = (
   }
   server.kill();
   await closed;
+  return { answer, errors };
+}
+
+/**
+ * Starts a Worker that calls the API as it loads. `stops` when workerd refuses the call, `starts`
+ * when the Worker answers, else the first line of what workerd said.
+ */
+async function startInGlobalScope({ api, form }, index) {
+  const { answer, errors } = await serveOwn(globalScopeWorker(api, form), `global-${index}`);
   if (errors.includes(globalScopeError)) {
     return 'stops';
   }
   return answer === undefined ? (errors.trim().split('\n')[0] ?? 'no answer') : 'starts';
+}
+
+/** What the call does with the flag of the data on and off, see `startupOutcome`. */
+async function startupOf({ api }, index) {
+  const off = [...compatibilityFlags, 'disallow_eval_during_startup'];
+  const answers = [];
+  for (const [name, flags] of [
+    ['on', compatibilityFlags],
+    ['off', off],
+  ]) {
+    const { answer } = await serveOwn(startupWorker(api), `startup-${name}-${index}`, flags);
+    answers.push(answer === undefined ? undefined : JSON.parse(answer));
+  }
+  return startupOutcome(...answers);
+}
+
+async function probeStartup() {
+  const outcomes = {};
+  for (const [index, item] of startup.entries()) {
+    outcomes[item.api] = await startupOf(item, index);
+  }
+  return outcomes;
 }
 
 async function probeGlobalScope() {
@@ -122,9 +156,16 @@ try {
   }
   const results = await response.json();
   const globalOutcomes = await probeGlobalScope();
+  const startupOutcomes = await probeStartup();
   writeFileSync(
     resultsFile,
-    JSON.stringify({ ...results, globalScope: globalOutcomes, version, compatibilityDate }),
+    JSON.stringify({
+      ...results,
+      globalScope: globalOutcomes,
+      startup: startupOutcomes,
+      version,
+      compatibilityDate,
+    }),
   );
 } finally {
   server.kill();
