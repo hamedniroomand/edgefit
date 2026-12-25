@@ -73,11 +73,30 @@ export interface CheckResult {
   failed?: FailedTarget[];
 }
 
-function describeNodeEnv(nodeEnv: string | undefined, fromConfig: boolean): string {
+function describeNodeEnv(target: Target, fromConfig: string | undefined): string {
+  const nodeEnv = fromConfig ?? target.nodeEnv;
   if (nodeEnv === undefined) {
     return 'NODE_ENV not fixed, so both branches of a check are followed';
   }
-  return `NODE_ENV ${nodeEnv} (${fromConfig ? 'from the config' : "as the platform's build"})`;
+  const from =
+    fromConfig === undefined
+      ? (target.nodeEnvFrom ?? "as the platform's build")
+      : 'from the config';
+  return `NODE_ENV ${nodeEnv} (${from})`;
+}
+
+/** What the build of the target replaces. `env.NODE_ENV` of the config wins over its `define`. */
+function bundlingOf(
+  target: Target,
+  config: EdgefitConfig,
+): Pick<Parameters<typeof resolveGraph>[0], 'alias' | 'define' | 'nodeEnv'> {
+  const { alias } = target;
+  const nodeEnv = config.env?.NODE_ENV ?? target.nodeEnv;
+  if (nodeEnv === undefined || target.define === undefined) {
+    return { alias, nodeEnv, define: target.define };
+  }
+  const { 'process.env.NODE_ENV': _covered, ...define } = target.define;
+  return { alias, nodeEnv, define };
 }
 
 /** The levels and ignore rules of the config, the options that the project sets, and the reviewed data that the findings read. */
@@ -99,7 +118,7 @@ function findingOptions(
 /** The options of the scan of one target. A file lists each option path that the data names and it sets. */
 function scanOptionsOf(
   target: Target,
-  nodeEnv: string | undefined,
+  bundling: ReturnType<typeof bundlingOf>,
   isBuilt: boolean,
   options: CheckOptions,
 ): Parameters<typeof scanModules>[3] {
@@ -108,7 +127,7 @@ function scanOptionsOf(
     lazyNodeImports: target.lazyNodeImports,
     // Build output may be deployed as it is, so a load in it need not go through a bundler again.
     failsBuildOnMissing: target.failsBuildOnMissing === true && !isBuilt,
-    nodeEnv,
+    ...bundling,
     leaveOutMissingPeers: options.missingPeersAsNotes,
     byExport: options.byExport,
     optionPaths: unreachedOptionPaths(loadUnreached()),
@@ -125,13 +144,13 @@ async function checkTarget(
 ): Promise<TargetReport> {
   const config = options.config ?? {};
   const conditions = [...(config.conditions ?? []), ...target.info.conditions];
-  const nodeEnv = config.env?.NODE_ENV ?? target.nodeEnv;
+  const bundling = bundlingOf(target, config);
   const graph = await resolveGraph({
     root,
     entries,
     conditions,
     platform: target.resolvePlatform,
-    nodeEnv,
+    ...bundling,
     plugins: target.resolvePlugins,
     runtimeSchemes: target.runtimeSchemes,
   });
@@ -140,7 +159,7 @@ async function checkTarget(
     graph,
     root,
     target.globals,
-    scanOptionsOf(target, nodeEnv, isBuilt, options),
+    scanOptionsOf(target, bundling, isBuilt, options),
   );
   const { modules, notes, supplied } = shownModules(scanned.modules, root, isBuilt);
   // Build output holds the code of the project and of its packages in the same files, so an option
@@ -153,7 +172,7 @@ async function checkTarget(
   return {
     target: {
       ...target.info,
-      settings: `${target.info.settings}, entries from ${source}, ${describeNodeEnv(nodeEnv, config.env?.NODE_ENV !== undefined)}`,
+      settings: `${target.info.settings}, entries from ${source}, ${describeNodeEnv(target, config.env?.NODE_ENV)}`,
       conditions,
       notes: [...target.info.notes, ...entryNotes, ...notes],
     },

@@ -1,3 +1,4 @@
+import { writtenSpecifier } from '@/data/builtins.ts';
 import type { ModuleGraph } from '@/resolve/graph.ts';
 import type { PackageResolver } from '@/resolve/packages.ts';
 
@@ -5,9 +6,11 @@ import type { PackageResolver } from '@/resolve/packages.ts';
 export class ImportChains {
   readonly #parents = new Map<string, string | undefined>();
   readonly #packages: PackageResolver;
+  readonly #graph: ModuleGraph;
 
   public constructor(graph: ModuleGraph, packages: PackageResolver) {
     this.#packages = packages;
+    this.#graph = graph;
     const queue = [...graph.entries];
     for (const entry of queue) {
       this.#parents.set(entry, undefined);
@@ -23,6 +26,12 @@ export class ImportChains {
     }
   }
 
+  /** The specifier that an alias replaced to reach `file` from its parent. */
+  #aliasTo(parent: string | undefined, file: string): string | undefined {
+    const links = parent === undefined ? [] : (this.#graph.modules.get(parent)?.links ?? []);
+    return links.find(link => link.path === file && link.alias === true)?.original;
+  }
+
   /** Display names from the entry to `file`, with each package's internal files collapsed into its name. */
   public chainTo(file: string): string[] {
     const files: string[] = [];
@@ -34,11 +43,16 @@ export class ImportChains {
       files.unshift(current);
     }
     const chain: string[] = [];
+    let last: string | undefined;
     for (const current of files) {
       const name = this.#packages.packageFor(current)?.name ?? current;
-      if (chain.at(-1) !== name) {
+      const alias = this.#aliasTo(this.#parents.get(current), current);
+      if (alias !== undefined) {
+        chain.push(`${writtenSpecifier(alias)} (alias ${name})`);
+      } else if (last !== name) {
         chain.push(name);
       }
+      last = name;
     }
     return chain;
   }

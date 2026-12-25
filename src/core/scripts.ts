@@ -32,6 +32,8 @@ export interface ScanOptions {
   /** The target's bundler fails on a runtime module it lacks, see `Target.failsBuildOnMissing`. */
   failsBuildOnMissing?: boolean;
   nodeEnv: string | undefined;
+  /** The constants of the bundler config, see `Target.define`. */
+  define?: Readonly<Record<string, string>> | undefined;
   /** Do not report an optional peer dependency that is not installed. The caller lists it instead. */
   leaveOutMissingPeers?: boolean;
   /** Name the exports of the entry's package that reach a usage, when only some of them do. */
@@ -110,6 +112,8 @@ function extractOne(
     keepUnusedImports:
       isProjectScript(file) && keepsUnusedImports(path.resolve(root, file), root, tsconfigs),
     nodeEnv: options.nodeEnv,
+    define: options.define,
+    aliased: new Set(module.aliased),
     nativeSpecifiers: native.specifiers(file, module),
     importedModules,
     importedStrings,

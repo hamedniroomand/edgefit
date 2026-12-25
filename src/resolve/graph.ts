@@ -8,7 +8,7 @@ import { toResolveError } from './errors.ts';
 import { acceptMissingRequires } from './missing-requires.ts';
 import { isNodeMode } from './node-mode.ts';
 import { acceptMissingPeers, importKey, moduleName } from './optional-peers.ts';
-import { graphPlugins } from './plugins.ts';
+import { graphPlugins, linksOf } from './plugins.ts';
 import { acceptMissingModules } from './runtime-externals.ts';
 import { tsconfigRawFor } from './tsconfig.ts';
 
@@ -16,10 +16,12 @@ import { tsconfigRawFor } from './tsconfig.ts';
 export interface ImportLink {
   /** The imported module, as a key of `ModuleGraph.modules`. */
   path: string;
-  /** The specifier as written in the source, when esbuild kept it. */
+  /** The specifier as written in the source, when esbuild kept it. See `alias`. */
   original: string | undefined;
   /** esbuild's kind: `import-statement`, `dynamic-import`, `require-call`, and others. */
   kind: string;
+  /** Set when the specifier is a key of the bundler's `alias`, see `aliasedSpecifier`. */
+  alias?: true;
 }
 
 export interface GraphModule {
@@ -30,6 +32,8 @@ export interface GraphModule {
   /** The externals that are optional peer dependencies which are not installed. */
   missingPeers: string[];
   missingRequires?: string[];
+  /** The specifiers of the module that the bundler's `alias` replaces, as written. */
+  aliased?: string[];
   /** The externals of another runtime that esbuild cannot resolve, so its build fails. */
   brokenImports?: string[];
   /** Specifiers that the `browser` field maps to an empty module. */
@@ -55,6 +59,10 @@ export interface ResolveOptions {
   platform: 'browser' | 'node';
   /** What `process.env.NODE_ENV` is replaced with, so an import in a removed branch is not followed. */
   nodeEnv: string | undefined;
+  /** The `alias` of the target's bundler config. */
+  alias?: Parameters<typeof graphPlugins>[0]['alias'];
+  /** The `define` of the target's bundler config, without what `nodeEnv` covers. */
+  define?: Readonly<Record<string, string>> | undefined;
   /** The runtime modules the target provides. Left out, it provides none. */
   runtimeSchemes?: Parameters<typeof graphPlugins>[0]['runtimeSchemes'];
   /** Target resolvers that run before edgefit's own. */
@@ -106,7 +114,7 @@ async function bundleMetafile(
   missingRequires: Set<string>,
   broken: Set<string>,
 ): Promise<Metafile> {
-  const define: Record<string, string> = {};
+  const define: Record<string, string> = { ...options.define };
   if (options.nodeEnv !== undefined) {
     define['process.env.NODE_ENV'] = JSON.stringify(options.nodeEnv);
   }
@@ -183,15 +191,12 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
       item => item.external !== true && !item.path.startsWith(disabledPrefix),
     );
     const imports = internal.map(item => item.path);
-    const links = internal.map(item => ({
-      path: item.path,
-      original: item.original,
-      kind: item.kind,
-    }));
+    const { links, aliased } = linksOf(internal, options.alias);
     const externals = input.imports.filter(item => item.external === true).map(item => item.path);
     modules.set(file, {
       imports,
       links,
+      aliased,
       externals,
       missingPeers: externals.filter(item =>
         accepted.has(importKey(path.resolve(options.root, file), item)),

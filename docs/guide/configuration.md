@@ -125,6 +125,8 @@ export default defineConfig({
 
 By default these come from `wrangler.jsonc`, `wrangler.json` or `wrangler.toml` in the root, then from the data's own settings. Set `wranglerConfig: false` to ignore the wrangler config.
 
+The `alias` and `define` of the wrangler config apply too, see [alias and define](/targets/workerd#alias-and-define). edgefit has no `alias` option of its own.
+
 ### Bun
 
 ```ts
@@ -157,7 +159,7 @@ Used by `netlify-edge`. By default edgefit looks for `netlify.toml` in the root,
 
 ## Environment
 
-edgefit treats `process.env.NODE_ENV` as a constant, as the platform's production build does, so code that only runs in development is not checked. The default is what the platform's build uses: `production` on `workerd`, `netlify-edge` and `vercel-edge`. Bun and Deno set no value, so on `bun`, `deno` and `deno-deploy` both branches of a check are followed. The report says which one was used. To set a value, for example to check the development build:
+edgefit treats `process.env.NODE_ENV` as a constant, as the platform's production build does, so code that only runs in development is not checked. The default is what the platform's build uses: `production` on `workerd`, `netlify-edge` and `vercel-edge`. Bun and Deno set no value, so on `bun`, `deno` and `deno-deploy` both branches of a check are followed. The report says which one was used. On `workerd`, a `define` of `process.env.NODE_ENV` in the wrangler config replaces the default. To set a value, for example to check the development build:
 
 ```ts
 export default defineConfig({
