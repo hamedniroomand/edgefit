@@ -138,3 +138,6 @@ EDGEFIT_DEBUG_TRACE=errors edgefit package undici --target workerd
 | `0`  | No error-level findings (for `diff`: nothing that matches `--fail-on`)                                                     |
 | `1`  | Error-level findings (for `diff`: findings that match `--fail-on`)                                                         |
 | `2`  | Invalid arguments or config, a project that could not be resolved, or a target that could not be checked while others were |
+| `3`  | An unexpected error in edgefit. The stack trace is on stderr, after a line with the link to report the bug                 |
+
+With `--format json`, `check`, `compare`, `diff` and `package` also print an [error document](/reference/json#errors) on stdout when they stop with `2` or `3`.

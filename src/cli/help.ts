@@ -56,5 +56,6 @@ Usage for package: edgefit package <name[@version]|dir|file.tgz> [options]
   --format <format>  Output format: text, json. Default: text
   --no-color         Disable colored output
 
-Exit codes: 0 no errors, 1 findings at error level, 2 invalid input or project.
+Exit codes: 0 no errors, 1 findings at error level, 2 invalid input or project,
+3 unexpected error in edgefit.
 `;

@@ -12,13 +12,37 @@ Every command that takes `--format json` prints a versioned object. `version` ch
 
 ## Schema and stability
 
-The schema of the `check` report, version 2, is at [`/schema/report-v2.json`](https://edgefit.kitdev.space/schema/report-v2.json). It is JSON Schema draft-07. A later report version gets its own file, so this URL never changes meaning. The schema lists the required fields and allows unknown fields, so a report with a new field still validates.
+The schema of the `check` report, version 2, and of the [error document](#errors), is at [`/schema/report-v2.json`](https://edgefit.kitdev.space/schema/report-v2.json). It is JSON Schema draft-07. A later report version gets its own file, so this URL never changes meaning. The schema lists the required fields and allows unknown fields, so a report with a new field still validates.
 
 The npm package includes the schema of the version you install. Import it as `edgefit/schema/report-v2.json` to validate a report offline.
 
 A test in the edgefit repository checks reports from real fixture projects against a strict copy of the schema that rejects unknown fields. A change to the report fails the build unless the schema changes with it.
 
 A change is breaking when it removes a field, renames a field, changes the type of a field, or changes what a value means. A breaking change raises `version`. Adding a field, adding a value to `category` or `suggestion.kind`, and adding a target is not breaking. Read a report with code that ignores fields it does not know.
+
+## Errors
+
+With `--format json`, `check`, `compare`, `diff` and `package` print one document on stdout when they stop with exit code `2` or `3`. stderr has the message and the hint as plain text, with a stack trace for exit code `3`.
+
+```json
+{
+  "version": 2,
+  "error": {
+    "kind": "input",
+    "message": "Could not resolve the module graph: …",
+    "hint": "Install the project dependencies first, and check the entry and tsconfig paths."
+  }
+}
+```
+
+| Code | `kind`     | Meaning                                                                                                                          |
+| ---- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | none       | A report without error-level findings                                                                                            |
+| `1`  | none       | A report with error-level findings                                                                                               |
+| `2`  | `input`    | Invalid arguments or config, or edgefit cannot resolve the project                                                               |
+| `3`  | `internal` | An unexpected error in edgefit. Please [report it](https://github.com/hamedniroomand/edgefit/issues/new?template=bug-report.yml) |
+
+`hint` is the next step to take. It is left out when there is none. A run where some targets were checked and others failed exits with `2` and prints its report, with a [`failed`](#check) list.
 
 ## check
 
