@@ -50,6 +50,10 @@ export interface ModuleUsages {
   usages: Usage[];
 }
 
+/** Whether the module is code of the project: no package owns it, and it is not build output. */
+const isOwnCode = (module: ModuleUsages): boolean =>
+  module.package === undefined && module.buildOutput !== true;
+
 export interface FindingOptions {
   target: Target;
   levels: Record<Category, Level>;
@@ -192,7 +196,7 @@ function toFinding(
   usage: Usage,
   options: FindingOptions,
 ): Finding | undefined {
-  const classification = classify(usage, options.target);
+  const classification = classify(usage, options.target, isOwnCode(module));
   if (classification === undefined) {
     return undefined;
   }
@@ -269,13 +273,14 @@ export function collectFindings(
 export function collectSupported(modules: readonly ModuleUsages[], target: Target): SupportedApi[] {
   const supported = new Map<string, SupportedApi>();
   for (const module of modules) {
+    const own = isOwnCode(module);
     for (const usage of module.usages) {
       const key = `${usage.display}\0${module.package?.name ?? '.'}`;
       if (
         usage.kind === 'api' &&
         !supported.has(key) &&
-        !dependsOnOptions(usage, target) &&
-        classify(usage, target) === undefined
+        !dependsOnOptions(usage, target, own) &&
+        classify(usage, target, own) === undefined
       ) {
         supported.set(key, {
           api: usage.display,

@@ -55,7 +55,7 @@ Each runtime has its own column of the names that it has:
 - The Netlify column is the list of these names in the production witness of a Netlify Edge Function. Deno 2.3.1 has the same names, except `window`.
 - Vercel Edge has no column, so no name is present there. No name is in the middleware names of the Vercel witness or in `@edge-runtime/vm` 5.0.0.
 
-The web API data and the overrides win for a name that they also describe. A finding for one of these names is reported only when the code reads the plain name as the module loads, see [Browser globals by their bare name](/guide/findings#browser-globals-by-their-bare-name). The list ends at TypeScript 5.9.3, so a global that a later release adds is not in it, see [Limitations](/guide/limitations#the-data-has-an-age).
+The web API data and the overrides win for a name that they also describe. A finding for one of these names is reported only when the code reads the plain name as the module loads, see [Browser globals by their bare name](/guide/findings#browser-globals-by-their-bare-name). `Deno` and `Bun` are not in this list, and a read of them in your own code is reported also in a function, see [Deno and Bun in your own code](/guide/findings#deno-and-bun-in-your-own-code). The list ends at TypeScript 5.9.3, so a global that a later release adds is not in it, see [Limitations](/guide/limitations#the-data-has-an-age).
 
 ### Target settings
 

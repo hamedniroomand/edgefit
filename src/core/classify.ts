@@ -1,5 +1,6 @@
 import { isSyntheticLeaf } from '@/data/builtins.ts';
 import type { LookupResult, OptionMatch, Status } from '@/data/dump.ts';
+import { isRuntimeGlobal } from '@/extract/kept-checks.ts';
 import type { Target } from '@/targets/index.ts';
 import type { Category, PassedKey, Suggestion, Usage } from '@/types.ts';
 
@@ -64,14 +65,17 @@ function alwaysFails(usage: Usage, result: LookupResult): boolean {
 /**
  * Whether a usage says nothing about support: a call that only counts for options, or an API
  * that fails only for some options, so a call that passes none of them is not a proof. A read of a
- * global that only counts at load says nothing when it does not run at load.
+ * global that only counts at load says nothing when it does not run at load. `own` says that the
+ * usage is in the project's own code.
  */
-export function dependsOnOptions(usage: Usage, target: Target): boolean {
+export function dependsOnOptions(usage: Usage, target: Target, own = false): boolean {
   if (usage.api === undefined) {
     return usage.onlyForOptions === true;
   }
   const result = target.lookup(usage.api);
-  return usage.onlyForOptions === true || result.options !== undefined || isLazyRead(usage, result);
+  return (
+    usage.onlyForOptions === true || result.options !== undefined || isLazyRead(usage, result, own)
+  );
 }
 
 /**
@@ -80,23 +84,29 @@ export function dependsOnOptions(usage: Usage, target: Target): boolean {
  * edgefit cannot read: the module loads, and the read runs only on a runtime that has the global.
  * `loadOnly: 'bare'` limits a read of the plain name to a read at load. `loadOnly: true` also
  * limits every other read, because a read through the global object gives `undefined` and does
- * not throw.
+ * not throw. In the project's own code, `loadOnly: 'bare'` does not limit a read of `Deno` or
+ * `Bun`, unless the file sets that global itself or keeps a check of it, see `handledByFile`.
  */
-function isLazyRead(usage: Usage, result: LookupResult): boolean {
+function isLazyRead(usage: Usage, result: LookupResult, own: boolean): boolean {
   const { loadOnly } = result;
   if (loadOnly === 'bare') {
-    return usage.bare === true && usage.atLoad !== true;
+    const reported = own && isRuntimeGlobal(usage.api?.path[0]) && usage.handledByFile !== true;
+    return usage.bare === true && usage.atLoad !== true && !reported;
   }
   return loadOnly === true && !(usage.bare === true && usage.atLoad === true);
 }
 
-function classifyApi(usage: Usage, target: Target): Classification | undefined {
+function classifyApi(usage: Usage, target: Target, own: boolean): Classification | undefined {
   if (usage.api === undefined) {
     return undefined;
   }
   const result = target.lookup(usage.api);
   const statusCategory = categoryByStatus[result.status];
-  if (statusCategory === undefined || isOptionMiss(usage, result) || isLazyRead(usage, result)) {
+  if (
+    statusCategory === undefined ||
+    isOptionMiss(usage, result) ||
+    isLazyRead(usage, result, own)
+  ) {
     return undefined;
   }
   const category = alwaysFails(usage, result) ? 'unsupported' : (result.category ?? statusCategory);
@@ -113,7 +123,7 @@ function classifyApi(usage: Usage, target: Target): Classification | undefined {
  * A dynamic access is only worth reporting when it could reach something unsupported,
  * and only once: if the API it starts from is itself unsupported, that finding covers it.
  */
-function classifyDynamic(usage: Usage, target: Target): Classification | undefined {
+function classifyDynamic(usage: Usage, target: Target, own: boolean): Classification | undefined {
   const reason = usage.reason ?? 'it cannot be analyzed statically';
   // An export adds no way to reach a global that any code does not already have. The use site is checked.
   if (
@@ -126,13 +136,13 @@ function classifyDynamic(usage: Usage, target: Target): Classification | undefin
   if (usage.api !== undefined) {
     const result = target.lookup(usage.api);
     // A leaf such as `(dynamic)` names this very usage, so no other finding covers it.
-    const own = isSyntheticLeaf(usage.api.path);
-    if (own && result.status !== 'supported') {
-      return classifyApi(usage, target);
+    const leaf = isSyntheticLeaf(usage.api.path);
+    if (leaf && result.status !== 'supported') {
+      return classifyApi(usage, target, own);
     }
     // An API that fails only for some options has a finding only for a call that passes one.
     const covered = result.status !== 'supported' && result.options === undefined;
-    if (!own && (covered || !target.hasProblemsBelow(usage.api))) {
+    if (!leaf && (covered || !target.hasProblemsBelow(usage.api))) {
       return undefined;
     }
   }
@@ -161,13 +171,14 @@ function classifyFile(usage: Usage, target: Target): Classification | undefined 
       };
 }
 
-export function classify(usage: Usage, target: Target): Classification | undefined {
+/** `own` says that the usage is in the project's own code, not in a package or in build output. */
+export function classify(usage: Usage, target: Target, own = false): Classification | undefined {
   switch (usage.kind) {
     case 'api': {
-      return classifyApi(usage, target);
+      return classifyApi(usage, target, own);
     }
     case 'dynamic': {
-      return classifyDynamic(usage, target);
+      return classifyDynamic(usage, target, own);
     }
     case 'mocked': {
       return {

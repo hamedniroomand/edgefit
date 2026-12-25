@@ -5,6 +5,8 @@ import type { NodeOf } from './ast.ts';
 import { patternNames } from './declarations.ts';
 import { testsPresent } from './fallback-reads.ts';
 
+export { markHandledGlobals } from './kept-checks.ts';
+
 const bindable = new Set(['Identifier', 'MemberExpression', 'CallExpression', 'ImportExpression']);
 
 type Tally = { writes: number; declarations: number; value: Node | undefined };

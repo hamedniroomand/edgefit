@@ -1,7 +1,7 @@
 import { collectShape } from '@/trace/shape.ts';
 import type { ModuleShape } from '@/trace/shape.ts';
 
-import { findAssigned, findAssignedOptions } from './assigned.ts';
+import { findAssigned, findAssignedOptions, markHandledGlobals } from './assigned.ts';
 import { findFunctions } from './call-keys.ts';
 import { findImportWrappers } from './import-wrappers.ts';
 import { isTypeScript, parse } from './parse.ts';
@@ -106,7 +106,8 @@ export function extractModule(
     );
     return finish(collector);
   }
-  const { body } = result.program;
+  const { program } = result;
+  const { body } = program;
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
@@ -123,9 +124,10 @@ export function extractModule(
     options.imported,
   );
   if (options.requiredLists !== undefined) walker.scope.required = options.requiredLists;
-  walker.visit(result.program);
+  walker.visit(program);
   collector.omitMainFunctions(body, functions, walker.mainOnlyNodes);
   collector.guardFunctions(body, named, walker.functionReads);
+  markHandledGlobals(collector.usages, program, collector.setAnywhere);
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));

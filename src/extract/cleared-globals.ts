@@ -84,6 +84,7 @@ export function noteGlobalWrite(
   if (name === undefined) {
     return;
   }
+  context.collector.setAnywhere.add(name);
   // A write in a branch or a `try` may run, and then the read after it may find the global. A
   // write in a function may never run, and edgefit reports only a read that certainly fails.
   if (!insideFunction(context.collector.stack)) {

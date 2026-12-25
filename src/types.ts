@@ -94,6 +94,11 @@ export interface Usage {
   /** Set for a read of such a global when the code names it on its own, such as `document`, not as a member of `globalThis`. */
   bare?: true;
   /**
+   * Set for a `bare` read of `Deno` or `Bun` when the file deals with a missing one in a way that
+   * edgefit may not follow: a line, also in a function, sets the global, or keeps a check of it.
+   */
+  handledByFile?: true;
+  /**
    * Set for code that the bundler wrote, such as Turbopack's module for a Node.js built-in. A
    * sourcemap can give it the file of the code before it, so edgefit does not map it through a
    * sourcemap.
