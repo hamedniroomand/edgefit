@@ -103,6 +103,78 @@
     ]
   },
   "apis": {
+    "Deno.serve": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Export a default object with a `fetch` handler that takes the request and returns a `Response`.",
+        "source": "https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.env*": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Use the `env` of the handler, or `process.env`, which holds the Worker's variables and secrets with `nodejs_compat` and a compatibility date of 2025-04-01 or later.",
+        "source": "https://developers.cloudflare.com/workers/runtime-apis/nodejs/process/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.cron": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Add a cron trigger to the Worker config and do the job in a `scheduled` handler. Cron triggers run on UTC time.",
+        "source": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.openKv": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Use a storage binding. Workers KV fits read-heavy data that may be eventually consistent, and Durable Objects fit strongly consistent, transactional storage.",
+        "source": "https://developers.cloudflare.com/workers/platform/storage-options/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.readTextFile*": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "For a file that ships with the code, import it: `.txt`, `.html` and `.sql` files give text, `.bin` files give bytes. A file that anyone may see can also be a static asset.",
+        "source": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.readFile*": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "For a file that ships with the code, import it: `.txt`, `.html` and `.sql` files give text, `.bin` files give bytes. A file that anyone may see can also be a static asset.",
+        "source": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.upgradeWebSocket": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Create a `WebSocketPair`, call `accept()` on one end, and return the other end in a `Response` with status 101.",
+        "source": "https://developers.cloudflare.com/workers/examples/websockets/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "Deno.Command": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "A Worker has no working `node:child_process`, only a stub, so do not move the call there. Do the work outside the Worker.",
+        "source": "https://developers.cloudflare.com/workers/runtime-apis/nodejs/",
+        "reviewed": "2026-12-25"
+      }
+    ],
     "WebAssembly.compile": [
       {
         "targets": ["workerd"],
