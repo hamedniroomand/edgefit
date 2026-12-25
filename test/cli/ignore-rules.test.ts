@@ -33,6 +33,7 @@ function project(config: EdgefitConfig): string {
   const root = mkdtempSync(path.join(tmpdir(), 'edgefit-ignore-'));
   const files = {
     'src/index.ts': source,
+    'src/other.ts': source,
     'wrangler.json': JSON.stringify(wrangler),
     'edgefit.config.mjs': `export default ${JSON.stringify(config)};`,
   };
@@ -100,13 +101,14 @@ describe('a run that cannot judge the ignore rules', () => {
     ['--target leaves out a configured target', two, ['--target', 'workerd']],
     ['--target leaves out the default target', { ignore: [unused] }, ['--target', 'bun']],
     ['--entry replaces what the targets find', { ignore: [unused] }, ['--entry', 'src/index.ts']],
-    ['--entry leaves out a configured entry', entry, ['--entry', 'src/other*.ts']],
+    ['--entry leaves out a configured entry', entry, ['--entry', 'src/other.ts']],
     ['--env names another environment', { ignore: [unused] }, ['--env', 'production']],
     ['--built scans the output', { ignore: [unused] }, ['--built', 'src/index.ts']],
     ['a target is skipped', { targets: ['workerd', 'vercel-edge'], ignore: [unused] }, []],
   ])('gives no note when %s', async (_name, config, argv) => {
     const { output } = await check(config, argv);
 
+    expect(output).toContain('  entry src/');
     expect(output).not.toContain('matches no finding');
   });
 
