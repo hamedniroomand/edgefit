@@ -48,6 +48,7 @@ A setting always wins, because it is the smallest change. A finding in code that
 }
 ```
 
+- A native addon has the API `native addon <name>`. Key its fix in `apis`: the finding is in the file that imports the addon, not in the addon.
 - `packages` is keyed by the name of the package the finding is in. `apis` is keyed by the API as reports show it, such as `node:fs.watch`. A trailing `*` matches a prefix.
 - The entry for the package wins over the one for the API. `apis` inside a package entry limits it to those APIs. Among `apis` keys, an exact key wins over a prefix, and a longer prefix over a shorter one, whatever order the file lists them in.
 - `globalScope: true` makes the entry the fix for a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), and for no other finding. Such a finding takes no entry without it.

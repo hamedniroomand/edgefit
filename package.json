@@ -72,6 +72,7 @@
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "catalog:",
     "ajv": "^8.20.0",
+    "bcryptjs": "^3.0.3",
     "typescript": "^7.1.2",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
