@@ -37,9 +37,19 @@ describe('the fixes for packages that fail on workerd', () => {
       'node:worker_threads.Worker: On Cloudflare Workers,',
     ]);
   });
+});
 
-  it.each(['netlify-edge', 'vercel-edge'] as const)('gives none of them for %s', async target => {
-    const [onWorkers, lines] = await Promise.all([fixLines('workerd'), fixLines(target)]);
+describe('where these fixes do not belong', () => {
+  it.each([
+    ['netlify-edge', 'src/index.js'],
+    ['vercel-edge', 'src/index.js'],
+    ['netlify-edge', 'src/storage.js'],
+    ['vercel-edge', 'src/storage.js'],
+  ] as const)('gives none of them for %s in %s', async (target, entry) => {
+    const [onWorkers, lines] = await Promise.all([
+      fixLines('workerd', entry),
+      fixLines(target, entry),
+    ]);
     expect(lines).not.toEqual([]);
     expect(lines.filter(line => onWorkers.includes(line))).toEqual([]);
   });
