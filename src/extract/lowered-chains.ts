@@ -1,7 +1,6 @@
-import { visitorKeys } from 'oxc-parser';
 import type { Node } from 'oxc-parser';
 
-import { chainTemps, staticKey } from './ast.ts';
+import { childNodes, chainTemps, staticKey } from './ast.ts';
 import type { NodeOf } from './ast.ts';
 import { chainOf, rebase } from './lowered-rebase.ts';
 import { isTemp, nullishOf, parens, testOf } from './lowered-tests.ts';
@@ -96,20 +95,11 @@ function testedChain(
     : undefined;
 }
 
-const isNode = (value: unknown): value is Node =>
-  typeof value === 'object' && value !== null && 'type' in value;
-
 /** Whether `node` holds a name `name`. */
 function mentions(node: Node, name: string): boolean {
-  if (node.type === 'Identifier') {
-    return node.name === name;
-  }
-  const record = node as unknown as Record<string, unknown>;
-  return (visitorKeys[node.type] ?? []).some(key => {
-    const value = record[key];
-    const items = Array.isArray(value) ? value : [value];
-    return items.some(item => isNode(item) && mentions(item, name));
-  });
+  return node.type === 'Identifier'
+    ? node.name === name
+    : childNodes(node).some(child => mentions(child, name));
 }
 
 /**
@@ -220,7 +210,7 @@ function deletedOr(node: NodeOf<'LogicalExpression'>): Node | undefined {
  * `(t = V) == null || delete t.y` give `delete (t = V)?.y`, and `(V?.y).call(t)` gives
  * `(V?.y)()`. The assignment stays, so `t` is still set, and passes its value on.
  */
-function restored(node: Node, ancestors: readonly Node[]): Node | undefined {
+export function restored(node: Node, ancestors: readonly Node[]): Node | undefined {
   if (node.type === 'CallExpression') {
     return calledChain(node);
   }
@@ -263,28 +253,4 @@ function restored(node: Node, ancestors: readonly Node[]): Node | undefined {
   return nullishOf(fallback) === 'undefined' && rebase(value, test.temp)
     ? chainOf(value, node)
     : undefined;
-}
-
-/**
- * Restores each `V?.y`, `V ?? y` and `delete V?.y` that TypeScript, Babel or esbuild compiled for a target older
- * than ES2020, in place, so the walk reads the source form. Children first, so that nested
- * chains compose. Returns the node, or the node that replaces it.
- */
-export function restoreChains(node: Node, ancestors: Node[] = []): Node {
-  const record = node as unknown as Record<string, unknown>;
-  ancestors.push(node);
-  for (const key of visitorKeys[node.type] ?? []) {
-    const value = record[key];
-    if (Array.isArray(value)) {
-      for (const [index, item] of value.entries()) {
-        if (isNode(item)) {
-          value[index] = restoreChains(item, ancestors);
-        }
-      }
-    } else if (isNode(value)) {
-      record[key] = restoreChains(value, ancestors);
-    }
-  }
-  ancestors.pop();
-  return restored(node, ancestors) ?? node;
 }

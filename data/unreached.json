@@ -3,6 +3,64 @@
   "description": "Code that a package ships and a bundler includes, but that does not run on the target. A finding in a listed file for a listed API is reported as guarded, with the reason, and never fails a check. Each entry names the package, the versions it was read in, the file inside the package, the APIs as shown in reports, the target, why the code is not reached, and where the reason is stated. An entry can also name `options` that make the code run. An option is a name, such as `http2`, or a path, such as `auth.lock`, which is a property `lock` in an object literal that is the value of the property `auth`. A project that sets one of them gets the ordinary finding instead, and the entry applies to every other project. In build output the entry always applies. An entry can also list `guards`: the other files of the package that hold the condition that the reason names. The weekly check flags an entry whose file, guard files or APIs no longer match, and a release that no entry covers. It opens a pull request that widens the newest range of a package when every file that range names, and every file that those entries list in `guards`, has the same bytes in the new release and in the last release of the range.",
   "entries": [
     {
+      "package": "core-js",
+      "versions": { "min": "3.23.0", "max": "3.52.0" },
+      "file": "internals/function-bind.js",
+      "guards": ["internals/function-bind-native.js"],
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "This implementation of Function.prototype.bind is taken only when the runtime has no native bind. Workers have it, so the call of Function never runs.",
+      "source": "https://github.com/zloirock/core-js/blob/v3.52.0/packages/core-js/internals/function-bind.js"
+    },
+    {
+      "package": "core-js-pure",
+      "versions": { "min": "3.23.0", "max": "3.52.0" },
+      "file": "internals/function-bind.js",
+      "guards": ["internals/function-bind-native.js"],
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "This implementation of Function.prototype.bind is taken only when the runtime has no native bind. Workers have it, so the call of Function never runs.",
+      "source": "https://github.com/zloirock/core-js/blob/v3.52.0/packages/core-js/internals/function-bind.js"
+    },
+    {
+      "package": "zod",
+      "versions": { "min": "3.25.76", "max": "4.6.7" },
+      "file": "v4/core/doc.js",
+      "guards": ["v4/core/schemas.js", "v4/core/util.js"],
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "Only the fast path of an object schema calls this function. It runs only when util.allowsEval is true, and that is false where navigator.userAgent includes Cloudflare, as on Workers.",
+      "source": "https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/util.ts"
+    },
+    {
+      "package": "zod",
+      "versions": { "min": "3.25.76", "max": "4.6.7" },
+      "file": "v4/core/doc.cjs",
+      "guards": ["v4/core/schemas.cjs", "v4/core/util.cjs"],
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "Only the fast path of an object schema calls this function. It runs only when util.allowsEval is true, and that is false where navigator.userAgent includes Cloudflare, as on Workers.",
+      "source": "https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/util.ts"
+    },
+    {
+      "package": "zod",
+      "versions": { "min": "4.5.0", "max": "4.6.7" },
+      "file": "v4/core/compile.js",
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "compile() and zod/compile catch the error of this call and keep the parser that needs no code from a string, so a request that runs them still works. Only compile(schema, { strict: true }) throws.",
+      "source": "https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/compile.ts"
+    },
+    {
+      "package": "zod",
+      "versions": { "min": "4.5.0", "max": "4.6.7" },
+      "file": "v4/core/compile.cjs",
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "compile() and zod/compile catch the error of this call and keep the parser that needs no code from a string, so a request that runs them still works. Only compile(schema, { strict: true }) throws.",
+      "source": "https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/compile.ts"
+    },
+    {
       "package": "function-bind",
       "versions": { "min": "1.1.2", "max": "1.1.2" },
       "file": "implementation.js",
