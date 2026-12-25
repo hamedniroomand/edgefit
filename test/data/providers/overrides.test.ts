@@ -196,3 +196,41 @@ describe('overrides provider, entries that only a read at load fails', () => {
     );
   });
 });
+
+const scoped = (entry: Record<string, unknown>): string =>
+  dataDirectoryWith({
+    'source.json': {
+      sources: [{ provider: 'overrides/workerd', url, license: 'MIT', versions: { workerd: '1' } }],
+    },
+    'overrides/workerd.json': {
+      modules: {},
+      apis: { 'crypto.randomUUID': { note: 'no', source: 'crypto.ts', ...entry } },
+    },
+  });
+
+describe('globalScope overrides', () => {
+  it('adds to the result of the API, and replaces nothing', () => {
+    const directory = scoped({ status: 'supported', globalScope: 'call' });
+    const tree = {
+      baseline: { crypto: { randomUUID: 'function', hash: 'function' } },
+      runtime: { crypto: { randomUUID: 'function', hash: 'function' } },
+      source: { provider: 'matrix', version: '1' },
+    };
+    const index = new CompatIndex(tree, overridesProvider('workerd').load(directory));
+    expect(index.lookup({ module: 'crypto', path: ['randomUUID'] })).toEqual({
+      status: 'supported',
+      globalScope: { form: 'call', note: 'no', source: `${url}/crypto.ts` },
+    });
+    expect(index.hasProblemsBelow({ module: 'crypto', path: [] })).toBe(false);
+  });
+
+  it.each([
+    { status: 'supported', globalScope: 'always' },
+    { status: 'supported', globalScope: true },
+    { status: 'unsupported', globalScope: 'call' },
+  ])('stops on $globalScope with the status $status', entry => {
+    expect(() => overridesProvider('workerd').load(scoped(entry))).toThrow(
+      'the globalScope of crypto.randomUUID must be one of',
+    );
+  });
+});

@@ -31,6 +31,8 @@ export interface GraphModule {
   missingRequires?: string[];
   /** Whether esbuild can read the file in node mode. See `isNodeMode`. */
   nodeMode?: boolean;
+  /** The bundler leaves the whole module out, as for an unused one of a package without side effects. */
+  dropped?: true;
 }
 
 export interface ModuleGraph {
@@ -150,6 +152,13 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
   const missingRequires = new Set<string>();
   const metafile = await bundleMetafile(options, accepted, missingRequires);
   const modules = new Map<string, GraphModule>();
+  const emitted = new Set(
+    Object.values(metafile.outputs).flatMap(output =>
+      Object.entries(output.inputs).flatMap(([file, { bytesInOutput }]) =>
+        bytesInOutput > 0 ? [file] : [],
+      ),
+    ),
+  );
   const scopes = new Map<string, boolean>();
   for (const [file, input] of Object.entries(metafile.inputs)) {
     if (file.startsWith(disabledPrefix)) {
@@ -176,6 +185,7 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
         missingRequires.has(importKey(path.resolve(options.root, file), item)),
       ),
       nodeMode: isNodeMode(path.resolve(options.root, file), scopes),
+      ...(emitted.has(file) ? {} : { dropped: true as const }),
     });
   }
   const entries = Object.values(metafile.outputs).flatMap(output => output.entryPoint ?? []);

@@ -91,6 +91,13 @@ export interface Usage {
    * around it.
    */
   atLoad?: true;
+  /** Set for a call that runs in global scope, of an API that fails there. */
+  globalScope?: true;
+  /**
+   * Set for a record that exists only for such a call, such as the call of a name that is recorded
+   * at its import. It says nothing about support.
+   */
+  onlyGlobalScope?: true;
   /** Set for a read of such a global when the code names it on its own, such as `document`, not as a member of `globalThis`. */
   bare?: true;
   /**

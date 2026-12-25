@@ -24,6 +24,16 @@
     ]
   },
   "apis": {
+    "*": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Move the call into a handler, such as fetch(), or make the value on first use.",
+        "globalScope": true,
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/io/io-context.h#L627-L633",
+        "reviewed": "2026-12-25"
+      }
+    ],
     "node:child_process*": [
       {
         "targets": ["workerd"],

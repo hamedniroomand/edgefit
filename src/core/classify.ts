@@ -11,6 +11,8 @@ export interface Classification {
   absent: boolean;
   /** A change to a setting that makes this go away. The target is not added yet. */
   suggestion?: Omit<Suggestion, 'target'>;
+  /** The API fails because the call is in global scope. */
+  globalScope?: true;
 }
 
 const categoryByStatus: Partial<Record<Status, Category>> = {
@@ -71,7 +73,12 @@ export function dependsOnOptions(usage: Usage, target: Target): boolean {
     return usage.onlyForOptions === true;
   }
   const result = target.lookup(usage.api);
-  return usage.onlyForOptions === true || result.options !== undefined || isLazyRead(usage, result);
+  return (
+    usage.onlyForOptions === true ||
+    usage.onlyGlobalScope === true ||
+    result.options !== undefined ||
+    isLazyRead(usage, result)
+  );
 }
 
 /**
@@ -95,6 +102,13 @@ function classifyApi(usage: Usage, target: Target): Classification | undefined {
     return undefined;
   }
   const result = target.lookup(usage.api);
+  if (usage.globalScope === true && result.globalScope !== undefined) {
+    const { note: detail, source } = result.globalScope;
+    return { category: 'unsupported', detail, source, absent: false, globalScope: true };
+  }
+  if (usage.onlyGlobalScope === true) {
+    return undefined;
+  }
   const statusCategory = categoryByStatus[result.status];
   if (statusCategory === undefined || isOptionMiss(usage, result) || isLazyRead(usage, result)) {
     return undefined;

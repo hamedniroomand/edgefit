@@ -140,6 +140,7 @@ function suggest(
     api: usage.display,
     package: module.package?.name,
     target,
+    ...(classification.globalScope === true ? { globalScope: true } : {}),
   });
 }
 

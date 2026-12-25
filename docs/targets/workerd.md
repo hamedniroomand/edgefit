@@ -69,6 +69,30 @@ The matrix does not list `node:cluster`, `domain`, `inspector`, `punycode`, `rep
 
 The full list is in `data/overrides/workerd.json` in the package. Each entry links to the workerd source file it was read from.
 
+## Calls in global scope
+
+Workers does not allow some operations while a Worker starts, in its global scope. When a module does one of them as it loads, the Worker does not start at all, and `wrangler deploy --dry-run` does not tell you. workerd says:
+
+```
+Disallowed operation called within global scope. Asynchronous I/O (ex: fetch() or connect()), setting a timeout, and generating random values are not allowed within global scope.
+```
+
+edgefit reports such a call as `unsupported`, an error, with the detail `is not allowed in global scope; the Worker does not start`. The same call in a handler gives no finding.
+
+```js
+const id = crypto.randomUUID(); // error
+export default { fetch: () => new Response(crypto.randomUUID()) }; // no finding
+```
+
+These are the calls:
+
+- Random values: `crypto.randomUUID`, `crypto.getRandomValues` and `await crypto.subtle.generateKey`, and from `node:crypto` also `randomFillSync`, `generateKeySync`, and `randomBytes`, `pseudoRandomBytes` and `randomInt` without a callback.
+- Timers: `setTimeout`, `setInterval`, `setImmediate` and `AbortSignal.timeout`, the same from `node:timers`, and `clearTimeout` and `clearInterval` of a timer named by a number.
+- Awaited only: `await fetch()`, `await caches.default.match()`, `put()` and `delete()`, `await scheduler.wait()`, and `await` of `setTimeout`, `setImmediate` or `scheduler.wait` from `node:timers/promises`. Without `await`, or with a `catch`, the Worker starts.
+- Connections: `new WebSocket()` and `connect()` from `cloudflare:sockets`.
+
+A call runs in global scope when it is at the top of a module, or in a static part of a class. A module that is loaded only by `import()` or `require()` in a function runs when the function does, so its calls are not reported. What is not seen is in [Limitations](/guide/limitations#calls-in-global-scope).
+
 ## Export conditions
 
 Packages are resolved with `workerd`, `worker` and `browser`, then `import`, `require` and `default`. A package with a Workers-specific build is checked on that build.

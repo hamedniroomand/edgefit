@@ -1,7 +1,8 @@
 import { URL } from 'node:url';
 
 import { readDataFile } from '@/data/data-directory.ts';
-import type { OptionMatch } from '@/data/dump.ts';
+import { globalScopeForms } from '@/data/dump.ts';
+import type { GlobalScopeForm, OptionMatch } from '@/data/dump.ts';
 import { findSource } from '@/data/manifest.ts';
 import type { TargetKey } from '@/types.ts';
 
@@ -28,6 +29,8 @@ interface OverrideEntry {
   loadOnly?: 'bare';
   /** The options that make a call fail. Only with status `mismatch`. */
   options?: OptionMatch[];
+  /** The API works, but a call in global scope throws. Only with status `supported`, on `apis`. */
+  globalScope?: GlobalScopeForm;
 }
 
 /** A module that the matrix does not list but that loads on the target. Its members are not measured. */
@@ -114,6 +117,23 @@ function loadOnlyOf(file: string, key: string, entry: OverrideEntry): 'bare' | u
   return loadOnly;
 }
 
+/** The hand-written `globalScope` of an entry, after a check of its value and its status. */
+function globalScopeOf(
+  file: string,
+  key: string,
+  { globalScope, status }: OverrideEntry,
+): GlobalScopeForm | undefined {
+  if (globalScope === undefined) {
+    return undefined;
+  }
+  if (!globalScopeForms.includes(globalScope) || status !== 'supported') {
+    throw new Error(
+      `${file}: the globalScope of ${key} must be one of ${globalScopeForms.join(', ')}, and only with the status supported.`,
+    );
+  }
+  return globalScope;
+}
+
 type Origin = { target: TargetKey; name: string; version: string; url: string };
 
 /** The entry of the compatibility data for one hand-written override. */
@@ -127,12 +147,14 @@ function entryOf(
   const key = [module, ...path].join('.');
   const options = optionsOf(`overrides/${target}.json`, key, entry);
   const loadOnly = loadOnlyOf(`overrides/${target}.json`, key, entry);
+  const globalScope = globalScopeOf(`overrides/${target}.json`, key, entry);
   return {
     target,
     module,
     path,
     status,
-    ...(status === 'supported' ? {} : { note: entry.note }),
+    ...(status === 'supported' && globalScope === undefined ? {} : { note: entry.note }),
+    ...(globalScope === undefined ? {} : { globalScope }),
     ...(status === 'unsupported' && entry.absent === true ? { absent: true as const } : {}),
     ...(loadOnly === undefined ? {} : { loadOnly }),
     ...(status === 'mismatch' && options !== undefined ? { options } : {}),

@@ -12,7 +12,7 @@ const loops = new Set([
 const logicalAssignments = new Set(['??=', '||=', '&&=']);
 
 /** Whether `child` runs only sometimes, or later, when `parent` runs. */
-function defers(parent: Node, child: Node): boolean {
+export function defers(parent: Node, child: Node): boolean {
   if (isFunction(parent) || parent.type === 'TryStatement' || parent.type === 'SwitchCase') {
     return true;
   }

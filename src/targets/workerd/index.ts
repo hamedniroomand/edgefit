@@ -92,6 +92,7 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
     nodeEnv: 'production',
     entries: workerdEntries(root, wrangler),
     globals,
+    globalScopeGlobals: new Set(index.globalScopeGlobals()),
     hasGlobal: name => index.globalNames().includes(name),
     lookup,
     hasProblemsBelow: api =>

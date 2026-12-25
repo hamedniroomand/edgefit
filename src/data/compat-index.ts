@@ -1,7 +1,7 @@
 import type { ApiRef } from '@/types.ts';
 
 import { child, compare, subtreeHasProblems } from './dump.ts';
-import type { Dump, LookupResult } from './dump.ts';
+import type { Dump, GlobalScope, LookupResult } from './dump.ts';
 import type { CompatEntry, CompatTree } from './providers/provider.ts';
 
 function entryKey(module: string, path: readonly string[]): string {
@@ -77,6 +77,8 @@ export class CompatIndex {
   readonly #tree: CompatTree;
   readonly #entries: Map<string, CompatEntry>;
   readonly #fallback: Map<string, CompatEntry>;
+  /** The APIs that fail in global scope. They add to a result and replace nothing. */
+  readonly #globalScope: Map<string, GlobalScope>;
   readonly #problemsBelow = new Map<string, boolean>();
 
   public constructor(
@@ -85,7 +87,14 @@ export class CompatIndex {
     fallback: readonly CompatEntry[] = [],
   ) {
     this.#tree = tree;
-    this.#entries = entryMap(entries);
+    this.#entries = entryMap(entries.filter(entry => entry.globalScope === undefined));
+    this.#globalScope = new Map(
+      entries.flatMap(({ module, path, globalScope: form, note = '', source }) =>
+        form === undefined
+          ? []
+          : [[entryKey(module, path), { form, note, source: source.url }] as const],
+      ),
+    );
     this.#fallback = entryMap(fallback);
   }
 
@@ -110,7 +119,22 @@ export class CompatIndex {
     );
   }
 
+  /** The globals that hold an API which fails in global scope, such as `setTimeout`. */
+  public globalScopeGlobals(): string[] {
+    return [...this.#globalScope.keys()].flatMap(key => {
+      const [module, name] = key.split('.');
+      return module === '*globals*' && name !== undefined ? [name] : [];
+    });
+  }
+
   public lookup(api: ApiRef): LookupResult {
+    const result = this.#lookupSupport(api);
+    const globalScope = this.#globalScope.get(entryKey(api.module, memberPath(api)));
+    return globalScope === undefined ? result : { ...result, globalScope };
+  }
+
+  /** Whether the target has the API and it works, apart from where it is called. */
+  #lookupSupport(api: ApiRef): LookupResult {
     const path = memberPath(api);
     const entry = findEntry(this.#entries, api.module, path);
     if (entry !== undefined) {

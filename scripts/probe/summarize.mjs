@@ -10,7 +10,12 @@ import { driftFor } from './drift.mjs';
 import { domMissingApis, webMissingApis } from './web.mjs';
 
 const [runtime, channel, resultsFile, probesDirectory] = process.argv.slice(2);
-const { version, outcomes, mocked } = JSON.parse(readFileSync(resultsFile, 'utf8'));
+const {
+  version,
+  outcomes,
+  mocked,
+  globalScope = {},
+} = JSON.parse(readFileSync(resultsFile, 'utf8'));
 // The netlify-min run checks the Deno version netlify-edge records, so its layer applies too.
 const overrides =
   channel === 'netlify-min'
@@ -30,6 +35,10 @@ const intro =
         '',
       ]
     : [];
+const globalTitle = 'Entries that no longer stop a Worker in global scope';
+const notStopped = Object.entries(globalScope)
+  .filter(([, outcome]) => outcome !== 'stops')
+  .map(([api, outcome]) => `${api}: ${outcome}`);
 const proposed = section('Proposed overrides', proposeOverrides(outcomes, overrides).map(code));
 let lines;
 
@@ -42,6 +51,9 @@ if (channel === 'latest') {
     mocked,
     overrides,
   });
+  if (notStopped.length > 0) {
+    drift.sections = [{ title: globalTitle, items: notStopped }];
+  }
   writeFileSync('drift.json', `${JSON.stringify(drift, null, 2)}\n`);
   lines = [
     heading,
@@ -53,6 +65,7 @@ if (channel === 'latest') {
     ...section('Curated stubs that now work (bump the pinned data)', drift.stubsNowWork.map(code)),
     ...section('Mocked entries that are now implemented', drift.mocksImplemented.map(code)),
     ...section('Recorded as loading, but missing in this release', drift.modulesGone.map(code)),
+    ...section(globalTitle, notStopped.map(code)),
     ...proposed,
   ];
 } else {
@@ -63,7 +76,14 @@ if (channel === 'latest') {
     new Set(webMissingApis(runtime)),
     new Set(domMissingApis(runtime)),
   );
-  lines = [heading, '', ...intro, ...summarizeDisagreements(disagreements, outcomes), ...proposed];
+  lines = [
+    heading,
+    '',
+    ...intro,
+    ...summarizeDisagreements(disagreements, outcomes),
+    ...section(globalTitle, notStopped.map(code)),
+    ...proposed,
+  ];
 }
 console.log(lines.length > 2 ? lines.join('\n') : `${lines.join('\n')}\nNo disagreements.\n`);
 

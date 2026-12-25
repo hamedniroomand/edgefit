@@ -38,6 +38,8 @@ export interface ScanOptions {
   optionPaths?: readonly string[];
   /** The tracked globals that only a read at load fails. A check of one by its plain name throws there. */
   loadOnlyGlobals?: ReadonlySet<string>;
+  /** What the target says about calls in global scope. */
+  globalScope?: ExtractOptions['globalScope'];
 }
 
 // esbuild's metafile also lists JSON and asset inputs, which hold no code.
@@ -108,6 +110,7 @@ function extractOne(
     requiredLists,
     optionPaths: options.optionPaths,
     loadOnlyGlobals: options.loadOnlyGlobals,
+    globalScope: options.globalScope,
   });
 }
 
