@@ -61,8 +61,14 @@ describe('the weekly check of the data entries', () => {
     ["Function('binder', code)", true],
     ['const F = Function;\nnew F(code);', true],
     ['var $Function = Function;', true],
+    ['Function.apply(null, [code]);', true],
+    ['Function.call(null, code);', true],
+    ['new (Function.bind.apply(Function, args))();', true],
+    ['Reflect.construct(Function, [code]);', true],
     ['isAsyncFunction(fn);', false],
     ['type = Function.prototype;', false],
+    ['Function.prototype.call(fn);', false],
+    ['Reflect.construct(FunctionList, []);', false],
     ['// where a new Function is not available', false],
   ])('reads the constructor of functions in %s', (code, found) => {
     expect(uses(code, 'Function(string)')).toBe(found);

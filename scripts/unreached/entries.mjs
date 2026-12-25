@@ -2,8 +2,12 @@
 
 export { inRange } from '../../src/data/version-range.ts';
 
-/** `Function` where it is called, or where a name takes it: `const F = Function; new F(code)`. */
-const functionConstructor = /(?<![\w$.])Function\s*\(|=\s*Function\s*[;,\n]/u;
+/**
+ * `Function` where it is called, also through `apply`, `call`, `bind` or `Reflect.construct`, or
+ * where a name takes it: `const F = Function; new F(code)`.
+ */
+const functionConstructor =
+  /(?<![\w$.])Function\s*(?:\(|\.\s*(?:apply|call|bind)\b)|\bReflect\.construct\(\s*Function\b|=\s*Function\s*[;,\n]/u;
 
 /**
  * Whether the file uses the API as the code writes it. A member of a Node.js module may be read
