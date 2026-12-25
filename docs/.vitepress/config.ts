@@ -136,6 +136,7 @@ export default defineConfig({
           items: [
             link('settings', 'Configuration', '/guide/configuration'),
             link('columns-3', 'Comparing targets', '/guide/compare'),
+            link('globe', 'Move from Deno Deploy to Workers', '/guide/move-from-deno-deploy'),
             link('layers', 'Framework build output', '/guide/built-output'),
             link('zap', 'Check after vite build', '/guide/vite'),
             link('git-pull-request', 'Pull request checks', '/guide/ci'),
