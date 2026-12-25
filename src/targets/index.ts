@@ -3,6 +3,7 @@ import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
 import { createBunTarget } from './bun/index.ts';
 import { createDenoTarget } from './deno/index.ts';
+import { withLifecycleNote } from './lifecycle.ts';
 import { createNetlifyEdgeTarget } from './netlify/index.ts';
 import type { Target } from './target.ts';
 import { createVercelEdgeTarget } from './vercel/index.ts';
@@ -41,7 +42,7 @@ export function createTarget(
   config: EdgefitConfig,
   cloudflare?: CloudflareConfig,
 ): Target {
-  return factories[key](root, config, cloudflare);
+  return withLifecycleNote(factories[key](root, config, cloudflare));
 }
 
 /** The targets of a run. `cloudflare.config.ts` is run code, so it is loaded once, and only for workerd. */
