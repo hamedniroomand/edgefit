@@ -32,7 +32,7 @@ edgefit check [options]
 | `--root <dir>`      | Project root. Default: the current directory                                                                                                                                                |
 | `--config <file>`   | Config file. Default: `edgefit.config.{ts,mts,js,mjs}` in the root                                                                                                                          |
 | `--format <format>` | `text`, `json` or `github`. Default: `text`                                                                                                                                                 |
-| `--verbose`         | List every finding in full: [guarded](/guide/findings#guarded-usages) ones and the `unknown` warnings that are otherwise folded                                                             |
+| `--verbose`         | List every finding in full: [guarded](/guide/findings#guarded-usages) ones and the `unknown` warnings that are otherwise folded. Also shows what each `ignore` rule hides                   |
 | `--no-color`        | Disable colors                                                                                                                                                                              |
 
 `--entry` and `--built` cannot be combined.

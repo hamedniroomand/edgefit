@@ -1,4 +1,4 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -73,6 +73,18 @@ describe('edgefit diff', () => {
 });
 
 describe('edgefit diff formats and input', () => {
+  it('reads a report with the unused ignore rules as one without them', async () => {
+    const text = await readFile(path.join(directory, 'head.json'), 'utf8');
+    const head = JSON.parse(text) as Record<string, unknown>;
+    const report = { ...head, unusedIgnoreRules: [{ package: 'left-pad' }] };
+    await writeFile(path.join(directory, 'rules.json'), JSON.stringify(report));
+
+    const { code, output } = await diff(['head.json', 'rules.json']);
+
+    expect(code).toBe(0);
+    expect(output).toBe((await diff(['head.json', 'head.json'])).output);
+  });
+
   it('prints versioned JSON', async () => {
     const { output } = await diff(['base.json', 'head.json', '--format', 'json']);
     const report = JSON.parse(output) as Record<string, unknown[]>;

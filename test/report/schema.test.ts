@@ -53,6 +53,7 @@ function resultOf(findings: CheckResult['reports'][number]['findings']): CheckRe
   return {
     root: '/project',
     skipped: [{ key: 'bun', searched: ['bunfig.toml'] }],
+    unusedIgnoreRules: [{ package: 'chokidar' }, { api: 'node:fs', reason: 'old' }],
     reports: [
       {
         target: {
