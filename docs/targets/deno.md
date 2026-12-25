@@ -10,6 +10,16 @@ Target names: `deno` and `deno-deploy`.
 npx edgefit check --target deno --entry main.ts
 ```
 
+::: warning Deno Deploy is shutting down
+The [Deno blog of 2026-10-09](https://deno.com/blog/cloudflare) says: "Deno Deploy will continue operating for six months before shutting down." That is about six months after 2026-10-09.
+
+It also says about the runtime: "We will support the Deno runtime for another year with monthly releases containing bug fixes and security updates." and "After that year we will end our development of the Deno runtime." Deno stays open source.
+
+To move to Cloudflare Workers, check your project for [`workerd`](/targets/workerd).
+:::
+
+`check` and `package` print a note for `deno-deploy`. They print none for `deno`, which still gets fixes. `edgefit targets` names both. The note does not change the counts or the exit code.
+
 ## What the data covers
 
 - **Node API data** is the compatibility matrix's Deno `2.9.7` dump, compared with the same Node baseline.

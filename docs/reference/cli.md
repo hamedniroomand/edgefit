@@ -102,7 +102,7 @@ Exits with 1 if any target fails or could not be checked.
 edgefit targets
 ```
 
-Prints every target with its export conditions and data, then every data source with its version and license.
+Prints every target with its export conditions and data, and an announced end or deprecation of its platform. Then it prints every data source with its version and license.
 
 ## Version
 
