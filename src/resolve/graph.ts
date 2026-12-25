@@ -9,7 +9,7 @@ import { acceptMissingRequires } from './missing-requires.ts';
 import { isNodeMode } from './node-mode.ts';
 import { acceptMissingPeers, importKey, moduleName } from './optional-peers.ts';
 import { graphPlugins, linksOf } from './plugins.ts';
-import { acceptMissingModules } from './runtime-externals.ts';
+import { acceptMissingModules, recordWritten, writtenIn } from './runtime-externals.ts';
 import { tsconfigRawFor } from './tsconfig.ts';
 
 /** An import of a module in the graph, as esbuild resolved it. */
@@ -29,6 +29,8 @@ export interface GraphModule {
   links: ImportLink[];
   /** Imports left out of the graph, such as `node:fs` or `jsr:@std/path@^1`. */
   externals: string[];
+  /** How the code writes the externals that the target's resolver maps from another specifier. */
+  written?: ReadonlyMap<string, string>;
   /** The externals that are optional peer dependencies which are not installed. */
   missingPeers: string[];
   missingRequires?: string[];
@@ -174,8 +176,13 @@ function emittedFiles(metafile: Metafile): Set<string> {
 
 /** Resolves the module graph from an entry the way the target's bundler would. */
 export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGraph> {
-  // esbuild reports importers by real path, so the root must be a real path too.
-  const options = { ...requested, root: realpathSync(requested.root) };
+  const written = new Map<string, string>();
+  const options = {
+    ...requested,
+    // esbuild reports importers by real path, so the root must be a real path too.
+    root: realpathSync(requested.root),
+    plugins: (requested.plugins ?? []).map(plugin => recordWritten(plugin, written)),
+  };
   const accepted = new Set<string>();
   const missingRequires = new Set<string>();
   const broken = new Set<string>();
@@ -193,24 +200,22 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
     const imports = internal.map(item => item.path);
     const { links, aliased } = linksOf(internal, options.alias);
     const externals = input.imports.filter(item => item.external === true).map(item => item.path);
+    const importer = path.resolve(options.root, file);
+    const externalsIn = (keys: ReadonlySet<string>): string[] =>
+      externals.filter(item => keys.has(importKey(importer, item)));
     modules.set(file, {
       imports,
       links,
       aliased,
       externals,
-      missingPeers: externals.filter(item =>
-        accepted.has(importKey(path.resolve(options.root, file), item)),
-      ),
-      missingRequires: externals.filter(item =>
-        missingRequires.has(importKey(path.resolve(options.root, file), item)),
-      ),
-      brokenImports: externals.filter(item =>
-        broken.has(importKey(path.resolve(options.root, file), item)),
-      ),
+      written: writtenIn(importer, externals, written),
+      missingPeers: externalsIn(accepted),
+      missingRequires: externalsIn(missingRequires),
+      brokenImports: externalsIn(broken),
       disabled: input.imports.flatMap(item =>
         item.path.startsWith(disabledPrefix) ? (item.original ?? []) : [],
       ),
-      nodeMode: isNodeMode(path.resolve(options.root, file), scopes),
+      nodeMode: isNodeMode(importer, scopes),
       ...(emitted.has(file) ? {} : { dropped: true as const }),
     });
   }

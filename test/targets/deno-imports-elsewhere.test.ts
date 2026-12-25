@@ -95,19 +95,29 @@ describe('the imports of deno.json on other targets', () => {
   });
 });
 
-describe('a module from a URL', () => {
+describe('a module that is not read', () => {
   it.each(['workerd', 'deno'] as const)(
-    'is unknown on %s, by its name in the map',
-    async target => {
+    'is unknown on %s, where the code imports it',
+    async key => {
+      const imports = { 'std/': 'https://deno.land/std@0.224.0/', p: 'jsr:@std/path@1' };
       const root = project({
-        'deno.json': JSON.stringify({ imports: { 'std/': 'https://deno.land/std@0.224.0/' } }),
-        'src/index.ts': worker("import { join } from 'std/path/mod.ts';", 'join("a");'),
+        'deno.json': JSON.stringify({ imports }),
+        'src/index.ts': worker(
+          "import { join } from 'std/path/mod.ts';",
+          "import * as p from 'p';",
+          'join(p);',
+        ),
       });
 
-      const report = await reportOf(root, target);
+      const { findings } = await reportOf(root, key);
 
-      expect(report.findings.map(finding => [finding.category, finding.api])).toEqual([
-        ['unknown', 'https://deno.land/std@0.224.0/path/mod.ts'],
+      expect(findings.every(finding => finding.category === 'unknown')).toBe(true);
+      const found = findings.map(
+        ({ api, location }) => `${api} ${location.line}:${location.column}`,
+      );
+      expect(found.toSorted()).toEqual([
+        'https://deno.land/std@0.224.0/path/mod.ts 1:23',
+        'jsr:@std/path@1 2:21',
       ]);
     },
   );
