@@ -11,6 +11,11 @@ export interface SuggestionEntry {
   package?: string;
   /** Narrows a package entry to findings for these APIs. A trailing `*` matches a prefix. */
   apis?: string[];
+  /**
+   * The entry is for a call that fails in global scope, and for no other finding. Such a finding
+   * takes no other entry.
+   */
+  globalScope?: true;
   /** Where the fix is documented or verified. */
   source: string;
   /** When someone last checked the source, as `YYYY-MM-DD`. */
@@ -55,6 +60,9 @@ function checkEntry(where: string, entry: SuggestionEntry): void {
   }
   if (entry.text.trim() === '') {
     invalid(where, 'text is empty');
+  }
+  if (entry.globalScope !== undefined && typeof entry.globalScope !== 'boolean') {
+    invalid(where, 'globalScope is a boolean');
   }
   if (entry.kind === 'replace' && entry.package === undefined) {
     invalid(where, 'a replace entry names the package to use');
@@ -104,6 +112,8 @@ export interface SuggestionQuery {
   /** The package the code is in, or `undefined` for the project's own code. */
   package: string | undefined;
   target: TargetKey;
+  /** The finding is a call that fails in global scope. */
+  globalScope?: boolean;
 }
 
 function toSuggestion(entry: SuggestionEntry, target: TargetKey): Suggestion {
@@ -139,7 +149,9 @@ export function findSuggestion(
   data: SuggestionData,
   query: SuggestionQuery,
 ): Suggestion | undefined {
-  const forTarget = (entry: SuggestionEntry): boolean => entry.targets.includes(query.target);
+  const forTarget = (entry: SuggestionEntry): boolean =>
+    entry.targets.includes(query.target) &&
+    (entry.globalScope === true) === (query.globalScope === true);
   const fromPackage = (
     query.package === undefined ? [] : (data.packages[query.package] ?? [])
   ).find(

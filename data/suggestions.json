@@ -24,6 +24,34 @@
     ]
   },
   "apis": {
+    "WebAssembly.compile": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "WebAssembly.Module(bytes)": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "*": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Move the call into a handler, such as fetch(), or make the value on first use.",
+        "globalScope": true,
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/io/io-context.h#L627-L633",
+        "reviewed": "2026-12-25"
+      }
+    ],
     "node:child_process*": [
       {
         "targets": ["workerd"],
@@ -71,6 +99,13 @@
     ],
     "eval": [
       {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004",
+        "reviewed": "2026-12-25"
+      },
+      {
         "targets": ["vercel-edge"],
         "kind": "change",
         "text": "The Edge runtime does not allow eval. Remove it, or, for code that is bundled but never runs on the edge, allow it in Next.js with `unstable_allowDynamic` in the middleware config.",
@@ -80,6 +115,13 @@
     ],
     "Function(string)": [
       {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004",
+        "reviewed": "2026-12-25"
+      },
+      {
         "targets": ["vercel-edge"],
         "kind": "change",
         "text": "The Edge runtime does not allow code built from a string. Use a library that does not compile code, or, for code that is bundled but never runs on the edge, allow it in Next.js with `unstable_allowDynamic` in the middleware config.",
@@ -88,6 +130,13 @@
       }
     ],
     "WebAssembly.instantiate(bytes)": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+        "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004",
+        "reviewed": "2026-12-25"
+      },
       {
         "targets": ["vercel-edge"],
         "kind": "change",

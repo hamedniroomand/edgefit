@@ -9,6 +9,7 @@ import { workerdEntries } from './entries.ts';
 import { openOptions } from './gates.ts';
 import { assumedNotes, checkSettings, settingsNotes } from './settings.ts';
 import type { AssumedSettings, DataSettings, WorkerdSettings } from './settings.ts';
+import { openStartup } from './startup.ts';
 import { findWranglerConfig, readWranglerConfig } from './wrangler.ts';
 import type { WranglerConfig } from './wrangler.ts';
 
@@ -71,7 +72,7 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
   const { settings, assumed } = resolveSettings(root, options, wrangler, dataSettings);
   const wranglerFile = wrangler === undefined ? undefined : path.relative(root, wrangler.file);
   const lookup = (api: ApiRef): LookupResult =>
-    checkSettings(api, settings) ?? openOptions(index.lookup(api), settings);
+    checkSettings(api, settings) ?? openStartup(openOptions(index.lookup(api), settings), settings);
 
   return {
     info: {
@@ -95,6 +96,7 @@ export function createWorkerdTarget(root: string, options: WorkerdOptions = {}):
     nodeEnv: 'production',
     entries: workerdEntries(root, wrangler),
     globals,
+    globalScopeGlobals: new Set(index.calledGlobals()),
     hasGlobal: name => index.globalNames().includes(name),
     lookup,
     hasProblemsBelow: api =>

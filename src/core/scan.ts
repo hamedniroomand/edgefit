@@ -6,6 +6,7 @@ import type { Usage } from '@/types.ts';
 
 import { ImportChains } from './chains.ts';
 import type { ModuleUsages } from './findings.ts';
+import { leaveOutRequestLoads } from './global-scope.ts';
 import { extractScripts } from './scripts.ts';
 import type { ScanOptions } from './scripts.ts';
 
@@ -42,6 +43,7 @@ export function scanModules(
   const packages = new PackageResolver(root);
   const chains = new ImportChains(graph, packages);
   const scripts = extractScripts(graph, root, globals, options);
+  leaveOutRequestLoads(graph, scripts);
   const modules = new Map(scripts.map(({ file, found }) => [file, found]));
   const traced = options.trace ? reachedUsages(graph, modules) : undefined;
   const reached =

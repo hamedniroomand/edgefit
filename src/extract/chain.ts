@@ -13,6 +13,7 @@ import type { Scope } from './scope.ts';
 import { isTestedChain } from './test-places.ts';
 
 export { apiGuard } from './api-guards.ts';
+export { callOf } from './global-scope.ts';
 export { isCheckedOperand } from './checked-operands.ts';
 export { isPresentRead } from './present-keys.ts';
 export { isOptionalRead } from './optional-reads.ts';

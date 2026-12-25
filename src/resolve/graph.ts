@@ -36,6 +36,8 @@ export interface GraphModule {
   disabled?: string[];
   /** Whether esbuild can read the file in node mode. See `isNodeMode`. */
   nodeMode?: boolean;
+  /** The bundler leaves the whole module out, as for an unused one of a package without side effects. */
+  dropped?: true;
 }
 
 export interface ModuleGraph {
@@ -151,6 +153,17 @@ export function missingPeersOf(graph: ModuleGraph): string[] {
 /** esbuild names a module that the `browser` field maps to `false` with this prefix. It is an empty module, not a file. */
 const disabledPrefix = '(disabled):';
 
+/** The files with code in the output. The bundler drops the others. */
+function emittedFiles(metafile: Metafile): Set<string> {
+  return new Set(
+    Object.values(metafile.outputs).flatMap(output =>
+      Object.entries(output.inputs).flatMap(([file, { bytesInOutput }]) =>
+        bytesInOutput > 0 ? [file] : [],
+      ),
+    ),
+  );
+}
+
 /** Resolves the module graph from an entry the way the target's bundler would. */
 export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGraph> {
   // esbuild reports importers by real path, so the root must be a real path too.
@@ -160,6 +173,7 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
   const broken = new Set<string>();
   const metafile = await bundleMetafile(options, accepted, missingRequires, broken);
   const modules = new Map<string, GraphModule>();
+  const emitted = emittedFiles(metafile);
   const scopes = new Map<string, boolean>();
   for (const [file, input] of Object.entries(metafile.inputs)) {
     if (file.startsWith(disabledPrefix)) {
@@ -192,6 +206,7 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
         item.path.startsWith(disabledPrefix) ? (item.original ?? []) : [],
       ),
       nodeMode: isNodeMode(path.resolve(options.root, file), scopes),
+      ...(emitted.has(file) ? {} : { dropped: true as const }),
     });
   }
   const entries = Object.values(metafile.outputs).flatMap(output => output.entryPoint ?? []);

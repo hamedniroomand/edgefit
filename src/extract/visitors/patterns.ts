@@ -8,6 +8,7 @@ import type { VisitContext } from '@/extract/context.ts';
  * destructured. `isOptionalRead` needs the pattern as its parent to see that.
  */
 export function visitDefault(pattern: NodeOf<'AssignmentPattern'>, context: VisitContext): void {
+  context.collector.defaults += 1;
   if (pattern.left.type === 'ObjectPattern' || pattern.left.type === 'ArrayPattern') {
     context.withAncestor(pattern, () => {
       context.visit(pattern.right);
@@ -15,6 +16,7 @@ export function visitDefault(pattern: NodeOf<'AssignmentPattern'>, context: Visi
   } else {
     context.visit(pattern.right);
   }
+  context.collector.defaults -= 1;
 }
 
 /** Visits the runtime parts of a binding pattern: default values and computed keys. */

@@ -8,7 +8,8 @@ import { isTypeScript, parse } from './parse.ts';
 import { exportedLists } from './present-lists.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
 import { typeOnlyImports } from './type-only-imports.ts';
-import { UsageCollector } from './usage-collector.ts';
+import { moduleLoads, UsageCollector } from './usage-collector.ts';
+import type { GlobalScopeData } from './usage-collector.ts';
 import { Walker } from './walker.ts';
 
 export { isTypeScript, parse } from './parse.ts';
@@ -41,6 +42,8 @@ export interface ExtractOptions {
   optionPaths?: readonly string[];
   /** The tracked globals that only a read at load fails, such as `document` on a server runtime. */
   loadOnlyGlobals?: ReadonlySet<string>;
+  /** What the target says about calls in global scope. Without it, no call is marked. */
+  globalScope?: GlobalScopeData;
   /** The methods of a class that another file of the graph mentions, so their calls are not all in this file. */
   sharedMethods?: ReadonlySet<string>;
   /** The list of strings that the module of each `require` specifier of the file exports. */
@@ -67,6 +70,8 @@ export interface ExtractedModule {
   exportedList?: readonly string[];
   /** The module of the list that the function of `module.exports` filters, see `presentSource`. */
   presentFrom?: string;
+  /** With `globalScope`, the specifiers that the file loads with its global scope, see `moduleLoads`. */
+  moduleLoads?: ReturnType<typeof moduleLoads>;
 }
 
 function finish(
@@ -114,9 +119,10 @@ export function extractModule(
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
+  const scoped = options.globalScope?.globals;
   const walker = new Walker(
     collector,
-    options.globals,
+    scoped === undefined ? options.globals : new Set([...options.globals, ...scoped]),
     options.nodeEnv,
     dropped,
     findAssigned(body),
@@ -133,7 +139,8 @@ export function extractModule(
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
-  return { ...found, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
+  const loads = options.globalScope && { moduleLoads: moduleLoads(result.program) };
+  return { ...found, ...loads, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
 }
 
 /** Parses a file and returns every runtime API use in it. */

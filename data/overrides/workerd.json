@@ -69,6 +69,58 @@
     }
   },
   "apis": {
+    "*globals*.eval": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers generates code from strings only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L938-L995",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.Function.(string)": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers generates code from strings only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L938-L995",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.WebAssembly.compile": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers compiles WebAssembly from bytes only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01",
+        "asynchronous": true
+      }
+    },
+    "*globals*.WebAssembly.Module.(bytes)": {
+      "status": "unsupported",
+      "note": "is not allowed in a request: Workers compiles WebAssembly from bytes only as a module loads",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01"
+      }
+    },
+    "*globals*.WebAssembly.instantiate.(bytes)": {
+      "status": "mismatch",
+      "note": "is not allowed in a request for a buffer source: import the .wasm file and pass the module",
+      "source": "../workerd/jsg/setup.c++#L997-L1004",
+      "startup": {
+        "flag": "allow_eval_during_startup",
+        "disableFlag": "disallow_eval_during_startup",
+        "date": "2025-06-01",
+        "asynchronous": true
+      }
+    },
     "fs.watch": {
       "status": "unsupported",
       "note": "file watching is not implemented; throws ERR_UNSUPPORTED_OPERATION",
@@ -698,6 +750,234 @@
       "source": "../workerd/api/global-scope.h#L896-L1199",
       "absent": true,
       "loadOnly": "bare"
+    },
+    "*globals*.crypto.randomUUID": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.crypto.getRandomValues": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.setTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.setInterval": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.setImmediate": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.AbortSignal.timeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "*globals*.WebSocket": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.randomUUID": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.getRandomValues": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.randomFillSync": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.generateKeySync": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.webcrypto.randomUUID": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.webcrypto.getRandomValues": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "timers.setTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "timers.setInterval": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "timers.setImmediate": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "cloudflare:sockets.connect": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "call"
+    },
+    "crypto.randomBytes": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithoutCallback"
+    },
+    "crypto.pseudoRandomBytes": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithoutCallback"
+    },
+    "crypto.randomInt": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithoutCallback"
+    },
+    "*globals*.clearTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithId"
+    },
+    "*globals*.clearInterval": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithId"
+    },
+    "timers.clearTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithId"
+    },
+    "timers.clearInterval": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "callWithId"
+    },
+    "*globals*.fetch": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "*globals*.caches.default.match": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "*globals*.caches.default.put": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "*globals*.caches.default.delete": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "*globals*.crypto.subtle.generateKey": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "*globals*.scheduler.wait": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "crypto.subtle.generateKey": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "crypto.webcrypto.subtle.generateKey": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers.promises.setTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers.promises.setImmediate": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers.promises.scheduler.wait": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers/promises.setTimeout": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers/promises.setImmediate": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
+    },
+    "timers/promises.scheduler.wait": {
+      "status": "supported",
+      "note": "is not allowed in global scope; the Worker does not start",
+      "source": "../workerd/io/io-context.h#L627-L633",
+      "globalScope": "await"
     }
   }
 }

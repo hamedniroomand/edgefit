@@ -5,6 +5,7 @@ import type { ApiRef } from '@/types.ts';
 import { childNodes, isTypeOnly } from './ast.ts';
 import {
   apiGuard,
+  callOf,
   callPassedKeys,
   computedKey,
   followChain,
@@ -249,9 +250,6 @@ export class Walker implements VisitContext {
     return reads !== undefined;
   };
 
-  readonly #awaited = (node: Node, parent: Node | undefined): boolean =>
-    parent !== undefined && isAwaitedCall(node, parent, this.#outer(node));
-
   public readonly useRef = (ref: ApiRef, offset: number, recordBare = true): void => {
     const chain = followChain(this.#stack, ref, offset, this.#scope);
     if (chain.kind === 'computed') {
@@ -271,18 +269,20 @@ export class Walker implements VisitContext {
       return;
     }
     const keys = callPassedKeys(node, parent, this.#outer(node), this.scope);
+    const call = parent && callOf(node, [parent, ...this.#outer(node)]);
     if (recordBare || chain.extended) {
       const safe = isSafeRead(chain.ref, node, parent, this.#outer(node), this.#scope);
       const read = safe ? [apiGuard(chain.ref)] : [];
       const optional = optionalGlobalGuards(node, parent, this.#outer(node), this);
       this.collector.guards.within([...read, ...optional], () => {
-        const usage = this.collector.api(chain.ref, chain.offset, this.#awaited(node, parent));
+        const awaited = parent !== undefined && isAwaitedCall(node, parent, this.#outer(node));
+        const usage = this.collector.api(chain.ref, chain.offset, awaited, undefined, call);
         if (usage !== undefined && keys !== undefined) {
           addPassedKeys(usage, keys);
         }
       });
-    } else if (keys !== undefined) {
-      this.collector.optionCall(chain.ref, chain.offset, keys);
+    } else {
+      this.collector.calledName(chain.ref, chain.offset, call, keys);
     }
     if (
       parent !== undefined &&

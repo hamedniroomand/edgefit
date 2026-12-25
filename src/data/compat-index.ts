@@ -1,7 +1,7 @@
 import type { ApiRef } from '@/types.ts';
 
 import { child, compare, subtreeHasProblems } from './dump.ts';
-import type { Dump, LookupResult } from './dump.ts';
+import type { Dump, GlobalScope, LookupResult, Startup } from './dump.ts';
 import type { CompatEntry, CompatTree } from './providers/provider.ts';
 
 function entryKey(module: string, path: readonly string[]): string {
@@ -77,6 +77,10 @@ export class CompatIndex {
   readonly #tree: CompatTree;
   readonly #entries: Map<string, CompatEntry>;
   readonly #fallback: Map<string, CompatEntry>;
+  /** The APIs that fail in global scope. They add to a result and replace nothing. */
+  readonly #globalScope: Map<string, GlobalScope>;
+  /** The calls that work only while the module loads. They add to a result and replace nothing. */
+  readonly #startup: Map<string, Startup>;
   readonly #problemsBelow = new Map<string, boolean>();
 
   public constructor(
@@ -85,7 +89,23 @@ export class CompatIndex {
     fallback: readonly CompatEntry[] = [],
   ) {
     this.#tree = tree;
-    this.#entries = entryMap(entries);
+    this.#entries = entryMap(
+      entries.filter(entry => entry.globalScope === undefined && entry.startup === undefined),
+    );
+    this.#startup = new Map(
+      entries.flatMap(({ module, path, startup: gate, status, note = '', source }) =>
+        gate === undefined || (status !== 'unsupported' && status !== 'mismatch')
+          ? []
+          : [[entryKey(module, path), { status, gate, note, source: source.url }] as const],
+      ),
+    );
+    this.#globalScope = new Map(
+      entries.flatMap(({ module, path, globalScope: form, note = '', source }) =>
+        form === undefined
+          ? []
+          : [[entryKey(module, path), { form, note, source: source.url }] as const],
+      ),
+    );
     this.#fallback = entryMap(fallback);
   }
 
@@ -110,7 +130,31 @@ export class CompatIndex {
     );
   }
 
+  /**
+   * The globals that hold an API which fails by the place of its call: `setTimeout` in global
+   * scope, `eval` in a request.
+   */
+  public calledGlobals(): string[] {
+    return [...this.#globalScope.keys(), ...this.#startup.keys()].flatMap(key => {
+      const [module, name] = key.split('.');
+      return module === '*globals*' && name !== undefined ? [name] : [];
+    });
+  }
+
   public lookup(api: ApiRef): LookupResult {
+    const result = this.#lookupSupport(api);
+    const key = entryKey(api.module, memberPath(api));
+    const globalScope = this.#globalScope.get(key);
+    const startup = this.#startup.get(key);
+    return {
+      ...result,
+      ...(globalScope === undefined ? {} : { globalScope }),
+      ...(startup === undefined ? {} : { startup }),
+    };
+  }
+
+  /** Whether the target has the API and it works, apart from where it is called. */
+  #lookupSupport(api: ApiRef): LookupResult {
     const path = memberPath(api);
     const entry = findEntry(this.#entries, api.module, path);
     if (entry !== undefined) {

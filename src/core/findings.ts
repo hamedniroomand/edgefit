@@ -50,6 +50,10 @@ export interface ModuleUsages {
   usages: Usage[];
 }
 
+/** Whether the module is code of the project: no package owns it, and it is not build output. */
+const isOwnCode = (module: ModuleUsages): boolean =>
+  module.package === undefined && module.buildOutput !== true;
+
 export interface FindingOptions {
   target: Target;
   levels: Record<Category, Level>;
@@ -140,6 +144,7 @@ function suggest(
     api: usage.display,
     package: module.package?.name,
     target,
+    ...(classification.globalScope === true ? { globalScope: true } : {}),
   });
 }
 
@@ -177,7 +182,8 @@ function isGuarded(
   }
   return (
     // A `catch` that does not throw again takes the throw of an API that exists and fails.
-    (usage.caught === true && classification.category === 'unsupported') ||
+    (usage.caught === true &&
+      (classification.category === 'unsupported' || classification.throws === true)) ||
     (usage.guarded === true &&
       (classification.absent || (usage.kind === 'api' && classification.category === 'unknown'))) ||
     isAfterMissingModule(usage, target) ||
@@ -196,7 +202,7 @@ function toFinding(
   usage: Usage,
   options: FindingOptions,
 ): Finding | undefined {
-  const classification = classify(usage, options.target);
+  const classification = classify(usage, options.target, isOwnCode(module));
   if (classification === undefined) {
     return undefined;
   }
@@ -279,7 +285,7 @@ export function collectSupported(modules: readonly ModuleUsages[], target: Targe
         (usage.kind === 'api' || usage.kind === 'module') &&
         !supported.has(key) &&
         !dependsOnOptions(usage, target) &&
-        classify(usage, target) === undefined
+        classify(usage, target, isOwnCode(module)) === undefined
       ) {
         supported.set(key, {
           api: usage.display,
