@@ -10,6 +10,8 @@ export interface OverrideEntry {
   absent?: true;
   /** A finding only when the code reads the plain name, such as `document`, as the module loads. Only with `absent`. */
   loadOnly?: 'bare';
+  /** The API works, but a call in global scope throws. Only with status `supported`. */
+  globalScope?: 'call' | 'await' | 'callWithoutCallback' | 'callWithId';
   /** The options that make a call fail. Only with status `mismatch`. */
   options?: (
     | string

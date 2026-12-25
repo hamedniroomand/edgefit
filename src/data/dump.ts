@@ -28,6 +28,20 @@ export type OptionMatch =
   | string
   | { key: string; value?: boolean | number | string; gate?: FlagGate };
 
+/**
+ * How a call must be made to fail in global scope: any call, only an awaited one, only one without
+ * a callback, or only one that names a timer.
+ */
+export const globalScopeForms = ['call', 'await', 'callWithoutCallback', 'callWithId'] as const;
+export type GlobalScopeForm = (typeof globalScopeForms)[number];
+
+/** An API that exists and throws only when it is called while the Worker starts. */
+export interface GlobalScope {
+  form: GlobalScopeForm;
+  note: string;
+  source: string | undefined;
+}
+
 export interface LookupResult {
   status: Status;
   note?: string;
@@ -45,6 +59,8 @@ export interface LookupResult {
   loadOnly?: true | 'bare';
   /** The options that make a call fail. A call that passes none of them is not a finding. */
   options?: readonly OptionMatch[];
+  /** A call of the API fails in global scope. It says nothing about a call anywhere else. */
+  globalScope?: GlobalScope;
   /** A change to a setting that makes the result go away. The caller adds the target. */
   suggestion?: Omit<Suggestion, 'target'>;
 }

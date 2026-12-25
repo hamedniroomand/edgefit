@@ -12,6 +12,22 @@ Workers has no Node built-in modules when the `nodejs_compat` flag is off. From 
 npx edgefit check --target workerd
 ```
 
+## `Disallowed operation called within global scope. Asynchronous I/O (ex: fetch() or connect()), setting a timeout, and generating random values are not allowed within global scope.`
+
+workerd throws this while a Worker starts, when your code or a package makes a random value, sets a timer or awaits I/O at the top of a module. The Worker does not start. `wrangler deploy --dry-run` does not run your code, so it passes. edgefit reports such a call as `unsupported`, with the file, the package and the import chain. Move the call into a handler, or make the value on first use:
+
+```js
+let id;
+export default {
+  fetch() {
+    id ??= crypto.randomUUID();
+    return new Response(id);
+  },
+};
+```
+
+edgefit does not see every form, such as a local function that is called at load. See [Calls in global scope](/targets/workerd#calls-in-global-scope).
+
 ## `[unenv] fs.readFile is not implemented yet!`
 
 wrangler builds the Worker, but it puts an [unenv](https://github.com/unjs/unenv) polyfill in place of each Node module that is not native at your compatibility date. Some polyfill functions throw this error when you call them. edgefit reports a use of such a module as `mocked`, with the package and the import chain. A later compatibility date often makes the module native. See [Compatibility date and flags](/targets/workerd#compatibility-date-and-flags).

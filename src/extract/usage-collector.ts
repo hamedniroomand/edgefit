@@ -1,24 +1,20 @@
 import type { Class, Node } from 'oxc-parser';
 
 import { displayApi } from '@/data/builtins.ts';
-import type {
-  ApiRef,
-  CheckCondition,
-  GlobalCondition,
-  Location,
-  PassedKey,
-  RuntimeCondition,
-  Usage,
-} from '@/types.ts';
+import type { ApiRef, Location, PassedKey, Usage } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
-import { GuardStack } from './guard-stack.ts';
-import type { Guard, HeldGuards } from './guard-stack.ts';
+import { globalScopeMarks, isOnlyCalls, runsAtLoad } from './global-scope.ts';
+import type { Call, GlobalScopeData } from './global-scope.ts';
 import { codeOf, functionGuards } from './guarded-functions.ts';
-import { runsAtLoad } from './load-time.ts';
 import type { LocalFunction } from './local-functions.ts';
 import { omitMainFunctions } from './main-only.ts';
 import { isBareGlobal, isPromiseApi, normalizeRef } from './refs.ts';
+import { addGuards, conditionsOf, GuardStack } from './usage-conditions.ts';
+import type { Guard, HeldGuards } from './usage-conditions.ts';
+
+export { globalScopeLoads } from './global-scope.ts';
+export type { GlobalScopeData } from './global-scope.ts';
 
 /** Adds the keys of a call to its usage. A name imported once may be called more than once. */
 export function addPassedKeys(usage: Usage, keys: readonly PassedKey[]): void {
@@ -27,10 +23,6 @@ export function addPassedKeys(usage: Usage, keys: readonly PassedKey[]): void {
     (passed, index) =>
       all.findIndex(other => other.key === passed.key && other.value === passed.value) === index,
   );
-}
-
-function unique<TItem>(items: readonly TItem[]): TItem[] {
-  return [...new Map(items.map(item => [JSON.stringify(item), item])).values()];
 }
 
 export class UsageCollector {
@@ -60,7 +52,7 @@ export class UsageCollector {
             this.offsets.splice(index, 1);
             this.usages.splice(index, 1);
           } else {
-            this.#addGuards(usage);
+            addGuards(usage, this.guards);
           }
         }
       });
@@ -90,10 +82,14 @@ export class UsageCollector {
   public readonly importedModules: ReadonlyMap<string, ApiRef>;
   /** The tracked globals that only a read at load fails. */
   public readonly loadOnlyGlobals: ReadonlySet<string>;
+  /** What the target says about calls in global scope. */
+  readonly #globalScope: GlobalScopeData | undefined;
   /** The names that the file has set on the global object so far, such as `globalThis.document = {}`. */
   public readonly written = new Set<string>();
   /** The ancestors of the node that the walker visits, from the program down. The walker sets it. */
   public stack: readonly Node[] = [];
+  /** How many default values of a pattern are around the visit. A default may not be used. */
+  public defaults = 0;
   /** Specifiers that resolve to a native addon. */
   readonly #nativeSpecifiers: ReadonlyMap<string, string>;
   readonly #file: string;
@@ -109,12 +105,13 @@ export class UsageCollector {
         UsageCollector,
         'importedModules' | 'importedStrings' | 'importedChecks' | 'loadOnlyGlobals'
       >
-    > = {},
+    > & { globalScope?: GlobalScopeData } = {},
   ) {
     this.importedModules = imported.importedModules ?? new Map();
     this.importedStrings = imported.importedStrings ?? new Map();
     this.importedChecks = imported.importedChecks ?? new Map();
     this.loadOnlyGlobals = imported.loadOnlyGlobals ?? new Set();
+    this.#globalScope = imported.globalScope;
     this.#file = file;
     this.#nativeSpecifiers = nativeSpecifiers;
     this.lazyNodeImports = lazyNodeImports;
@@ -141,7 +138,13 @@ export class UsageCollector {
    * `key` is the name that holds the key of a computed read, which a check of the same read guards.
    * Gives the usage it records, so the keys of a later call can be added to it.
    */
-  public api(ref: ApiRef, offset: number, awaited = false, key?: ComputedKey): Usage | undefined {
+  public api(
+    ref: ApiRef,
+    offset: number,
+    awaited = false,
+    key?: ComputedKey,
+    call?: Call,
+  ): Usage | undefined {
     if (this.guards.dead()) {
       return undefined;
     }
@@ -150,6 +153,10 @@ export class UsageCollector {
       return undefined;
     }
     const api = normalizeRef(ref);
+    const marks = globalScopeMarks(this.#globalScope, api, call, this);
+    if (marks === undefined) {
+      return undefined;
+    }
     const guarded = this.guards.covers(api, key);
     // A rejected promise that nothing awaits is not an error of the `try`.
     const caught = this.guards.isCaught() && (awaited || !isPromiseApi(api));
@@ -168,12 +175,8 @@ export class UsageCollector {
       ...(afterLoad ? { afterLoad: true as const } : {}),
       ...(atLoad ? { atLoad: true as const } : {}),
       ...(loadOnly && isBareGlobal(ref) ? { bare: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...marks,
+      ...conditionsOf(this.guards),
     };
     this.offsets.push(offset);
     this.usages.push(usage);
@@ -193,6 +196,27 @@ export class UsageCollector {
     }
   }
 
+  /**
+   * Records the call of a name that is recorded at its import, such as `randomUUID` of
+   * `import { randomUUID } from 'node:crypto'`, when the call fails in global scope.
+   */
+  public calledName(
+    ref: ApiRef,
+    offset: number,
+    call: Call | undefined,
+    keys: readonly PassedKey[] | undefined,
+  ): void {
+    if (keys !== undefined) {
+      this.optionCall(ref, offset, keys);
+    }
+    if (globalScopeMarks(this.#globalScope, normalizeRef(ref), call, this)?.globalScope === true) {
+      const usage = this.api(ref, offset, false, undefined, call);
+      if (usage !== undefined) {
+        usage.onlyGlobalScope = true;
+      }
+    }
+  }
+
   /** Records the import of a native addon, if `specifier` resolves to one. */
   public native(specifier: string, offset: number): void {
     const name = this.#nativeSpecifiers.get(specifier);
@@ -207,12 +231,7 @@ export class UsageCollector {
       location: this.location(offset),
       // A `try` that catches the error of a missing addon guards the import.
       ...(this.guards.isCaught() ? { guarded: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...conditionsOf(this.guards),
     });
   }
 
@@ -225,7 +244,10 @@ export class UsageCollector {
     exported = false,
     supplied = false,
   ): void {
-    if (this.guards.dead()) {
+    if (
+      this.guards.dead() ||
+      (ref !== undefined && isOnlyCalls(this.#globalScope, normalizeRef(ref)))
+    ) {
       return;
     }
     this.offsets.push(offset);
@@ -237,62 +259,7 @@ export class UsageCollector {
       location: this.location(offset),
       ...(exported ? { exported: true as const } : {}),
       ...(supplied ? { supplied: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...conditionsOf(this.guards),
     });
-  }
-
-  #addGuards(usage: Usage): void {
-    if (usage.kind === 'api' && usage.api !== undefined && this.guards.covers(usage.api)) {
-      usage.guarded = true;
-    }
-    const runtimes = unique([...(usage.runtimes ?? []), ...this.guards.runtimes()]);
-    const globals = unique([...(usage.globals ?? []), ...this.guards.globals()]);
-    const failedChecks = unique([...(usage.failedChecks ?? []), ...this.guards.failedChecks()]);
-    const options = unique([...(usage.options ?? []), ...this.guards.options()]);
-    // The stores around the function and those in it all hold the usage.
-    const polyfills = unique([...(usage.polyfills ?? []), ...this.guards.polyfills()]);
-    Object.assign(
-      usage,
-      polyfills.length === 0 ? {} : { polyfills },
-      runtimes.length === 0 ? {} : { runtimes },
-      globals.length === 0 ? {} : { globals },
-      failedChecks.length === 0 ? {} : { failedChecks },
-      options.length === 0 ? {} : { options },
-    );
-  }
-
-  #polyfills(): { polyfills?: ApiRef[] } {
-    const polyfills = this.guards.polyfills();
-    return polyfills.length === 0 ? {} : { polyfills };
-  }
-
-  #globals(): { globals?: GlobalCondition[] } {
-    const globals = this.guards.globals();
-    return globals.length === 0 ? {} : { globals };
-  }
-
-  #failedChecks(): { failedChecks?: CheckCondition[][] } {
-    const failedChecks = this.guards.failedChecks();
-    return failedChecks.length === 0 ? {} : { failedChecks };
-  }
-
-  #afterCalls(): { afterCalls?: ApiRef[] } {
-    const afterCalls = this.guards.afterCalls();
-    return afterCalls.length === 0 ? {} : { afterCalls };
-  }
-
-  #options(): { options?: string[] } {
-    const options = this.guards.options();
-    return options.length === 0 ? {} : { options };
-  }
-
-  #runtimes(): { runtimes?: RuntimeCondition[] } {
-    const runtimes = this.guards.runtimes();
-    return runtimes.length === 0 ? {} : { runtimes };
   }
 }

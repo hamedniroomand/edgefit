@@ -66,6 +66,14 @@ The matrix only records whether an API exists. Override files record what happen
 
   edgefit stops with an error when `options` is not a list, when the list is empty, when an item has a wrong type, or when the status is not `mismatch`.
 
+- `globalScope` (optional, with `supported`, on `apis`) says that the API works, but that a call of it throws in global scope, while the Worker starts. The entry adds this to what the other data says about the API, and replaces nothing. The `note` is the detail of the finding. The value says which call fails:
+  - `"call"`: any call, or `new`.
+  - `"await"`: only a call whose promise is awaited.
+  - `"callWithoutCallback"`: only a call that passes no callback, as `randomBytes(4)`.
+  - `"callWithId"`: only a call that names a timer with a number, as `clearTimeout(1)`.
+
+  edgefit stops with an error for another value, or another status.
+
 - `validatesFirst` (optional) marks a stub that checks its arguments before it throws, as workerd's `vm.compileFunction` does. The runtime probe then does not take an argument error for a working implementation.
 
 ### Adding or changing an entry
@@ -107,6 +115,8 @@ For each of Bun, Deno and workerd, it installs the runtime, imports each API ins
 | Throws `ERR_NOT_IMPLEMENTED`, `ERR_METHOD_NOT_IMPLEMENTED`, `ERR_UNSUPPORTED_OPERATION`, or "not implemented" | `unsupported`  |
 | Throws an argument error such as `ERR_INVALID_ARG_TYPE`                                                       | `implemented`  |
 | Returns, or throws anything else                                                                              | `inconclusive` |
+
+A call inside a request says nothing about global scope. So for workerd, the probe runs each `globalScope` entry in a Worker of its own, with the call at the top of the module, and checks that workerd refuses to start it (`scripts/probe/workerd/global-scope.mjs`). An entry whose Worker starts, or fails in another way, is listed in the job summary and in the drift issue. A new API with its own arguments may need a line in that file.
 
 Dangerous APIs such as `process.exit`, `child_process.*` and `fs` writes are only looked up, never called.
 

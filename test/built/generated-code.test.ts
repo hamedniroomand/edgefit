@@ -75,6 +75,8 @@ describe('code that the bundler wrote in a mapped chunk', () => {
 
   it("keeps the project's own inline and lazy loads of a Node.js module at its file", async () => {
     expect(await findings('workerd')).toEqual([
+      // The timer is set in global scope, so the Worker does not start.
+      'node:timers.setTimeout your code src/app.ts:1:1',
       'node:fs.watch your code src/app.ts:2:1',
       'node:child_process.spawn pkg node_modules/pkg/index.js:1:1',
       'node:timers your code src/app.ts:1:1',

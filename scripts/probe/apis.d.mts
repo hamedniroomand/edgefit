@@ -7,6 +7,8 @@ export interface SpecEntry {
 export interface Spec {
   apis: SpecEntry[];
   mocked: string[];
+  /** The APIs to call in the global scope of a Worker, which must then not start. */
+  globalScope: { api: string; form: string }[];
 }
 export function buildSpec(
   runtime: string,

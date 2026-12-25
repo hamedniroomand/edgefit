@@ -96,6 +96,19 @@ The bundler keeps these imports when the `tsconfig.json` sets `verbatimModuleSyn
 
 The Node compatibility matrix records whether an API exists on each runtime. Curated overrides cover the APIs that are known to exist and still throw or do nothing, and a weekly probe checks them against the real runtimes. Still, an API that exists and works only in part can pass, and an API that throws only with certain arguments can pass too, unless an override names the options that fail. The overrides are read by hand from the runtimes' sources, so they can be wrong or out of date until the probe or a report finds it.
 
+## Calls in global scope
+
+edgefit reports a [call that Workers does not allow in global scope](/targets/workerd#calls-in-global-scope) only when it can tell that the call runs as the module loads. These calls can also stop a Worker, and give no finding:
+
+- A call in a local function or an immediately invoked function that runs at load, such as `function id() { return crypto.randomUUID(); } id();`, and a call in a constructor that runs at load, as in `new Client()`.
+- A call in a branch, a loop body, a `switch` case, a `try` statement, the right side of `&&`, `||` or `??`, or the default value of a pattern, also when the code always runs.
+- A module that is loaded only in such a place, or by a function that is called at load.
+- A promise that is awaited later, such as `const response = fetch(url); await response;`, or through `Promise.all`.
+- A call through `.call`, `.apply` or a saved reference, such as `const later = setTimeout; later(run, 1);`, when edgefit does not follow the name.
+- A module in build output that the bundler wrapped in a function, which it calls at load.
+
+A `clearTimeout` with a name, such as `clearTimeout(timer)`, is not reported, because the name may hold `undefined`, and then the call does nothing.
+
 ## Options that are not known
 
 When an override names the options that make a call fail, edgefit reads the options that each call passes. edgefit gives no finding for these calls:
