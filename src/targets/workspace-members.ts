@@ -30,13 +30,21 @@ function pnpmPatterns(root: string): string[] {
   }
 }
 
+function denoPatterns(root: string): string[] {
+  const file = findDenoConfig(root);
+  try {
+    return file === undefined ? [] : patternList(readJsonc(file).workspace, 'members');
+  } catch {
+    return [];
+  }
+}
+
+/** The members only help with advice, so a file that cannot be read adds none and stops nothing. */
 function workspacePatterns(root: string): string[] {
-  const denoConfig = findDenoConfig(root);
-  const deno = denoConfig === undefined ? undefined : readJsonc(denoConfig).workspace;
   return [
     ...patternList(readPackageJson(root)?.workspaces, 'packages'),
     ...pnpmPatterns(root),
-    ...patternList(deno, 'members'),
+    ...denoPatterns(root),
   ];
 }
 

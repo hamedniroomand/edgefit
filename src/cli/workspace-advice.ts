@@ -7,7 +7,6 @@ import { runCommand, WorkspaceEntryError } from '@/core/workspace-advice.ts';
 import type { Invocation } from '@/core/workspace-advice.ts';
 import { hasOwnDeployConfig, workspaceProjects } from '@/core/workspace-projects.ts';
 import type { WorkspaceProject } from '@/core/workspace-projects.ts';
-import { EdgefitError } from '@/errors.ts';
 import { deployConfig, edgefitConfig } from '@/targets/deploy-config.ts';
 import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
@@ -69,18 +68,6 @@ function memberNotes(
     );
 }
 
-/** The members for the notes. The check is done without them, so a broken file that names members does not stop it. */
-function projectsForNotes(root: string, targets: readonly TargetKey[]): WorkspaceProject[] {
-  try {
-    return workspaceProjects(root, targets);
-  } catch (error) {
-    if (error instanceof EdgefitError) {
-      return [];
-    }
-    throw error;
-  }
-}
-
 /** Adds a note to each report whose `--entry` points into a member that has its own config. */
 function noteMemberEntries(
   result: CheckResult,
@@ -88,7 +75,7 @@ function noteMemberEntries(
   invocation: Invocation,
 ): void {
   const keys = result.reports.map(report => report.target.key);
-  const projects = projectsForNotes(invocation.root, keys);
+  const projects = workspaceProjects(invocation.root, keys);
   for (const report of result.reports) {
     const notes = [...report.target.notes, ...memberNotes(invocation, config, report, projects)];
     report.target = { ...report.target, notes };
