@@ -48,12 +48,13 @@ A setting always wins, because it is the smallest change. A finding in code that
 }
 ```
 
+- A native addon has the API `native addon <name>`. Key its fix in `apis`: the finding is in the file that imports the addon, not in the addon.
 - `packages` is keyed by the name of the package the finding is in. `apis` is keyed by the API as reports show it, such as `node:fs.watch`. A trailing `*` matches a prefix.
 - The entry for the package wins over the one for the API. `apis` inside a package entry limits it to those APIs. Among `apis` keys, an exact key wins over a prefix, and a longer prefix over a shorter one, whatever order the file lists them in.
 - `globalScope: true` makes the entry the fix for a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), and for no other finding. Such a finding takes no entry without it.
 - `targets` lists the targets the fix is true for: `workerd`, `bun`, `deno`, `deno-deploy`, `netlify-edge` or `vercel-edge`.
 - `kind` is `replace` (use another package, named in `package`) or `change` (change the code or its configuration). `setting` is for the hints edgefit works out itself, and the data file does not accept it.
-- `text` is one sentence that says what to do. It must be true without reading anything else.
+- `text` is one or two short sentences that say what to do. It must be true without reading anything else.
 - `source` is an `https` link to the code or documentation that supports the text. **An entry without a source is not accepted.** The file is checked when it loads and by a test.
 - `reviewed` is the date someone last checked the source.
 
@@ -70,6 +71,10 @@ There is an [issue template](https://github.com/hamedniroomand/edgefit/issues/ne
 ## Replacing a package
 
 A `replace` entry recommends code to depend on, so it has one more rule: edgefit must be able to check it. Add a fixture in `test/fixtures/suggestions/<replacement>` with an entry at `src/index.js` that imports the replacement. The data test runs `check` on it for each target the entry lists, and fails unless it reports nothing. If the replacement cannot be checked, use a `change` entry that describes what to do instead.
+
+## Finding the gaps
+
+`vp run table:gaps` prints the rows of the [package table](/guide/packages) that fail on workerd and have no suggested fix. Download the results first with `vp run docs:results`. A row can fail for good reasons and still be listed, so check it on the runtime before you add an entry.
 
 ## Changing a setting hint
 
