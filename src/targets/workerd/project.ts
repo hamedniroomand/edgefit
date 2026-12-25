@@ -70,6 +70,18 @@ export interface WorkerdProject {
   notes: string[];
 }
 
+/** How the report names the environment: the one that was asked for, or that of the build. */
+function environmentLabel(
+  name: string | undefined,
+  wrangler: WranglerConfig | undefined,
+): string | undefined {
+  if (name !== undefined) {
+    return `env ${name}`;
+  }
+  const built = wrangler?.targetEnvironment;
+  return built === undefined ? undefined : `built for env ${built}`;
+}
+
 interface Source {
   wrangler: WranglerConfig | undefined;
   selected: string | undefined;
@@ -91,8 +103,7 @@ function wranglerSource(root: string, options: WorkerdOptions, defaults: DataSet
     });
     notes.push(...(note === undefined ? [] : [note]));
   }
-  const selected = name === undefined ? undefined : `env ${name}`;
-  return { wrangler, selected, found, notes };
+  return { wrangler, selected: environmentLabel(name, wrangler), found, notes };
 }
 
 /** `cloudflare.config.ts` has modes, and `--env` names one. An empty name is the default mode. */

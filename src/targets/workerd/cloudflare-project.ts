@@ -97,7 +97,8 @@ export function cloudflareNotes(
   // `cf migrate` moves `alias` and `define` there. Vite does not read it.
   if (!config.vite && existsSync(path.join(root, 'wrangler.config.ts'))) {
     notes.push(
-      'wrangler.config.ts is not read, so its alias, define and noBundle are not applied.',
+      'wrangler.config.ts is not read, so its alias, define and noBundle are not applied. ' +
+        'For a module that an alias replaces, add an `ignore` rule, or set `workerd.wranglerConfig` to a wrangler config with that alias.',
     );
   }
   if (mode !== undefined && !config.readsMode) {

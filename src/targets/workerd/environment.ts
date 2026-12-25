@@ -39,9 +39,14 @@ function applied(config: WranglerConfig, name: string): WranglerConfig {
 
 /** A build applies its environment to the config it writes, so no other one can be applied. */
 function selectBuilt(file: string, config: WranglerConfig, name: string): Selection {
+  // Nitro does not write the field, and wrangler then deploys the config as it is for any name.
+  if (config.targetEnvironment === undefined) {
+    const note = `${file} was written by a build that does not say its environment, so --env ${name} changes nothing.`;
+    return { wrangler: config, name: undefined, notes: [note] };
+  }
   if (config.targetEnvironment !== name) {
     throw new EdgefitError(
-      `${file} was written by a build, so the environment "${name}" cannot be applied to it.`,
+      `${file} was built for the environment "${config.targetEnvironment}", not "${name}".`,
       `Build with that environment, such as with CLOUDFLARE_ENV=${name} for Cloudflare's Vite plugin, or leave out the environment.`,
     );
   }
@@ -66,10 +71,10 @@ export function selectEnvironment(
     );
   }
   const file = path.relative(root, config.file);
-  if (redirected) {
+  const pages = config.pagesBuildOutputDir !== undefined;
+  if (!pages && (redirected || config.targetEnvironment !== undefined)) {
     return selectBuilt(file, config, name);
   }
-  const pages = config.pagesBuildOutputDir !== undefined;
   if (pages && !pagesEnvironments.has(name)) {
     throw new EdgefitError(
       `${file} is a Pages project, which has only the environments preview and production, not "${name}".`,
