@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.16.14
+
+### Patch Changes
+
+- [#602](https://github.com/hamedniroomand/edgefit/pull/602) [`c6d8b6e`](https://github.com/hamedniroomand/edgefit/commit/c6d8b6e8e1cd8686608b204ed5c68aeef187e431) - The `workerd` target reads `cloudflare.config.ts`, the config of Cloudflare's `cf` CLI, for the entry, the compatibility date and the flags. It wins over a wrangler config, and `--env <name>` gives its mode. edgefit runs this file, with everything that it imports.
+
+- [#621](https://github.com/hamedniroomand/edgefit/pull/621) [`1403f84`](https://github.com/hamedniroomand/edgefit/commit/1403f845cf061d0b26189dd4793feab0dfa7265c) - `workerd`, `bun` and `vercel-edge` apply the import map and the `npm:` and `jsr:` specifiers of `deno.json` to imports that they cannot resolve themselves, with a note in the report. `edgefit compare` no longer says that nothing was found when a target could not be checked. A module that is imported from a URL is now an `unknown` warning on every target, because edgefit does not read it.
+
+- [#622](https://github.com/hamedniroomand/edgefit/pull/622) [`ed9b6d2`](https://github.com/hamedniroomand/edgefit/commit/ed9b6d287e86a74774da6c29d073fba9fd00f4b5) - `workerd` findings for `Deno.serve`, `Deno.env`, `Deno.cron`, `Deno.openKv`, the file reads, `Deno.upgradeWebSocket` and `Deno.Command` say what to use in Workers. A new guide shows how to move from Deno Deploy to Workers.
+
+- [#608](https://github.com/hamedniroomand/edgefit/pull/608) [`8984337`](https://github.com/hamedniroomand/edgefit/commit/89843374a4d17e093023c86c792b63836940590d) - An unexpected error exits with `3`, not with `1`. With `--format json`, `check`, `compare`, `diff` and `package` print an error document on stdout for exit codes `2` and `3`.
+
+- [#614](https://github.com/hamedniroomand/edgefit/pull/614) [`292749f`](https://github.com/hamedniroomand/edgefit/commit/292749f712b0af69d4aec4005aa76d90faf2644a) - Reports suggest a fix for `sharp`, `bcrypt`, `jsdom`, `undici` and `puppeteer` findings on workerd.
+
+- [#615](https://github.com/hamedniroomand/edgefit/pull/615) [`b354126`](https://github.com/hamedniroomand/edgefit/commit/b35412678eba1438aa65cf907a32424308449434) - Reports suggest a fix for `better-sqlite3`, `sqlite3`, `node-cron`, `@sentry/node` and Azure SDK findings on workerd.
+
+- [#604](https://github.com/hamedniroomand/edgefit/pull/604) [`5a79bac`](https://github.com/hamedniroomand/edgefit/commit/5a79bac65f3c2b7f617be276457f31b9314c98f2) - Report code from a string that reaches the `Function` constructor in another way, such as `Function.apply(this, list)`, `Function.call`, `Reflect.construct(Function, list)`, a `const` that holds `Function` or the constructor of an async function, or a condition between them. On `vercel-edge`, `Function.apply`, `Function.call`, `Reflect.construct` and a bound `Function` are now errors too. On `workerd` a package such as `handlebars` or `eta` now gets a warning, and your own code an error. The calls in `zod` and `core-js` that do not run or do not fail on Workers are listed as not reached. A check that passed before can now report an error.
+
+- [#603](https://github.com/hamedniroomand/edgefit/pull/603) [`3e83aca`](https://github.com/hamedniroomand/edgefit/commit/3e83acabacc28d8d3d93c269f2ae17824647a00d) - A file with a long chain of an operator, such as a long string that is built with `+`, no longer stops the check with `RangeError: Maximum call stack size exceeded`. A large file such as `typescript.js` no longer takes minutes. A file whose code is still too deep to read, such as a very long chain of calls, is reported as one that cannot be checked.
+
+- [#609](https://github.com/hamedniroomand/edgefit/pull/609) [`0eafded`](https://github.com/hamedniroomand/edgefit/commit/0eafded1c1e477765f74f8d3cf6e11535a27163a) - The text report of `edgefit package` says why a target does not pass: it lists the findings, and `--verbose` adds the file and the import chain. The findings in the JSON result have `location`, `chain` and `suggestion`.
+
+- [#618](https://github.com/hamedniroomand/edgefit/pull/618) [`c696135`](https://github.com/hamedniroomand/edgefit/commit/c696135fd83670f6e9bb6deafdde5ea414f5b09e) - `check` and `package`, and a `compare` that names the target, print a note for `deno-deploy`, which is shutting down, and for `vercel-edge`, whose runtime setting is deprecated in Next.js 16.3. `edgefit targets` also names the end of the Deno runtime. Exit codes do not change.
+
+- [#610](https://github.com/hamedniroomand/edgefit/pull/610) [`cbfad80`](https://github.com/hamedniroomand/edgefit/commit/cbfad800bcc95df37143ca9651dc5ae66007111a) - `check` prints a note for each `ignore` rule that matches no finding, and lists these rules as `unusedIgnoreRules` in the JSON report. With `--verbose` it shows how many findings each rule hides.
+
+- [#611](https://github.com/hamedniroomand/edgefit/pull/611) [`a92d349`](https://github.com/hamedniroomand/edgefit/commit/a92d349201efb7ebd75b532922d0a541e882084f) - When `check` or `compare` finds no entry at a workspace root, it lists the members that have a deploy config, with a `--root` command for each. An `--entry` that points into such a member gets a note.
+
+- [#599](https://github.com/hamedniroomand/edgefit/pull/599) [`16bb81f`](https://github.com/hamedniroomand/edgefit/commit/16bb81f18a5fa566da8e8b251bdf3354e4857340) - Apply `alias` and `define` of the wrangler config on `workerd`. An aliased module is checked in place of the module that it replaces, and code that a `define` removes is not checked. A `define` of `process.env.NODE_ENV` replaces the default `production`. A wrangler config whose `alias` or `define` is not a table of strings now fails the check, as wrangler does.
+
+- [#600](https://github.com/hamedniroomand/edgefit/pull/600) [`4bcc162`](https://github.com/hamedniroomand/edgefit/commit/4bcc1624a59d0f4c59462fbd14fcf964c2911540) - `check` and `compare` can check a wrangler environment, with `--env <name>` or `workerd.environment`. Without one, a note names the environments that change the check. The GitHub Action has an `environment` input.
+
 ## 0.16.13
 
 ### Patch Changes
