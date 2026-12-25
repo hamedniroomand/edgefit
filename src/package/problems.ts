@@ -21,6 +21,8 @@ interface Row {
 interface Shared {
   finding: EntryFinding;
   subpaths: Set<string>;
+  /** The different places of the finding, which the first line of a target counts one by one. */
+  places: Set<string>;
 }
 
 /** What makes two findings the same line. The place counts only where it is printed. */
@@ -34,8 +36,9 @@ function sharedFindings(rows: readonly Row[], place: boolean): Shared[] {
   for (const { subpath, cell } of rows) {
     for (const finding of cell.findings ?? []) {
       const key = keyOf(finding, place);
-      const shared = found.get(key) ?? { finding, subpaths: new Set<string>() };
+      const shared = found.get(key) ?? { finding, subpaths: new Set(), places: new Set() };
       shared.subpaths.add(subpath);
+      shared.places.add(JSON.stringify(finding.location));
       found.set(key, shared);
     }
   }
@@ -58,7 +61,7 @@ function countsOf(rows: readonly Row[]): string {
 }
 
 function findingLines(
-  { finding, subpaths }: Shared,
+  { finding, subpaths, places }: Shared,
   total: number,
   { paint, verbose }: ProblemOptions,
 ): string[] {
@@ -66,6 +69,9 @@ function findingLines(
   const lines = [`    ${paint('bold', category)}  ${api}  ${detail}`];
   if (suggestion !== undefined) {
     lines.push(`      ${paint('green', `fix: ${suggestion.text}`)}`);
+  }
+  if (places.size > 1) {
+    lines.push(paint('dim', `      in ${places.size} places`));
   }
   if (subpaths.size < total) {
     lines.push(paint('dim', `      only in ${[...subpaths].join(', ')}`));

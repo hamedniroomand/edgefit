@@ -45,7 +45,7 @@ overall  ✗
 
 Each line has the category, the API and what is wrong. A `fix:` line follows when edgefit has a suggestion. Errors come first.
 
-The subpaths that fail or warn on a target share one list, and their names are on the line above it. A finding that several subpaths have is printed once. When not all of them have it, an `only in` line names the ones that do. The counts on the first line count such a finding once.
+The subpaths that fail or warn on a target share one list, and their names are on the line above it. A finding that several subpaths have is printed once. When not all of them have it, an `only in` line names the ones that do. The counts on the first line count such a finding once. When the subpaths have it in different files, the counts include each place, and an `in 2 places` line says so. `--verbose` lists each place.
 
 The report shows 5 findings for each target, then a line such as `and 4 more, use --verbose`. With `--verbose` it lists all of them, each with its file and, for a dependency, the `via` chain of imports:
 

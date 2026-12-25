@@ -108,6 +108,12 @@ export function normalizeRef(ref: ApiRef): ApiRef {
     : { module: '*globals*', path };
 }
 
+/** Whether `ref` is `base` or something below it. */
+export function isWithin(base: ApiRef, ref: ApiRef): boolean {
+  const { module, path } = normalizeRef(ref);
+  return base.module === module && base.path.every((segment, index) => path[index] === segment);
+}
+
 export function displayRef(ref: ApiRef): string {
   const normalized = normalizeRef(ref);
   return displayApi(normalized.module, normalized.path);

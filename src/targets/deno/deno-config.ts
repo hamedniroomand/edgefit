@@ -1,7 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { parseJsonc } from '@/targets/jsonc.ts';
+import { parseJsonc, readConfigText } from '@/targets/jsonc.ts';
 
 import { isPathSpecifier } from './import-map.ts';
 import type { ImportMap } from './import-map.ts';
@@ -32,7 +32,7 @@ export function findDenoConfig(root: string): string | undefined {
 }
 
 export function readJsonc(file: string): Record<string, unknown> {
-  const raw = parseJsonc(readFileSync(file, 'utf8'), file);
+  const raw = parseJsonc(readConfigText(file), file);
   return (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
 }
 
