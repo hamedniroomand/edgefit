@@ -27,14 +27,14 @@ describe('the fixes for packages that fail on workerd', () => {
     ]);
   });
 
-  it('prints one for the findings of storage and scheduling packages', async () => {
+  it('prints one for the findings of storage, scheduling and monitoring packages', async () => {
     const lines = await fixLines('workerd', 'src/storage.js');
     expect(lines.toSorted()).toEqual([
       "document: The Azure SDK's",
       'native addon better-sqlite3: better-sqlite3 is a',
       'native addon sqlite3: sqlite3 is a',
       'node:child_process.fork: To run code',
-      'node:tls.connect: Make the Elasticsearch',
+      'node:worker_threads.Worker: On Cloudflare Workers,',
     ]);
   });
 
@@ -49,12 +49,12 @@ describe('the fixes for packages that fail on workerd', () => {
     ['undici', 'node:child_process.exec'],
     ['sharp', 'node:fs.watch'],
     ['jsdom', 'node:tls.connect'],
-    ['@elastic/transport', 'node:http2.connect'],
+    ['@sentry/core', 'document.querySelector'],
     ['node-cron', 'node:worker_threads.Worker'],
   ])('keeps the fix of %s away from %s', (name, api) => {
     const found = findSuggestion(loadSuggestions(), { api, package: name, target: 'workerd' });
     expect(found?.text ?? '').not.toMatch(
-      /fetch built in|sharp does|jsdom does|Elasticsearch|Cron Trigger/u,
+      /fetch built in|sharp does|jsdom does|@sentry.cloudflare|Cron Trigger/u,
     );
   });
 });

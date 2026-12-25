@@ -1,5 +1,5 @@
 import { parse } from '@azure/core-xml';
-import { connect } from '@elastic/transport';
+import { init } from '@sentry/node';
 import database from 'better-sqlite3';
 import { schedule } from 'node-cron';
 import sqlite from 'sqlite3';
@@ -10,7 +10,7 @@ export default {
     sqlite();
     schedule('./task.js');
     parse();
-    connect();
+    init('./watch.js');
     return new Response('ok');
   },
 };

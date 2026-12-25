@@ -86,19 +86,18 @@
       {
         "targets": ["workerd"],
         "kind": "change",
-        "text": "The Azure SDK's XML parser needs a DOM, which Workers do not have. For Blob Storage, call its REST API with fetch instead.",
+        "text": "The Azure SDK's XML parser needs a DOM, which Workers do not have. Call the REST API of the service with fetch instead.",
         "apis": ["document*", "DOMParser*", "Node.*", "XMLSerializer*"],
-        "source": "https://learn.microsoft.com/en-us/rest/api/storageservices/blob-service-rest-api",
+        "source": "https://learn.microsoft.com/en-us/rest/api/azure/",
         "reviewed": "2026-12-25"
       }
     ],
-    "@elastic/transport": [
+    "@sentry/node": [
       {
         "targets": ["workerd"],
         "kind": "change",
-        "text": "Make the Elasticsearch client with `Connection: HttpConnection`, which sends requests with node:http instead of undici.",
-        "apis": ["node:tls.connect"],
-        "source": "https://www.elastic.co/docs/reference/elasticsearch/clients/javascript/advanced-config",
+        "text": "On Cloudflare Workers, use @sentry/cloudflare, the Sentry SDK for Workers, instead of @sentry/node.",
+        "source": "https://docs.sentry.io/platforms/javascript/guides/cloudflare/",
         "reviewed": "2026-12-25"
       }
     ]
