@@ -205,3 +205,26 @@ export function settingsNotes(settings: WorkerdSettings, dataSettings: DataSetti
   }
   return notes;
 }
+
+const cloudflareKeys: Record<string, string> = {
+  compatibility_date: 'compatibilityDate',
+  compatibility_flags: 'compatibilityFlags',
+};
+
+/** `text` with the wrangler keys named as in `cloudflare.config.ts`. */
+export function withCloudflareKeys(text: string): string {
+  return text.replaceAll(/compatibility_(?:date|flags)/gu, key => cloudflareKeys[key] ?? key);
+}
+
+/** The fix of a finding, for the keys of `cloudflare.config.ts`. */
+export function fixWithCloudflareKeys(result: LookupResult): LookupResult {
+  const { suggestion } = result;
+  if (suggestion?.setting === undefined) {
+    return result;
+  }
+  const setting = { ...suggestion.setting, name: withCloudflareKeys(suggestion.setting.name) };
+  return {
+    ...result,
+    suggestion: { ...suggestion, text: withCloudflareKeys(suggestion.text), setting },
+  };
+}

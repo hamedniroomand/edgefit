@@ -18,7 +18,7 @@ The [`cf` CLI](https://developers.cloudflare.com/cf/projects/cloudflare-config/)
 - `worker.compatibilityDate`
 - `worker.compatibilityFlags`
 
-The settings line says `(from cloudflare.config.ts)`. Only this name in the project root counts, as for `cf`.
+The settings line says `(from cloudflare.config.ts)`, and the fixes name `compatibilityDate` and `compatibilityFlags`, the keys of this file. Only this name in the project root counts, as for `cf`.
 
 **edgefit runs this file.** It is a TypeScript module, so edgefit bundles it and imports it, with everything that it imports. The Worker that a `cf-worker` import names is not run. The project's dependencies must be installed, because the file usually imports `cf/config`. Check a project only when you trust its code. The file is loaded only for the `workerd` target, and [`edgefit package`](/guide/packages) never loads it.
 

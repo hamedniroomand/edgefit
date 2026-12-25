@@ -211,4 +211,15 @@ describe('a project of the cf CLI', () => {
     const result = await report(root, { environment: 'legacy' });
     expect(apis(result)).toContain('node:fs.readFileSync');
   });
+
+  it('names the keys of cloudflare.config.ts in the fixes and the notes', async () => {
+    const { target, findings } = await report(root, { environment: 'legacy' });
+    expect(findings[0]?.suggestion).toMatchObject({
+      text: 'Add `nodejs_compat` to `compatibilityFlags`.',
+      setting: { name: 'compatibilityFlags', value: 'nodejs_compat' },
+    });
+    expect(target.notes.join()).toContain(
+      'Add it to compatibilityFlags or use a compatibilityDate',
+    );
+  });
 });

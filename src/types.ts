@@ -161,7 +161,8 @@ export interface Suggestion {
   /** For `replace`: the package to use instead. */
   package?: string;
   /**
-   * For `setting`: the exact key and value, such as `compatibility_date` and `2025-09-15`.
+   * For `setting`: the exact key and value, such as `compatibility_date` and `2025-09-15`. With
+   * settings from `cloudflare.config.ts`, the key is as in that file: `compatibilityDate`.
    * With `remove`, the value is to be taken out of the setting, as `no_nodejs_compat` is.
    */
   setting?: { name: string; value: string; remove?: true };
