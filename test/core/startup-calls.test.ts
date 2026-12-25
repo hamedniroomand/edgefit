@@ -136,6 +136,24 @@ describe('code built from a string or from bytes on workerd', () => {
   );
 });
 
+describe('what counts as code that compiles bytes or strings', () => {
+  it('does not take a test for a class of the same name as a test for a module', async () => {
+    const init =
+      'import lib from "./lib.js"; export const init = source => (source instanceof lib.Module ? source : new WebAssembly.Module(source));';
+    const files = { 'index.js': top(init), 'lib.js': 'export default { Module: class {} };' };
+    expect(await apis(files)).toEqual(['WebAssembly.Module(bytes)']);
+  });
+
+  it('is no finding in a module that the bundler drops', async () => {
+    const files = {
+      'index.js': `import './lib/index.js';\n${handler('')}`,
+      'lib/package.json': '{ "sideEffects": false }',
+      'lib/index.js': "eval('1');\nexport const run = code => new Function(code);",
+    };
+    expect(await apis(files, { date: '2025-01-01' })).toEqual([]);
+  });
+});
+
 describe('the date and the flags of code from a string', () => {
   const closed: [string, Settings][] = [
     ['an old date', { date: '2025-05-31' }],

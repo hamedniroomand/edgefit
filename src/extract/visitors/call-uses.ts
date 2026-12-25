@@ -46,15 +46,16 @@ export function recordDynamicFunction(
 const wasmModule = { module: '*globals*', path: ['WebAssembly', 'Module', '(bytes)'] };
 
 /** Whether the code tests `name instanceof WebAssembly.Module`, as before it compiles only bytes. */
-function testsForModule(node: Node, name: string): boolean {
+function testsForModule(node: Node, name: string, context: VisitContext): boolean {
   const tests =
     node.type === 'BinaryExpression' &&
     node.operator === 'instanceof' &&
     node.left.type === 'Identifier' &&
     node.left.name === name &&
     node.right.type === 'MemberExpression' &&
-    staticKey(node.right.property, node.right.computed) === 'Module';
-  return tests || childNodes(node).some(child => testsForModule(child, name));
+    staticKey(node.right.property, node.right.computed) === 'Module' &&
+    isGlobal(node.right.object, 'WebAssembly', context);
+  return tests || childNodes(node).some(child => testsForModule(child, name, context));
 }
 
 /**
@@ -78,7 +79,7 @@ export function recordWasmModule(node: NodeOf<'NewExpression'>, context: VisitCo
     if (isWasmImport(context.scope, inner.name)) {
       return;
     }
-    if (around !== undefined && testsForModule(around, inner.name)) {
+    if (around !== undefined && testsForModule(around, inner.name, context)) {
       return;
     }
   }

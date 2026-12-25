@@ -63,7 +63,9 @@ export function leaveOutRequestLoads(graph: ModuleGraph, scripts: readonly Scrip
       if (dropped || !surely.has(file)) {
         delete usage.globalScope;
       }
-      if (usage.startupCall !== undefined && !dropped && !maybe.has(file)) {
+      if (dropped) {
+        delete usage.startupCall;
+      } else if (usage.startupCall !== undefined && !maybe.has(file)) {
         usage.startupCall = byPackage.has(file) ? 'function' : 'request';
       }
     }
