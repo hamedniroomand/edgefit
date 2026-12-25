@@ -71,6 +71,10 @@ There is an [issue template](https://github.com/hamedniroomand/edgefit/issues/ne
 
 A `replace` entry recommends code to depend on, so it has one more rule: edgefit must be able to check it. Add a fixture in `test/fixtures/suggestions/<replacement>` with an entry at `src/index.js` that imports the replacement. The data test runs `check` on it for each target the entry lists, and fails unless it reports nothing. If the replacement cannot be checked, use a `change` entry that describes what to do instead.
 
+## Finding the gaps
+
+`vp run table:gaps` prints the rows of the [package table](/guide/packages) that fail on workerd and have no suggested fix. Download the results first with `vp run docs:results`. A row can fail for good reasons and still be listed, so check it on the runtime before you add an entry.
+
 ## Changing a setting hint
 
 Setting hints live next to the check that produces them, in `src/targets/workerd/settings.ts`. Each one is a `suggestion` on the lookup result, with the setting's exact name and value in `setting`, so tools can read it. A hint is only right when the setting removes that finding. Test it in `test/targets/workerd.test.ts`.
