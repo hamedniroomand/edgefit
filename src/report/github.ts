@@ -1,7 +1,8 @@
 import type { CheckResult, SkippedTarget } from '@/core/check.ts';
 import type { FailedTarget } from '@/core/run-targets.ts';
-import type { Finding } from '@/types.ts';
+import type { Finding, IgnoreRule } from '@/types.ts';
 
+import { unusedRuleMessage } from './ignore-rules.ts';
 import { chainLine, fixLine, ownerName, skippedMessage, summaryLine } from './summary.ts';
 
 // https://docs.github.com/actions/using-workflows/workflow-commands-for-github-actions
@@ -48,6 +49,12 @@ export function failedError(target: FailedTarget): string {
   return `::error title=${title}::${escapeData(target.message)}`;
 }
 
+/** A notice with no file, for an `ignore` rule that matches no finding. */
+function unusedRuleNotice(rule: IgnoreRule): string {
+  const title = escapeProperty('edgefit: unused ignore rule');
+  return `::notice title=${title}::${escapeData(unusedRuleMessage(rule))}`;
+}
+
 export function formatGithub(result: CheckResult): string {
   const lines = result.reports.flatMap(report =>
     report.findings.map(finding => annotation(finding)),
@@ -55,6 +62,7 @@ export function formatGithub(result: CheckResult): string {
   lines.push(
     ...result.skipped.map(target => skippedWarning(target)),
     ...(result.failed ?? []).map(target => failedError(target)),
+    ...(result.unusedIgnoreRules ?? []).map(rule => unusedRuleNotice(rule)),
     `edgefit: ${summaryLine(result)}`,
   );
   return `${lines.join('\n')}\n`;

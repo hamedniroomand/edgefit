@@ -56,7 +56,7 @@ export function inheritableFields(raw: Record<string, unknown>): InheritableFiel
   };
 }
 
-const configNames = ['wrangler.jsonc', 'wrangler.json', 'wrangler.toml'];
+export const wranglerConfigNames = ['wrangler.jsonc', 'wrangler.json', 'wrangler.toml'];
 
 const redirectFile = path.join('.wrangler', 'deploy', 'config.json');
 
@@ -82,7 +82,7 @@ function redirectedConfig(root: string): string | undefined {
 export function findWranglerConfig(root: string): string | undefined {
   return (
     redirectedConfig(root) ??
-    configNames.map(name => path.join(root, name)).find(file => existsSync(file))
+    wranglerConfigNames.map(name => path.join(root, name)).find(file => existsSync(file))
   );
 }
 

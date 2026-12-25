@@ -27,7 +27,8 @@ Options for check:
   --root <dir>       Project root. Default: the current directory
   --config <file>    Config file. Default: edgefit.config.{ts,mts,js,mjs} in the root
   --format <format>  Output format: ${reportFormats.join(', ')}. Default: text
-  --verbose          List guarded findings and every unknown warning in full
+  --verbose          List guarded findings, every unknown warning in full, and what each
+                     ignore rule hides
   --no-color         Disable colored output
 
 Usage for compare: edgefit compare [target...] [options]

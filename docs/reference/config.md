@@ -44,7 +44,7 @@ export default defineConfig({
 | `api`     | `string` | API as shown in reports, such as `node:fs.watch`. A trailing `*` matches a prefix |
 | `reason`  | `string` | Why. Not used by edgefit, but the next reader will thank you                      |
 
-Each rule needs `package`, `api`, or both.
+Each rule needs `package`, `api`, or both. `edgefit check` prints a note for a [rule that matches nothing](/guide/configuration#rules-that-match-nothing).
 
 ## `levels`
 

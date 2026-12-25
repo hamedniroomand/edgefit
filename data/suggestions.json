@@ -21,6 +21,56 @@
         "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts",
         "reviewed": "2026-12-23"
       }
+    ],
+    "sharp": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "sharp does not run on Workers. To resize or convert an image in a Worker, use the Cloudflare Images binding.",
+        "apis": ["node:child_process.*"],
+        "source": "https://developers.cloudflare.com/images/optimization/binding/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "jsdom": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "jsdom does not run on Workers. To parse or change HTML there, use the HTMLRewriter API, which is not a DOM.",
+        "apis": ["node:vm.*", "node:worker_threads.*"],
+        "source": "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "puppeteer-core": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+        "apis": ["node:child_process*", "node:readline*", "node:process.kill"],
+        "source": "https://developers.cloudflare.com/browser-run/puppeteer/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "@puppeteer/browsers": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+        "apis": ["node:child_process*", "node:readline*", "node:process.kill"],
+        "source": "https://developers.cloudflare.com/browser-run/puppeteer/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "undici": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "Workers have fetch built in, so call the global fetch where your own code calls undici. If a dependency calls undici, look for an option of that dependency.",
+        "apis": ["node:tls.connect", "node:http2.connect"],
+        "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/",
+        "reviewed": "2026-12-25"
+      }
     ]
   },
   "apis": {
@@ -215,6 +265,25 @@
         "text": "The Edge runtime does not compile WebAssembly from bytes. Import the `.wasm` file (`import mod from './x.wasm?module'`) and pass the module to `WebAssembly.instantiate`.",
         "source": "https://vercel.com/docs/functions/runtimes/edge#unsupported-apis",
         "reviewed": "2026-10-02"
+      }
+    ],
+    "native addon sharp": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "sharp does not run on Workers. To resize or convert an image in a Worker, use the Cloudflare Images binding.",
+        "source": "https://developers.cloudflare.com/images/optimization/binding/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "native addon bcrypt": [
+      {
+        "targets": ["workerd"],
+        "kind": "replace",
+        "text": "bcrypt is a native addon, which Workers cannot load. Use bcryptjs, which is written in JavaScript, is compatible with bcrypt and is slower.",
+        "package": "bcryptjs",
+        "source": "https://github.com/dcodeIO/bcrypt.js/blob/v3.0.3/README.md",
+        "reviewed": "2026-12-25"
       }
     ]
   }
