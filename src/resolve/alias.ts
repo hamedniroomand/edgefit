@@ -11,19 +11,19 @@ export interface AliasOptions {
   base: string;
 }
 
-/** What `args` imports in place of its specifier, or `undefined` when no alias matches. */
-function aliasOf(alias: AliasOptions, args: OnResolveArgs): string | undefined {
-  if (args.kind === 'entry-point' || !Object.hasOwn(alias.entries, args.path)) {
+/** What an import of `specifier` loads in its place, or `undefined` when no alias matches. */
+export function aliasOf(alias: AliasOptions | undefined, specifier: string): string | undefined {
+  if (alias === undefined || !Object.hasOwn(alias.entries, specifier)) {
     return undefined;
   }
   // wrangler leaves a specifier with an empty alias as it is.
-  const target = alias.entries[args.path];
+  const target = alias.entries[specifier];
   return target === '' ? undefined : target;
 }
 
 /** Resolves as wrangler does: with `require.resolve`, so as Node.js loads a module with `require`. */
 function resolveAlias(alias: AliasOptions, args: OnResolveArgs): OnResolveResult | undefined {
-  const target = aliasOf(alias, args);
+  const target = args.kind === 'entry-point' ? undefined : aliasOf(alias, args.path);
   if (target === undefined) {
     return undefined;
   }

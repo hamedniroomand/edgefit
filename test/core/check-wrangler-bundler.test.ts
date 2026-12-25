@@ -57,6 +57,9 @@ describe('alias of the wrangler config', () => {
     const files = { ...badLib, 'src/shim.ts': watch };
     const found = await report(project(files, { alias: { 'bad-lib': './src/shim.ts' } }));
     expect(found.findings[0]?.chain).toEqual([main, 'bad-lib (alias src/shim.ts)']);
+    // An empty alias replaces nothing.
+    const left = await report(project(files, { alias: { 'bad-lib': '' } }));
+    expect(left.findings[0]?.chain).toEqual([main, 'bad-lib']);
   });
 
   it('replaces a Node.js module only by the specifier of the key', async () => {
@@ -217,7 +220,13 @@ describe('the values of a define', () => {
     [{ alias: { a: 1 } }, '"alias.a" should be a string but got 1'],
     [{ define: { A: true } }, '"define.A" should be a string but got true'],
     [{ define: { A: 'foo bar' } }, 'Invalid define value'],
+    [{ no_bundle: true, define: { A: true } }, '"define.A" should be a string but got true'],
   ])('fails as wrangler does for %o', async (wrangler, message) => {
     await expect(check({ root: project(branch, wrangler) })).rejects.toThrow(message);
+  });
+
+  it('does not read a wrong value in a Pages project, as its build', async () => {
+    const root = project(branch, { pages_build_output_dir: 'dist', define: { A: true } });
+    expect((await report(root)).target.settings).not.toContain('define');
   });
 });

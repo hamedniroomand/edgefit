@@ -5,7 +5,7 @@ import type { Metafile, Plugin } from 'esbuild';
 import { aliasedSpecifier } from '@/data/builtins.ts';
 import type { RuntimeScheme } from '@/data/builtins.ts';
 
-import { aliasPlugin } from './alias.ts';
+import { aliasOf, aliasPlugin } from './alias.ts';
 import type { AliasOptions } from './alias.ts';
 import type { ImportLink } from './graph.ts';
 import { importWrappers } from './import-wrappers.ts';
@@ -47,7 +47,7 @@ export function linksOf(
 ): { links: ImportLink[]; aliased: string[] } {
   const aliased: string[] = [];
   const links = imports.map(({ path: file, original, kind }): ImportLink => {
-    if (original === undefined || !Object.hasOwn(alias?.entries ?? {}, original)) {
+    if (original === undefined || aliasOf(alias, original) === undefined) {
       return { path: file, original, kind };
     }
     aliased.push(original);
