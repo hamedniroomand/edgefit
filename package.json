@@ -55,7 +55,7 @@
     "format": "vp fmt",
     "lint": "vp lint",
     "prepare": "vp config",
-    "table:gaps": "vp pack && node scripts/package-table/gaps.mjs",
+    "table:gaps": "vp pack && node scripts/package-table/run-gaps.mjs",
     "ready": "vp check && vp run -r test && vp run -r build",
     "test": "vp test"
   },
