@@ -1,29 +1,11 @@
 import type { GlobalScopeData } from '@/extract/global-scope.ts';
 import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
-import { createBunTarget } from './bun/index.ts';
-import { createDenoTarget } from './deno/index.ts';
-import { withDenoImports } from './deno/shared-imports.ts';
-import { createNetlifyEdgeTarget } from './netlify/index.ts';
+import { createTarget, factories } from './create-target.ts';
 import type { Target } from './target.ts';
-import { createVercelEdgeTarget } from './vercel/index.ts';
 import { loadCloudflareConfig } from './workerd/cloudflare-config.ts';
-import type { CloudflareConfig } from './workerd/cloudflare-config.ts';
-import { createWorkerdTarget } from './workerd/index.ts';
 
-type TargetFactory = (root: string, config: EdgefitConfig, cloudflare?: CloudflareConfig) => Target;
-
-const factories: Record<TargetKey, TargetFactory> = {
-  workerd: (root, config, cloudflare) => createWorkerdTarget(root, config.workerd, cloudflare),
-  bun: (root, config) => createBunTarget(root, config.bun),
-  deno: (root, config) => createDenoTarget(root, config.deno),
-  'deno-deploy': (root, config) => createDenoTarget(root, { ...config.deno, deploy: true }),
-  'netlify-edge': (root, config) => createNetlifyEdgeTarget(root, config.netlify),
-  'vercel-edge': root => createVercelEdgeTarget(root),
-};
-
-/** The targets that read deno.json or netlify.toml as their own platform does. */
-const denoKeys = new Set<TargetKey>(['deno', 'deno-deploy', 'netlify-edge']);
+export { createTarget };
 
 export const targetKeys = Object.keys(factories) as TargetKey[];
 
@@ -36,17 +18,6 @@ export const compareTargetKeys = targetKeys.filter(
 
 export function isTargetKey(value: string): value is TargetKey {
   return Object.hasOwn(factories, value);
-}
-
-/** `cloudflare` is the loaded `cloudflare.config.ts`, which only `createTargets` reads. */
-export function createTarget(
-  key: TargetKey,
-  root: string,
-  config: EdgefitConfig,
-  cloudflare?: CloudflareConfig,
-): Target {
-  const target = factories[key](root, config, cloudflare);
-  return denoKeys.has(key) ? target : withDenoImports(target, root, config.deno);
 }
 
 /** The targets of a run. `cloudflare.config.ts` is run code, so it is loaded once, and only for workerd. */

@@ -78,7 +78,7 @@ export function createVercelEdgeTarget(root: string): Target {
       notes: [
         `Based on Vercel's Edge runtime documentation (${docsDate}) and runtime-compat-data, corrected by edgefit's production witness where middleware and edge functions differ. ` +
           'Anything the documentation does not list is reported as missing. An API that only one of the two has is reported as missing, and its note names the one that has it.',
-        'Vercel recommends the Node.js runtime for functions. Routing Middleware still runs on the edge runtime by default.',
+        'The Vercel documentation says: "Routing Middleware for TypeScript and JavaScript runs on Node.js by default."',
         'Export conditions follow the Next.js resolver; Edge Functions outside Next.js may resolve `module` differently.',
         'Importing a Node.js module Vercel lacks is not reported, only reading from it: Next.js replaces it with a stand-in that throws when it is used (globalThis.__import_unsupported, next 16.3.8, webpack build). Outside Next.js an import alone may fail.',
         "A `require` call left for runtime is not allowed on Vercel's Edge runtime. edgefit reports `require(<expression>)` as an error. A static `require` is bundled and is not reported.",

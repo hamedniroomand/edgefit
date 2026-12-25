@@ -17,6 +17,16 @@ Every result edgefit gives comes from data that is vendored in the package, pinn
 | `netlify-edge` | [Netlify Edge Functions compatibility](/targets/netlify-edge)            | `node`                            |
 | `vercel-edge`  | [Vercel Edge runtime compatibility](/targets/vercel-edge) (experimental) | `edge-light`, `module`, `browser` |
 
+Some platforms have an announced end or a deprecation:
+
+| Target        | Status     | Announcement                                                                                              |
+| ------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+| `deno`        | ending     | [Deno ends its development](/targets/deno) of the runtime a year after 2026-10-09. It stays open source   |
+| `deno-deploy` | ending     | [Deno Deploy shuts down](/targets/deno) about six months after 2026-10-09                                 |
+| `vercel-edge` | deprecated | [`runtime = 'edge'` is deprecated](/targets/vercel-edge) from Next.js 16.3, and Vercel recommends Node.js |
+
+All stay targets of edgefit. `check` and `package` print a note for `deno-deploy` and `vercel-edge`.
+
 Run `edgefit targets` to print this list along with the exact data versions:
 
 ```

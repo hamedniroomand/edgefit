@@ -50,7 +50,7 @@ A dash means the target never reaches the API, or the finding was ignored or tur
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "targets": ["workerd", "bun", "deno"],
   "apis": [
     {

@@ -10,14 +10,14 @@ What edgefit checks today, against which runtime versions, and how much you can 
 
 Every result comes from data that is pinned to these releases. `edgefit targets` prints the same thing for the version you have installed.
 
-| Target         | Runtime in the data | Notes                                                                                                                                                    |
-| -------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workerd`      | 1.20261217.1        | Compatibility date 2026-12-17, `nodejs_compat`                                                                                                           |
-| `bun`          | 1.5.0               |                                                                                                                                                          |
-| `deno`         | 2.9.7               |                                                                                                                                                          |
-| `deno-deploy`  | Deno 2.5.0 layer    | Deno Deploy runs an older Deno, so it has its own curated overrides                                                                                      |
-| `netlify-edge` | Deno 2.3.1          | Measured on Netlify by the production witness, with a layer for blocked subprocesses and file writes outside `/tmp`                                      |
-| `vercel-edge`  | Docs of 2026-12-14  | Experimental: Vercel's documented allowlist, not a runtime dump. Members from `next` 16.5.3 and `@vercel/node` 44.0.0. Emulator `@edge-runtime/vm` 5.0.0 |
+| Target         | Runtime in the data | Notes                                                                                                                                                                                                                                |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `workerd`      | 1.20261217.1        | Compatibility date 2026-12-17, `nodejs_compat`                                                                                                                                                                                       |
+| `bun`          | 1.5.0               |                                                                                                                                                                                                                                      |
+| `deno`         | 2.9.7               | Deno ends its development a year after 2026-10-09, see [Deno](/targets/deno)                                                                                                                                                         |
+| `deno-deploy`  | Deno 2.5.0 layer    | Deno Deploy runs an older Deno, so it has its own curated overrides. Shuts down about six months after 2026-10-09                                                                                                                    |
+| `netlify-edge` | Deno 2.3.1          | Measured on Netlify by the production witness, with a layer for blocked subprocesses and file writes outside `/tmp`                                                                                                                  |
+| `vercel-edge`  | Docs of 2026-12-14  | Experimental: Vercel's documented allowlist, not a runtime dump. Members from `next` 16.5.3 and `@vercel/node` 44.0.0. Emulator `@edge-runtime/vm` 5.0.0. `runtime = 'edge'` is [deprecated](/targets/vercel-edge) from Next.js 16.3 |
 
 | Data                      | Version                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |

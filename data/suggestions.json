@@ -71,6 +71,35 @@
         "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/",
         "reviewed": "2026-12-25"
       }
+    ],
+    "node-cron": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "To run code on a schedule on Workers, use a Cron Trigger and a scheduled() handler instead of node-cron.",
+        "apis": ["node:child_process.*"],
+        "source": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "@azure/core-xml": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "The Azure SDK's XML parser needs a DOM, which Workers do not have. Call the REST API of the service with fetch instead.",
+        "apis": ["document*", "DOMParser*", "Node.*", "XMLSerializer*"],
+        "source": "https://learn.microsoft.com/en-us/rest/api/azure/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "@sentry/node": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "On Cloudflare Workers, use @sentry/cloudflare, the Sentry SDK for Workers, instead of @sentry/node.",
+        "source": "https://docs.sentry.io/platforms/javascript/guides/cloudflare/",
+        "reviewed": "2026-12-25"
+      }
     ]
   },
   "apis": {
@@ -283,6 +312,24 @@
         "text": "bcrypt is a native addon, which Workers cannot load. Use bcryptjs, which is written in JavaScript, is compatible with bcrypt and is slower.",
         "package": "bcryptjs",
         "source": "https://github.com/dcodeIO/bcrypt.js/blob/v3.0.3/README.md",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "native addon better-sqlite3": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+        "source": "https://developers.cloudflare.com/d1/",
+        "reviewed": "2026-12-25"
+      }
+    ],
+    "native addon sqlite3": [
+      {
+        "targets": ["workerd"],
+        "kind": "change",
+        "text": "sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+        "source": "https://developers.cloudflare.com/d1/",
         "reviewed": "2026-12-25"
       }
     ]
