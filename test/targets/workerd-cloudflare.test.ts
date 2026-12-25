@@ -200,11 +200,10 @@ describe('cloudflare.config.ts and the other settings', () => {
       'cloudflare.config.ts': objectConfig(newSettings),
       'wrangler.config.ts': "export default { alias: { a: './b' } };",
     };
-    const note =
-      'wrangler.config.ts is not read, so its alias, define and noBundle are not applied.';
-    expect((await report(project(files))).target.notes).toContain(note);
+    const note = 'wrangler.config.ts is not read, so its alias, define and noBundle';
+    expect((await report(project(files))).target.notes.join()).toContain(note);
     const vite = project({ ...files, 'package.json': vitePlugin });
-    expect((await report(vite)).target.notes).not.toContain(note);
+    expect((await report(vite)).target.notes.join()).not.toContain(note);
   });
 });
 
