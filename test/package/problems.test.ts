@@ -95,6 +95,23 @@ describe('a cause that several subpaths share', () => {
     expect(text.match(/only in/gu)).toHaveLength(1);
   });
 
+  it('says in how many places a finding is that it prints once, so the counts add up', () => {
+    const at = (file: string): EntryFinding =>
+      finding('same', { location: { file, line: 1, column: 1 } });
+    const entries = {
+      '.': cell([at('a.js')]),
+      './b': cell([at('b.js')]),
+      './c': cell([at('b.js')]),
+    };
+    const text = textOf(entries);
+    expect(text).toContain('  ., ./b, ./c on workerd: 2 errors, 0 warnings\n');
+    expect(text).toContain('    unsupported  same  is not there\n      in 2 places\n');
+    const verbose = textOf(entries, true);
+    expect(verbose).toContain('on workerd: 2 errors, 0 warnings\n');
+    expect(verbose.match(/unsupported {2}same/gu)).toHaveLength(2);
+    expect(verbose).not.toContain('places');
+  });
+
   it('prints a reason that several subpaths share once', () => {
     const unchecked: EntryStatus = {
       status: 'unchecked',
