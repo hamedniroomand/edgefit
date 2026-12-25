@@ -3,6 +3,7 @@ import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
 import { createBunTarget } from './bun/index.ts';
 import { createDenoTarget } from './deno/index.ts';
+import { withDenoImports } from './deno/shared-imports.ts';
 import { createNetlifyEdgeTarget } from './netlify/index.ts';
 import type { Target } from './target.ts';
 import { createVercelEdgeTarget } from './vercel/index.ts';
@@ -20,6 +21,9 @@ const factories: Record<TargetKey, TargetFactory> = {
   'netlify-edge': (root, config) => createNetlifyEdgeTarget(root, config.netlify),
   'vercel-edge': root => createVercelEdgeTarget(root),
 };
+
+/** The targets that read deno.json or netlify.toml as their own platform does. */
+const denoKeys = new Set<TargetKey>(['deno', 'deno-deploy', 'netlify-edge']);
 
 export const targetKeys = Object.keys(factories) as TargetKey[];
 
@@ -41,7 +45,8 @@ export function createTarget(
   config: EdgefitConfig,
   cloudflare?: CloudflareConfig,
 ): Target {
-  return factories[key](root, config, cloudflare);
+  const target = factories[key](root, config, cloudflare);
+  return denoKeys.has(key) ? target : withDenoImports(target, root, config.deno);
 }
 
 /** The targets of a run. `cloudflare.config.ts` is run code, so it is loaded once, and only for workerd. */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import type { CheckResult, TargetReport } from '@/core/check.ts';
+import { EdgefitError } from '@/errors.ts';
 import { formatCompareText } from '@/report/compare-text.ts';
 import { compareRows } from '@/report/compare.ts';
 import type { Category, Finding, PackageInfo, TargetKey } from '@/types.ts';
@@ -106,5 +107,21 @@ describe('compare header', () => {
     const text = formatCompareText(differ, options);
     expect(text).toContain('  workerd: entry src/index.ts\n');
     expect(text).toContain('  netlify-edge: entries netlify/a.ts, netlify/b.ts\n');
+  });
+});
+
+describe('compare text with a target that failed', () => {
+  const failed: CheckResult = {
+    ...result,
+    reports: [report('bun', {})],
+    failed: [{ key: 'workerd', message: 'no', error: new EdgefitError('no') }],
+  };
+
+  it('does not say that nothing was found, and names the target', () => {
+    const text = formatCompareText(failed, { color: false, all: false, verbose: false });
+
+    expect(text).not.toContain('No known incompatible');
+    expect(text).toContain('This comparison is not complete. Not checked: workerd.');
+    expect(text).toContain('0 errors, 0 warnings, not checked: workerd');
   });
 });

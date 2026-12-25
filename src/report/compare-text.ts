@@ -62,6 +62,22 @@ function compareHeader(result: CheckResult, entries: readonly string[], paint: P
   return [title, ...perTarget.map(line => paint('dim', line))].join('\n');
 }
 
+/** The last line, which names the targets that the counts do not cover. */
+function compareSummary(result: CheckResult): string {
+  const failed = (result.failed ?? []).map(target => target.key);
+  return failed.length === 0
+    ? summaryLine(result)
+    : `${summaryLine(result)}, not checked: ${failed.join(', ')}`;
+}
+
+/** What an empty table says. It does not say that nothing was found for a target that failed. */
+function emptyLine(result: CheckResult, paint: Paint): string {
+  const failed = (result.failed ?? []).map(target => target.key);
+  return failed.length === 0
+    ? paint('green', 'No known incompatible reachable APIs found.')
+    : paint('yellow', `This comparison is not complete. Not checked: ${failed.join(', ')}.`);
+}
+
 /** One table of the reached APIs across targets. */
 export function formatCompareText(result: CheckResult, options: CompareTextOptions): string {
   const paint = painter(options);
@@ -78,8 +94,8 @@ export function formatCompareText(result: CheckResult, options: CompareTextOptio
     ...formatFailed(result.failed ?? [], paint),
   ];
   if (rows.length === 0) {
-    const clean = paint('green', 'No known incompatible reachable APIs found.');
-    return [header, '', clean, ...notes, '', summaryLine(result), ''].join('\n');
+    const empty = emptyLine(result, paint);
+    return [header, '', empty, ...notes, '', compareSummary(result), ''].join('\n');
   }
   const apiWidth = Math.max(...rows.map(row => row.api.length));
   const heading = paint('dim', ['API'.padEnd(apiWidth), ...keys].join(gap));
@@ -90,7 +106,6 @@ export function formatCompareText(result: CheckResult, options: CompareTextOptio
   );
   // Verbose rows span several lines, so a blank line keeps them apart.
   const table = [heading, ...rowBlocks].join(options.verbose ? '\n\n' : '\n');
-  return [header, '', table, '', paint('dim', legend), ...notes, '', summaryLine(result), ''].join(
-    '\n',
-  );
+  const summary = compareSummary(result);
+  return [header, '', table, '', paint('dim', legend), ...notes, '', summary, ''].join('\n');
 }
