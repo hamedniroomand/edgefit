@@ -1,9 +1,13 @@
 import path from 'node:path';
+import process from 'node:process';
 
 import { EdgefitError } from '@/errors.ts';
 import { globFiles } from '@/targets/glob-files.ts';
 import type { Target } from '@/targets/index.ts';
 import type { EdgefitConfig } from '@/types.ts';
+
+import { WorkspaceEntryError } from './workspace-advice.ts';
+import { hasOwnDeployConfig, workspaceProjects } from './workspace-projects.ts';
 
 const globCharacters = /[*?[\]{}]/u;
 
@@ -94,6 +98,24 @@ function detected(target: Target, lender: Target | undefined): TargetEntries | u
       };
 }
 
+/** Why no target has an entry, and where each one looked. */
+function noEntry(root: string, targets: readonly Target[]): EdgefitError {
+  const keys = targets.map(target => target.info.key);
+  const projects = hasOwnDeployConfig(root, keys) ? [] : workspaceProjects(root, keys);
+  if (projects.length > 0) {
+    return new WorkspaceEntryError({ root, cwd: process.cwd(), command: 'check' }, projects);
+  }
+  const searched = targets.flatMap(target => explain(target));
+  const advice = targets.flatMap(target => target.entries.advice?.() ?? []);
+  const generic = targets.every(target => target.entries.advice !== undefined)
+    ? []
+    : ['Pass --entry, or set `entry` in edgefit.config.ts.'];
+  return new EdgefitError(
+    'No entry point to scan.',
+    [...(searched.length > 0 ? ['Searched:', ...searched] : []), ...advice, ...generic].join('\n'),
+  );
+}
+
 /**
  * An entry from the CLI or the config applies to every target. Without one, a target uses, in
  * order: its own exact match, its static output, the exact match of the first other shared target
@@ -116,17 +138,7 @@ export function entriesFor(
   );
   const found = targets.map(target => detected(target, lender));
   if (found.every(item => item === undefined)) {
-    const searched = targets.flatMap(target => explain(target));
-    const advice = targets.flatMap(target => target.entries.advice?.() ?? []);
-    const generic = targets.every(target => target.entries.advice !== undefined)
-      ? []
-      : ['Pass --entry, or set `entry` in edgefit.config.ts.'];
-    throw new EdgefitError(
-      'No entry point to scan.',
-      [...(searched.length > 0 ? ['Searched:', ...searched] : []), ...advice, ...generic].join(
-        '\n',
-      ),
-    );
+    throw noEntry(root, targets);
   }
   return found;
 }

@@ -25,6 +25,25 @@ For any other project, point it at the entry file:
 npx edgefit check --entry src/index.ts
 ```
 
+## In a monorepo
+
+Check one project at a time, with `--root` naming its folder. edgefit then reads the deploy config of that project:
+
+```sh
+npx edgefit check --root apps/api
+```
+
+At the root of a workspace, `check` usually finds no entry. It then lists the members of `workspaces` in `package.json`, `pnpm-workspace.yaml` or `deno.json` that have a config for a target of the run, with the command for each:
+
+```
+edgefit: No entry point to scan.
+This is a workspace root. These projects have a deploy config:
+  npx edgefit check --root apps/a   (wrangler.jsonc)
+  npx edgefit check --root apps/b   (wrangler.jsonc)
+```
+
+A wrangler config or `cloudflare.config.ts` counts for `workerd`, `netlify.toml` for `netlify-edge`, `deno.json` for `deno` and `deno-deploy`, and an edgefit config for every target. The exit code is `2`, because nothing was checked.
+
 ## Install it in the project
 
 Installing edgefit as a dev dependency pins the version, which also pins the compatibility data, and gives your config file types.
