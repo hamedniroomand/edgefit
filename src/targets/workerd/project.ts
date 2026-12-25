@@ -28,7 +28,8 @@ function resolveSettings(
   options: WorkerdOptions,
   wrangler: WranglerConfig | undefined,
   defaults: DataSettings,
-  environment: string | undefined,
+  /** The environment, as the report names it. */
+  selected: string | undefined,
 ): { settings: WorkerdSettings; assumed: AssumedSettings } {
   const date = options.compatibilityDate ?? wrangler?.compatibilityDate;
   // A wrangler config without flags enables none; only a missing config falls back to the data.
@@ -46,7 +47,7 @@ function resolveSettings(
     settings: {
       compatibilityDate: date ?? defaults.compatibilityDate,
       compatibilityFlags: flags ?? defaults.compatibilityFlags,
-      origin: environment === undefined ? origin : `${origin}, env ${environment}`,
+      origin: selected === undefined ? origin : `${origin}, ${selected}`,
     },
     assumed: { date: date === undefined, flags: flags === undefined },
   };
@@ -63,6 +64,18 @@ export interface WorkerdProject {
   description: string;
   /** About the environments of the config. */
   notes: string[];
+}
+
+/** How the report names the environment: the one that was asked for, or that of the build. */
+function environmentLabel(
+  name: string | undefined,
+  wrangler: WranglerConfig | undefined,
+): string | undefined {
+  if (name !== undefined) {
+    return `env ${name}`;
+  }
+  const built = wrangler?.targetEnvironment;
+  return built === undefined ? undefined : `built for env ${built}`;
 }
 
 /** What the wrangler config and the edgefit config say about the project. */
@@ -83,7 +96,8 @@ export function readProject(
     });
     notes.push(...(note === undefined ? [] : [note]));
   }
-  const { settings, assumed } = resolveSettings(root, options, wrangler, defaults, name);
+  const selected = environmentLabel(name, wrangler);
+  const { settings, assumed } = resolveSettings(root, options, wrangler, defaults, selected);
   const wranglerFile = wrangler === undefined ? undefined : path.relative(root, wrangler.file);
   const { used, ...bundler } = bundlerOptions(root, wrangler, found);
   const flags = settings.compatibilityFlags.join(', ') || 'none';

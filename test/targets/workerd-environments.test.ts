@@ -248,10 +248,35 @@ describe('the config that a build wrote', () => {
       },
     );
 
-  it.each([{}, { targetEnvironment: 'staging' }])('refuses another environment', async config => {
-    await expect(report(built(config), { environment: 'production' })).rejects.toThrow(
-      'dist/wrangler.json was written by a build',
+  const staging = { targetEnvironment: 'staging' };
+
+  it.each([{}, { wranglerConfig: 'dist/wrangler.json' }])('refuses another name', async options => {
+    const root = built(staging);
+    await expect(report(root, { ...options, environment: 'production' })).rejects.toThrow(
+      'dist/wrangler.json was built for the environment "staging", not "production".',
     );
+  });
+
+  it('is checked as it is when it names no environment, as wrangler does', async () => {
+    const found = await report(built({}), { environment: 'production' });
+    expect(found.target.settings).toContain('(from dist/wrangler.json)');
+    expect(found.target.notes).toContain(
+      'dist/wrangler.json was written by a build that does not say its environment, so --env production changes nothing.',
+    );
+  });
+
+  it('says for which environment it was built', async () => {
+    const found = await report(built(staging));
+    expect(found.target.settings).toContain('(from dist/wrangler.json, built for env staging)');
+  });
+
+  it('is not refused for a Pages project', async () => {
+    const root = built({ ...staging, main: undefined, pages_build_output_dir: 'out' });
+    const result = await check({
+      root,
+      config: { entry: main, workerd: { environment: 'production' } },
+    });
+    expect(result.reports[0]?.target.settings).toContain('env production');
   });
 
   it('takes the environment it was built for', async () => {

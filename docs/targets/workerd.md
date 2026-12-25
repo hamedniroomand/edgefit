@@ -95,7 +95,7 @@ An environment that changes only bindings or variables gets no note. A `compatib
 - An unknown name stops the run with exit code 2, and the message lists the names in the config. This is also so for a config with no `env` section, where wrangler only warns and deploys the top level.
 - `--env` stops the run when there is no wrangler config, or when the run does not check the `workerd` target.
 - edgefit does not read the `CLOUDFLARE_ENV` variable, which wrangler uses when it has no `--env`. Pass `--env` with the same name.
-- A config that a build wrote for `.wrangler/deploy/config.json` has its environment applied already. `--env` works only with the name that the build was for. For another one, build with that environment. Cloudflare's Vite plugin takes it from `CLOUDFLARE_ENV`.
+- A config that a build wrote for `.wrangler/deploy/config.json` has its environment applied already. `--env` takes only the name that the build was for. For another one, build with that environment. Cloudflare's Vite plugin takes it from `CLOUDFLARE_ENV`. Some builds, such as Nitro's, do not write their environment. Then `--env` changes nothing, as for wrangler, and a note says so.
 - A Pages project has only `preview` and `production`. Pages picks one from the branch that you deploy, so `wrangler pages deploy` has no `--env`. When the config does not have the environment you name, Pages uses the top level.
 
 ## Cloudflare Pages
