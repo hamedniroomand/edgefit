@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.13
+
+### Patch Changes
+
+- [#595](https://github.com/hamedniroomand/edgefit/pull/595) [`8e54ee4`](https://github.com/hamedniroomand/edgefit/commit/8e54ee4de74ebf196c6bf9dd22dc03358fdcba1e) - Report `eval`, `new Function` with code, and WebAssembly compiled from bytes on `workerd`. Workers refuses them in a request and allows them only while a module loads, from compatibility date 2025-06-01. In your own code the finding is an error. In a function of a package, such as `ajv`, it is a warning, because the call works at the top of a module and throws in a handler. A check that passed before can now report an error.
+
+- [#592](https://github.com/hamedniroomand/edgefit/pull/592) [`ea7754d`](https://github.com/hamedniroomand/edgefit/commit/ea7754d78aa25923d00ec75d66e835a2a65f3a60) - Report a call that Workers does not allow in global scope, such as `crypto.randomUUID()`, `setTimeout()` or `await fetch()` at the top of a module, as `unsupported` on `workerd`. The Worker does not start with such a call, and `wrangler deploy --dry-run` does not tell you. The same call in a handler gives no finding. A check that passed before can now report an error.
+
+- [#594](https://github.com/hamedniroomand/edgefit/pull/594) [`92aa2ee`](https://github.com/hamedniroomand/edgefit/commit/92aa2ee18a182ad93fbec532e051d9e16f5b7b1c) - Report a bare read of `Deno` or `Bun` in a function of your own code as `unsupported` on every target that lacks the global, such as `Deno.env.get` in a fetch handler on Workers. Checks such as `typeof Deno !== 'undefined'`, guard clauses and `try` with a `catch` still guard it. Code in packages is checked as before. Bun now lacks a `Deno` global, and Deno and Deno Deploy lack a `Bun` global.
+
+- [#593](https://github.com/hamedniroomand/edgefit/pull/593) [`04629cf`](https://github.com/hamedniroomand/edgefit/commit/04629cf8fac3cd387cbf2a3f77de5c8e45c9e9e4) - Report an import of `bun`, `bun:*` or `cloudflare:*` on a target that lacks the module, such as `bun:sqlite` on Workers or `cloudflare:sockets` on Bun. Before, these imports gave no finding, although the build or the load fails. A runtime check, a `try` with a `catch` or `.catch()` guards a load, except where the build fails: wrangler cannot build a `require()` or `import()` of `bun:sqlite` that only a runtime check protects. A package named `bun` in `node_modules` is now resolved on a target other than Bun.
+
 ## 0.16.12
 
 ### Patch Changes
