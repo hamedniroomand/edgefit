@@ -152,29 +152,37 @@ function literal(value: Primitive, { start, end }: Node): Node {
   return { type: 'Literal', value, raw: JSON.stringify(value), start, end } as unknown as Node;
 }
 
-/** `node`, or the literal that replaces it, with every child replaced too. */
-function replaced(node: Node, defines: Defines, outer: ReadonlySet<string>, read: boolean): Node {
-  const name = read ? freeName(node, outer) : undefined;
-  if (name !== undefined && defines.values.has(name)) {
-    return literal(defines.values.get(name) ?? null, node);
-  }
+/** A node to visit, with the names of `Defines.roots` that the code around it declares. */
+interface Visit {
+  node: Node;
+  outer: ReadonlySet<string>;
+}
+
+/** Replaces the names among the children of `node`, and returns the children to visit next. */
+function replaceIn({ node, outer }: Visit, defines: Defines): Visit[] {
   if (skipped.has(node.type) || isTypeOnly(node)) {
-    return node;
+    return [];
   }
   const own = declaredIn(node).filter(declared => defines.roots.has(declared));
   const shadowed = own.length === 0 ? outer : new Set([...outer, ...own]);
-  const record = node as unknown as Record<string, unknown>;
+  const visits: Visit[] = [];
   const next = (child: unknown, key: string): unknown => {
     if (typeof child !== 'object' || child === null) {
       return child;
     }
-    return replaced(child as Node, defines, shadowed, isRead(node, key));
+    const name = isRead(node, key) ? freeName(child as Node, shadowed) : undefined;
+    if (name !== undefined && defines.values.has(name)) {
+      return literal(defines.values.get(name) ?? null, child as Node);
+    }
+    visits.push({ node: child as Node, outer: shadowed });
+    return child;
   };
+  const record = node as unknown as Record<string, unknown>;
   for (const key of visitorKeys[node.type] ?? []) {
     const value = record[key];
     record[key] = Array.isArray(value) ? value.map(child => next(child, key)) : next(value, key);
   }
-  return node;
+  return visits;
 }
 
 /**
@@ -183,7 +191,11 @@ function replaced(node: Node, defines: Defines, outer: ReadonlySet<string>, read
  */
 export function applyDefines(program: Node, define: Readonly<Record<string, string>>): void {
   const defines = definesOf(define);
-  if (defines.values.size > 0) {
-    replaced(program, defines, new Set(), false);
+  // A list and not a recursion, because the tree of a long `a + b + …` is as deep as it is long.
+  const pending: Visit[] = defines.values.size > 0 ? [{ node: program, outer: new Set() }] : [];
+  for (let visit = pending.pop(); visit !== undefined; visit = pending.pop()) {
+    for (const next of replaceIn(visit, defines)) {
+      pending.push(next);
+    }
   }
 }

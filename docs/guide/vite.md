@@ -56,7 +56,7 @@ error    unsupported  node:fs.watch  (workerd)
        via src/index.ts > chokidar
 ```
 
-The settings still come from the config that the build wrote. Before the first build, `edgefit check` reads the wrangler config in the root and gives the same result with no flag. The Vite plugin does not read [`alias` and `define`](/targets/workerd#alias-and-define) of that config, but edgefit applies them in this case. So in a Vite project, set them in the Vite config, not in the wrangler config.
+The settings still come from the config that the build wrote. Before the first build, `edgefit check` reads the wrangler config in the root and gives the same result with no flag. The Vite plugin [does not use](https://developers.cloudflare.com/workers/vite-plugin/reference/migrating-from-wrangler-dev/) the [`alias` and `define`](/targets/workerd#alias-and-define) of that config, but edgefit applies them in this case. So in a Vite project, set them in the Vite config, not in the wrangler config.
 
 ### A framework build
 

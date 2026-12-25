@@ -1,5 +1,8 @@
+import { parseSync } from 'oxc-parser';
+import type { Node } from 'oxc-parser';
 import { describe, expect, it } from 'vite-plus/test';
 
+import { applyDefines } from '@/extract/defines.ts';
 import { extractUsages } from '@/extract/index.ts';
 
 const fs = "import fs from 'node:fs';\n";
@@ -104,4 +107,19 @@ describe('the places that a define leaves', () => {
       'require(<expression>)',
     );
   });
+});
+
+it('replaces the names of a very long chain', () => {
+  const { program } = parseSync('input.js', `run(${'IS_NODE + '.repeat(20_000)}IS_NODE);`);
+  applyDefines(program, isNode);
+  const [statement] = program.body;
+  const call = statement?.type === 'ExpressionStatement' ? statement.expression : undefined;
+  let term: Node | undefined = call?.type === 'CallExpression' ? call.arguments[0] : undefined;
+  let replaced = 0;
+  while (term?.type === 'BinaryExpression') {
+    replaced += term.right.type === 'Literal' ? 1 : 0;
+    term = term.left;
+  }
+  expect(replaced).toBe(20_000);
+  expect(term).toMatchObject({ type: 'Literal', value: false });
 });

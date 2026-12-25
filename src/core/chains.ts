@@ -6,6 +6,7 @@ import type { PackageResolver } from '@/resolve/packages.ts';
 export class ImportChains {
   readonly #parents = new Map<string, string | undefined>();
   readonly #packages: PackageResolver;
+  readonly #graph: ModuleGraph;
 
   public constructor(graph: ModuleGraph, packages: PackageResolver) {
     this.#packages = packages;
@@ -24,8 +25,6 @@ export class ImportChains {
       }
     }
   }
-
-  readonly #graph: ModuleGraph;
 
   /** The specifier that an alias replaced to reach `file` from its parent. */
   #aliasTo(parent: string | undefined, file: string): string | undefined {
