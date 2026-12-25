@@ -10,9 +10,13 @@ Target name: `vercel-edge`. **Experimental.**
 npx edgefit check --target vercel-edge
 ```
 
-::: warning Read this first
-Vercel recommends the Node.js runtime for functions and calls standalone Edge Functions deprecated. [Routing Middleware](https://vercel.com/docs/routing-middleware) still runs on the edge runtime by default, and that is the main use this target is for.
+::: warning The edge runtime is deprecated in Next.js
+The [Vercel docs](https://vercel.com/docs/functions/runtimes/edge) say: "Starting in Next.js 16.3, setting `runtime = 'edge'` is deprecated." and "Vercel recommends migrating to Node.js for improved performance and reliability."
+
+The docs of [Routing Middleware](https://vercel.com/docs/routing-middleware#runtime-options) say: "Routing Middleware for TypeScript and JavaScript runs on Node.js by default." This target is for code that runs on the edge runtime.
 :::
+
+`check` and `package` print a note with this announcement. The note does not change the counts or the exit code.
 
 ## What the data covers
 
