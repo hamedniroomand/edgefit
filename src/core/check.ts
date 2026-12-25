@@ -106,6 +106,8 @@ function scanOptionsOf(
   return {
     trace: !isBuilt,
     lazyNodeImports: target.lazyNodeImports,
+    // Build output may be deployed as it is, so a load in it need not go through a bundler again.
+    failsBuildOnMissing: target.failsBuildOnMissing === true && !isBuilt,
     nodeEnv,
     leaveOutMissingPeers: options.missingPeersAsNotes,
     byExport: options.byExport,
@@ -130,6 +132,7 @@ async function checkTarget(
     platform: target.resolvePlatform,
     nodeEnv,
     plugins: target.resolvePlugins,
+    runtimeSchemes: target.runtimeSchemes,
   });
   const isBuilt = built || entries.some(entry => isBuildOutput(root, entry));
   const scanned = scanModules(

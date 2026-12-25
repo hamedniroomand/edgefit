@@ -1,3 +1,6 @@
+import type { Node } from 'oxc-parser';
+
+import { schemeOf } from '@/data/builtins.ts';
 import { stringLiteral, staticKey, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import type { VisitContext } from '@/extract/context.ts';
@@ -53,4 +56,34 @@ function recordWasmBytes(node: NodeOf<'CallExpression'>, context: VisitContext):
 export function recordCallUses(node: NodeOf<'CallExpression'>, context: VisitContext): void {
   recordWasmBytes(node, context);
   recordPackageFile(node, context);
+}
+
+/**
+ * Whether the `import()` of another runtime's module, or the call on top of the stack that stands
+ * for it, gets a rejection handler: `.catch()`, or `.then()` with two arguments, here or later in
+ * the chain. ponytail: Node.js modules do not read a handler yet.
+ */
+export function handlesRejection(specifier: string, context: VisitContext): boolean {
+  if (schemeOf(specifier) === undefined) {
+    return false;
+  }
+  let value: Node | undefined = context.collector.stack.at(-1);
+  const above = context.ancestors();
+  for (let index = 0; index + 1 < above.length; index += 2) {
+    const [member, call] = [above[index], above[index + 1]];
+    if (
+      member?.type !== 'MemberExpression' ||
+      member.object !== value ||
+      call?.type !== 'CallExpression' ||
+      call.callee !== member
+    ) {
+      return false;
+    }
+    const name = staticKey(member.property, member.computed);
+    if (name === 'catch' || (name === 'then' && call.arguments.length > 1)) {
+      return true;
+    }
+    value = call;
+  }
+  return false;
 }

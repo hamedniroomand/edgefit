@@ -1,15 +1,7 @@
 import type { Class, Node } from 'oxc-parser';
 
-import { displayApi } from '@/data/builtins.ts';
-import type {
-  ApiRef,
-  CheckCondition,
-  GlobalCondition,
-  Location,
-  PassedKey,
-  RuntimeCondition,
-  Usage,
-} from '@/types.ts';
+import { displayApi, schemeOf } from '@/data/builtins.ts';
+import type { ApiRef, Location, PassedKey, Usage } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
 import { GuardStack } from './guard-stack.ts';
@@ -94,6 +86,9 @@ export class UsageCollector {
   public readonly written = new Set<string>();
   /** The ancestors of the node that the walker visits, from the program down. The walker sets it. */
   public stack: readonly Node[] = [];
+  /** See `ExtractOptions.bundled` and `ExtractOptions.broken`. */
+  public readonly bundled: ReadonlySet<string>;
+  public readonly broken: ReadonlySet<string>;
   /** Specifiers that resolve to a native addon. */
   readonly #nativeSpecifiers: ReadonlyMap<string, string>;
   readonly #file: string;
@@ -107,7 +102,12 @@ export class UsageCollector {
     imported: Partial<
       Pick<
         UsageCollector,
-        'importedModules' | 'importedStrings' | 'importedChecks' | 'loadOnlyGlobals'
+        | 'importedModules'
+        | 'importedStrings'
+        | 'importedChecks'
+        | 'loadOnlyGlobals'
+        | 'bundled'
+        | 'broken'
       >
     > = {},
   ) {
@@ -115,6 +115,8 @@ export class UsageCollector {
     this.importedStrings = imported.importedStrings ?? new Map();
     this.importedChecks = imported.importedChecks ?? new Map();
     this.loadOnlyGlobals = imported.loadOnlyGlobals ?? new Set();
+    this.bundled = imported.bundled ?? new Set();
+    this.broken = imported.broken ?? new Set();
     this.#file = file;
     this.#nativeSpecifiers = nativeSpecifiers;
     this.lazyNodeImports = lazyNodeImports;
@@ -168,12 +170,7 @@ export class UsageCollector {
       ...(afterLoad ? { afterLoad: true as const } : {}),
       ...(atLoad ? { atLoad: true as const } : {}),
       ...(loadOnly && isBareGlobal(ref) ? { bare: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...this.#conditions(),
     };
     this.offsets.push(offset);
     this.usages.push(usage);
@@ -193,26 +190,23 @@ export class UsageCollector {
     }
   }
 
-  /** Records the import of a native addon, if `specifier` resolves to one. */
-  public native(specifier: string, offset: number): void {
-    const name = this.#nativeSpecifiers.get(specifier);
-    if (this.guards.dead() || name === undefined) {
+  /** Records a load of a native addon or of a module that only some runtimes have. */
+  public load(specifier: string, offset: number): void {
+    const addon = this.#nativeSpecifiers.get(specifier);
+    const runtime = schemeOf(specifier) !== undefined && !this.bundled.has(specifier);
+    if (this.guards.dead() || (addon === undefined && !runtime)) {
       return;
     }
     this.offsets.push(offset);
     this.usages.push({
-      kind: 'native',
+      kind: addon === undefined ? 'module' : 'native',
       api: undefined,
-      display: `native addon ${name}`,
+      display: addon === undefined ? specifier : `native addon ${addon}`,
       location: this.location(offset),
-      // A `try` that catches the error of a missing addon guards the import.
+      // A `try` that catches the error of a missing module guards the load.
       ...(this.guards.isCaught() ? { guarded: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...(this.broken.has(specifier) ? { breaksBuild: true as const } : {}),
+      ...this.#conditions(),
     });
   }
 
@@ -237,12 +231,7 @@ export class UsageCollector {
       location: this.location(offset),
       ...(exported ? { exported: true as const } : {}),
       ...(supplied ? { supplied: true as const } : {}),
-      ...this.#polyfills(),
-      ...this.#runtimes(),
-      ...this.#globals(),
-      ...this.#failedChecks(),
-      ...this.#options(),
-      ...this.#afterCalls(),
+      ...this.#conditions(),
     });
   }
 
@@ -266,33 +255,16 @@ export class UsageCollector {
     );
   }
 
-  #polyfills(): { polyfills?: ApiRef[] } {
-    const polyfills = this.guards.polyfills();
-    return polyfills.length === 0 ? {} : { polyfills };
-  }
-
-  #globals(): { globals?: GlobalCondition[] } {
-    const globals = this.guards.globals();
-    return globals.length === 0 ? {} : { globals };
-  }
-
-  #failedChecks(): { failedChecks?: CheckCondition[][] } {
-    const failedChecks = this.guards.failedChecks();
-    return failedChecks.length === 0 ? {} : { failedChecks };
-  }
-
-  #afterCalls(): { afterCalls?: ApiRef[] } {
-    const afterCalls = this.guards.afterCalls();
-    return afterCalls.length === 0 ? {} : { afterCalls };
-  }
-
-  #options(): { options?: string[] } {
-    const options = this.guards.options();
-    return options.length === 0 ? {} : { options };
-  }
-
-  #runtimes(): { runtimes?: RuntimeCondition[] } {
-    const runtimes = this.guards.runtimes();
-    return runtimes.length === 0 ? {} : { runtimes };
+  /** The checks around the code, as the fields of a usage. An empty list is left out. */
+  #conditions(): Partial<Usage> {
+    const lists = {
+      polyfills: this.guards.polyfills(),
+      runtimes: this.guards.runtimes(),
+      globals: this.guards.globals(),
+      failedChecks: this.guards.failedChecks(),
+      options: this.guards.options(),
+      afterCalls: this.guards.afterCalls(),
+    };
+    return Object.fromEntries(Object.entries(lists).filter(([, list]) => list.length > 0));
   }
 }

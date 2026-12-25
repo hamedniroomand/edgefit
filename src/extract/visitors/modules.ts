@@ -47,7 +47,13 @@ export const visitImport: Visitor<NodeOf<'ImportDeclaration'>> = (node, context)
   if (node.importKind === 'type' || (node.specifiers.length > 0 && used.length === 0)) {
     return;
   }
-  context.collector.native(node.source.value, node.source.start);
+  // `import { type A } from 'x'` imports nothing when the compiler removes the line.
+  const onlyTypes =
+    used.length > 0 &&
+    used.every(item => item.type === 'ImportSpecifier' && item.importKind === 'type');
+  if (!onlyTypes) {
+    context.collector.load(node.source.value, node.source.start);
+  }
   const module = builtinName(node.source.value);
   if (module === undefined) {
     const isWasm = wasmSource.test(node.source.value);
@@ -126,6 +132,17 @@ function exportCheck(local: string, exported: string, context: VisitContext): vo
   }
 }
 
+/** Records the load that `export … from` makes, which a compiler removes when it names only types. */
+function loadExportSource(
+  { source, specifiers }: NodeOf<'ExportNamedDeclaration'>,
+  context: VisitContext,
+): void {
+  const onlyTypes = specifiers.length > 0 && specifiers.every(item => item.exportKind === 'type');
+  if (source !== null && !onlyTypes) {
+    context.collector.load(source.value, source.start);
+  }
+}
+
 export const visitExportNamed: Visitor<NodeOf<'ExportNamedDeclaration'>> = (node, context) => {
   if (node.exportKind === 'type') {
     return;
@@ -143,6 +160,7 @@ export const visitExportNamed: Visitor<NodeOf<'ExportNamedDeclaration'>> = (node
     return;
   }
   const module = node.source === null ? undefined : builtinName(node.source.value);
+  loadExportSource(node, context);
   if (node.source !== null && module === undefined) {
     return;
   }
@@ -211,6 +229,9 @@ export const visitExportDefault: Visitor<NodeOf<'ExportDefaultDeclaration'>> = (
 };
 
 export const visitExportAll: Visitor<NodeOf<'ExportAllDeclaration'>> = (node, context) => {
+  if (node.exportKind !== 'type') {
+    context.collector.load(node.source.value, node.source.start);
+  }
   const module = builtinName(node.source.value);
   if (module === undefined) {
     return;
@@ -236,6 +257,9 @@ export const visitImportEquals: Visitor<NodeOf<'TSImportEqualsDeclaration'>> = (
     return;
   }
   const { expression } = node.moduleReference;
+  if (node.importKind !== 'type') {
+    context.collector.load(expression.value, expression.start);
+  }
   const module = builtinName(expression.value);
   if (module !== undefined) {
     assign(context.scope, node.id.name, { ref: moduleRef(module), recorded: false });

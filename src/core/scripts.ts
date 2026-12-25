@@ -29,6 +29,8 @@ export interface ScanOptions {
   trace: boolean;
   /** The target's platform stubs out a Node.js module it lacks, so only reading from one fails. */
   lazyNodeImports?: boolean;
+  /** The target's bundler fails on a runtime module it lacks, see `Target.failsBuildOnMissing`. */
+  failsBuildOnMissing?: boolean;
   nodeEnv: string | undefined;
   /** Do not report an optional peer dependency that is not installed. The caller lists it instead. */
   leaveOutMissingPeers?: boolean;
@@ -97,6 +99,12 @@ function extractOne(
     imported: !entries.has(file),
     shape: options.trace,
     lazyNodeImports: options.lazyNodeImports,
+    // A specifier that leads to a file is not the runtime's module: a package named `bun`.
+    bundled: new Set([
+      ...module.links.flatMap(link => link.original ?? []),
+      ...(module.disabled ?? []),
+    ]),
+    broken: new Set(options.failsBuildOnMissing === true ? module.brokenImports : []),
     keepUnusedImports:
       isProjectScript(file) && keepsUnusedImports(path.resolve(root, file), root, tsconfigs),
     nodeEnv: options.nodeEnv,

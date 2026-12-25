@@ -127,6 +127,7 @@ export function createDenoTarget(root: string, options: DenoTargetOptions = {}):
       notes: [...versionNotes('Deno', version, dataVersion), ...(netlify?.notes ?? [])],
     },
     runtimes,
+    runtimeSchemes: [],
     resolvePlatform: 'node',
     // Netlify Edge deploys the bundle of the code, without the other files of its packages.
     hasPackageFiles: key !== 'netlify-edge',

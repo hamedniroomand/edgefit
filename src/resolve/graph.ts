@@ -9,6 +9,7 @@ import { acceptMissingRequires } from './missing-requires.ts';
 import { isNodeMode } from './node-mode.ts';
 import { acceptMissingPeers, importKey, moduleName } from './optional-peers.ts';
 import { graphPlugins } from './plugins.ts';
+import { acceptMissingModules } from './runtime-externals.ts';
 import { tsconfigRawFor } from './tsconfig.ts';
 
 /** An import of a module in the graph, as esbuild resolved it. */
@@ -29,6 +30,10 @@ export interface GraphModule {
   /** The externals that are optional peer dependencies which are not installed. */
   missingPeers: string[];
   missingRequires?: string[];
+  /** The externals of another runtime that esbuild cannot resolve, so its build fails. */
+  brokenImports?: string[];
+  /** Specifiers that the `browser` field maps to an empty module. */
+  disabled?: string[];
   /** Whether esbuild can read the file in node mode. See `isNodeMode`. */
   nodeMode?: boolean;
 }
@@ -48,6 +53,8 @@ export interface ResolveOptions {
   platform: 'browser' | 'node';
   /** What `process.env.NODE_ENV` is replaced with, so an import in a removed branch is not followed. */
   nodeEnv: string | undefined;
+  /** The runtime modules the target provides. Left out, it provides none. */
+  runtimeSchemes?: Parameters<typeof graphPlugins>[0]['runtimeSchemes'];
   /** Target resolvers that run before edgefit's own. */
   plugins?: readonly Plugin[];
 }
@@ -95,6 +102,7 @@ async function bundleMetafile(
   options: ResolveOptions,
   accepted: Set<string>,
   missingRequires: Set<string>,
+  broken: Set<string>,
 ): Promise<Metafile> {
   const define: Record<string, string> = {};
   if (options.nodeEnv !== undefined) {
@@ -118,16 +126,17 @@ async function bundleMetafile(
       tsconfigRaw: tsconfigRawFor(options.root),
       define,
       logLevel: 'silent',
-      plugins: graphPlugins(options, new Set([...accepted, ...missingRequires])),
+      plugins: graphPlugins(options, new Set([...accepted, ...missingRequires, ...broken])),
     });
     return result.metafile;
   } catch (error) {
     if (
       isBuildFailure(error) &&
-      (acceptMissingPeers(options.root, error.errors, accepted) ||
+      (acceptMissingModules(options.root, error.errors, broken) ||
+        acceptMissingPeers(options.root, error.errors, accepted) ||
         acceptMissingRequires(options.root, error.errors, missingRequires))
     ) {
-      return bundleMetafile(options, accepted, missingRequires);
+      return bundleMetafile(options, accepted, missingRequires, broken);
     }
     throw isBuildFailure(error) ? toResolveError(error.errors) : error;
   }
@@ -148,7 +157,8 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
   const options = { ...requested, root: realpathSync(requested.root) };
   const accepted = new Set<string>();
   const missingRequires = new Set<string>();
-  const metafile = await bundleMetafile(options, accepted, missingRequires);
+  const broken = new Set<string>();
+  const metafile = await bundleMetafile(options, accepted, missingRequires, broken);
   const modules = new Map<string, GraphModule>();
   const scopes = new Map<string, boolean>();
   for (const [file, input] of Object.entries(metafile.inputs)) {
@@ -174,6 +184,12 @@ export async function resolveGraph(requested: ResolveOptions): Promise<ModuleGra
       ),
       missingRequires: externals.filter(item =>
         missingRequires.has(importKey(path.resolve(options.root, file), item)),
+      ),
+      brokenImports: externals.filter(item =>
+        broken.has(importKey(path.resolve(options.root, file), item)),
+      ),
+      disabled: input.imports.flatMap(item =>
+        item.path.startsWith(disabledPrefix) ? (item.original ?? []) : [],
       ),
       nodeMode: isNodeMode(path.resolve(options.root, file), scopes),
     });

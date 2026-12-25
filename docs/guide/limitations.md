@@ -135,7 +135,9 @@ Netlify Edge Functions run Deno 2.3.1, which edgefit measured on Netlify, becaus
 
 ## Your runtime's own APIs are not checked
 
-edgefit checks Node built-ins and standard Web APIs. It does not check runtime-specific APIs such as Workers bindings, `Bun.serve` or `Deno.readFile`, and it does not check that your bundle fits the runtime's size limits, memory or CPU time.
+edgefit checks Node built-ins and standard Web APIs. It reports an import of `bun:*` or `cloudflare:*` on a target that [lacks the module](/guide/findings#unsupported), but it does not check runtime-specific APIs such as Workers bindings, `Bun.serve` or `Deno.readFile`, and it does not check that your bundle fits the runtime's size limits, memory or CPU time.
+
+A module of one runtime that only unused exports load gives no finding, as for a Node module. wrangler still stops the build when such a load is in a file that it reads. edgefit does not see the `--no-bundle` option of wrangler, only `no_bundle` in its config. The build rule is checked with wrangler only: a bundler of another platform can fail on a load that edgefit reports as guarded.
 
 ## Framework build output
 

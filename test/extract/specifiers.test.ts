@@ -21,7 +21,7 @@ describe('resolving constant module specifiers', () => {
   it('finds the constant in an enclosing scope', () => {
     const source =
       "const name = 'cloudflare:workers';\nasync function load() {\n  try {\n    return await import(name);\n  } catch {\n    return undefined;\n  }\n}";
-    expect(usagesOf(source)).toEqual([]);
+    expect(usagesOf(source)).toEqual(['module cloudflare:workers [guarded]']);
   });
 });
 

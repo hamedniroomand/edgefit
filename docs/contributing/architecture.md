@@ -18,7 +18,7 @@ A check runs in five stages. Each has its own folder under `src`.
 
 ### Resolve the graph
 
-`resolve/` runs esbuild from the entry with the target's conditions, without writing output, and turns the metafile into a module graph. Node built-ins and runtime-provided modules are kept external. Every module records who imported it, which is where the `via` chain comes from.
+`resolve/` runs esbuild from the entry with the target's conditions, without writing output, and turns the metafile into a module graph. Node built-ins and the modules that the target provides (`cloudflare:*` on workerd, `bun` on Bun) are kept external. A module of another runtime is left to esbuild, and is kept external only after esbuild fails on it. Every module records who imported it, which is where the `via` chain comes from.
 
 ### Extract usages
 

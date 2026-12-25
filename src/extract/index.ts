@@ -27,6 +27,10 @@ export interface ExtractOptions {
   keepUnusedImports?: boolean;
   /** Specifiers of the file that resolve to a native addon, as written in the source, with the name to show. */
   nativeSpecifiers?: ReadonlyMap<string, string>;
+  /** Specifiers of the file that lead to a file or an empty module, so no runtime provides them. */
+  bundled?: ReadonlySet<string>;
+  /** Specifiers of the file that fail the target's build. */
+  broken?: ReadonlySet<string>;
   /** Imported local names that another module of the graph exports as a Node.js module. */
   importedModules?: UsageCollector['importedModules'];
   /** Imported local names that another module of the graph exports as a plain string. */
