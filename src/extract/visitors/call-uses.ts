@@ -4,6 +4,7 @@ import { schemeOf } from '@/data/builtins.ts';
 import { childNodes, isFunction, stringLiteral, staticKey, strip } from '@/extract/ast.ts';
 import type { NodeOf } from '@/extract/ast.ts';
 import type { VisitContext } from '@/extract/context.ts';
+import { constructionOf } from '@/extract/function-constructor.ts';
 import { recordPackageFile } from '@/extract/package-files.ts';
 import { isGlobal } from '@/extract/runtimes.ts';
 import { isWasmImport } from '@/extract/scope.ts';
@@ -15,29 +16,26 @@ const dynamicFunction = { module: '*globals*', path: ['Function', '(string)'] };
 /** `Function('return this')()` is the classic way to reach the global object, and code that uses it checks for `globalThis` first. */
 const isGlobalObjectIdiom = /^\s*return\s+this\s*;?\s*$/u;
 
-/** `(async () => {}).constructor`: the constructor of a function, which also builds code from a string. */
-function isFunctionConstructor(callee: Node): boolean {
-  const inner = strip(callee);
-  return (
-    inner.type === 'MemberExpression' &&
-    staticKey(inner.property, inner.computed) === 'constructor' &&
-    isFunction(strip(inner.object))
-  );
-}
-
-/** `Function(code)` and `new Function(code)`: code built from a string. Without arguments it builds nothing to run. */
+/**
+ * A call that builds code from a string, such as `Function(code)`, `new Function(code)` or
+ * `Function.apply(this, list)`. Without code it builds nothing to run.
+ */
 export function recordDynamicFunction(
   node: NodeOf<'CallExpression'> | NodeOf<'NewExpression'>,
   context: VisitContext,
 ): void {
-  const [only] = node.arguments;
-  const text = node.arguments.length === 1 && only !== undefined ? stringLiteral(only) : undefined;
-  if (only === undefined || (text !== undefined && isGlobalObjectIdiom.test(text))) {
+  const built = constructionOf(node, context);
+  if (built === undefined || built.code?.length === 0) {
     return;
   }
-  if (isGlobal(node.callee, 'Function', context)) {
+  const [only, ...more] = built.code ?? [];
+  const text = only !== undefined && more.length === 0 ? stringLiteral(only) : undefined;
+  if (text !== undefined && isGlobalObjectIdiom.test(text)) {
+    return;
+  }
+  if (built.kind === 'global') {
     context.useRef(dynamicFunction, node.start);
-  } else if (isFunctionConstructor(node.callee)) {
+  } else {
     context.collector.startupOnly(dynamicFunction, node.start);
   }
 }

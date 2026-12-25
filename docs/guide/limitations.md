@@ -124,7 +124,10 @@ A library that compiles at your call gets a warning, not an error: `new Ajv().co
 
 These calls can fail, and give no finding:
 
-- A constructor that the code holds in a name, or calls through `.apply` or `.call`, such as `const F = Function` or `Function.apply(null, args)`. Handlebars, Eta and `_.template` of lodash call it in these ways.
+- On Vercel Edge, `Function` in a name, such as `const F = Function; new F(code)`. There it is reported only where `Function` is written in the call.
+- A constructor in a name that edgefit does not follow. It follows a `const`, and a `let` or a `var` that is not set again. A name from a parameter, a property, a destructuring, an import or a later assignment is not followed, and neither is a condition when one of its branches may be something else. The `_.template` of the `lodash` main file reads `Function` from a `context` object, so it gives no finding. The `lodash/template` file and the `lodash.template` package are reported.
+- The constructor of a function that is written somewhere else, such as `fn.constructor`, or the constructor of an async function that is called with `.call` or `.apply`, such as `AsyncFunction.apply(null, args)`.
+- `Reflect.apply(Function, …)`, `Function.prototype.call.call(Function, …)` and the constructor of a constructor, such as `[].filter.constructor`.
 - `WebAssembly.compile` or `WebAssembly.instantiate` as a module loads, without a top-level `await`. The compile finishes only later, so a request that awaits the promise before other I/O can hang.
 - A `new WebAssembly.Module(source)` in a function that also tests `source instanceof WebAssembly.Module`, as wasm-bindgen does.
 - A call that a check of your own allows, such as `if (canEval)`, is still a finding.

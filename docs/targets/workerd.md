@@ -147,7 +147,16 @@ edgefit reports `WebAssembly.instantiate` when its source is not an imported `.w
 
 A call is not a finding as a module loads when no function is around it, so a branch, a loop or a `try` does not matter. A function that is called where it is written, such as `(() => eval('1'))()`, counts as the module too. In a module that only a function loads, by `import()` or `require()`, each call is a finding. So is each call in any other function, and a field of a class instance. In a function of a package, the finding is a warning (`mismatch`) while the date and the flags allow the call at load: `new Ajv().compile(schema)` works at the top of your module and throws in a handler, and edgefit cannot tell where you call it. In your own code, and in a module that only a function of your own code loads, it is an error. A compile that a top-level `await` waits for does not finish, so `await WebAssembly.compile(bytes)` at the top of a module is a finding at each date.
 
-`Function('return this')`, `new Function()` and `eval()` give no finding. A call in a `try` whose `catch` does not throw again is [guarded](/guide/findings#guarded-usages), as in a test for `eval`. What is not seen is in [Limitations](/guide/limitations#code-from-a-string-or-from-bytes).
+The `Function` constructor can be reached in other ways, and each is the same finding:
+
+- `Function.call(null, code)`, `Function.apply(this, list)` and `Reflect.construct(Function, list)`.
+- `new (Function.bind.apply(Function, [null, code]))()`, which a compiler writes for `new Function(...list)`, and `new (Function.bind(null, code))()`.
+- A call or `new` of a name that holds `Function`, or the constructor of a function that is written there, such as `const AsyncFunction = (async () => {}).constructor` or `Object.getPrototypeOf(async function () {}).constructor`. The name is a `const`, or a `let` or a `var` that is not set again.
+- A call or `new` of a condition, such as `new (async ? AsyncFunction : Function)(code)`, when both branches are such a constructor.
+
+A test such as `fn instanceof AsyncFunction` is not a call. `fn.apply(…)` of another function calls that function, so it is no finding.
+
+`Function('return this')` in each of these forms, `new Function()` and `eval()` give no finding. A call in a `try` whose `catch` does not throw again is [guarded](/guide/findings#guarded-usages), as in a test for `eval`. What is not seen is in [Limitations](/guide/limitations#code-from-a-string-or-from-bytes).
 
 ## Export conditions
 
