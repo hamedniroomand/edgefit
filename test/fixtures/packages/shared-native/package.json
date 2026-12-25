@@ -1,0 +1,10 @@
+{
+  "name": "edgefit-fixture-shared-native",
+  "version": "1.0.0",
+  "exports": {
+    ".": "./index.js",
+    "./a": "./a.js",
+    "./b": "./b.js"
+  },
+  "gypfile": true
+}

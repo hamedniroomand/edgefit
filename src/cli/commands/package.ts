@@ -41,7 +41,7 @@ export async function runPackage(argv: string[], io: CliIo): Promise<number> {
   io.stdout(
     args.format === 'json'
       ? formatPackageJson(result)
-      : formatPackageText(result, { color: args.color && io.color }),
+      : formatPackageText(result, { color: args.color && io.color, verbose: args.verbose }),
   );
   return Object.values(result.summary).some(status => status === 'fail' || status === 'error')
     ? 1
