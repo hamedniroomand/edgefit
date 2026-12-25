@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { extractUsages } from '@/extract/index.ts';
 import { usagesOf } from '~/helpers.ts';
 
 /** `first`, then `count` plain names, then `last`, all joined with `operator`. */
@@ -53,6 +54,13 @@ describe('a long chain of an operator', () => {
     expect(usagesOf(`const v = ${names.join(' + ')};`)).toEqual(
       names.map(name => `api node:${name}`),
     );
+  });
+
+  it('follows a `require` argument through a long row of names', () => {
+    const names = Array.from({ length: 5000 }, (_, at) => `const a${at + 1} = a${at};`);
+    const source = `export function load(a0) { ${names.join(' ')} return require(a5000); }`;
+    const options = { globals: new Set<string>(), nodeEnv: 'production' };
+    expect(extractUsages('a.js', source, options)).toMatchObject([{ supplied: true }]);
   });
 
   it('says that it cannot read a file that is still too deep', () => {
