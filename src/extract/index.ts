@@ -8,7 +8,8 @@ import { isTypeScript, parse } from './parse.ts';
 import { exportedLists } from './present-lists.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
 import { typeOnlyImports } from './type-only-imports.ts';
-import { UsageCollector } from './usage-collector.ts';
+import { moduleLoads, UsageCollector } from './usage-collector.ts';
+import type { GlobalScopeData } from './usage-collector.ts';
 import { Walker } from './walker.ts';
 
 export { isTypeScript, parse } from './parse.ts';
@@ -27,6 +28,10 @@ export interface ExtractOptions {
   keepUnusedImports?: boolean;
   /** Specifiers of the file that resolve to a native addon, as written in the source, with the name to show. */
   nativeSpecifiers?: ReadonlyMap<string, string>;
+  /** Specifiers of the file that lead to a file or an empty module, so no runtime provides them. */
+  bundled?: ReadonlySet<string>;
+  /** Specifiers of the file that fail the target's build. */
+  broken?: ReadonlySet<string>;
   /** Imported local names that another module of the graph exports as a Node.js module. */
   importedModules?: UsageCollector['importedModules'];
   /** Imported local names that another module of the graph exports as a plain string. */
@@ -37,6 +42,8 @@ export interface ExtractOptions {
   optionPaths?: readonly string[];
   /** The tracked globals that only a read at load fails, such as `document` on a server runtime. */
   loadOnlyGlobals?: ReadonlySet<string>;
+  /** What the target says about calls in global scope. Without it, no call is marked. */
+  globalScope?: GlobalScopeData;
   /** The methods of a class that another file of the graph mentions, so their calls are not all in this file. */
   sharedMethods?: ReadonlySet<string>;
   /** The list of strings that the module of each `require` specifier of the file exports. */
@@ -63,6 +70,8 @@ export interface ExtractedModule {
   exportedList?: readonly string[];
   /** The module of the list that the function of `module.exports` filters, see `presentSource`. */
   presentFrom?: string;
+  /** With `globalScope`, the specifiers that the file loads with its global scope, see `moduleLoads`. */
+  moduleLoads?: ReturnType<typeof moduleLoads>;
 }
 
 function finish(
@@ -80,6 +89,11 @@ type Body = Parameters<typeof exportedLists>[0];
 /** The imports that the compiler drops: only a TypeScript compiler drops one whose names are not used as values. */
 function droppedImports(file: string, body: Body, keepUnused: boolean): ReadonlySet<string> {
   return keepUnused || !isTypeScript(file) ? new Set<string>() : typeOnlyImports(body);
+}
+
+/** The globals to follow: those of the target's data, and those that only fail by the place of a call. */
+function trackedGlobals({ globals, globalScope }: ExtractOptions): ReadonlySet<string> {
+  return globalScope === undefined ? globals : new Set([...globals, ...globalScope.globals]);
 }
 
 /** Parses a file and returns every runtime API use in it, and where each one is. */
@@ -106,14 +120,13 @@ export function extractModule(
     );
     return finish(collector);
   }
-  const { program } = result;
-  const { body } = program;
+  const { body } = result.program;
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
   const walker = new Walker(
     collector,
-    options.globals,
+    trackedGlobals(options),
     options.nodeEnv,
     dropped,
     findAssigned(body),
@@ -124,14 +137,15 @@ export function extractModule(
     options.imported,
   );
   if (options.requiredLists !== undefined) walker.scope.required = options.requiredLists;
-  walker.visit(program);
+  walker.visit(result.program);
   collector.omitMainFunctions(body, functions, walker.mainOnlyNodes);
   collector.guardFunctions(body, named, walker.functionReads);
-  markHandledGlobals(collector.usages, program, collector.setAnywhere);
+  markHandledGlobals(collector.usages, result.program, collector.setAnywhere);
   const shape =
     options.shape === true ? collectShape(body, result.module.hasModuleSyntax, dropped) : undefined;
   const found = finish(collector, shape, findAssignedOptions(body, options.optionPaths));
-  return { ...found, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
+  const loads = options.globalScope && { moduleLoads: moduleLoads(result.program) };
+  return { ...found, ...loads, listMethods: callLists.names, ...exportedLists(body, walker.scope) };
 }
 
 /** Parses a file and returns every runtime API use in it. */

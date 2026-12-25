@@ -1,5 +1,6 @@
 import type { Plugin } from 'esbuild';
 
+import type { RuntimeScheme } from '@/data/builtins.ts';
 import type { LookupResult } from '@/data/dump.ts';
 import type { EntryDetection } from '@/targets/entries.ts';
 import type { ApiRef, Runtime, TargetKey } from '@/types.ts';
@@ -20,6 +21,13 @@ export interface Target {
   readonly info: TargetInfo;
   /** Every runtime the target is at once, for code behind a runtime check: Netlify Edge is Deno and Netlify. */
   readonly runtimes: readonly Runtime[];
+  /** The modules of its own that the runtime provides, such as `cloudflare:*` on workerd. */
+  readonly runtimeSchemes: readonly RuntimeScheme[];
+  /**
+   * The platform's bundler was seen to fail on a load it cannot resolve, even in code that never
+   * runs. A runtime check does not protect such a load.
+   */
+  readonly failsBuildOnMissing?: boolean | undefined;
   /** How packages are resolved: `browser` applies `browser` fields, `node` does not. */
   readonly resolvePlatform: 'browser' | 'node';
   /** esbuild plugins for specifiers only this target understands, such as Deno's `npm:`. */
@@ -42,6 +50,8 @@ export interface Target {
   readonly loadsNativeAddons?: boolean | undefined;
   /** Global names worth tracking because something at or below them is not fully supported. */
   readonly globals: ReadonlySet<string>;
+  /** The globals with an API that fails by the place of its call. Left out, the target has no such API. */
+  readonly globalScopeGlobals?: ReadonlySet<string>;
   /** Whether the target's data names this global, as opposed to a name nothing defines. */
   hasGlobal: (name: string) => boolean;
   lookup: (api: ApiRef) => LookupResult;

@@ -12,6 +12,18 @@ const packageFilePattern = /^(.*)\(<package file>\)$/u;
 // Node and Bun say `Cannot find package 'x'` or `Cannot find module 'x'`, Deno `Could not find package 'x'`.
 const missingPattern = /(?:Cannot find (?:package|module)|Could not find package) '([^']+)'/u;
 
+// workerd refuses code generation with a message that does not hold the name of the finding.
+const fromString = /Code generation from strings disallowed/u;
+const fromBytes = name =>
+  new RegExp(`WebAssembly\\.${name}\\(\\): Wasm code generation disallowed`, 'u');
+const refusals = new Map([
+  ['eval', fromString],
+  ['Function(string)', fromString],
+  ['WebAssembly.compile', fromBytes('compile')],
+  ['WebAssembly.Module(bytes)', fromBytes('Module')],
+  ['WebAssembly.instantiate(bytes)', fromBytes('instantiate')],
+]);
+
 /** The error and every error in its `cause` chain, outermost first. */
 export function errorChain(error) {
   const chain = [];
@@ -33,6 +45,10 @@ const textOf = error => `${error.message ?? ''}\n${(error.stack ?? []).join('\n'
 export function matches(error, finding) {
   if (finding.api.startsWith('native addon ')) {
     return addonPattern.test(textOf(error));
+  }
+  const refusal = refusals.get(finding.api);
+  if (refusal !== undefined) {
+    return refusal.test(textOf(error));
   }
   const file = packageFilePattern.exec(finding.api)?.[1];
   // The file is missing, so the read throws ENOENT from the member that reads it.

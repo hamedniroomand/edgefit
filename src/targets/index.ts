@@ -1,3 +1,4 @@
+import type { GlobalScopeData } from '@/extract/global-scope.ts';
 import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
 import { createBunTarget } from './bun/index.ts';
@@ -45,6 +46,18 @@ export function loadOnlyGlobals(target: Target): Set<string> {
       name => target.lookup({ module: '*globals*', path: [name] }).loadOnly !== undefined,
     ),
   );
+}
+
+/** What the data of the target says about calls in global scope, for one that has such data. */
+export function globalScopeOf(target: Target): GlobalScopeData | undefined {
+  const names = target.globalScopeGlobals;
+  return names === undefined
+    ? undefined
+    : {
+        formOf: api => target.lookup(api).globalScope?.form,
+        startupOnly: api => target.lookup(api).startup !== undefined,
+        globals: new Set([...names].filter(name => !target.globals.has(name))),
+      };
 }
 
 export type { Target, TargetInfo } from './target.ts';

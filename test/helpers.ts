@@ -172,6 +172,7 @@ export function stubTarget(
       notes: [],
     },
     runtimes: ['workerd'],
+    runtimeSchemes: [],
     resolvePlatform: 'node',
     nodeEnv: undefined,
     entries: { exact: undefined, guess: undefined, searched: [], shared: true },

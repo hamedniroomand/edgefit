@@ -3,6 +3,16 @@
   "description": "Code that a package ships and a bundler includes, but that does not run on the target. A finding in a listed file for a listed API is reported as guarded, with the reason, and never fails a check. Each entry names the package, the versions it was read in, the file inside the package, the APIs as shown in reports, the target, why the code is not reached, and where the reason is stated. An entry can also name `options` that make the code run. An option is a name, such as `http2`, or a path, such as `auth.lock`, which is a property `lock` in an object literal that is the value of the property `auth`. A project that sets one of them gets the ordinary finding instead, and the entry applies to every other project. In build output the entry always applies. An entry can also list `guards`: the other files of the package that hold the condition that the reason names. The weekly check flags an entry whose file, guard files or APIs no longer match, and a release that no entry covers. It opens a pull request that widens the newest range of a package when every file that range names, and every file that those entries list in `guards`, has the same bytes in the new release and in the last release of the range.",
   "entries": [
     {
+      "package": "function-bind",
+      "versions": { "min": "1.1.2", "max": "1.1.2" },
+      "file": "implementation.js",
+      "guards": ["index.js"],
+      "apis": ["Function(string)"],
+      "target": "workerd",
+      "reason": "index.js takes this implementation only when Function.prototype.bind is missing. Workers have it, so the call of Function never runs.",
+      "source": "https://github.com/Raynos/function-bind/blob/v1.1.2/index.js"
+    },
+    {
       "package": "next",
       "versions": { "min": "16.3.8", "max": "16.5.3" },
       "file": "dist/esm/server/app-render/cache-signal.js",

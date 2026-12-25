@@ -5,7 +5,7 @@ import { runtimeExternals } from '@/resolve/runtime-externals.ts';
 
 describe('the plugins of a graph build', () => {
   it('run the target plugins first', () => {
-    const target = { ...runtimeExternals, name: 'target' };
+    const target = { ...runtimeExternals([]), name: 'target' };
     const names = graphPlugins({ root: '/', entries: [], plugins: [target] }, new Set()).map(
       plugin => plugin.name,
     );

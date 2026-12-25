@@ -144,6 +144,7 @@ function suggest(
     api: usage.display,
     package: module.package?.name,
     target,
+    ...(classification.globalScope === true ? { globalScope: true } : {}),
   });
 }
 
@@ -175,9 +176,14 @@ function isGuarded(
   target: Target,
   unreached: boolean,
 ): boolean {
+  // A build that fails has no code to guard.
+  if (usage.breaksBuild === true) {
+    return false;
+  }
   return (
     // A `catch` that does not throw again takes the throw of an API that exists and fails.
-    (usage.caught === true && classification.category === 'unsupported') ||
+    (usage.caught === true &&
+      (classification.category === 'unsupported' || classification.throws === true)) ||
     (usage.guarded === true &&
       (classification.absent || (usage.kind === 'api' && classification.category === 'unknown'))) ||
     isAfterMissingModule(usage, target) ||
@@ -277,7 +283,7 @@ export function collectSupported(modules: readonly ModuleUsages[], target: Targe
     for (const usage of module.usages) {
       const key = `${usage.display}\0${module.package?.name ?? '.'}`;
       if (
-        usage.kind === 'api' &&
+        (usage.kind === 'api' || usage.kind === 'module') &&
         !supported.has(key) &&
         !dependsOnOptions(usage, target, own) &&
         classify(usage, target, own) === undefined

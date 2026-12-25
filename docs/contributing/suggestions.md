@@ -50,6 +50,7 @@ A setting always wins, because it is the smallest change. A finding in code that
 
 - `packages` is keyed by the name of the package the finding is in. `apis` is keyed by the API as reports show it, such as `node:fs.watch`. A trailing `*` matches a prefix.
 - The entry for the package wins over the one for the API. `apis` inside a package entry limits it to those APIs. Among `apis` keys, an exact key wins over a prefix, and a longer prefix over a shorter one, whatever order the file lists them in.
+- `globalScope: true` makes the entry the fix for a [call that is not allowed in global scope](/targets/workerd#calls-in-global-scope), and for no other finding. Such a finding takes no entry without it.
 - `targets` lists the targets the fix is true for: `workerd`, `bun`, `deno`, `deno-deploy`, `netlify-edge` or `vercel-edge`.
 - `kind` is `replace` (use another package, named in `package`) or `change` (change the code or its configuration). `setting` is for the hints edgefit works out itself, and the data file does not accept it.
 - `text` is one sentence that says what to do. It must be true without reading anything else.

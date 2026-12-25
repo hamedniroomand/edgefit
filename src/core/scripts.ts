@@ -29,6 +29,8 @@ export interface ScanOptions {
   trace: boolean;
   /** The target's platform stubs out a Node.js module it lacks, so only reading from one fails. */
   lazyNodeImports?: boolean;
+  /** The target's bundler fails on a runtime module it lacks, see `Target.failsBuildOnMissing`. */
+  failsBuildOnMissing?: boolean;
   nodeEnv: string | undefined;
   /** Do not report an optional peer dependency that is not installed. The caller lists it instead. */
   leaveOutMissingPeers?: boolean;
@@ -38,6 +40,8 @@ export interface ScanOptions {
   optionPaths?: readonly string[];
   /** The tracked globals that only a read at load fails. A check of one by its plain name throws there. */
   loadOnlyGlobals?: ReadonlySet<string>;
+  /** What the target says about calls in global scope. */
+  globalScope?: ExtractOptions['globalScope'];
 }
 
 // esbuild's metafile also lists JSON and asset inputs, which hold no code.
@@ -97,6 +101,12 @@ function extractOne(
     imported: !entries.has(file),
     shape: options.trace,
     lazyNodeImports: options.lazyNodeImports,
+    // A specifier that leads to a file is not the runtime's module: a package named `bun`.
+    bundled: new Set([
+      ...module.links.flatMap(link => link.original ?? []),
+      ...(module.disabled ?? []),
+    ]),
+    broken: new Set(options.failsBuildOnMissing === true ? module.brokenImports : []),
     keepUnusedImports:
       isProjectScript(file) && keepsUnusedImports(path.resolve(root, file), root, tsconfigs),
     nodeEnv: options.nodeEnv,
@@ -108,6 +118,7 @@ function extractOne(
     requiredLists,
     optionPaths: options.optionPaths,
     loadOnlyGlobals: options.loadOnlyGlobals,
+    globalScope: options.globalScope,
   });
 }
 

@@ -86,6 +86,7 @@ export function createVercelEdgeTarget(root: string): Target {
       ],
     },
     runtimes: ['vercel-edge'],
+    runtimeSchemes: [],
     resolvePlatform: 'browser',
     // An Edge function holds its bundle, without the other files of its packages.
     hasPackageFiles: false,
