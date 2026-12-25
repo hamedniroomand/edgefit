@@ -19,6 +19,41 @@ export interface WranglerConfig {
   /** As written, see `bundlerOptions`. */
   alias: unknown;
   define: unknown;
+  /** Where `main` and `define` are written, such as `env.production.define`. */
+  mainField: string;
+  defineField: string;
+  /** The `env` table as written, see `selectEnvironment`. */
+  environments: Record<string, unknown> | undefined;
+  /** The environment a build wrote this config for. */
+  targetEnvironment: string | undefined;
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function stringOf(value: unknown): string | undefined {
+  return typeof value === 'string' ? value : undefined;
+}
+
+export interface InheritableFields {
+  main: string | undefined;
+  compatibilityDate: string | undefined;
+  compatibilityFlags: string[] | undefined;
+  noBundle: boolean | undefined;
+}
+
+/** The fields an environment inherits from the top level, as far as `raw` sets them. */
+export function inheritableFields(raw: Record<string, unknown>): InheritableFields {
+  const flags = raw.compatibility_flags;
+  return {
+    main: stringOf(raw.main),
+    compatibilityDate: stringOf(raw.compatibility_date),
+    compatibilityFlags: Array.isArray(flags)
+      ? flags.filter((flag): flag is string => typeof flag === 'string')
+      : undefined,
+    noBundle: typeof raw.no_bundle === 'boolean' ? raw.no_bundle : undefined,
+  };
 }
 
 const configNames = ['wrangler.jsonc', 'wrangler.json', 'wrangler.toml'];
@@ -72,21 +107,19 @@ export function readWranglerConfig(file: string): WranglerConfig {
   } else {
     raw = parseJsonc(text, file);
   }
-  const config = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
-  const flags = config.compatibility_flags;
+  const config = isRecord(raw) ? raw : {};
+  const fields = inheritableFields(config);
   return {
     file,
-    main: typeof config.main === 'string' ? config.main : undefined,
-    pagesBuildOutputDir:
-      typeof config.pages_build_output_dir === 'string' ? config.pages_build_output_dir : undefined,
-    compatibilityDate:
-      typeof config.compatibility_date === 'string' ? config.compatibility_date : undefined,
-    compatibilityFlags: Array.isArray(flags)
-      ? flags.filter((flag): flag is string => typeof flag === 'string')
-      : undefined,
-    noBundle: config.no_bundle === true,
+    ...fields,
+    pagesBuildOutputDir: stringOf(config.pages_build_output_dir),
+    noBundle: fields.noBundle === true,
     alias: config.alias,
     define: config.define,
+    mainField: 'main',
+    defineField: 'define',
+    environments: isRecord(config.env) ? config.env : undefined,
+    targetEnvironment: stringOf(config.targetEnvironment),
   };
 }
 
@@ -130,9 +163,14 @@ export interface BundlerOptions {
   used: string | undefined;
 }
 
+/** Whether the config is the one a build wrote. `found` says that edgefit looked for it itself. */
+export function isRedirected(root: string, config: WranglerConfig, found: boolean): boolean {
+  return found && redirectedConfig(root) === config.file;
+}
+
 /**
  * What wrangler gives to its bundler. It gives nothing with `no_bundle`, nor for a Pages project,
- * whose build ignores both fields. `found` says that edgefit looked for the config itself.
+ * whose build ignores both fields. `found` is as for `isRedirected`.
  */
 export function bundlerOptions(
   root: string,
@@ -146,13 +184,12 @@ export function bundlerOptions(
   }
   const file = path.relative(root, config.file);
   const alias = stringTable(file, 'alias', config.alias);
-  const define = stringTable(file, 'define', config.define);
+  const define = stringTable(file, config.defineField, config.define);
   if (config.noBundle) {
     return none;
   }
   // With the config of a build, a relative alias still starts at the project's own folder.
-  const redirected = found && redirectedConfig(root) === config.file;
-  const base = redirected ? root : path.dirname(config.file);
+  const base = isRedirected(root, config, found) ? root : path.dirname(config.file);
   const nodeEnvText = define['process.env.NODE_ENV'];
   const hasAlias = Object.keys(alias).length > 0;
   const hasDefine = Object.keys(define).length > 0;

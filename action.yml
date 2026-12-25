@@ -12,6 +12,9 @@ inputs:
   entry:
     description: "Entry points, one per line, globs allowed. Default: the config file's entry, then each target's own"
     default: ''
+  environment:
+    description: "Wrangler environment to check on workerd. Default: the config file's workerd.environment, then the top level"
+    default: ''
   working-directory:
     description: Project root, relative to the repository root
     default: .
@@ -51,7 +54,7 @@ runs:
         PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         PUSH_BEFORE: ${{ github.event.before }}
         IDENTITY: ${{ steps.install.outputs.identity }}
-        CACHE_INPUTS: ${{ inputs.targets }} | ${{ inputs.entry }} | ${{ inputs.working-directory }} | ${{ inputs.install-command }}
+        CACHE_INPUTS: ${{ inputs.targets }} | ${{ inputs.entry }} | ${{ inputs.working-directory }} | ${{ inputs.install-command }} | ${{ inputs.environment }}
       run: '"$GITHUB_ACTION_PATH/action/base.sh"'
 
     - name: Restore the base report
@@ -71,6 +74,7 @@ runs:
         EDGEFIT: ${{ steps.install.outputs.cli }}
         TARGETS: ${{ inputs.targets }}
         ENTRY: ${{ inputs.entry }}
+        ENVIRONMENT: ${{ inputs.environment }}
         WORKING_DIRECTORY: ${{ inputs.working-directory }}
         INSTALL_COMMAND: ${{ inputs.install-command }}
       run: |
@@ -97,6 +101,7 @@ runs:
         EDGEFIT: ${{ steps.install.outputs.cli }}
         TARGETS: ${{ inputs.targets }}
         ENTRY: ${{ inputs.entry }}
+        ENVIRONMENT: ${{ inputs.environment }}
         WORKING_DIRECTORY: ${{ inputs.working-directory }}
         INSTALL_COMMAND: ${{ inputs.install-command }}
       run: '"$GITHUB_ACTION_PATH/action/check.sh" "$PWD" "$RUNNER_TEMP/edgefit/head.json"'
@@ -124,8 +129,8 @@ runs:
       if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
-        # One comment per project and targets, found again by this marker on later pushes.
-        MARKER: '<!-- edgefit ${{ inputs.working-directory }} ${{ inputs.targets }} -->'
+        # One comment per project, targets and environment, found again by this marker on later pushes.
+        MARKER: "<!-- edgefit ${{ inputs.working-directory }} ${{ inputs.targets }}${{ inputs.environment != '' && format(' env {0}', inputs.environment) || '' }} -->"
       with:
         github-token: ${{ inputs.github-token }}
         script: |

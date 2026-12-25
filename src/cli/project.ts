@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import type { CliIo } from '@/cli/io.ts';
 import { loadConfig } from '@/config/load-config.ts';
+import { EdgefitError } from '@/errors.ts';
 import type { EdgefitConfig, TargetKey } from '@/types.ts';
 
 export interface ProjectArgs {
@@ -9,6 +10,7 @@ export interface ProjectArgs {
   config: string | undefined;
   targets: TargetKey[] | undefined;
   entry: string[] | undefined;
+  env: string | undefined;
 }
 
 /** The project root and its config file, with command-line flags taking precedence. */
@@ -23,5 +25,15 @@ export async function loadProject(
     ...(args.targets === undefined ? {} : { targets: args.targets }),
     ...(args.entry === undefined ? {} : { entry: args.entry }),
   };
+  if (args.env !== undefined) {
+    // Only the workerd target reads it, so another run would ignore it without a word.
+    if (args.env !== '' && !(config.targets ?? ['workerd']).includes('workerd')) {
+      throw new EdgefitError(
+        '--env names a wrangler environment, and this run does not check workerd.',
+        'Add the workerd target, or leave out --env.',
+      );
+    }
+    config.workerd = { ...config.workerd, environment: args.env };
+  }
   return { root, config };
 }

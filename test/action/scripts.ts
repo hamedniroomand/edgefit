@@ -47,12 +47,13 @@ function outputsOf(file: string): Record<string, string> {
 
 /** Runs one of the action's scripts the way a workflow step does, in `cwd`. */
 export function runScript(
-  name: 'base.sh' | 'install.sh',
+  name: 'base.sh' | 'check.sh' | 'install.sh',
   cwd: string,
   environment: Record<string, string>,
+  args: string[] = [],
 ): ScriptRun {
   const output = path.join(temporaryDirectory(), 'github-output');
-  const result = spawnSync('bash', [path.join(actionDirectory, name)], {
+  const result = spawnSync('bash', [path.join(actionDirectory, name), ...args], {
     cwd,
     encoding: 'utf8',
     env: { ...process.env, GITHUB_OUTPUT: output, ...environment },

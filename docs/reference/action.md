@@ -31,6 +31,7 @@ With no base, `fail-on: new-errors` fails on any error, since every finding is n
 | `targets`           | the config's `targets`, then `workerd`   | Targets, separated by commas or spaces                                       |
 | `entry`             | the config's `entry`, then each target's | Entry points, one per line. Globs are allowed                                |
 | `working-directory` | `.`                                      | Project root, relative to the repository root                                |
+| `environment`       | the config's `workerd.environment`       | Wrangler [environment](/targets/workerd#environments) to check on `workerd`  |
 | `fail-on`           | `new-errors`                             | `new-errors`, `errors` or `never`                                            |
 | `install-command`   | chosen from the lockfile                 | Installs dependencies in the repository root, for both the base and the head |
 | `edgefit-version`   | the version the action was released with | edgefit version to run, for example `0.4.0`                                  |
@@ -88,4 +89,16 @@ Use one step per project:
     targets: workerd, bun
 ```
 
-Each combination of working directory and targets gets its own comment. A new finding with a [suggested fix](/guide/findings#suggested-fixes) shows it under the finding, in the comment and in the annotation.
+Each combination of working directory, targets and environment gets its own comment. A new finding with a [suggested fix](/guide/findings#suggested-fixes) shows it under the finding, in the comment and in the annotation.
+
+## Environments
+
+Set `environment` to check a wrangler [environment](/targets/workerd#environments). The base and the head are both checked for it:
+
+```yaml
+- uses: hamedniroomand/edgefit@v0
+  with:
+    environment: production
+```
+
+A base whose wrangler config does not have this environment cannot be checked. Then every finding counts as new, and the action logs a warning. The input needs an edgefit version that has `--env`.

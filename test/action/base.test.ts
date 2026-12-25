@@ -41,7 +41,7 @@ function findBase(clone: string, event: Record<string, string>): ScriptRun & { t
   const run = runScript('base.sh', clone, {
     RUNNER_TEMP: temp,
     IDENTITY: 'edgefit@1.0.0',
-    CACHE_INPUTS: 'workerd |  | . | ',
+    CACHE_INPUTS: 'workerd |  | . |  | ',
     EVENT: 'workflow_dispatch',
     PR_BASE_SHA: '',
     PUSH_BEFORE: '',

@@ -55,6 +55,11 @@ describe('validating config shape', () => {
     ['unknown level categories', { levels: { loud: 'off' } }, 'unknown category `loud`'],
     ['non-array ignore', { ignore: {} }, '`ignore` must be an array'],
     ['a non-object workerd option', { workerd: 'x' }, '`workerd` must be an object'],
+    [
+      'a non-string environment',
+      { workerd: { environment: 1 } },
+      '`workerd.environment` must be a string',
+    ],
     ['a non-string bun version', { bun: { version: 1 } }, '`bun.version` must be a string'],
   ];
 

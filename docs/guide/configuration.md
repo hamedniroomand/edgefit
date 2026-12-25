@@ -125,6 +125,8 @@ export default defineConfig({
 
 By default these come from `wrangler.jsonc`, `wrangler.json` or `wrangler.toml` in the root, then from the data's own settings. Set `wranglerConfig: false` to ignore the wrangler config.
 
+To check an [environment](/targets/workerd#environments) of the wrangler config, pass `--env` or set `workerd.environment`.
+
 The `alias` and `define` of the wrangler config apply too, see [alias and define](/targets/workerd#alias-and-define). edgefit has no `alias` option of its own.
 
 ### Bun
