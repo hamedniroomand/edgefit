@@ -196,6 +196,10 @@ A class that extends a Node.js class, or that is set up with `util.inherits`, co
 
 Vercel publishes no compatibility dump for its Edge runtime, so the `vercel-edge` target is built from its documentation. Anything the documentation does not list is reported as missing, and the target is experimental. Vercel also recommends its Node.js runtime for functions. See [Vercel Edge](/targets/vercel-edge).
 
+## Very deep code
+
+edgefit reads a long chain of an operator, such as `'a' + 'b' + …`, at any length that the parser can read. A file with another very deep form, such as a chain of more than about 700 calls, is reported as `<unparsed file>`, which is a warning, and its other uses are not reported. A form that is deeper still, such as about 5,000 `else if` branches or calls nested in calls, can end the whole check, because the parser itself runs out of stack.
+
 ## Platform limits are not checked
 
 Beyond API compatibility, platforms limit bundle size, memory and CPU time per request (Netlify Edge Functions: 20 MB, 512 MB and 50 ms). edgefit checks none of them.

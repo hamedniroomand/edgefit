@@ -2,7 +2,7 @@ import type { ApiRef, CheckCondition, GlobalCondition, RuntimeCondition } from '
 
 import type { ComputedKey } from './chain.ts';
 import { holdsAfterWrites } from './cleared-globals.ts';
-import { normalizeRef } from './refs.ts';
+import { isWithin } from './refs.ts';
 
 /** An API that is known to exist inside the code a check protects. */
 export interface ApiGuard {
@@ -83,19 +83,11 @@ export type Guard =
   | ThrowsGuard
   | FailedGuard;
 
-/** Whether `ref` is `guard.ref` or something below it. */
-function isCovered(guard: ApiGuard, ref: ApiRef): boolean {
-  const target = normalizeRef(ref);
-  return (
-    guard.active &&
-    guard.ref.module === target.module &&
-    guard.ref.path.every((segment, index) => target.path[index] === segment)
-  );
-}
-
 /** The guards in force at the point being visited. */
 export class GuardStack {
   readonly #guards: Guard[] = [];
+  /** The dead ones of `#guards`. Every node asks for them, and a long `a && b && …` holds many guards. */
+  readonly #dead: DeadGuard[] = [];
   /** How many enclosing `try` blocks in this function catch what they run. */
   #caught = 0;
   /** Missing-module error codes that an enclosing `catch` does not throw again. */
@@ -110,27 +102,34 @@ export class GuardStack {
   /** The globals that the file has set to a value that may be nullish, see `holdsAfterWrites`. */
   public readonly cleared = new Set<string>();
 
+  readonly #add = (guards: readonly Guard[]): void => {
+    for (const guard of guards) {
+      if (holdsAfterWrites(guard, this.cleared)) this.#guards.push(guard);
+      if (guard.kind === 'dead') this.#dead.push(guard);
+    }
+  };
+
   /** Runs `body` with `guards` added, and removes them afterwards. */
   public readonly within = (guards: readonly Guard[], body: () => void): void => {
-    const depth = this.#guards.length;
-    this.#guards.push(...guards.filter(guard => holdsAfterWrites(guard, this.cleared)));
+    const [depth, dead] = [this.#guards.length, this.#dead.length];
+    this.#add(guards);
     try {
       body();
     } finally {
       this.#guards.length = depth;
+      this.#dead.length = dead;
     }
   };
 
   /** Runs `body`, which may add guards that last for the rest of a block. */
   public readonly scoped = (body: (add: (guards: readonly Guard[]) => void) => void): void => {
-    const depth = this.#guards.length;
+    const [depth, dead] = [this.#guards.length, this.#dead.length];
     try {
-      body(guards => {
-        this.#guards.push(...guards.filter(guard => holdsAfterWrites(guard, this.cleared)));
-      });
+      body(this.#add);
       this.#exit = this.#guards.slice(depth);
     } finally {
       this.#guards.length = depth;
+      this.#dead.length = dead;
     }
   };
 
@@ -238,7 +237,8 @@ export class GuardStack {
         guard.kind === 'api' &&
         (guard.key === undefined ||
           (guard.key.name === key?.name && guard.key.scope === key.scope)) &&
-        isCovered(guard, ref),
+        guard.active &&
+        isWithin(guard.ref, ref),
     );
 
   /** Whether a check says `ref` is missing at this point. */
@@ -255,11 +255,10 @@ export class GuardStack {
     this.#guards.flatMap(guard => (guard.kind === 'polyfill' ? [guard.ref] : []));
 
   /** Whether a bundler removes the code at this point. */
-  public readonly dead = (): boolean => this.#guards.some(guard => guard.kind === 'dead');
+  public readonly dead = (): boolean => this.#dead.length > 0;
 
   /** Whether the code runs only when the file is the CommonJS entry module. */
-  public readonly mainOnly = (): boolean =>
-    this.#guards.some(guard => guard.kind === 'dead' && guard.main === true);
+  public readonly mainOnly = (): boolean => this.#dead.some(guard => guard.main === true);
 
   /** The options that the code at this point runs only with. */
   public readonly options = (): string[] => [
