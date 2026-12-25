@@ -78,7 +78,8 @@ export interface CheckResult {
   ignoreRules?: IgnoreRuleUse[];
   /**
    * The `ignore` rules that match no finding. Left out when there are none, and for a run that
-   * cannot tell: `built`, `partialConfig`, or a target that was skipped or not checked.
+   * cannot tell: `partialConfig`, or a target that was skipped, was not checked, or whose entries are
+   * build output.
    */
   unusedIgnoreRules?: IgnoreRule[];
 }
@@ -157,6 +158,21 @@ const optionsSetOf = (
   isBuilt: boolean,
 ): NonNullable<FindingOptions['optionsSet']> => (isBuilt ? new Set<string>() : scanned.optionsSet);
 
+/**
+ * Whether a target is checked from source code. Build output does not say which package its code
+ * is from, so an `ignore` rule for a package cannot match there. A wrangler config with `no_bundle`,
+ * as the Vite plugin writes it next to its output, uploads code that is built already.
+ */
+function readsSource(target: Target, own: TargetEntries | undefined, root: string): boolean {
+  return (
+    own !== undefined &&
+    own.entries.length > 0 &&
+    !own.built &&
+    target.failsBuildOnMissing !== false &&
+    !own.entries.some(entry => isBuildOutput(root, entry))
+  );
+}
+
 async function checkTarget(
   target: Target,
   { entries, source, notes: entryNotes, built }: TargetEntries,
@@ -232,9 +248,8 @@ export async function check(options: CheckOptions = {}): Promise<CheckResult> {
   const { reports, failed } = await settleTargets(pending);
   const judged =
     options.partialConfig !== true &&
-    built === undefined &&
-    skipped.length === 0 &&
-    failed.length === 0;
+    failed.length === 0 &&
+    targets.every((target, index) => readsSource(target, entries[index], root));
   return {
     root,
     reports,

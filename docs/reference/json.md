@@ -22,7 +22,7 @@ A change is breaking when it removes a field, renames a field, changes the type 
 
 ## Errors
 
-With `--format json`, `check`, `compare`, `diff` and `package` print one document on stdout when they stop with exit code `2` or `3`. The same text is on stderr.
+With `--format json`, `check`, `compare`, `diff` and `package` print one document on stdout when they stop with exit code `2` or `3`. stderr has the message and the hint as plain text, with a stack trace for exit code `3`.
 
 ```json
 {

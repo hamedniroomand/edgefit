@@ -5,7 +5,7 @@ import { parseTOML } from 'confbox';
 
 import { EdgefitError } from '@/errors.ts';
 import type { AliasOptions } from '@/resolve/alias.ts';
-import { parseJsonc } from '@/targets/jsonc.ts';
+import { parseJsonc, readConfigText } from '@/targets/jsonc.ts';
 
 export interface WranglerConfig {
   file: string;
@@ -96,13 +96,13 @@ export function mainFrom(root: string, config: WranglerConfig): string | undefin
 }
 
 export function readWranglerConfig(file: string): WranglerConfig {
-  const text = readFileSync(file, 'utf8');
+  const text = readConfigText(file);
   let raw: unknown;
   if (file.endsWith('.toml')) {
     try {
       raw = parseTOML(text);
     } catch (error) {
-      throw new Error(`Could not parse ${file}: ${(error as Error).message}`, { cause: error });
+      throw new EdgefitError(`Could not parse ${file}: ${(error as Error).message}`);
     }
   } else {
     raw = parseJsonc(text, file);
