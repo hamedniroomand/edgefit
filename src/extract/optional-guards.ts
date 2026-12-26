@@ -193,7 +193,7 @@ export function optionalGlobalGuards(
   if (end !== undefined && handlesAbsence(consumer, context)) {
     return { guards };
   }
-  return breaksOnUndefined(consumer)
+  return breaksOnUndefined(consumer, context.scope)
     ? { guards: [] }
     : { guards: [], givesUndefined: guards[0].condition.name };
 }

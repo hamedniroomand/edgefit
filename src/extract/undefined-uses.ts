@@ -6,6 +6,7 @@ import type { NodeOf } from './ast.ts';
 import { collectBlockNames, collectLexicalNames, patternNames } from './declarations.ts';
 import { isPropertyName } from './local-functions.ts';
 import { isExportedLater } from './safe-reads.ts';
+import type { Scope } from './scope.ts';
 import { isCheckOf } from './undefined-checks.ts';
 
 /** A value and what receives it. `outer` holds the ancestors above `parent`, nearest first. */
@@ -146,7 +147,7 @@ function referencesIn(container: Node, name: string, id: Node): Consumer[] {
  * scope checks the name. The order of the uses and the checks is not read. An exported `const` does
  * not count.
  */
-function breaksThroughConst({ value, parent, outer }: Consumer): boolean {
+function breaksThroughConst({ value, parent, outer }: Consumer, scope: Scope): boolean {
   const [declaration, container] = outer;
   if (
     parent.type !== 'VariableDeclarator' ||
@@ -164,12 +165,13 @@ function breaksThroughConst({ value, parent, outer }: Consumer): boolean {
     receiverOf(item),
   );
   return (
-    references.some(item => throwsOnUndefined(item)) && !references.some(item => isCheckOf(item))
+    references.some(item => throwsOnUndefined(item)) &&
+    !references.some(item => isCheckOf(item, scope))
   );
 }
 
 /** Whether the code uses the value of a chain in a way that throws when it is `undefined`. */
-export function breaksOnUndefined(consumer: Consumer): boolean {
+export function breaksOnUndefined(consumer: Consumer, scope: Scope): boolean {
   const receiver = receiverOf(consumer);
-  return throwsOnUndefined(receiver) || breaksThroughConst(receiver);
+  return throwsOnUndefined(receiver) || breaksThroughConst(receiver, scope);
 }

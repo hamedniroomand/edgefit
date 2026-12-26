@@ -19,7 +19,7 @@ function isGlobalMember(ref: ApiRef): boolean {
 }
 
 /** `Boolean(x)`, where the file does not declare its own `Boolean`. */
-function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
+export function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
   return (
     parent.type === 'CallExpression' &&
     parent.arguments.length === 1 &&
