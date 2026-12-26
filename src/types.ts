@@ -127,6 +127,12 @@ export interface Usage {
   generated?: true;
   /** Set when the code sits behind runtime checks, such as `typeof Deno !== 'undefined'`. All must hold. */
   runtimes?: RuntimeCondition[];
+  /**
+   * Set for a use behind a `?.` after this global, as in `return globalThis.document?.querySelector('a')`,
+   * when the value goes on and the code does nothing with it that throws on `undefined`. On a target
+   * that lacks the global, the use does not run.
+   */
+  undefinedWithout?: string;
   /** Set when the code sits behind checks for a global, such as `if (!globalThis.FileList) throw`. All must hold. */
   globals?: GlobalCondition[];
   /**
@@ -196,6 +202,11 @@ export interface Finding {
   suggestion?: Suggestion;
   /** The exports of the checked package that reach this finding, when only some of them do. Set with `byExport`. */
   exports?: string[];
+  /**
+   * Set for a warning about a use behind a `?.` after a global that the target lacks: the use does
+   * not run, and the expression gives `undefined`.
+   */
+  givesUndefined?: true;
   /** Set when the code only runs if the API exists, or on another runtime. Guarded findings never fail a check. */
   guarded?: true;
   /** Set on a guarded finding in code that runs only when the project sets these options of the package's API. */

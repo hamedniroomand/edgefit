@@ -19,7 +19,7 @@ function isGlobalMember(ref: ApiRef): boolean {
 }
 
 /** `Boolean(x)`, where the file does not declare its own `Boolean`. */
-function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
+export function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
   return (
     parent.type === 'CallExpression' &&
     parent.arguments.length === 1 &&
@@ -31,7 +31,7 @@ function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
 }
 
 /** Whether the module exports `name` later: `export { name }` or `export default name`. */
-function isExportedLater(name: string, program: Node | undefined): boolean {
+export function isExportedLater(name: string, program: Node | undefined): boolean {
   return (
     program?.type === 'Program' &&
     program.body.some(

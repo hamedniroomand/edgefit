@@ -4,12 +4,15 @@ import type { Finding } from '@/types.ts';
  * Identifies a finding by its API and owner: the package name, or the file for the project's own
  * code. Versions and line numbers are left out, so a patch release keeps the same identity.
  * Build output has no file of the project, and its chunk names change with every build.
+ * A use that gives `undefined` is not the same finding as one that fails, so `diff` reports a new
+ * error where the base has only the warning.
  */
 export function findingKey(finding: Finding): string {
   const owner =
     finding.package?.name ??
     (finding.buildOutput === true ? 'build output' : finding.location.file);
-  return `${finding.target}\0${finding.category}\0${finding.api}\0${owner}`;
+  const form = finding.givesUndefined === true ? '\0undefined' : '';
+  return `${finding.target}\0${finding.category}\0${finding.api}\0${owner}${form}`;
 }
 
 /** A finding that one export reaches and another reaches in some other way counts for every export. */

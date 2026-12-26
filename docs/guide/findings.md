@@ -456,16 +456,29 @@ A `?.` right behind the global guards the rest of the chain, as in `globalThis.D
 
 - the test of an `if`, `?:` or a `while`, `do` or `for` loop, the left side of `&&`, the operand of `typeof` or `!`, or a comparison with `undefined` or `null`
 - an operand of `||` or `??`. Where the value is used, the right operand counts when the left one is an API, see [Checks for an API](#checks-for-an-api). In a test, such as `if (n || globalThis.Deno?.core.read())`, either operand of `||` counts, because only its truth is read
-- a place where nothing reads the value. These places are a statement of its own, an item of a list joined with commas that is not the last item, the operand of `void`, and the init and the update of a `for` loop. They are also the last item of such a list, the right side of `&&`, `||` or `??`, and a branch of `?:`, when the expression around it is one of these places. A call with `await` before it counts too, as in `await globalThis.Deno?.core.read();`. The list is closed. A use in a declaration in the init of a `for` loop, as in `for (let i = globalThis.Deno?.core.read(); ; )`, is a finding too, because the declaration assigns the value
+- a place where nothing reads the value. These places are a statement of its own, an item of a list joined with commas that is not the last item, the operand of `void`, and the init and the update of a `for` loop. They are also the last item of such a list, the right side of `&&`, `||` or `??`, and a branch of `?:`, when the expression around it is one of these places. A call with `await` before it counts too, as in `await globalThis.Deno?.core.read();`. The list is closed. A use in a declaration in the init of a `for` loop, as in `for (let i = globalThis.Deno?.core.read(); ; )`, is not one of these places, because the declaration assigns the value
 
-The right side of an `&&`, and either side of an `||`, goes to the same place as the whole. So `if (n && globalThis.Deno?.core.read())` and `while (n || globalThis.Deno?.core.read())` are guarded. `const v = n && globalThis.Deno?.core.read()` is a finding. A minifier writes `if (n || X) h()` as the statement `(n || X) && h()`, where the `||` is the left side of `&&`, so it is guarded too.
+The right side of an `&&`, and either side of an `||`, goes to the same place as the whole. So `if (n && globalThis.Deno?.core.read())` and `while (n || globalThis.Deno?.core.read())` are guarded. `const v = n && globalThis.Deno?.core.read()` is not guarded. A minifier writes `if (n || X) h()` as the statement `(n || X) && h()`, where the `||` is the left side of `&&`, so it is guarded too.
 
-The use is a finding in these cases:
+In any other place the value goes on. On a target that lacks `Deno` it is `undefined`, and the call still does not run. So the finding is a warning, not an error. It says what happens:
 
-- the value is assigned, returned, passed to a call or used in another way. This holds also when `await` comes first, even for a test, as in `if (await globalThis.Deno?.core.read())`. The one exception is an awaited call in a place where nothing reads the value, as in the list above
+```
+warning  unsupported  document.querySelector  (workerd)
+       does not run: `document` is missing on workerd, so this expression gives `undefined`
+```
+
+Examples are a value that is returned, passed to a call, assigned to a `let`, a member or an exported `const`, put in an array or an object, thrown, or used with an operator that does not throw, also with `await` before it. A warning does not fail a check, also when [`levels`](/reference/config) makes `unsupported` an error. edgefit does not follow the value further. A caller that reads a member of a returned value can still fail, and the report only has the warning.
+
+The finding stays an error when the code uses the value in a way that throws on `undefined`:
+
+- a member, a call, `new` or a tag after the end of the chain, as in `(globalThis.Deno?.env.toObject()).PORT` or `(await globalThis.Deno?.core.read()).length`
+- destructuring, a spread into a list or a call, `for…of`, `yield*`, the right side of `in` or `instanceof`, and a class that extends the value. A spread into an object, as in `{ ...value }`, does not throw
+- a `const` holds the value, a use of the name is one of the two above, and the scope of the `const` has no check of the name, such as `if (v)`, `!v`, `v && …`, `v ? … : …`, `v == null`, `v ?? …` or `v?.x`. So `const env = globalThis.Deno?.env.toObject(); env.PORT` is an error. Each operand of `&&`, `||` and `??` counts as a check, because code can test the result later, as in `const ok = n && v; if (ok) v.x`. edgefit does not read the order of the uses and the checks
+
+The finding is an error in these cases too, whatever happens to the value:
+
 - the `?.` comes after a plain `.` read of the global, as in `globalThis.Deno.env?.toObject()`
 - the chain starts at a module, as in `fs?.watch('.')`, because a missing module does not always leave `undefined` in the name
-- the other operand of the `||` or `??` is `null` or `undefined`, as in `(globalThis.Deno?.env.toObject() ?? null).x`, because the value can be nullish. This does not apply where nothing reads the value, as in `null ?? globalThis.Deno?.core.print('x');`
 - the chain starts at a name that is not read as the global object, such as a `let`, a `var`, a parameter or a `const` that copies one of them, as in `let g = globalThis; g.Deno?.env.toObject()`
 - the target has `Deno` and lacks `env.toObject`
 

@@ -27,6 +27,7 @@ import {
   isOtherGlobal,
   isOtherRuntime,
   isShadowedPolyfill,
+  undefinedDetail,
 } from './target-branches.ts';
 
 /** Re-exported so the check reads the shipped suggestions through the same module that applies them. */
@@ -110,6 +111,8 @@ function withoutRedundantModules(
           (other.guarded !== true ||
             finding.guarded === true ||
             (finding.category === 'unknown' && moduleRoots.has(finding))) &&
+          // A warning about a member does not stand for an error about its object.
+          (other.givesUndefined !== true || finding.level === 'warning') &&
           other.api.startsWith(`${finding.api}.`),
       ),
   );
@@ -207,13 +210,15 @@ function toFinding(
   const unreached = unreachedFor(module, usage, options);
   const guarded = isGuarded(usage, classification, options.target, unreached !== undefined);
   const suggestion = guarded ? undefined : suggest(module, usage, classification, options);
+  const harmless = guarded ? undefined : undefinedDetail(usage, options.target);
+  const detail = harmless ?? classification.detail;
   return {
     category: classification.category,
-    level,
+    level: harmless === undefined ? level : 'warning',
     api: usage.display,
     target,
-    message: `${usage.display} ${classification.detail}`,
-    detail: classification.detail,
+    message: `${usage.display} ${detail}`,
+    detail,
     package: module.package,
     location: usage.location,
     otherLocations: [],
@@ -224,6 +229,7 @@ function toFinding(
     // One that exists and throws still fails.
     // Code that only runs on another runtime is never reached, whatever it uses.
     ...(guarded ? { guarded: true as const } : {}),
+    ...(harmless === undefined ? {} : { givesUndefined: true as const }),
     ...(usage.options === undefined ? {} : { options: usage.options }),
     ...(unreached === undefined
       ? {}

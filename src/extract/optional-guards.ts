@@ -1,6 +1,6 @@
 import type { Node } from 'oxc-parser';
 
-import { globalGuard, isNullish } from './api-guards.ts';
+import { globalGuard } from './api-guards.ts';
 import { chainTemps, strip, unwrap } from './ast.ts';
 import type { NodeOf } from './ast.ts';
 import type { BindingContext } from './bindings.ts';
@@ -9,9 +9,8 @@ import type { GlobalGuard } from './guard-stack.ts';
 import { parens } from './lowered-tests.ts';
 import { isFeatureCheck } from './refs.ts';
 import { isDiscarded } from './statement-use.ts';
-
-/** A value and what receives it. The value is the whole optional chain that holds a use, or an `&&` that holds the chain. */
-type Consumer = { value: Node; parent: Node; outer: readonly Node[] };
+import { breaksOnUndefined, hasNullishOperand } from './undefined-uses.ts';
+import type { Consumer } from './undefined-uses.ts';
 
 /** A temp that a compiler writes for a chain and its value, as `_b` in `(_b = (_a = x)?.y())?.z`. */
 const holdsChain = (node: Node): boolean => {
@@ -115,10 +114,6 @@ function chainConsumer(
     : { value, parent: consumer, outer: above.slice(index + 1) };
 }
 
-/** Whether the other operand of the `||` or `??` is `null` or `undefined`, so the value of the operator can be nullish. */
-const hasNullishOperand = (parent: Node): boolean =>
-  parent.type === 'LogicalExpression' && (isNullish(parent.left) || isNullish(parent.right));
-
 /** The place that receives `value`, above the wrappers that pass it on, as in `(n && x)` or `x!`. */
 function throughWrappers(value: Node, outer: readonly Node[]): Consumer | undefined {
   let current = value;
@@ -160,12 +155,20 @@ function handlesAbsence(consumer: Consumer, context: BindingContext): boolean {
 }
 
 /**
+ * What a `?.` link right after a global says about a use: `guards` when the use only runs where the
+ * global exists, and `givesUndefined`, the name of the global, when the value goes on and the code
+ * does nothing with it that throws on `undefined`.
+ */
+export type OptionalGuards = { guards: GlobalGuard[]; givesUndefined?: string };
+
+/**
  * A `?.` link right after a property of the global object stops the rest of its chain when the
  * global is missing, as in `globalThis.Deno?.env.toObject()`. So the use runs only where the global
  * exists, unless other code fills the global. A bare name is not covered, because `Deno?.x` throws a
  * ReferenceError when `Deno` is not declared. A module is not covered either, because its value is
- * not always `undefined` when it is missing. A value that goes on, such as `const env = globalThis.Deno?.env.toObject()`, can reach
- * a use that throws, so it is not covered.
+ * not always `undefined` when it is missing. A value that goes on, such as `return
+ * globalThis.Deno?.env.toObject()`, can reach a use that throws, so it is not guarded. It breaks
+ * only when the code around it shows such a use, see `breaksOnUndefined`.
  * `node` is the end of the chain that the use follows, `parent` is its parent, and `outer` holds
  * the ancestors above `parent`, nearest first.
  */
@@ -174,15 +177,23 @@ export function optionalGlobalGuards(
   parent: Node | undefined,
   outer: readonly Node[],
   context: BindingContext,
-): GlobalGuard[] {
+): OptionalGuards {
   const end = chainEnd(node);
-  const object = end === undefined ? undefined : firstOptionalObject(end);
+  // An awaited read of a member has no end here. It is never guarded, but its value goes on.
+  const object = firstOptionalObject(end ?? strip(node));
   // A compiler writes the object as `(_a = globalThis.Deno)`, which `strip` reads as the member.
   if (object === undefined || strip(object).type !== 'MemberExpression') {
-    return [];
+    return { guards: [] };
   }
+  const guards = globalGuard(object, true, context);
   const consumer = chainConsumer(node, parent, outer);
-  return consumer !== undefined && handlesAbsence(consumer, context)
-    ? globalGuard(object, true, context)
-    : [];
+  if (consumer === undefined || guards[0] === undefined) {
+    return { guards: [] };
+  }
+  if (end !== undefined && handlesAbsence(consumer, context)) {
+    return { guards };
+  }
+  return breaksOnUndefined(consumer, context.scope)
+    ? { guards: [] }
+    : { guards: [], givesUndefined: guards[0].condition.name };
 }

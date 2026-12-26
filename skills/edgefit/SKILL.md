@@ -37,6 +37,7 @@ npx edgefit check --target <target> --format json
 ```
 
 - `targets[].findings` lists each problem, with `level`, `api`, `package`, `location` and the import `chain`.
+- A warning with `givesUndefined` is a use behind a `?.` after a global that the target lacks. It does not run and gives `undefined`. It does not fail the check, so read the code around it for what takes that value.
 - `targets[].notes` says what to know about the result. Tell the user what matters.
 - `skipped` and `failed` list targets that were not checked. Do not report them as passed.
 
