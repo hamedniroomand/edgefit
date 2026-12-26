@@ -473,7 +473,7 @@ The finding stays an error when the code uses the value in a way that throws on 
 
 - a member, a call, `new` or a tag after the end of the chain, as in `(globalThis.Deno?.env.toObject()).PORT` or `(await globalThis.Deno?.core.read()).length`
 - destructuring, a spread into a list or a call, `for…of`, `yield*`, the right side of `in` or `instanceof`, and a class that extends the value. A spread into an object, as in `{ ...value }`, does not throw
-- a `const` holds the value, a use of the name is one of the two above, and the scope of the `const` has no check of the name, such as `if (v)`, `!v`, `v && …`, `v ? … : …`, `v == null`, `v ?? …` or `v?.x`. So `const env = globalThis.Deno?.env.toObject(); env.PORT` is an error. edgefit does not read the order of the uses and the checks
+- a `const` holds the value, a use of the name is one of the two above, and the scope of the `const` has no check of the name, such as `if (v)`, `!v`, `v && …`, `v ? … : …`, `v == null`, `v ?? …` or `v?.x`. So `const env = globalThis.Deno?.env.toObject(); env.PORT` is an error. Each operand of `&&`, `||` and `??` counts as a check, because code can test the result later, as in `const ok = n && v; if (ok) v.x`. edgefit does not read the order of the uses and the checks
 
 The finding is an error in these cases too, whatever happens to the value:
 
