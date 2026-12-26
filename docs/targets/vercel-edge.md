@@ -31,11 +31,24 @@ Anything the documentation does not list is reported as missing, so if Vercel ad
 
 ## Entry detection
 
-If the project root, or `src/`, has a `middleware.ts` (or `.js`, `.mts`, `.mjs`), it is the entry. Otherwise pass `--entry`.
+The middleware file is `middleware.ts` (or `.js`, `.mts`, `.mjs`) in the project root or in `src/`. Whether it is an entry depends on the project.
 
-- A middleware that sets `export const config = { runtime: 'nodejs' }` (Next.js 15.5 and later) runs on Node.js, so it is not used as the entry and the report says why.
+**With Next.js**, the file is the entry. Next.js builds a `middleware` file for the Edge runtime unless the file sets another one. A project counts as Next.js when `package.json` lists `next`, when it has a `next.config.*` file, or when the middleware imports from `next`. I read this default in `next@15.5.31` and `next@16.5.3` and built both.
+
+**Without Next.js**, the file is Vercel's Routing Middleware. Vercel's docs say that it [runs on Node.js by default](https://vercel.com/docs/routing-middleware#runtime-options), so it is the entry only when:
+
+- it sets `export const config = { runtime: 'edge' }` or `'experimental-edge'`, or `export const runtime = 'edge'` (Vercel ignores this second form, but it says what the file is for), or
+- `.vercel/project.json`, which `vercel pull` writes, says that the project was created before 2026-09-01.
+
+Otherwise the report says why the file is not checked. Pass `--entry middleware.ts` to check it.
+
+::: warning Older projects may still run it on the Edge runtime
+The Vercel CLI does not fully agree with the docs. In `@vercel/node@44.0.0`, a middleware with no `runtime` gets Node.js only in a project created on 2026-09-01 or later, and in a build only while `VERCEL_MIDDLEWARE_DEFAULT_RUNTIME_NODEJS=1` is set. Vercel sets it on its platform during the rollout. Other projects get the Edge runtime. edgefit cannot see the date of your project without `.vercel/project.json`, so for an older project, pass `--entry middleware.ts`.
+:::
+
+- A middleware that sets `runtime: 'nodejs'` (Next.js 15.5 and later, or Routing Middleware) runs on Node.js, so it is not used as the entry and the report says why.
 - `proxy.ts` is not picked up. Next.js 16 renamed middleware to proxy, and its own build rejects route segment config in a proxy file with "Proxy always runs on Node.js runtime", so the Edge runtime does not run it.
-- Edge Functions that are not middleware (`export const runtime = 'edge'` in a route, or `config.runtime` in `api/`) are not found yet. Pass `--entry` for them.
+- Route files in `api/`, `pages/api/` and `app/**/route.*` (also under `src/`) that set `runtime: 'edge'` are entries too. Pass `--entry` for any other Edge Function.
 
 ## Export conditions
 

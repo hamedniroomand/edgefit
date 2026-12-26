@@ -6,4 +6,6 @@ const app = new Hono();
 
 app.get('/', c => c.text('Hello from the edge'));
 
+export const config = { runtime: 'edge' };
+
 export default handle(app);
