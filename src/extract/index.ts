@@ -7,7 +7,7 @@ import { findImportWrappers } from './import-wrappers.ts';
 import { isTypeScript, parse } from './parse.ts';
 import { exportedLists } from './present-lists.ts';
 import { findSuppliedLoads } from './supplied-loads.ts';
-import { typeOnlyImports } from './type-only-imports.ts';
+import { typeOnlyImports, typeOnlySources } from './type-only-imports.ts';
 import { moduleLoads, UsageCollector } from './usage-collector.ts';
 import type { GlobalScopeData } from './usage-collector.ts';
 import { Walker } from './walker.ts';
@@ -34,6 +34,8 @@ export interface ExtractOptions {
   nativeSpecifiers?: ReadonlyMap<string, string>;
   /** Specifiers of the file that lead to a file or an empty module, so no runtime provides them. */
   bundled?: ReadonlySet<string>;
+  /** The URL that each specifier of the file which the bundler keeps out leads to. */
+  urls?: ReadonlyMap<string, string>;
   /** Specifiers of the file that fail the target's build. */
   broken?: ReadonlySet<string>;
   /** Imported local names that another module of the graph exports as a Node.js module. */
@@ -58,6 +60,8 @@ export interface ExtractedModule {
   usages: UsageCollector['usages'];
   /** Where each usage was found in the source. */
   offsets: number[];
+  /** The URLs that a load in the file names, also one in code that never runs. */
+  seenUrls?: UsageCollector['seenUrls'];
   /** Set when `shape` was asked for and the file could be parsed. */
   shape: ModuleShape | undefined;
   /** The exports that are a Node.js module, by exported name, with where the export is written. */
@@ -84,8 +88,8 @@ function finish(
   optionsSet: readonly string[] = [],
   listMethods: readonly string[] = [],
 ): ExtractedModule {
-  const { usages, offsets, aliases, strings, checks } = collector;
-  return { usages, offsets, aliases, strings, checks, optionsSet, shape, listMethods };
+  const { usages, offsets, aliases, strings, checks, seenUrls } = collector;
+  return { usages, offsets, aliases, strings, checks, seenUrls, optionsSet, shape, listMethods };
 }
 
 type Body = Parameters<typeof exportedLists>[0];
@@ -93,6 +97,23 @@ type Body = Parameters<typeof exportedLists>[0];
 /** The imports that the compiler drops: only a TypeScript compiler drops one whose names are not used as values. */
 function droppedImports(file: string, body: Body, keepUnused: boolean): ReadonlySet<string> {
   return keepUnused || !isTypeScript(file) ? new Set<string>() : typeOnlyImports(body);
+}
+
+/**
+ * Marks the URLs of the lines that the compiler removes as seen, so they are not reported as loads
+ * that were not found. With `verbatimModuleSyntax` a line may stay, so nothing is marked there.
+ */
+function markRemovedUrls(
+  collector: UsageCollector,
+  body: Body,
+  dropped: ReadonlySet<string>,
+  options: ExtractOptions,
+): void {
+  if (options.keepUnusedImports === true) return;
+  for (const specifier of typeOnlySources(body, dropped)) {
+    const url = collector.urls.get(specifier);
+    if (url !== undefined) collector.seenUrls.add(url);
+  }
 }
 
 /** The globals to follow: those of the target's data, and those that only fail by the place of a call. */
@@ -125,6 +146,7 @@ function readModule(file: string, source: string, options: ExtractOptions): Extr
   }
   const { body } = result.program;
   const dropped = droppedImports(file, body, options.keepUnusedImports === true);
+  markRemovedUrls(collector, body, dropped, options);
   const { functions, named, callKeys, callLists } = findFunctions(body, options.sharedMethods);
   collector.readNames = new Set(named.keys());
   const walker = new Walker(

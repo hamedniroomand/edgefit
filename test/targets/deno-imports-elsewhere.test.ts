@@ -96,9 +96,13 @@ describe('the imports of deno.json on other targets', () => {
 });
 
 describe('a module that is not read', () => {
-  it.each(['workerd', 'deno'] as const)(
-    'is unknown on %s, where the code imports it',
-    async key => {
+  // A Worker does not load a module from a URL, so that one is an error there.
+  it.each([
+    ['workerd', 'unsupported'],
+    ['deno', 'unknown'],
+  ] as const)(
+    'is reported on %s where the code imports it, the URL as %s',
+    async (key, category) => {
       const imports = { 'std/': 'https://deno.land/std@0.224.0/', p: 'jsr:@std/path@1' };
       const root = project({
         'deno.json': JSON.stringify({ imports }),
@@ -111,14 +115,15 @@ describe('a module that is not read', () => {
 
       const { findings } = await reportOf(root, key);
 
-      expect(findings.every(finding => finding.category === 'unknown')).toBe(true);
       const found = findings.map(
-        ({ api, location }) => `${api} ${location.line}:${location.column}`,
+        finding =>
+          `${finding.category} ${finding.api} ${finding.location.line}:${finding.location.column}`,
       );
-      expect(found.toSorted()).toEqual([
-        'https://deno.land/std@0.224.0/path/mod.ts 1:23',
-        'jsr:@std/path@1 2:21',
-      ]);
+      const expected = [
+        `${category} https://deno.land/std@0.224.0/path/mod.ts 1:23`,
+        'unknown jsr:@std/path@1 2:21',
+      ];
+      expect(found.toSorted()).toEqual(expected.toSorted());
     },
   );
 });

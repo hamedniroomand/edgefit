@@ -195,7 +195,14 @@ A class that extends a Node.js class, or that is set up with `util.inherits`, co
 
 `jsr:` imports of Deno workspace members are followed. Other `jsr:` imports are not read, because edgefit does not read the Deno cache or the `vendor` directory. They are reported as `unknown`, with the package name.
 
-A module from a URL, such as `https://esm.sh/x`, is not read either. It is `unknown` on every target, also on Workers, where the module does not load.
+A module from a URL, such as `https://esm.sh/x`, is not read either. On `deno`, `deno-deploy` and `netlify-edge`, which load it, it is `unknown`.
+
+`workerd`, `bun` and `vercel-edge` do not load a module from a URL, so there it is an `unsupported` error. A static import or re-export stops the start. An `import()` fails only when it runs, so one in a `try` whose `catch` does not throw again is guarded. There is no error when the `alias` of the wrangler config replaces the URL, or when the import holds only types. Install the package from npm, or copy the file into the project.
+
+On `vercel-edge`:
+
+- The webpack build of Next.js also fails on an `import()` in a `try`. edgefit treats it as guarded, as Turbopack and the runtime do.
+- With `experimental.urlImports`, Next.js can bundle the module. When the `next.config` file of the project sets a property `urlImports`, the import stays `unknown`.
 
 ## Vercel Edge is documented, not measured
 

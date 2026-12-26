@@ -238,6 +238,10 @@ A test such as `fn instanceof AsyncFunction` is not a call. `fn.apply(…)` of a
 
 `Function('return this')` in each of these forms, `new Function()` and `eval()` give no finding. A call in a `try` whose `catch` does not throw again is [guarded](/guide/findings#guarded-usages), as in a test for `eval`. What is not seen is in [Limitations](/guide/limitations#code-from-a-string-or-from-bytes).
 
+## Modules from a URL
+
+A Worker does not load a module from a URL, such as `import { join } from 'https://deno.land/std/path/mod.ts'`. `wrangler deploy` leaves the import in its output, and the Worker then does not start (`No such module`). So it is an `unsupported` error. Install the package from npm, or copy the file into the project. See [Limitations](/guide/limitations#jsr-packages-and-modules-from-a-url) for `import()` and `alias`.
+
 ## Export conditions
 
 Packages are resolved with `workerd`, `worker` and `browser`, then `import`, `require` and `default`. A package with a Workers-specific build is checked on that build.
