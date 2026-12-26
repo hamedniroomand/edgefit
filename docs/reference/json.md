@@ -149,7 +149,7 @@ edgefit check --format json | jq -e '.unusedIgnoreRules == null'
 }
 ```
 
-`skipped` is the same list as in the `check` report. Each value in `results` is a category, `conditional` or `supported`. `conditional` means that every finding of the API on the target is a warning in code that [runs only in some cases](/guide/findings#code-that-runs-only-in-some-cases). A target that does not reach the API, or where the finding was ignored or turned off, is left out of `results`.
+`skipped` is the same list as in the `check` report. Each value in `results` is a category, `conditional` or `supported`. When an API has several findings on a target, the worst one decides: `unsupported`, `mocked`, `mismatch`, `conditional`, `web`, then `unknown`. `conditional` is a warning in code that [runs only in some cases](/guide/findings#code-that-runs-only-in-some-cases). A target that does not reach the API, or where the finding was ignored or turned off, is left out of `results`.
 
 ## package
 

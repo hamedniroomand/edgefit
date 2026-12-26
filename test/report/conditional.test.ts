@@ -70,6 +70,16 @@ describe('a warning in code that runs only in some cases', () => {
     const rows = compareRows(resultOf([fork]), { all: false });
     expect(rows[0]?.results).toEqual({ workerd: 'conditional' });
   });
+
+  it.each([
+    ['unsupported', 'unsupported'],
+    ['mismatch', 'mismatch'],
+    ['unknown', 'conditional'],
+  ] as const)('beside a finding that is %s, gives the cell %s', (category, cell) => {
+    const other = makeFinding('node:child_process.fork', { category });
+    const rows = compareRows(resultOf([fork, other]), { all: false });
+    expect(rows[0]?.results).toEqual({ workerd: cell });
+  });
 });
 
 describe('diff of a warning and an error of one API', () => {
