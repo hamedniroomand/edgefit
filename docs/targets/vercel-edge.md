@@ -33,7 +33,7 @@ Anything the documentation does not list is reported as missing, so if Vercel ad
 
 The middleware file is `middleware.ts` (or `.js`, `.mts`, `.mjs`) in the project root or in `src/`. Whether it is an entry depends on the project.
 
-**With Next.js**, the file is the entry. Next.js builds a `middleware` file for the Edge runtime unless the file sets another one. A project counts as Next.js when `package.json` lists `next`, when it has a `next.config.*` file, or when the middleware imports from `next`. I read this default in `next@15.5.31` and `next@16.5.3` and built both.
+**With Next.js**, the file is the entry. Next.js builds a `middleware` file for the Edge runtime unless the file sets another one. A project counts as Next.js when `package.json` lists `next`, when it has a `next.config.*` file, or when the middleware imports from `next`. This is the default in `next@15.5.31` and `next@16.5.3`, checked in the source and with a build.
 
 **Without Next.js**, the file is Vercel's Routing Middleware. Vercel's docs say that it [runs on Node.js by default](https://vercel.com/docs/routing-middleware#runtime-options), so it is the entry only when:
 
