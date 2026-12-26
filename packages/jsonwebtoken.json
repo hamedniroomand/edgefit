@@ -2,8 +2,8 @@
   "version": 2,
   "package": "jsonwebtoken",
   "resolved": "9.0.3",
-  "checkedAt": "2026-12-25T19:02:50.257Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:58.489Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 2016,
+  "durationMs": 1679,
   "verified": {
     "bun": {
       "outcome": "verified",

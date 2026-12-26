@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sentry/cloudflare",
   "resolved": "11.29.0",
-  "checkedAt": "2026-12-25T19:05:11.154Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:52.896Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -64,7 +64,16 @@
               "api": "document.querySelector",
               "category": "unsupported",
               "level": "error",
-              "detail": "workerd has no document global"
+              "detail": "workerd has no document global",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 6949,
+                "column": 30
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/core"
+              ]
             }
           ]
         },
@@ -77,7 +86,16 @@
               "api": "console[<expression>]",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: accessed with a computed property"
+              "detail": "cannot be checked statically: accessed with a computed property",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 75,
+                "column": 33
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/core"
+              ]
             }
           ]
         },
@@ -101,7 +119,16 @@
               "api": "document.querySelector",
               "category": "unsupported",
               "level": "error",
-              "detail": "workerd has no document global"
+              "detail": "workerd has no document global",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 6949,
+                "column": 30
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/core"
+              ]
             }
           ]
         },
@@ -114,7 +141,16 @@
               "api": "console[<expression>]",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: accessed with a computed property"
+              "detail": "cannot be checked statically: accessed with a computed property",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 75,
+                "column": 33
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/core"
+              ]
             }
           ]
         },
@@ -138,43 +174,113 @@
               "api": "console[<expression>]",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: accessed with a computed property"
+              "detail": "cannot be checked statically: accessed with a computed property",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 75,
+                "column": 33
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/server-utils",
+                "@sentry/core"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-KOAA4TJS.mjs",
+                "line": 8,
+                "column": 75
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "globalThis[<expression>]",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: accessed with a computed property"
+              "detail": "cannot be checked statically: accessed with a computed property",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 11,
+                "column": 17841
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:module",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 7378
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:inspector.url",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 29843
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:inspector.open",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 29852
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 37428
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             }
           ],
           "notes": [
@@ -191,37 +297,97 @@
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-KOAA4TJS.mjs",
+                "line": 8,
+                "column": 75
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "globalThis[<expression>]",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: accessed with a computed property"
+              "detail": "cannot be checked statically: accessed with a computed property",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 11,
+                "column": 17841
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:http",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 18,
+                "column": 209568
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:module",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 7378
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:zlib.constants",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 22,
+                "column": 38240
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             },
             {
               "api": "node:util.types",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/sentry/dist/chunk-XBORU4CL.mjs",
+                "line": 29,
+                "column": 29144
+              },
+              "chain": [
+                "@sentry/cloudflare",
+                "@sentry/bundler-plugins",
+                "sentry"
+              ]
             }
           ],
           "notes": [
@@ -259,7 +425,7 @@
       }
     }
   ],
-  "durationMs": 59847,
+  "durationMs": 41472,
   "verified": {
     "deno": {
       "outcome": "verified",

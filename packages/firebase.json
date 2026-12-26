@@ -2,8 +2,8 @@
   "version": 2,
   "package": "firebase",
   "resolved": "13.5.1",
-  "checkedAt": "2026-12-25T19:07:02.025Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:50.927Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -199,7 +199,17 @@
               "api": "performance.timing",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@opentelemetry/instrumentation-document-load/dist/utils.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "firebase/crashlytics",
+                "@firebase/crashlytics",
+                "@opentelemetry/instrumentation-document-load"
+              ]
             }
           ]
         },
@@ -217,7 +227,17 @@
               "api": "performance.timing",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@opentelemetry/instrumentation-document-load/dist/utils.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "firebase/crashlytics",
+                "@firebase/crashlytics",
+                "@opentelemetry/instrumentation-document-load"
+              ]
             }
           ]
         }
@@ -559,7 +579,16 @@
               "api": "origin.replace",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@firebase/messaging/dist/esm/index.sw.esm.js",
+                "line": 1293,
+                "column": 41
+              },
+              "chain": [
+                "firebase/messaging/sw",
+                "@firebase/messaging"
+              ]
             }
           ]
         },
@@ -572,7 +601,16 @@
               "api": "origin.replace",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@firebase/messaging/dist/esm/index.sw.esm.js",
+                "line": 1293,
+                "column": 41
+              },
+              "chain": [
+                "firebase/messaging/sw",
+                "@firebase/messaging"
+              ]
             }
           ]
         }
@@ -654,7 +692,16 @@
               "api": "createImageBitmap",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@firebase/ai/dist/esm/index.esm.js",
+                "line": 1146,
+                "column": 39
+              },
+              "chain": [
+                "firebase/ai",
+                "@firebase/ai"
+              ]
             }
           ]
         },
@@ -856,7 +903,17 @@
               "api": "origin.replace",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@firebase/messaging/dist/esm/index.sw.esm.js",
+                "line": 1293,
+                "column": 41
+              },
+              "chain": [
+                "firebase/compat/messaging",
+                "@firebase/messaging-compat",
+                "@firebase/messaging"
+              ]
             }
           ]
         },
@@ -869,7 +926,17 @@
               "api": "origin.replace",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/@firebase/messaging/dist/esm/index.sw.esm.js",
+                "line": 1293,
+                "column": 41
+              },
+              "chain": [
+                "firebase/compat/messaging",
+                "@firebase/messaging-compat",
+                "@firebase/messaging"
+              ]
             }
           ]
         }
@@ -940,7 +1007,7 @@
     }
   ],
   "notes": "The SDK is for clients: the ai audio and messaging/sw subpaths need browser APIs, and server code uses firebase-admin.",
-  "durationMs": 218602,
+  "durationMs": 225798,
   "verified": {
     "bun": {
       "outcome": "verified",

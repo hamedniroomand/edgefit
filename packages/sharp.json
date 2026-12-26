@@ -2,8 +2,8 @@
   "version": 2,
   "package": "sharp",
   "resolved": "0.35.6",
-  "checkedAt": "2026-12-25T19:03:12.913Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:35.505Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,25 +58,70 @@
               "api": "native addon sharp",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "sharp does not run on Workers. To resize or convert an image in a Worker, use the Cloudflare Images binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/images/optimization/binding/"
+              }
             },
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/detect-libc/lib/detect-libc.js",
+                "line": 21,
+                "column": 20
+              },
+              "chain": [
+                "sharp",
+                "detect-libc"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawnSync",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/sharp/dist/libvips.mjs",
+                "line": 6,
+                "column": 10
+              },
+              "chain": [
+                "sharp"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "sharp does not run on Workers. To resize or convert an image in a Worker, use the Cloudflare Images binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/images/optimization/binding/"
+              }
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/detect-libc/lib/process.js",
+                "line": 15,
+                "column": 31
+              },
+              "chain": [
+                "sharp",
+                "detect-libc"
+              ]
             }
           ]
         },
@@ -94,7 +139,7 @@
     }
   ],
   "notes": "Native addon.",
-  "durationMs": 2793,
+  "durationMs": 3142,
   "verified": {
     "bun": {
       "outcome": "verified",

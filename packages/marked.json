@@ -2,8 +2,8 @@
   "version": 2,
   "package": "marked",
   "resolved": "18.4.4",
-  "checkedAt": "2026-12-25T19:03:18.442Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:01.968Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -85,7 +85,21 @@
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/marked/bin/main.js",
+                "line": 40,
+                "column": 26
+              },
+              "chain": [
+                "marked"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ],
           "notes": [
@@ -114,7 +128,7 @@
       }
     }
   ],
-  "durationMs": 1853,
+  "durationMs": 1694,
   "verified": {
     "bun": {
       "outcome": "verified",

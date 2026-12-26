@@ -2,8 +2,8 @@
   "version": 2,
   "package": "lodash",
   "resolved": "4.18.1",
-  "checkedAt": "2026-12-25T19:03:23.833Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:03.844Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1418,
+  "durationMs": 2191,
   "verified": {
     "bun": {
       "outcome": "verified",

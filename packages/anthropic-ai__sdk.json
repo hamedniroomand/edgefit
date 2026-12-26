@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@anthropic-ai/sdk",
   "resolved": "1.25.0",
-  "checkedAt": "2026-12-25T19:03:31.039Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:43.118Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -63,25 +63,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -94,37 +126,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -148,25 +228,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -179,37 +291,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -296,25 +456,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -327,37 +519,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -381,25 +621,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -412,37 +684,85 @@
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.js",
+                "line": 12,
+                "column": 32
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 13,
+                "column": 84
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -466,25 +786,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -497,37 +849,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -614,25 +1014,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -645,37 +1077,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -699,25 +1179,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -730,37 +1242,85 @@
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.js",
+                "line": 12,
+                "column": 32
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 13,
+                "column": 84
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -784,25 +1344,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -815,37 +1407,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -995,25 +1635,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -1026,37 +1698,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -1080,25 +1800,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -1111,37 +1863,85 @@
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.js",
+                "line": 12,
+                "column": 32
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 11,
+                "column": 88
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 13,
+                "column": 84
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 18,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 19,
+                "column": 96
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/node.js",
+                "line": 20,
+                "column": 86
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -1165,25 +1965,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -1196,37 +2028,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -1439,25 +2319,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -1470,37 +2382,85 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
@@ -1524,25 +2484,57 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         },
@@ -1555,44 +2547,92 @@
               "api": "node:crypto",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 33
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:events",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 41
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:fs",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 49
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:util",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 81
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:worker_threads",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 87
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: exported, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: exported, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@anthropic-ai/sdk/internal/builtins/node.mjs",
+                "line": 13,
+                "column": 103
+              },
+              "chain": [
+                "@anthropic-ai/sdk"
+              ]
             }
           ]
         }
       }
     }
   ],
-  "durationMs": 41007,
+  "durationMs": 46431,
   "verified": {
     "workerd": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "bcrypt",
   "resolved": "6.0.0",
-  "checkedAt": "2026-12-25T19:06:11.946Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:21.288Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,15 @@
               "api": "native addon bcrypt",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "replace",
+                "text": "bcrypt is a native addon, which Workers cannot load. Use bcryptjs, which is written in JavaScript, is compatible with bcrypt and is slower.",
+                "package": "bcryptjs",
+                "target": "workerd",
+                "source": "https://github.com/dcodeIO/bcrypt.js/blob/v3.0.3/README.md"
+              }
             }
           ]
         },
@@ -76,7 +84,7 @@
     }
   ],
   "notes": "Native addon; bcryptjs is the pure-JS alternative.",
-  "durationMs": 908,
+  "durationMs": 1011,
   "verified": {
     "bun": {
       "outcome": "verified",

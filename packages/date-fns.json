@@ -2,8 +2,8 @@
   "version": 2,
   "package": "date-fns",
   "resolved": "4.4.0",
-  "checkedAt": "2026-12-25T19:04:40.269Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:54.580Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -15586,7 +15586,7 @@
       }
     }
   ],
-  "durationMs": 64556,
+  "durationMs": 71471,
   "verified": {
     "bun": {
       "outcome": "verified",

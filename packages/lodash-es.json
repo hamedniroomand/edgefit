@@ -2,8 +2,8 @@
   "version": 2,
   "package": "lodash-es",
   "resolved": "4.18.1",
-  "checkedAt": "2026-12-25T19:03:58.703Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:20.236Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,21 @@
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/lodash-es/template.js",
+                "line": 271,
+                "column": 12
+              },
+              "chain": [
+                "lodash-es"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -75,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 7225,
+  "durationMs": 7404,
   "verified": {
     "bun": {
       "outcome": "verified",

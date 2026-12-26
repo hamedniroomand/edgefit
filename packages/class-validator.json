@@ -2,8 +2,8 @@
   "version": 2,
   "package": "class-validator",
   "resolved": "0.15.1",
-  "checkedAt": "2026-12-25T19:06:40.865Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:17.768Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 3350,
+  "durationMs": 3530,
   "verified": {
     "bun": {
       "outcome": "verified",

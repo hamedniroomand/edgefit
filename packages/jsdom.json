@@ -2,8 +2,8 @@
   "version": 2,
   "package": "jsdom",
   "resolved": "31.3.0",
-  "checkedAt": "2026-12-25T19:05:23.426Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:09.500Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,67 +58,189 @@
               "api": "node:vm.runInContext",
               "category": "unsupported",
               "level": "error",
-              "detail": "code generation from strings is not allowed; throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "code generation from strings is not allowed; throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/browser/Window.js",
+                "line": 62,
+                "column": 8
+              },
+              "chain": [
+                "jsdom"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "jsdom does not run on Workers. To parse or change HTML there, use the HTMLRewriter API, which is not a DOM.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/"
+              }
             },
             {
               "api": "node:worker_threads.Worker",
               "category": "unsupported",
               "level": "error",
-              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/xhr/XMLHttpRequest-impl.js",
+                "line": 43,
+                "column": 22
+              },
+              "chain": [
+                "jsdom"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "jsdom does not run on Workers. To parse or change HTML there, use the HTMLRewriter API, which is not a DOM.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/"
+              }
             },
             {
               "api": "node:tls.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/undici/lib/core/connect.js",
+                "line": 92,
+                "column": 20
+              },
+              "chain": [
+                "jsdom",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers have fetch built in, so call the global fetch where your own code calls undici. If a dependency calls undici, look for an option of that dependency.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+              }
             },
             {
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/undici/lib/dispatcher/client-h2.js",
+                "line": 308,
+                "column": 25
+              },
+              "chain": [
+                "jsdom",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers have fetch built in, so call the global fetch where your own code calls undici. If a dependency calls undici, look for an option of that dependency.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+              }
             },
             {
               "api": "node:vm.createContext",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/browser/Window.js",
+                "line": 57,
+                "column": 37
+              },
+              "chain": [
+                "jsdom"
+              ]
             },
             {
               "api": "node:vm.constants.DONT_CONTEXTIFY",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/browser/Window.js",
+                "line": 57,
+                "column": 64
+              },
+              "chain": [
+                "jsdom"
+              ]
             },
             {
               "api": "require(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/css/utils/cssom.js",
+                "line": 183,
+                "column": 10
+              },
+              "chain": [
+                "jsdom"
+              ]
             },
             {
               "api": "node:worker_threads.MessageChannel",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/xhr/XMLHttpRequest-impl.js",
+                "line": 88,
+                "column": 32
+              },
+              "chain": [
+                "jsdom"
+              ]
             },
             {
               "api": "node:worker_threads.receiveMessageOnPort",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/xhr/XMLHttpRequest-impl.js",
+                "line": 104,
+                "column": 15
+              },
+              "chain": [
+                "jsdom"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/undici/lib/milo/simd.js",
+                "line": 1,
+                "column": 20
+              },
+              "chain": [
+                "jsdom",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/undici/lib/web/webidl/index.js",
+                "line": 149,
+                "column": 33
+              },
+              "chain": [
+                "jsdom",
+                "undici"
+              ]
             }
           ],
           "exports": [
@@ -145,7 +267,15 @@
               "api": "require(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/css/utils/cssom.js",
+                "line": 183,
+                "column": 10
+              },
+              "chain": [
+                "jsdom"
+              ]
             }
           ]
         },
@@ -158,7 +288,15 @@
               "api": "require(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/jsdom/lib/jsdom/living/css/utils/cssom.js",
+                "line": 183,
+                "column": 10
+              },
+              "chain": [
+                "jsdom"
+              ]
             }
           ]
         }
@@ -166,7 +304,7 @@
     }
   ],
   "notes": "jsdom runs scripts with node:vm and starts workers with node:worker_threads, which workerd does not implement; use cheerio or linkedom on Workers.",
-  "durationMs": 35592,
+  "durationMs": 32898,
   "verified": {
     "workerd": {
       "outcome": "confirmed",

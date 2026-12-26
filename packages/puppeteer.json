@@ -2,8 +2,8 @@
   "version": 2,
   "package": "puppeteer",
   "resolved": "26.3.0",
-  "checkedAt": "2026-12-25T19:05:29.803Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:09.995Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,61 +58,218 @@
               "api": "node:child_process.execSync",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/browser-data/chrome.js",
+                "line": 6,
+                "column": 10
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:readline",
               "category": "mocked",
               "level": "error",
-              "detail": "readline functions are no-ops and createInterface returns an interface that never emits input"
+              "detail": "readline functions are no-ops and createInterface returns an interface that never emits input",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/CLI.js",
+                "line": 11,
+                "column": 27
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:child_process.execFile",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/fileUtil.js",
+                "line": 6,
+                "column": 28
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:child_process",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/install.js",
+                "line": 7,
+                "column": 27
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/launch.js",
+                "line": 175,
+                "column": 45
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:readline.createInterface",
               "category": "mocked",
               "level": "error",
-              "detail": "readline functions are no-ops and createInterface returns an interface that never emits input"
+              "detail": "readline functions are no-ops and createInterface returns an interface that never emits input",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/launch.js",
+                "line": 310,
+                "column": 29
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:process.kill",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/@puppeteer/browsers/lib/launch.js",
+                "line": 398,
+                "column": 24
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core",
+                "@puppeteer/browsers"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/puppeteer-core/lib/puppeteer/node/ScreenRecorder.js",
+                "line": 44,
+                "column": 10
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "node:child_process.spawnSync",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/puppeteer-core/lib/puppeteer/node/ScreenRecorder.js",
+                "line": 44,
+                "column": 17
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start a browser. Use @cloudflare/puppeteer with a Browser Run browser binding.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/browser-run/puppeteer/"
+              }
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/puppeteer-core/lib/puppeteer/util/Function.js",
+                "line": 17,
+                "column": 10
+              },
+              "chain": [
+                "puppeteer",
+                "puppeteer-core"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ],
           "notes": [
@@ -139,7 +296,7 @@
     }
   ],
   "notes": "puppeteer starts the browser as a child process, which workerd does not implement; use @cloudflare/puppeteer with Browser Run on Workers.",
-  "durationMs": 6261,
+  "durationMs": 5923,
   "verified": {
     "bun": {
       "outcome": "verified",

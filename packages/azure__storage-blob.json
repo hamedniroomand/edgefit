@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@azure/storage-blob",
   "resolved": "12.34.0",
-  "checkedAt": "2026-12-25T19:06:10.118Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:26.890Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,19 +58,64 @@
               "api": "document",
               "category": "unsupported",
               "level": "error",
-              "detail": "workerd has no document global"
+              "detail": "workerd has no document global",
+              "location": {
+                "file": "node_modules/@azure/core-xml/dist/browser/xml-browser.mjs",
+                "line": 4,
+                "column": 6
+              },
+              "chain": [
+                "@azure/storage-blob",
+                "@azure/core-xml"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "The Azure SDK's XML parser needs a DOM, which Workers do not have. Call the REST API of the service with fetch instead.",
+                "target": "workerd",
+                "source": "https://learn.microsoft.com/en-us/rest/api/azure/"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@azure/storage-common/dist/browser/crc64.js",
+                "line": 1667,
+                "column": 14
+              },
+              "chain": [
+                "@azure/storage-blob",
+                "@azure/storage-common"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/apache-arrow/builder/valid.mjs",
+                "line": 57,
+                "column": 12
+              },
+              "chain": [
+                "@azure/storage-blob",
+                "apache-arrow"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -88,7 +133,7 @@
     }
   ],
   "notes": "On Workers, @azure/core-xml loads its browser build, which needs document, DOMParser, Node and XMLSerializer as it loads, and workerd has none of them; use the Blob REST API with fetch on Workers.",
-  "durationMs": 6395,
+  "durationMs": 8248,
   "verified": {
     "bun": {
       "outcome": "verified",

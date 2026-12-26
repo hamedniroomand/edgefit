@@ -2,8 +2,8 @@
   "version": 2,
   "package": "axios",
   "resolved": "1.23.0",
-  "checkedAt": "2026-12-25T19:03:30.711Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:01.482Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -85,7 +85,15 @@
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/axios/lib/helpers/Http2Sessions.js",
+                "line": 42,
+                "column": 27
+              },
+              "chain": [
+                "axios"
+              ]
             }
           ]
         },
@@ -240,7 +248,15 @@
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/axios/lib/helpers/Http2Sessions.js",
+                "line": 42,
+                "column": 27
+              },
+              "chain": [
+                "axios"
+              ]
             }
           ]
         },
@@ -332,7 +348,15 @@
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/axios/dist/node/axios.cjs",
+                "line": 3682,
+                "column": 27
+              },
+              "chain": [
+                "axios"
+              ]
             }
           ]
         },
@@ -349,7 +373,7 @@
       }
     }
   ],
-  "durationMs": 6867,
+  "durationMs": 6976,
   "verified": {
     "bun": {
       "outcome": "verified",

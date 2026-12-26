@@ -2,8 +2,8 @@
   "version": 2,
   "package": "cheerio",
   "resolved": "1.2.0",
-  "checkedAt": "2026-12-25T19:02:58.007Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:00.241Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "durationMs": 7783,
+  "durationMs": 5439,
   "verified": {
     "bun": {
       "outcome": "verified",

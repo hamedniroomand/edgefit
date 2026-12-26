@@ -2,8 +2,8 @@
   "version": 2,
   "package": "helmet",
   "resolved": "9.0.0",
-  "checkedAt": "2026-12-25T19:02:48.248Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:36.362Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 786,
+  "durationMs": 842,
   "verified": {
     "bun": {
       "outcome": "verified",

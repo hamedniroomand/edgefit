@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@langchain/core",
   "resolved": "1.5.7",
-  "checkedAt": "2026-12-25T19:05:53.927Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:32:45.389Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -1579,7 +1579,7 @@
       }
     }
   ],
-  "durationMs": 139670,
+  "durationMs": 230249,
   "verified": {
     "bun": {
       "outcome": "verified",

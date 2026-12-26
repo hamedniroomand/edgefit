@@ -2,8 +2,8 @@
   "version": 2,
   "package": "mysql2",
   "resolved": "3.27.0",
-  "checkedAt": "2026-12-25T19:02:51.195Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:32.470Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -52,13 +52,42 @@
         "workerd": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/generate-function/index.js",
+                "line": 172,
+                "column": 12
+              },
+              "chain": [
+                "mysql2",
+                "generate-function"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
+            },
             {
               "api": "node:tls.connect",
               "category": "mismatch",
               "level": "warning",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/mysql2/lib/base/connection.js",
+                "line": 454,
+                "column": 30
+              },
+              "chain": [
+                "mysql2"
+              ]
             }
           ],
           "exports": [
@@ -95,13 +124,42 @@
         "workerd": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/generate-function/index.js",
+                "line": 172,
+                "column": 12
+              },
+              "chain": [
+                "mysql2",
+                "generate-function"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
+            },
             {
               "api": "node:tls.connect",
               "category": "mismatch",
               "level": "warning",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/mysql2/lib/base/connection.js",
+                "line": 454,
+                "column": 30
+              },
+              "chain": [
+                "mysql2"
+              ]
             }
           ]
         },
@@ -124,13 +182,42 @@
         "workerd": {
           "status": "warn",
           "errors": 0,
-          "warnings": 1,
+          "warnings": 2,
           "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/generate-function/index.js",
+                "line": 172,
+                "column": 12
+              },
+              "chain": [
+                "mysql2",
+                "generate-function"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
+            },
             {
               "api": "node:tls.connect",
               "category": "mismatch",
               "level": "warning",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/mysql2/lib/base/connection.js",
+                "line": 454,
+                "column": 30
+              },
+              "chain": [
+                "mysql2"
+              ]
             }
           ]
         },
@@ -147,7 +234,7 @@
       }
     }
   ],
-  "durationMs": 7106,
+  "durationMs": 6847,
   "verified": {
     "bun": {
       "outcome": "verified",

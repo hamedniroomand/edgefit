@@ -2,8 +2,8 @@
   "version": 2,
   "package": "handlebars",
   "resolved": "4.7.10",
-  "checkedAt": "2026-12-25T19:06:49.487Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:50.646Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "pass",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,9 +50,31 @@
       "specifier": "handlebars",
       "results": {
         "workerd": {
-          "status": "pass",
+          "status": "warn",
           "errors": 0,
-          "warnings": 0
+          "warnings": 1,
+          "findings": [
+            {
+              "api": "Function(string)",
+              "category": "mismatch",
+              "level": "warning",
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/handlebars/dist/cjs/handlebars/compiler/javascript-compiler.js",
+                "line": 134,
+                "column": 27
+              },
+              "chain": [
+                "handlebars"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
+            }
+          ]
         },
         "bun": {
           "status": "pass",
@@ -67,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 2139,
+  "durationMs": 1452,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -78,11 +100,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "load",
-      "runtime": "workerd 1.20261217.1"
     }
   }
 }

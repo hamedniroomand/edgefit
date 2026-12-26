@@ -2,8 +2,8 @@
   "version": 2,
   "package": "csv-parse",
   "resolved": "7.0.3",
-  "checkedAt": "2026-12-25T19:06:37.539Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:25.188Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -151,7 +151,7 @@
       }
     }
   ],
-  "durationMs": 2648,
+  "durationMs": 3042,
   "verified": {
     "bun": {
       "outcome": "verified",

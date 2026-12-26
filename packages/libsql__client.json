@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@libsql/client",
   "resolved": "0.18.0",
-  "checkedAt": "2026-12-25T19:07:08.630Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:18.063Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -85,25 +85,69 @@
               "api": "native addon libsql",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/@libsql/client/lib-esm/sqlite3.js",
+                "line": 1,
+                "column": 22
+              },
+              "chain": [
+                "@libsql/client"
+              ]
             },
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/detect-libc/lib/detect-libc.js",
+                "line": 19,
+                "column": 20
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "detect-libc"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/@neon-rs/load/dist/index.js",
+                "line": 89,
+                "column": 36
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "@neon-rs/load"
+              ]
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/detect-libc/lib/process.js",
+                "line": 13,
+                "column": 24
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "detect-libc"
+              ]
             }
           ]
         },
@@ -174,25 +218,69 @@
               "api": "native addon libsql",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/@libsql/client/lib-esm/sqlite3.js",
+                "line": 1,
+                "column": 22
+              },
+              "chain": [
+                "@libsql/client"
+              ]
             },
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/detect-libc/lib/detect-libc.js",
+                "line": 19,
+                "column": 20
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "detect-libc"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/@neon-rs/load/dist/index.js",
+                "line": 89,
+                "column": 36
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "@neon-rs/load"
+              ]
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/detect-libc/lib/process.js",
+                "line": 13,
+                "column": 24
+              },
+              "chain": [
+                "@libsql/client",
+                "libsql",
+                "detect-libc"
+              ]
             }
           ]
         },
@@ -230,7 +318,7 @@
       }
     }
   ],
-  "durationMs": 5936,
+  "durationMs": 4416,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "ai",
   "resolved": "7.1.20",
-  "checkedAt": "2026-12-25T19:03:22.381Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:41.475Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -68,7 +68,20 @@
               "api": "node:process.reallyExit",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/signal-exit/index.js",
+                "line": 170,
+                "column": 43
+              },
+              "chain": [
+                "ai",
+                "@ai-sdk/gateway",
+                "@vercel/oidc",
+                "@vercel/cli-exec",
+                "execa",
+                "signal-exit"
+              ]
             }
           ]
         }
@@ -97,7 +110,20 @@
               "api": "node:process.reallyExit",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/signal-exit/index.js",
+                "line": 170,
+                "column": 43
+              },
+              "chain": [
+                "ai",
+                "@ai-sdk/gateway",
+                "@vercel/oidc",
+                "@vercel/cli-exec",
+                "execa",
+                "signal-exit"
+              ]
             }
           ]
         }
@@ -146,7 +172,7 @@
       }
     }
   ],
-  "durationMs": 28199,
+  "durationMs": 30814,
   "verified": {
     "bun": {
       "outcome": "verified",

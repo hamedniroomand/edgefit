@@ -2,8 +2,8 @@
   "version": 2,
   "package": "undici",
   "resolved": "8.14.1",
-  "checkedAt": "2026-12-25T19:03:24.107Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:29:15.372Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -65,13 +65,35 @@
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/undici/lib/milo/simd.js",
+                "line": 1,
+                "column": 20
+              },
+              "chain": [
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/undici/lib/web/webidl/index.js",
+                "line": 149,
+                "column": 33
+              },
+              "chain": [
+                "undici"
+              ]
             }
           ],
           "exports": [
@@ -601,7 +623,7 @@
     }
   ],
   "notes": "undici fails on workerd because node:tls.connect rejects its ALPNProtocols option; use the global fetch on Workers.",
-  "durationMs": 5682,
+  "durationMs": 4292,
   "verified": {
     "bun": {
       "outcome": "verified",

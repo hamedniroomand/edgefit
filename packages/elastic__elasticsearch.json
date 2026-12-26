@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@elastic/elasticsearch",
   "resolved": "9.6.1",
-  "checkedAt": "2026-12-25T19:07:07.187Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:50.331Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,25 +58,83 @@
               "api": "node:tls.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/undici/lib/core/connect.js",
+                "line": 92,
+                "column": 20
+              },
+              "chain": [
+                "@elastic/elasticsearch",
+                "@elastic/transport",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers have fetch built in, so call the global fetch where your own code calls undici. If a dependency calls undici, look for an option of that dependency.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+              }
             },
             {
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/undici/lib/dispatcher/client-h2.js",
+                "line": 105,
+                "column": 25
+              },
+              "chain": [
+                "@elastic/elasticsearch",
+                "@elastic/transport",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers have fetch built in, so call the global fetch where your own code calls undici. If a dependency calls undici, look for an option of that dependency.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+              }
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/undici/lib/dispatcher/client-h1.js",
+                "line": 102,
+                "column": 11
+              },
+              "chain": [
+                "@elastic/elasticsearch",
+                "@elastic/transport",
+                "undici"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "node:worker_threads.markAsUncloneable",
               "category": "unknown",
               "level": "warning",
-              "detail": "is not covered by the compatibility data"
+              "detail": "is not covered by the compatibility data",
+              "location": {
+                "file": "node_modules/undici/lib/web/webidl/index.js",
+                "line": 162,
+                "column": 36
+              },
+              "chain": [
+                "@elastic/elasticsearch",
+                "@elastic/transport",
+                "undici"
+              ]
             }
           ],
           "exports": [
@@ -132,7 +190,7 @@
     }
   ],
   "notes": "The client sends requests with undici, and workerd rejects the ALPNProtocols option of node:tls.connect that undici sets; call the Elasticsearch REST API with fetch on Workers.",
-  "durationMs": 11172,
+  "durationMs": 6612,
   "verified": {
     "bun": {
       "outcome": "verified",

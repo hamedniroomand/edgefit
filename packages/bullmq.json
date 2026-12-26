@@ -2,8 +2,8 @@
   "version": 2,
   "package": "bullmq",
   "resolved": "6.9.2",
-  "checkedAt": "2026-12-25T19:07:20.921Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:32:42.292Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,19 +58,49 @@
               "api": "node:child_process.fork",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/bullmq/dist/esm/classes/child.js",
+                "line": 1,
+                "column": 10
+              },
+              "chain": [
+                "bullmq"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:worker_threads.Worker",
               "category": "unsupported",
               "level": "error",
-              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/bullmq/dist/esm/classes/child.js",
+                "line": 3,
+                "column": 10
+              },
+              "chain": [
+                "bullmq"
+              ]
             },
             {
               "api": "node:net.createServer",
               "category": "mismatch",
               "level": "warning",
-              "detail": "listen() works only on a port the platform declares for the worker, and other ports fail with EADDRNOTAVAIL"
+              "detail": "listen() works only on a port the platform declares for the worker, and other ports fail with EADDRNOTAVAIL",
+              "location": {
+                "file": "node_modules/bullmq/dist/esm/classes/child.js",
+                "line": 2,
+                "column": 10
+              },
+              "chain": [
+                "bullmq"
+              ]
             }
           ],
           "notes": [
@@ -97,7 +127,7 @@
     }
   ],
   "notes": "bullmq runs a processor file in a child process or a worker thread, which workerd does not implement; use Cloudflare Queues on Workers.",
-  "durationMs": 6760,
+  "durationMs": 7062,
   "verified": {
     "bun": {
       "outcome": "verified",

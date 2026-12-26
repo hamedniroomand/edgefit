@@ -2,8 +2,8 @@
   "version": 2,
   "package": "chokidar",
   "resolved": "6.0.1",
-  "checkedAt": "2026-12-25T19:04:43.085Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:04.057Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,21 @@
               "api": "node:fs.watch",
               "category": "unsupported",
               "level": "error",
-              "detail": "file watching is not implemented; throws ERR_UNSUPPORTED_OPERATION"
+              "detail": "file watching is not implemented; throws ERR_UNSUPPORTED_OPERATION",
+              "location": {
+                "file": "node_modules/chokidar/backend.js",
+                "line": 1,
+                "column": 10
+              },
+              "chain": [
+                "chokidar"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "chokidar watches files, which Workers cannot do. Import it from development tooling only, and keep it out of what the Worker's entry imports.",
+                "target": "workerd",
+                "source": "https://github.com/paulmillr/chokidar/blob/4.0.3/README.md"
+              }
             }
           ]
         },
@@ -76,7 +90,7 @@
     }
   ],
   "notes": "Watches the file system.",
-  "durationMs": 945,
+  "durationMs": 1430,
   "verified": {
     "bun": {
       "outcome": "verified",

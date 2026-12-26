@@ -2,8 +2,8 @@
   "version": 2,
   "package": "firebase-admin",
   "resolved": "14.7.0",
-  "checkedAt": "2026-12-25T19:06:10.397Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:30.736Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,13 +58,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -93,13 +123,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -128,13 +188,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -163,13 +253,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -198,13 +318,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -233,13 +383,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -268,13 +448,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -303,13 +513,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -338,13 +578,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -373,43 +643,140 @@
               "api": "node:http2.createSecureServer",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/@grpc/grpc-js/build/src/server.js",
+                "line": 348,
+                "column": 41
+              },
+              "chain": [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "google-gax",
+                "@grpc/grpc-js"
+              ]
             },
             {
               "api": "node:http2.createServer",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/@grpc/grpc-js/build/src/server.js",
+                "line": 382,
+                "column": 41
+              },
+              "chain": [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "google-gax",
+                "@grpc/grpc-js"
+              ]
             },
             {
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/@grpc/grpc-js/build/src/transport.js",
+                "line": 592,
+                "column": 35
+              },
+              "chain": [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "google-gax",
+                "@grpc/grpc-js"
+              ]
             },
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.execFile",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-gax/build/src/grpc.js",
+                "line": 99,
+                "column": 29
+              },
+              "chain": [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "google-gax"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@protobufjs/codegen/index.js",
+                "line": 52,
+                "column": 24
+              },
+              "chain": [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "google-gax",
+                "protobufjs",
+                "@protobufjs/codegen"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -438,13 +805,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -473,13 +870,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -508,13 +935,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -543,19 +1000,57 @@
               "api": "node:http2.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED"
+              "detail": "throws ERR_METHOD_NOT_IMPLEMENTED",
+              "location": {
+                "file": "node_modules/firebase-admin/lib/utils/api-request.js",
+                "line": 1061,
+                "column": 39
+              },
+              "chain": [
+                "firebase-admin"
+              ]
             },
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -584,13 +1079,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -619,13 +1144,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -654,13 +1209,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -689,13 +1274,43 @@
               "api": "node:child_process.exec",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             },
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -713,7 +1328,7 @@
     }
   ],
   "notes": "On Workers the default credentials of google-auth-library start the gcloud command with child_process.",
-  "durationMs": 74784,
+  "durationMs": 58733,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "got",
   "resolved": "16.3.2",
-  "checkedAt": "2026-12-25T19:03:01.142Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:06.779Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,15 @@
               "api": "node:tls.connect",
               "category": "unsupported",
               "level": "error",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity"
+              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
+              "location": {
+                "file": "node_modules/got/dist/source/core/utils/http2-client.js",
+                "line": 240,
+                "column": 15
+              },
+              "chain": [
+                "got"
+              ]
             }
           ]
         },
@@ -76,7 +84,7 @@
     }
   ],
   "notes": "With the http2 option, got calls node:tls.connect with options that Workers reject, and the default options work.",
-  "durationMs": 3114,
+  "durationMs": 2720,
   "verified": {
     "bun": {
       "outcome": "verified",

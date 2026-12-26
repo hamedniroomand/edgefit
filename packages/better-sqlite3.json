@@ -2,8 +2,8 @@
   "version": 2,
   "package": "better-sqlite3",
   "resolved": "13.2.0",
-  "checkedAt": "2026-12-25T19:05:14.327Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:13.655Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,19 +58,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "node:process.report.getReport",
               "category": "mismatch",
               "level": "warning",
-              "detail": "returns an empty object, so a report has no header or other field"
+              "detail": "returns an empty object, so a report has no header or other field",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/binding.js",
+                "line": 69,
+                "column": 18
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -99,19 +128,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon linux-x64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/linux-x64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -140,19 +198,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon linux-arm64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/linux-arm64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -181,19 +268,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon linuxmusl-x64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/linuxmusl-x64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -222,19 +338,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon linuxmusl-arm64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/linuxmusl-arm64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -263,19 +408,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon darwin-x64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/darwin-x64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -304,19 +478,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon darwin-arm64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/darwin-arm64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -345,19 +548,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon win32-x64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/win32-x64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -386,19 +618,48 @@
               "api": "native addon better-sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "better-sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             },
             {
               "api": "native addon win32-arm64.node",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/win32-arm64.js",
+                "line": 2,
+                "column": 54
+              },
+              "chain": [
+                "better-sqlite3"
+              ]
             },
             {
               "api": "Function(string)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/better-sqlite3/lib/database.js",
+                "line": 109,
+                "column": 10
+              },
+              "chain": [
+                "better-sqlite3"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -416,7 +677,7 @@
     }
   ],
   "notes": "Native addon. On workerd, process.report.getReport() returns an empty object with no header. The package reads header.glibcVersionRuntime, so the run throws a TypeError before it reaches the native addon.",
-  "durationMs": 2875,
+  "durationMs": 2254,
   "verified": {
     "bun": {
       "outcome": "verified",

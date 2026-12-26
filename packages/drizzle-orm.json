@@ -2,8 +2,8 @@
   "version": 2,
   "package": "drizzle-orm",
   "resolved": "0.45.4",
-  "checkedAt": "2026-12-25T19:06:10.886Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:53.987Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -695,7 +695,15 @@
               "api": "bun",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sql/driver.js",
+                "line": 1,
+                "column": 21
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         },
@@ -713,7 +721,15 @@
               "api": "bun",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Deno does not have"
+              "detail": "is a Bun module, which Deno does not have",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sql/driver.js",
+                "line": 1,
+                "column": 21
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         }
@@ -732,7 +748,15 @@
               "api": "bun",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sql/driver.js",
+                "line": 1,
+                "column": 21
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         },
@@ -750,7 +774,15 @@
               "api": "bun",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Deno does not have"
+              "detail": "is a Bun module, which Deno does not have",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sql/driver.js",
+                "line": 1,
+                "column": 21
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         }
@@ -811,7 +843,15 @@
               "api": "bun:sqlite",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sqlite/driver.js",
+                "line": 1,
+                "column": 26
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         },
@@ -829,7 +869,15 @@
               "api": "bun:sqlite",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Deno does not have"
+              "detail": "is a Bun module, which Deno does not have",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sqlite/driver.js",
+                "line": 1,
+                "column": 26
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         }
@@ -848,7 +896,15 @@
               "api": "bun:sqlite",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails"
+              "detail": "is a Bun module, which Cloudflare Workers does not have, so the build fails",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sqlite/driver.js",
+                "line": 1,
+                "column": 26
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         },
@@ -866,7 +922,15 @@
               "api": "bun:sqlite",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a Bun module, which Deno does not have"
+              "detail": "is a Bun module, which Deno does not have",
+              "location": {
+                "file": "node_modules/drizzle-orm/bun-sqlite/driver.js",
+                "line": 1,
+                "column": 26
+              },
+              "chain": [
+                "drizzle-orm"
+              ]
             }
           ]
         }
@@ -9999,7 +10063,7 @@
       }
     }
   ],
-  "durationMs": 200136,
+  "durationMs": 169358,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "socket.io",
   "resolved": "4.8.4",
-  "checkedAt": "2026-12-25T19:06:56.060Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:30:57.451Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,17 @@
               "api": "FileReader",
               "category": "web",
               "level": "warning",
-              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate"
+              "detail": "is missing on the target according to runtime-compat-data, which is auto-generated and may be inaccurate",
+              "location": {
+                "file": "node_modules/engine.io-parser/build/cjs/encodePacket.browser.js",
+                "line": 39,
+                "column": 28
+              },
+              "chain": [
+                "socket.io",
+                "engine.io",
+                "engine.io-parser"
+              ]
             }
           ]
         },
@@ -76,7 +86,7 @@
     }
   ],
   "notes": "On Workers the browser build of engine.io-parser reads a Blob with FileReader, which Workers do not have.",
-  "durationMs": 3481,
+  "durationMs": 2203,
   "verified": {
     "bun": {
       "outcome": "verified",

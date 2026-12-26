@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@supabase/supabase-js",
   "resolved": "2.121.0",
-  "checkedAt": "2026-12-25T19:03:34.467Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:49.866Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,16 @@
               "api": "navigator.locks.request",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@supabase/auth-js/dist/module/lib/locks.js",
+                "line": 104,
+                "column": 49
+              },
+              "chain": [
+                "@supabase/supabase-js",
+                "@supabase/auth-js"
+              ]
             }
           ]
         },
@@ -71,7 +80,16 @@
               "api": "navigator.locks.request",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@supabase/auth-js/dist/module/lib/locks.js",
+                "line": 104,
+                "column": 49
+              },
+              "chain": [
+                "@supabase/supabase-js",
+                "@supabase/auth-js"
+              ]
             }
           ]
         },
@@ -134,7 +152,7 @@
       }
     }
   ],
-  "durationMs": 2622,
+  "durationMs": 4667,
   "verified": {
     "deno": {
       "outcome": "verified",

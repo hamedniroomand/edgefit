@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sendgrid/mail",
   "resolved": "8.1.6",
-  "checkedAt": "2026-12-25T19:04:48.507Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:09.014Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 2477,
+  "durationMs": 3317,
   "verified": {
     "bun": {
       "outcome": "verified",

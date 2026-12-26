@@ -2,8 +2,8 @@
   "version": 2,
   "package": "kysely",
   "resolved": "0.29.10",
-  "checkedAt": "2026-12-25T19:04:07.522Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:28:12.551Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -177,7 +177,15 @@
               "api": "import(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/kysely/dist/migration/file-migration-provider.js",
+                "line": 45,
+                "column": 25
+              },
+              "chain": [
+                "kysely"
+              ]
             }
           ]
         },
@@ -190,7 +198,15 @@
               "api": "import(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/kysely/dist/migration/file-migration-provider.js",
+                "line": 45,
+                "column": 25
+              },
+              "chain": [
+                "kysely"
+              ]
             }
           ]
         },
@@ -203,7 +219,15 @@
               "api": "import(<expression>)",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: the module name is computed at runtime"
+              "detail": "cannot be checked statically: the module name is computed at runtime",
+              "location": {
+                "file": "node_modules/kysely/dist/migration/file-migration-provider.js",
+                "line": 45,
+                "column": 25
+              },
+              "chain": [
+                "kysely"
+              ]
             }
           ]
         }
@@ -231,7 +255,7 @@
       }
     }
   ],
-  "durationMs": 4424,
+  "durationMs": 5783,
   "verified": {
     "bun": {
       "outcome": "verified",

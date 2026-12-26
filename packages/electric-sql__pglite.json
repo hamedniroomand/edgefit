@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@electric-sql/pglite",
   "resolved": "0.6.4",
-  "checkedAt": "2026-12-25T19:05:52.126Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:45.413Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -78,25 +78,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -114,7 +164,15 @@
               "api": "node:fs.constants",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-CN4FP43F.js",
+                "line": 2,
+                "column": 13025
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             }
           ]
         }
@@ -154,13 +212,35 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -189,25 +269,63 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "BroadcastChannel",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/worker/index.js",
+                "line": 1,
+                "column": 4264
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "navigator.locks.request",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/worker/index.js",
+                "line": 1,
+                "column": 6579
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -220,7 +338,15 @@
               "api": "navigator.locks.request",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/worker/index.js",
+                "line": 1,
+                "column": 6579
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             }
           ]
         },
@@ -244,25 +370,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -291,25 +467,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -338,25 +564,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -385,25 +661,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -432,25 +758,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -479,25 +855,75 @@
               "api": "WebAssembly.instantiateStreaming",
               "category": "unsupported",
               "level": "error",
-              "detail": "does not exist on the target"
+              "detail": "does not exist on the target",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 1234
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             },
             {
               "api": "WebAssembly.Module(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 19990
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "eval",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-7UUTIDJI.js",
+                "line": 1,
+                "column": 23251
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers does not run code from a string in a request. Build the code before you deploy, use a library that does not compile code, or compile it at the top level of a module.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             },
             {
               "api": "WebAssembly.instantiate(bytes)",
               "category": "mismatch",
               "level": "warning",
-              "detail": "works only in a call as a module loads, and throws in a request"
+              "detail": "works only in a call as a module loads, and throws in a request",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-I3XONW5N.js",
+                "line": 1,
+                "column": 804
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Import the `.wasm` file and pass the module to `WebAssembly.instantiate`.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
+              }
             }
           ]
         },
@@ -515,7 +941,15 @@
               "api": "node:fs.constants",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/@electric-sql/pglite/dist/chunk-CN4FP43F.js",
+                "line": 2,
+                "column": 13025
+              },
+              "chain": [
+                "@electric-sql/pglite"
+              ]
             }
           ]
         }
@@ -523,7 +957,7 @@
     }
   ],
   "notes": "PGlite calls WebAssembly.instantiateStreaming only in its browser branch. With nodejs_compat at the date of the table, PGlite takes its Node branch on workerd, so this call does not run. The Node branch reads its files from disk, and the Worker bundle has none, so PGlite.create() fails before it uses WebAssembly or reaches node:process.binding. The multi-tab worker of PGlite uses navigator.locks, which Bun and workerd do not have.",
-  "durationMs": 11279,
+  "durationMs": 12574,
   "verified": {
     "bun": {
       "outcome": "verified",

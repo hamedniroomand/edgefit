@@ -2,8 +2,8 @@
   "version": 2,
   "package": "posthog-node",
   "resolved": "6.13.5",
-  "checkedAt": "2026-12-25T19:06:47.327Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:33:28.818Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -66,7 +66,15 @@
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/posthog-node/dist/compression.node.mjs",
+                "line": 3,
+                "column": 40
+              },
+              "chain": [
+                "posthog-node"
+              ]
             }
           ],
           "notes": [
@@ -82,13 +90,29 @@
               "api": "Bun",
               "category": "unsupported",
               "level": "error",
-              "detail": "Deno has no Bun global"
+              "detail": "Deno has no Bun global",
+              "location": {
+                "file": "node_modules/posthog-node/dist/extensions/bun-serve.mjs",
+                "line": 211,
+                "column": 41
+              },
+              "chain": [
+                "posthog-node"
+              ]
             },
             {
               "api": "node:zlib",
               "category": "unknown",
               "level": "warning",
-              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere"
+              "detail": "cannot be checked statically: passed on as a value, so its members may be used elsewhere",
+              "location": {
+                "file": "node_modules/posthog-node/dist/compression.node.mjs",
+                "line": 3,
+                "column": 40
+              },
+              "chain": [
+                "posthog-node"
+              ]
             }
           ],
           "notes": [
@@ -209,7 +233,7 @@
       }
     }
   ],
-  "durationMs": 10831,
+  "durationMs": 11302,
   "verified": {
     "workerd": {
       "outcome": "verified",

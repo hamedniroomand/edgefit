@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "nodemailer",
-  "resolved": "11.2.0",
-  "checkedAt": "2026-12-25T19:05:31.295Z",
-  "edgefit": "0.16.13",
+  "resolved": "11.4.0",
+  "checkedAt": "2026-12-26T11:30:00.866Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -68,7 +68,21 @@
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/nodemailer/dist/esm/sendmail-transport/index.js",
+                "line": 1,
+                "column": 10
+              },
+              "chain": [
+                "nodemailer"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -328,7 +342,21 @@
               "api": "node:child_process.spawn",
               "category": "unsupported",
               "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes"
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "location": {
+                "file": "node_modules/nodemailer/dist/esm/sendmail-transport/index.js",
+                "line": 1,
+                "column": 10
+              },
+              "chain": [
+                "nodemailer"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -513,7 +541,7 @@
       }
     }
   ],
-  "durationMs": 10300,
+  "durationMs": 7663,
   "verified": {
     "bun": {
       "outcome": "verified",

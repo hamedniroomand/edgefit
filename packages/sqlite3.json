@@ -2,8 +2,8 @@
   "version": 2,
   "package": "sqlite3",
   "resolved": "6.0.1",
-  "checkedAt": "2026-12-25T19:06:29.189Z",
-  "edgefit": "0.16.13",
+  "checkedAt": "2026-12-26T11:31:00.142Z",
+  "edgefit": "0.16.14",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -58,7 +58,14 @@
               "api": "native addon sqlite3",
               "category": "unsupported",
               "level": "error",
-              "detail": "is a native addon, which this target cannot load"
+              "detail": "is a native addon, which this target cannot load",
+              "chain": [],
+              "suggestion": {
+                "kind": "change",
+                "text": "sqlite3 is a native addon, which Workers cannot load. For a SQLite database in a Worker, use Cloudflare D1.",
+                "target": "workerd",
+                "source": "https://developers.cloudflare.com/d1/"
+              }
             }
           ]
         },
@@ -76,7 +83,7 @@
     }
   ],
   "notes": "Native addon.",
-  "durationMs": 1732,
+  "durationMs": 1664,
   "verified": {
     "bun": {
       "outcome": "verified",
