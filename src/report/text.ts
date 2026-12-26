@@ -99,6 +99,12 @@ export function formatFinding(finding: Finding, paint: Paint): string[] {
       paint('dim', `${indent}see ${finding.unreached.source}`),
     );
   }
+  if (finding.condition !== undefined) {
+    lines.push(
+      paint('dim', `${indent}not always run: ${finding.condition.reason}`),
+      paint('dim', `${indent}see ${finding.condition.source}`),
+    );
+  }
   return lines;
 }
 

@@ -17,6 +17,7 @@ const symbols: Record<CompareCell | 'unreached', { symbol: string; style: Parame
     supported: { symbol: '✓', style: 'green' },
     mismatch: { symbol: '~', style: 'yellow' },
     mocked: { symbol: '~', style: 'yellow' },
+    conditional: { symbol: '~', style: 'yellow' },
     web: { symbol: '!', style: 'yellow' },
     unsupported: { symbol: '✗', style: 'red' },
     unknown: { symbol: '?', style: 'yellow' },
@@ -24,7 +25,7 @@ const symbols: Record<CompareCell | 'unreached', { symbol: string; style: Parame
   };
 
 const legend =
-  '✓ supported  ~ mismatch or mocked  ✗ unsupported  ! missing per Web API data  ? unknown  – not reached, ignored or not checked';
+  '✓ supported  ~ mismatch, mocked or runs only in some cases  ✗ unsupported  ! missing per Web API data  ? unknown  – not reached, ignored or not checked';
 
 const gap = '  ';
 

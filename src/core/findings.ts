@@ -1,7 +1,6 @@
 import { memberPath } from '@/data/compat-index.ts';
 import { findSuggestion } from '@/data/suggestions.ts';
 import type { SuggestionData } from '@/data/suggestions.ts';
-import { findUnreached } from '@/data/unreached.ts';
 import type { UnreachedEntry } from '@/data/unreached.ts';
 import type { Target } from '@/targets/index.ts';
 import type {
@@ -17,7 +16,7 @@ import type {
 
 import { classify, dependsOnOptions } from './classify.ts';
 import type { Classification } from './classify.ts';
-import { group } from './finding-groups.ts';
+import { formOf, group } from './finding-groups.ts';
 import { dropIgnored, noteMatches } from './ignore-rules.ts';
 import type { RuleMatches } from './ignore-rules.ts';
 import {
@@ -29,6 +28,7 @@ import {
   isShadowedPolyfill,
   undefinedDetail,
 } from './target-branches.ts';
+import { fromEntry, unreachedFor } from './unreached-findings.ts';
 
 /** Re-exported so the check reads the shipped suggestions through the same module that applies them. */
 export { loadSuggestions } from '@/data/suggestions.ts';
@@ -112,7 +112,7 @@ function withoutRedundantModules(
             finding.guarded === true ||
             (finding.category === 'unknown' && moduleRoots.has(finding))) &&
           // A warning about a member does not stand for an error about its object.
-          (other.givesUndefined !== true || finding.level === 'warning') &&
+          (formOf(other) === '' || finding.level === 'warning') &&
           other.api.startsWith(`${finding.api}.`),
       ),
   );
@@ -140,27 +140,6 @@ function suggest(
     package: module.package?.name,
     target,
     ...(classification.globalScope === true ? { globalScope: true } : {}),
-  });
-}
-
-const noOptionsSet: ReadonlySet<string> = new Set();
-
-function unreachedFor(
-  module: ModuleUsages,
-  usage: Usage,
-  options: FindingOptions,
-): UnreachedEntry | undefined {
-  const version = module.package?.version;
-  if (options.unreached === undefined || module.package === undefined || version === undefined) {
-    return undefined;
-  }
-  return findUnreached(options.unreached, {
-    package: module.package.name,
-    version,
-    file: usage.location.file,
-    api: usage.display,
-    target: options.target.info.key,
-    optionsSet: options.optionsSet ?? noOptionsSet,
   });
 }
 
@@ -207,18 +186,22 @@ function toFinding(
     return undefined;
   }
   const target: TargetKey = options.target.info.key;
-  const unreached = unreachedFor(module, usage, options);
-  const guarded = isGuarded(usage, classification, options.target, unreached !== undefined);
-  const suggestion = guarded ? undefined : suggest(module, usage, classification, options);
+  const entry = unreachedFor(module, usage, options);
+  // An entry with `when` names code that does run, so it guards nothing.
+  const unreached = entry !== undefined && entry.when === undefined;
+  const guarded = isGuarded(usage, classification, options.target, unreached);
+  // A build that fails does so whether or not the code runs.
+  const matched = usage.breaksBuild === true ? undefined : entry;
   const harmless = guarded ? undefined : undefinedDetail(usage, options.target);
-  const detail = harmless ?? classification.detail;
+  const own = harmless === undefined ? level : 'warning';
+  const known = fromEntry(matched, own, harmless ?? classification.detail, guarded);
+  const suggestion = guarded ? undefined : suggest(module, usage, classification, options);
   return {
     category: classification.category,
-    level: harmless === undefined ? level : 'warning',
     api: usage.display,
     target,
-    message: `${usage.display} ${detail}`,
-    detail,
+    message: `${usage.display} ${known.detail}`,
+    ...known,
     package: module.package,
     location: usage.location,
     otherLocations: [],
@@ -231,9 +214,6 @@ function toFinding(
     ...(guarded ? { guarded: true as const } : {}),
     ...(harmless === undefined ? {} : { givesUndefined: true as const }),
     ...(usage.options === undefined ? {} : { options: usage.options }),
-    ...(unreached === undefined
-      ? {}
-      : { unreached: { reason: unreached.reason, source: unreached.source } }),
     ...(usage.exports === undefined ? {} : { exports: usage.exports }),
     ...(module.buildOutput === true ? { buildOutput: true as const } : {}),
   };

@@ -30,6 +30,9 @@ export function annotation(finding: Finding): string {
   if (fix !== undefined) {
     details.push(fix);
   }
+  if (finding.condition !== undefined) {
+    details.push(`see ${finding.condition.source}`);
+  }
   // The annotation does not show the finding's own source, so the fix's link is never a repeat.
   if (finding.suggestion !== undefined) {
     details.push(`why ${finding.suggestion.source}`);
