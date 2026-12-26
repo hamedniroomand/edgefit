@@ -132,13 +132,27 @@ describe('a module from a URL that the config changes', () => {
 
     expect((await urlsOf(main, 'workerd', files)).found).toEqual([]);
   });
+});
 
-  it('is unknown on vercel-edge when Next.js bundles URL imports', async () => {
-    const files = {
-      'next.config.js': `module.exports = { experimental: { urlImports: ['https://example.com/'] } };\n`,
-    };
+describe('a next.config file on vercel-edge', () => {
+  const list = "['https://example.com/']";
 
+  it.each([
+    `module.exports = { experimental: { urlImports: ${list} } };`,
+    `const experimental = { 'urlImports': ${list} };\nmodule.exports = withPlugin({ experimental });`,
+    `const config = { experimental: {} };\nconfig.experimental.urlImports = ${list};\nmodule.exports = config;`,
+  ])('keeps a URL unknown with %s', async config => {
+    const files = { 'next.config.js': config };
     expect((await urlsOf(loads.static, 'vercel-edge', files)).found).toEqual(['unknown 1']);
+  });
+
+  it.each([
+    `// urlImports: ${list}\nmodule.exports = {};`,
+    `module.exports = { env: { NOTE: 'no urlImports' } };`,
+    'module.exports = {',
+  ])('does not change the error with %s', async config => {
+    const files = { 'next.config.js': config };
+    expect((await urlsOf(loads.static, 'vercel-edge', files)).found).toEqual(['unsupported 1']);
   });
 });
 

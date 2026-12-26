@@ -202,7 +202,7 @@ A module from a URL, such as `https://esm.sh/x`, is not read either. On `deno`, 
 On `vercel-edge`:
 
 - The webpack build of Next.js also fails on an `import()` in a `try`. edgefit treats it as guarded, as Turbopack and the runtime do.
-- With `experimental.urlImports`, Next.js can bundle the module. When the `next.config` file of the project names `urlImports`, the import stays `unknown`.
+- With `experimental.urlImports`, Next.js can bundle the module. When the `next.config` file of the project sets a property `urlImports`, the import stays `unknown`.
 
 ## Vercel Edge is documented, not measured
 

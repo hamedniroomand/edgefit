@@ -1,6 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { staleNote } from '@/built/stale.ts';
 import { readVercelOutput } from '@/built/vercel-output.ts';
 import type { LookupResult } from '@/data/dump.ts';
@@ -10,6 +7,7 @@ import type { Target } from '@/targets/target.ts';
 import type { ApiRef } from '@/types.ts';
 
 import { findVercelSources } from './entries.ts';
+import { bundlesUrls } from './next-config.ts';
 
 // Next.js resolves Edge code with `edge-light` and `browser`, then `import` and `default`
 // (crates/next-core/src/next_edge/context.rs); `@vercel/node`'s dev server does the same with
@@ -64,14 +62,6 @@ function vercelEntries(
     ],
     false,
   );
-}
-
-/** With `experimental.urlImports`, Next.js bundles a module from a URL, so the import can work. */
-function bundlesUrls(root: string): boolean {
-  return ['js', 'mjs', 'cjs', 'ts', 'mts'].some(extension => {
-    const file = path.join(root, `next.config.${extension}`);
-    return existsSync(file) && readFileSync(file, 'utf8').includes('urlImports');
-  });
 }
 
 export function createVercelEdgeTarget(root: string): Target {
