@@ -60,6 +60,16 @@ describe('a finding in code that runs only in some cases', () => {
     expect(findings[0]?.unreached).toBeUndefined();
   });
 
+  it('stays guarded, with no condition, when the code checks for the API', () => {
+    const checked = module([{ ...fork, guarded: true }]);
+    const target = stubTarget({ 'child_process.fork': { status: 'unsupported', absent: true } });
+    const { findings, guarded } = collectFindings([checked], { ...options, target });
+    expect(findings).toEqual([]);
+    expect(guarded).toHaveLength(1);
+    expect(guarded[0]?.condition).toBeUndefined();
+    expect(guarded[0]?.message).not.toContain('runs only when');
+  });
+
   it('is left out when the config turns the category off', () => {
     const levels = { ...defaultLevels, unsupported: 'off' as const };
     expect(collectFindings([module()], { ...options, levels }).findings).toEqual([]);
