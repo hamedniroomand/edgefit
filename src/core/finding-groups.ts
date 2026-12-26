@@ -21,6 +21,22 @@ function mergeExports(existing: Finding, other: Finding): void {
   }
 }
 
+/**
+ * A finding with no condition stands for the group before one with a condition, so a warning never
+ * hides an error of the same API.
+ */
+function preferUnconditional(existing: Finding, other: Finding): Finding {
+  if (existing.condition === undefined || other.condition !== undefined) {
+    return existing;
+  }
+  const { location, otherLocations, exports } = existing;
+  return {
+    ...other,
+    otherLocations: [location, ...otherLocations],
+    ...(exports === undefined ? {} : { exports }),
+  };
+}
+
 /** Merges findings for the same API within one owner: a package, a file of the project's own code, or build output. */
 export function group(findings: readonly Finding[]): Finding[] {
   const groups = new Map<string, { finding: Finding; places: Set<string> }>();
@@ -33,13 +49,19 @@ export function group(findings: readonly Finding[]): Finding[] {
       groups.set(key, { finding: { ...finding, otherLocations: [] }, places: new Set([place]) });
       continue;
     }
+    mergeExports(existing.finding, finding);
+    const kept = preferUnconditional(existing.finding, finding);
+    if (kept !== existing.finding) {
+      existing.places.add(place);
+      existing.finding = kept;
+      continue;
+    }
     // Several uses in the output can map to one place (line and column) in the source. That place
     // counts once.
     if (!existing.places.has(place)) {
       existing.places.add(place);
       existing.finding.otherLocations.push(finding.location);
     }
-    mergeExports(existing.finding, finding);
   }
   return [...groups.values()].map(entry => entry.finding);
 }

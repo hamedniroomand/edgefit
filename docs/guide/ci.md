@@ -86,6 +86,8 @@ A finding in the base and one in the head are the same when they share the targe
 
 Versions and line numbers are ignored on purpose. A patch release of a dependency, or an unrelated edit above a line, does not make a finding show up as fixed and then new again.
 
+One change of level counts: an error that the base had only as a warning is new. A [warning about code that runs only in some cases](/guide/findings#code-that-runs-only-in-some-cases) can turn into an error with a new release of the package.
+
 ## Other CI systems
 
 The action is a thin wrapper around two commands you can run anywhere:

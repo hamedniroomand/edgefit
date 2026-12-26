@@ -27,8 +27,14 @@ export type UnreachedEntry = {
    * literal that is the value of the property `auth`.
    */
   options?: string[];
+  /**
+   * When the code runs, such as `a processor is a file path`, for a condition that is not an option
+   * name. A finding that matches is not guarded: it is a warning that says so. An entry has this or
+   * `options`, not both.
+   */
+  when?: string;
   target: TargetKey;
-  /** Why the code does not run on the target. */
+  /** Why the code does not run on the target, or with `when`, why it runs only then. */
   reason: string;
   /** Where the reason is stated. */
   source: string;
@@ -118,6 +124,19 @@ function validGuards(guards: unknown): boolean {
   );
 }
 
+/**
+ * `options` guards a finding until a project sets one, and `when` makes it a warning. Both on one
+ * entry would not say which of the two the finding is when no file sets an option.
+ */
+function checkWhen(where: string, { when, options }: UnreachedEntry): void {
+  if (when !== undefined && (typeof when !== 'string' || when.trim() === '')) {
+    invalidEntry('unreached.json', where, 'when must be a text that says when the code runs');
+  }
+  if (when !== undefined && options !== undefined) {
+    invalidEntry('unreached.json', where, 'an entry has `when` or `options`, not both');
+  }
+}
+
 function checkEntry(where: string, entry: UnreachedEntry): void {
   if (!hasText(entry) || entry.apis.length === 0) {
     invalidEntry('unreached.json', where, 'package, file, apis and reason are required');
@@ -136,6 +155,7 @@ function checkEntry(where: string, entry: UnreachedEntry): void {
       'guards must be a list of one or more paths from the package root, with no leading `/` and no `..` segment',
     );
   }
+  checkWhen(where, entry);
   if (!targetKeys.has(entry.target)) {
     invalidEntry('unreached.json', where, 'target must be a known target key');
   }

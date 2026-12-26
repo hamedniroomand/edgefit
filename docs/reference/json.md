@@ -128,6 +128,7 @@ edgefit check --format json | jq -e '.unusedIgnoreRules == null'
 | `buildOutput`    | `true \| undefined`     | Set when the code is in build output and edgefit gives it no file of the project, such as code with no sourcemap mapping, or code that the bundler wrote. It has no `package`, and reports show `build output` as its owner                                                                                                                                                                                |
 | `exports`        | `string[] \| undefined` | The exports of the checked package that reach this finding, when only some of them do. Set only by `edgefit package`, and by `check` with `byExport`                                                                                                                                                                                                                                                       |
 | `unreached`      | `object \| undefined`   | `{ reason, source }`, set on a `guarded` entry that [edgefit's data](/guide/findings#code-a-package-ships-and-the-target-does-not-run) says the target never runs                                                                                                                                                                                                                                          |
+| `condition`      | `object \| undefined`   | `{ when, reason, source }`, set on a `warning` in code that [edgefit's data](/guide/findings#code-that-runs-only-in-some-cases) says runs only in some cases. `detail` and `message` end with `(runs only when <when>)`                                                                                                                                                                                    |
 | `guarded`        | `true \| undefined`     | Set on entries of `guarded`                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## compare
@@ -147,7 +148,7 @@ edgefit check --format json | jq -e '.unusedIgnoreRules == null'
 }
 ```
 
-`skipped` is the same list as in the `check` report. Each value in `results` is a category or `supported`. A target that does not reach the API, or where the finding was ignored or turned off, is left out of `results`.
+`skipped` is the same list as in the `check` report. Each value in `results` is a category, `conditional` or `supported`. `conditional` means that every finding of the API on the target is a warning in code that [runs only in some cases](/guide/findings#code-that-runs-only-in-some-cases). A target that does not reach the API, or where the finding was ignored or turned off, is left out of `results`.
 
 ## package
 

@@ -160,6 +160,15 @@
           "required": ["reason", "source"],
           "properties": { "reason": { "type": "string" }, "source": { "type": "string" } }
         },
+        "condition": {
+          "type": "object",
+          "required": ["when", "reason", "source"],
+          "properties": {
+            "when": { "type": "string" },
+            "reason": { "type": "string" },
+            "source": { "type": "string" }
+          }
+        },
         "buildOutput": { "const": true }
       }
     },

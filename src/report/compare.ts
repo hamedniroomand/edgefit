@@ -4,7 +4,7 @@ import type { Category, Finding, TargetKey } from '@/types.ts';
 import { ownerName } from './summary.ts';
 
 /** A target's result for one API. A target that never reaches the API has no cell. */
-export type CompareCell = Category | 'supported';
+export type CompareCell = Category | 'conditional' | 'supported';
 
 export interface CompareRow {
   api: string;
@@ -21,11 +21,20 @@ export interface CompareOptions {
 }
 
 // When one API has several findings on a target, the worst one decides the cell.
-const severity: Category[] = ['unsupported', 'mocked', 'mismatch', 'web', 'unknown'];
+const severity: Exclude<CompareCell, 'supported'>[] = [
+  'unsupported',
+  'mocked',
+  'mismatch',
+  'conditional',
+  'web',
+  'unknown',
+];
 
 function cellFor(report: TargetReport, api: string): CompareCell | undefined {
   const categories = new Set(
-    report.findings.filter(finding => finding.api === api).map(finding => finding.category),
+    report.findings
+      .filter(finding => finding.api === api)
+      .map(finding => (finding.condition === undefined ? finding.category : 'conditional')),
   );
   const worst = severity.find(category => categories.has(category));
   if (worst !== undefined) {

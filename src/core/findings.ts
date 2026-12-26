@@ -1,7 +1,6 @@
 import { memberPath } from '@/data/compat-index.ts';
 import { findSuggestion } from '@/data/suggestions.ts';
 import type { SuggestionData } from '@/data/suggestions.ts';
-import { findUnreached } from '@/data/unreached.ts';
 import type { UnreachedEntry } from '@/data/unreached.ts';
 import type { Target } from '@/targets/index.ts';
 import type {
@@ -28,6 +27,7 @@ import {
   isOtherRuntime,
   isShadowedPolyfill,
 } from './target-branches.ts';
+import { fromEntry, unreachedFor } from './unreached-findings.ts';
 
 /** Re-exported so the check reads the shipped suggestions through the same module that applies them. */
 export { loadSuggestions } from '@/data/suggestions.ts';
@@ -105,6 +105,8 @@ function withoutRedundantModules(
       !findings.some(
         other =>
           other !== finding &&
+          // A warning about a member does not stand for an error about its module.
+          (other.condition === undefined || finding.condition !== undefined) &&
           other.location.file === finding.location.file &&
           other.category === finding.category &&
           (other.guarded !== true ||
@@ -137,27 +139,6 @@ function suggest(
     package: module.package?.name,
     target,
     ...(classification.globalScope === true ? { globalScope: true } : {}),
-  });
-}
-
-const noOptionsSet: ReadonlySet<string> = new Set();
-
-function unreachedFor(
-  module: ModuleUsages,
-  usage: Usage,
-  options: FindingOptions,
-): UnreachedEntry | undefined {
-  const version = module.package?.version;
-  if (options.unreached === undefined || module.package === undefined || version === undefined) {
-    return undefined;
-  }
-  return findUnreached(options.unreached, {
-    package: module.package.name,
-    version,
-    file: usage.location.file,
-    api: usage.display,
-    target: options.target.info.key,
-    optionsSet: options.optionsSet ?? noOptionsSet,
   });
 }
 
@@ -204,16 +185,20 @@ function toFinding(
     return undefined;
   }
   const target: TargetKey = options.target.info.key;
-  const unreached = unreachedFor(module, usage, options);
-  const guarded = isGuarded(usage, classification, options.target, unreached !== undefined);
+  const entry = unreachedFor(module, usage, options);
+  // An entry with `when` names code that does run, so it guards nothing.
+  const unreached = entry !== undefined && entry.when === undefined;
+  const guarded = isGuarded(usage, classification, options.target, unreached);
+  // A build that fails does so whether or not the code runs.
+  const matched = usage.breaksBuild === true ? undefined : entry;
+  const known = fromEntry(matched, level, classification.detail, guarded);
   const suggestion = guarded ? undefined : suggest(module, usage, classification, options);
   return {
     category: classification.category,
-    level,
     api: usage.display,
     target,
-    message: `${usage.display} ${classification.detail}`,
-    detail: classification.detail,
+    message: `${usage.display} ${known.detail}`,
+    ...known,
     package: module.package,
     location: usage.location,
     otherLocations: [],
@@ -225,9 +210,6 @@ function toFinding(
     // Code that only runs on another runtime is never reached, whatever it uses.
     ...(guarded ? { guarded: true as const } : {}),
     ...(usage.options === undefined ? {} : { options: usage.options }),
-    ...(unreached === undefined
-      ? {}
-      : { unreached: { reason: unreached.reason, source: unreached.source } }),
     ...(usage.exports === undefined ? {} : { exports: usage.exports }),
     ...(module.buildOutput === true ? { buildOutput: true as const } : {}),
   };

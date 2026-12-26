@@ -16,7 +16,7 @@ edgefit compare · entry src/index.ts
 API            workerd  bun  deno
 node:fs.watch  ✗        ✓    ✓
 
-✓ supported  ~ mismatch or mocked  ✗ unsupported  ! missing per Web API data  ? unknown  – not reached or ignored
+✓ supported  ~ mismatch, mocked or runs only in some cases  ✗ unsupported  ! missing per Web API data  ? unknown  – not reached or ignored
 
 1 error, 0 warnings
 ```

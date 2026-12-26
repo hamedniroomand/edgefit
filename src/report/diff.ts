@@ -26,17 +26,26 @@ function findingsOf(report: JsonReport): Finding[] {
   return report.targets.flatMap(target => target.findings);
 }
 
-/** Matches findings on target, category, API and owner, so version bumps and moved lines do not count. */
+/**
+ * Matches findings on target, category, API and owner, so version bumps and moved lines do not
+ * count. An error whose match in the base report is only a warning is new: a finding can be a
+ * warning because of where its code is, and lose that with a new release.
+ */
 export function diffReports(base: JsonReport, head: JsonReport): ReportDiff {
   const baseFindings = findingsOf(base);
   const headFindings = findingsOf(head);
   const baseKeys = new Set(baseFindings.map(finding => findingKey(finding)));
+  const baseErrors = new Set(
+    baseFindings.filter(finding => finding.level === 'error').map(finding => findingKey(finding)),
+  );
+  const isNew = (finding: Finding): boolean =>
+    !(finding.level === 'error' ? baseErrors : baseKeys).has(findingKey(finding));
   const headKeys = new Set(headFindings.map(finding => findingKey(finding)));
   return {
     targets: head.targets.map(target => target.key),
-    added: headFindings.filter(finding => !baseKeys.has(findingKey(finding))),
+    added: headFindings.filter(finding => isNew(finding)),
     fixed: baseFindings.filter(finding => !headKeys.has(findingKey(finding))),
-    unchanged: headFindings.filter(finding => baseKeys.has(findingKey(finding))),
+    unchanged: headFindings.filter(finding => !isNew(finding)),
     skipped: head.skipped,
   };
 }

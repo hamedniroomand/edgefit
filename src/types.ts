@@ -200,6 +200,11 @@ export interface Finding {
   /** Set on a guarded finding that edgefit's data says is not reached on the target, with why. */
   unreached?: { reason: string; source: string };
   /**
+   * Set on a warning in code that edgefit's data says runs only in some cases, with the case in
+   * `when`. `detail` and `message` name it too.
+   */
+  condition?: { when: string; reason: string; source: string };
+  /**
    * Set when the code is in build output and edgefit gives it no file of the project, such as the
    * code a bundler adds around your modules. It has no owner, and is not your code.
    */

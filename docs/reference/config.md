@@ -56,6 +56,8 @@ Each rule needs `package`, `api`, or both. `edgefit check` prints a note for a [
 | `web`         | `warning` |
 | `unknown`     | `warning` |
 
+A finding in code that [runs only in some cases](/guide/findings#code-that-runs-only-in-some-cases) is a warning also when its category has the level `error`. `off` hides it too.
+
 ## `workerd`
 
 | Field                | Type              | Default                                                       |
