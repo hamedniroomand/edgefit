@@ -4,13 +4,15 @@ import { isRuntimeGlobal } from '@/extract/kept-checks.ts';
 import type { Target } from '@/targets/index.ts';
 import type { Category, PassedKey, Suggestion, Usage } from '@/types.ts';
 
+import { classifyUrl } from './url-imports.ts';
+
 export interface Classification {
   category: Category;
   detail: string;
   source: string | undefined;
   /** The target lacks the API, so code that checks for it first never reaches it. */
   absent: boolean;
-  /** A change to a setting that makes this go away. The target is not added yet. */
+  /** A change to a setting or to the code that makes this go away. The target is not added yet. */
   suggestion?: Omit<Suggestion, 'target'>;
   /** The API fails because the call is in global scope. */
   globalScope?: true;
@@ -270,6 +272,9 @@ export function classify(usage: Usage, target: Target, own = false): Classificat
     }
     case 'file': {
       return classifyFile(usage, target);
+    }
+    case 'url': {
+      return classifyUrl(usage, target);
     }
     case 'native': {
       return target.loadsNativeAddons === true

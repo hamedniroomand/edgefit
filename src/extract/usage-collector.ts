@@ -1,6 +1,6 @@
 import type { Class, Node } from 'oxc-parser';
 
-import { displayApi, schemeOf } from '@/data/builtins.ts';
+import { displayApi } from '@/data/builtins.ts';
 import type { ApiRef, Location, PassedKey, Usage } from '@/types.ts';
 
 import type { ComputedKey } from './chain.ts';
@@ -17,7 +17,7 @@ import { codeOf, functionGuards } from './guarded-functions.ts';
 import type { LocalFunction } from './local-functions.ts';
 import { omitMainFunctions } from './main-only.ts';
 import { isBareGlobal, isPromiseApi, normalizeRef } from './refs.ts';
-import { addGuards, conditionsOf, GuardStack } from './usage-conditions.ts';
+import { addGuards, conditionsOf, GuardStack, loadUsage } from './usage-conditions.ts';
 import type { Guard, HeldGuards } from './usage-conditions.ts';
 
 export { moduleLoads } from './global-scope.ts';
@@ -100,11 +100,15 @@ export class UsageCollector {
   /** See `ExtractOptions.bundled` and `ExtractOptions.broken`. */
   public readonly bundled: ReadonlySet<string>;
   public readonly broken: ReadonlySet<string>;
+  /** See `ExtractOptions.urls` and `ExtractedModule.seenUrls`. */
+  public readonly urls: ReadonlyMap<string, string>;
+  public readonly seenUrls = new Set<string>();
   /** How many default values of a pattern are around the visit. A default may not be used. */
   public defaults = 0;
   /** Specifiers that resolve to a native addon. */
   readonly #nativeSpecifiers: ReadonlyMap<string, string>;
   readonly #file: string;
+  readonly #source: string;
   readonly #lineStarts: number[] = [0];
 
   public constructor(
@@ -121,6 +125,7 @@ export class UsageCollector {
         | 'loadOnlyGlobals'
         | 'bundled'
         | 'broken'
+        | 'urls'
       >
     > & { globalScope?: GlobalScopeData } = {},
   ) {
@@ -130,8 +135,10 @@ export class UsageCollector {
     this.loadOnlyGlobals = imported.loadOnlyGlobals ?? new Set();
     this.bundled = imported.bundled ?? new Set();
     this.broken = imported.broken ?? new Set();
+    this.urls = imported.urls ?? new Map();
     this.#globalScope = imported.globalScope;
     this.#file = file;
+    this.#source = source;
     this.#nativeSpecifiers = nativeSpecifiers;
     this.lazyNodeImports = lazyNodeImports;
     for (let index = source.indexOf('\n'); index !== -1; index = source.indexOf('\n', index + 1)) {
@@ -248,24 +255,14 @@ export class UsageCollector {
     }
   }
 
-  /** Records a load of a native addon or of a module that only some runtimes have. */
-  public load(specifier: string, offset: number): void {
-    const addon = this.#nativeSpecifiers.get(specifier);
-    const runtime = schemeOf(specifier) !== undefined && !this.bundled.has(specifier);
-    if (this.guards.dead() || (addon === undefined && !runtime)) {
-      return;
-    }
+  /** Records a load of a native addon, of a module from a URL, or of one that only some runtimes have. */
+  public load(specifier: string, offset: number, onDemand = false): void {
+    const usage = loadUsage(this, specifier, this.#nativeSpecifiers.get(specifier), onDemand);
+    if (usage === undefined) return;
     this.offsets.push(offset);
-    this.usages.push({
-      kind: addon === undefined ? 'module' : 'native',
-      api: undefined,
-      display: addon === undefined ? specifier : `native addon ${addon}`,
-      location: this.location(offset),
-      // A `try` that catches the error of a missing module guards the load.
-      ...(this.guards.isCaught() ? { guarded: true as const } : {}),
-      ...(this.broken.has(specifier) ? { breaksBuild: true as const } : {}),
-      ...conditionsOf(this.guards),
-    });
+    // A URL is located at its first character, inside the quotes, as an unread import is.
+    const inQuotes = usage.kind === 'url' && `'"\``.includes(this.#source[offset] ?? ' ');
+    this.usages.push({ ...usage, location: this.location(inQuotes ? offset + 1 : offset) });
   }
 
   /** Records an access edgefit cannot follow statically. */

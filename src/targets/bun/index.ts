@@ -26,6 +26,7 @@ export function createBunTarget(root: string, options: BunOptions = {}): Target 
     },
     runtimes: ['bun'],
     runtimeSchemes: ['bun'],
+    urlImportError: '"Could not read"',
     resolvePlatform: 'node',
     nodeEnv: undefined,
     loadsNativeAddons: true,
