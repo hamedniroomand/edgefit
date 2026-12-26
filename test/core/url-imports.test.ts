@@ -90,7 +90,10 @@ describe('a module from a URL', () => {
     const [rejects] = findingsOf(await run({ 'main.ts': loads['dynamic at load'] }, 'workerd'));
 
     expect(stops?.message).toBe(
-      `${url} is a module from a URL, which does not load on Cloudflare Workers: the code does not start ("No such module"). Install the package from npm, or copy the file into the project and import it by its path`,
+      `${url} is a module from a URL, which does not load on Cloudflare Workers: the code does not start ("No such module")`,
+    );
+    expect(stops?.suggestion?.text).toBe(
+      'Install the package from npm, or copy the file into the project and import it by its path.',
     );
     expect(rejects?.message).toContain('the `import()` fails');
   });

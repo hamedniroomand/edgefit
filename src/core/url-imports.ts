@@ -27,6 +27,12 @@ export function urlSpecifiers(
   );
 }
 
+const replaceUrl: Classification['suggestion'] = {
+  kind: 'change',
+  text: 'Install the package from npm, or copy the file into the project and import it by its path.',
+  source: 'https://edgefit.kitdev.space/guide/limitations#jsr-packages-and-modules-from-a-url',
+};
+
 /** A load fails on a target that does not load modules from a URL. The others load what is not read. */
 export function classifyUrl(usage: Usage, target: Target): Classification {
   const error = target.urlImportError;
@@ -37,8 +43,9 @@ export function classifyUrl(usage: Usage, target: Target): Classification {
   const fails = usage.onDemand === true ? 'the `import()` fails' : 'the code does not start';
   return {
     category: 'unsupported',
-    detail: `is a module from a URL, which does not load on ${target.info.platform}: ${fails} (${error}). Install the package from npm, or copy the file into the project and import it by its path`,
+    detail: `is a module from a URL, which does not load on ${target.info.platform}: ${fails} (${error})`,
     source: undefined,
     absent: true,
+    suggestion: replaceUrl,
   };
 }

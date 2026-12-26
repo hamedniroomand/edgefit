@@ -12,7 +12,7 @@ export interface Classification {
   source: string | undefined;
   /** The target lacks the API, so code that checks for it first never reaches it. */
   absent: boolean;
-  /** A change to a setting that makes this go away. The target is not added yet. */
+  /** A change to a setting or to the code that makes this go away. The target is not added yet. */
   suggestion?: Omit<Suggestion, 'target'>;
   /** The API fails because the call is in global scope. */
   globalScope?: true;
