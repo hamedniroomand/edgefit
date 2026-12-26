@@ -15,7 +15,7 @@ import {
   followStrings,
   sharedMethods,
 } from './string-imports.ts';
-import { uncheckedImports } from './unchecked-imports.ts';
+import { uncheckedImports, urlSpecifiers } from './unchecked-imports.ts';
 
 export function toPosix(file: string): string {
   return file.split(path.sep).join('/');
@@ -114,6 +114,7 @@ function extractOne(
     nodeEnv: options.nodeEnv,
     define: options.define,
     aliased: new Set(module.aliased),
+    urls: urlSpecifiers(module.externals, module.written),
     nativeSpecifiers: native.specifiers(file, module),
     importedModules,
     importedStrings,
@@ -131,6 +132,7 @@ function uncheckedOf(
   source: string,
   module: GraphModule,
   options: ScanOptions,
+  seenUrls: ReadonlySet<string> | undefined,
 ): Usage[] {
   return uncheckedImports(
     toPosix(file),
@@ -139,6 +141,7 @@ function uncheckedOf(
     peers(module, options),
     module.missingRequires,
     module.written,
+    seenUrls,
   );
 }
 
@@ -213,7 +216,7 @@ export function extractScripts(
         dropFollowed(second, aliases?.followed.get(file)),
         native.covers(file),
       ),
-      unchecked: uncheckedOf(file, source, module, options),
+      unchecked: uncheckedOf(file, source, module, options, second.seenUrls),
     };
   });
 }

@@ -1,12 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { readPackageJson } from '@/targets/entry-sources.ts';
 
+import { findNextConfigs } from './next-config.ts';
 import { edgeRuntimes, readRouteSettings } from './runtime-config.ts';
 import type { RouteSettings } from './runtime-config.ts';
-
-const nextConfigs = ['js', 'mjs', 'cjs', 'ts', 'mts'].map(extension => `next.config.${extension}`);
 
 const dependencyFields = [
   'dependencies',
@@ -33,7 +32,7 @@ function isNextProject(root: string, { importsNext }: RouteSettings): boolean {
   return (
     importsNext ||
     dependencyFields.some(field => hasKey(manifest?.[field], 'next')) ||
-    nextConfigs.some(name => existsSync(path.join(root, name)))
+    findNextConfigs(root).length > 0
   );
 }
 

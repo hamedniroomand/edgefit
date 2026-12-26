@@ -34,3 +34,27 @@ export function typeOnlyImports(body: readonly Node[]): Set<string> {
   }
   return new Set([...imported].filter(name => !used.has(name)));
 }
+
+/**
+ * The specifiers of the imports and re-exports that hold only types, so the compiler removes the
+ * whole line. `dropped` is what `typeOnlyImports` gives.
+ */
+export function typeOnlySources(body: readonly Node[], dropped: ReadonlySet<string>): string[] {
+  return body.flatMap(statement => {
+    if (statement.type === 'ImportDeclaration') {
+      const only = statement.specifiers.every(
+        item =>
+          (item.type === 'ImportSpecifier' && item.importKind === 'type') ||
+          dropped.has(item.local.name),
+      );
+      const removed = statement.importKind === 'type' || (statement.specifiers.length > 0 && only);
+      return removed ? [statement.source.value] : [];
+    }
+    if (statement.type !== 'ExportNamedDeclaration' || statement.source === null) {
+      return [];
+    }
+    const only = statement.specifiers.every(item => item.exportKind === 'type');
+    const removed = statement.exportKind === 'type' || (statement.specifiers.length > 0 && only);
+    return removed ? [statement.source.value] : [];
+  });
+}
