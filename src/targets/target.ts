@@ -29,6 +29,11 @@ export interface Target {
    * runs. A runtime check does not protect such a load.
    */
   readonly failsBuildOnMissing?: boolean | undefined;
+  /**
+   * The error of the runtime for a module from a URL, which it was seen not to load. Left out, the
+   * runtime loads one, or that is not known.
+   */
+  readonly urlImportError?: string | undefined;
   /** How packages are resolved: `browser` applies `browser` fields, `node` does not. */
   readonly resolvePlatform: 'browser' | 'node';
   /** esbuild plugins for specifiers only this target understands, such as Deno's `npm:`. */

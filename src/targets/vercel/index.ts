@@ -7,6 +7,7 @@ import type { Target } from '@/targets/target.ts';
 import type { ApiRef } from '@/types.ts';
 
 import { findVercelSources } from './entries.ts';
+import { bundlesUrls } from './next-config.ts';
 
 // Next.js resolves Edge code with `edge-light` and `browser`, then `import` and `default`
 // (crates/next-core/src/next_edge/context.rs); `@vercel/node`'s dev server does the same with
@@ -87,6 +88,7 @@ export function createVercelEdgeTarget(root: string): Target {
     },
     runtimes: ['vercel-edge'],
     runtimeSchemes: [],
+    urlImportError: bundlesUrls(root) ? undefined : '"Native module not found"',
     resolvePlatform: 'browser',
     // An Edge function holds its bundle, without the other files of its packages.
     hasPackageFiles: false,

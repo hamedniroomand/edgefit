@@ -3,7 +3,8 @@ import path from 'node:path';
 
 import { globFiles } from '@/targets/glob-files.ts';
 
-import { readRuntimeSetting } from './runtime-config.ts';
+import { skippedMiddleware } from './middleware.ts';
+import { edgeRuntimes, readRuntimeSetting } from './runtime-config.ts';
 
 const middlewareNames = ['middleware', 'src/middleware'].flatMap(base =>
   ['ts', 'js', 'mts', 'mjs'].map(extension => `${base}.${extension}`),
@@ -11,7 +12,6 @@ const middlewareNames = ['middleware', 'src/middleware'].flatMap(base =>
 
 const middlewareLabel = 'middleware.{ts,js,mts,mjs}';
 
-/** Routing Middleware runs on the edge runtime by default, so its file is the natural entry. */
 function findMiddleware(root: string): string | undefined {
   return middlewareNames.find(name => existsSync(path.join(root, name)));
 }
@@ -24,7 +24,6 @@ const routePatterns = ['', 'src/'].flatMap(base => [
 ]);
 const routesLabel =
   "api/**, pages/api/** and app/**/route.* (also under src/) that set runtime 'edge'";
-const edgeRuntimes = new Set(['edge', 'experimental-edge']);
 
 /** Route files run on Node.js unless they pick the Edge runtime, so only those that do are entries. */
 function findEdgeRoutes(root: string): string[] {
@@ -42,20 +41,18 @@ export interface Entry {
 }
 
 /**
- * The middleware file, unless it picks the Node.js runtime for itself (`config.runtime`), which
- * Next.js 15.5 allows: the Edge runtime does not run it, so checking it would be all false errors.
+ * The middleware file, unless it does not run on the Edge runtime (see `skippedMiddleware`).
  * Edge routes come with it, since Vercel deploys each one as its own function.
  */
 export function findVercelSources(root: string): Entry {
   const middleware = findMiddleware(root);
   const routes = findEdgeRoutes(root);
-  if (middleware !== undefined && readRuntimeSetting(path.join(root, middleware)) === 'nodejs') {
+  const skipped = middleware === undefined ? undefined : skippedMiddleware(root, middleware);
+  if (skipped !== undefined) {
     return {
       entries: routes,
-      label: `${middlewareLabel} (skipped: ${middleware} sets runtime 'nodejs', so the Edge runtime does not run it), ${routesLabel}`,
-      notes: [
-        `${middleware} sets runtime 'nodejs', so it does not run on Vercel's Edge runtime. The vercel-edge target does not apply to it.`,
-      ],
+      label: `${middlewareLabel} (skipped: ${skipped.reason}), ${routesLabel}`,
+      notes: [skipped.note],
     };
   }
   return {

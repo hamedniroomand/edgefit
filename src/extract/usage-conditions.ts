@@ -1,4 +1,5 @@
 /** What the guards around a usage say about when it runs, as the fields of the usage. */
+import { schemeOf } from '@/data/builtins.ts';
 import type {
   ApiRef,
   CheckCondition,
@@ -9,6 +10,7 @@ import type {
 } from '@/types.ts';
 
 import type { GuardStack } from './guard-stack.ts';
+import type { UsageCollector } from './usage-collector.ts';
 
 export { GuardStack } from './guard-stack.ts';
 export type { Guard, HeldGuards } from './guard-stack.ts';
@@ -86,4 +88,35 @@ export function annotate(
   if (undefinedWithout !== undefined) {
     usage.undefinedWithout = undefinedWithout;
   }
+}
+
+/**
+ * The usage of a load of a native addon, of a module from a URL, or of one that only some runtimes
+ * have, without its location. `undefined` for any other load, and for one in code that never runs.
+ */
+export function loadUsage(
+  collector: UsageCollector,
+  specifier: string,
+  addon: string | undefined,
+  onDemand: boolean,
+): Omit<Usage, 'location'> | undefined {
+  const url = collector.urls.get(specifier);
+  // Seen also where the code never runs, so that it is not reported as a load that was not found.
+  if (url !== undefined) collector.seenUrls.add(url);
+  const runtime = schemeOf(specifier) !== undefined && !collector.bundled.has(specifier);
+  const { guards } = collector;
+  if (guards.dead() || (addon === undefined && !runtime && url === undefined)) {
+    return undefined;
+  }
+  const module = addon === undefined ? specifier : `native addon ${addon}`;
+  return {
+    kind: url === undefined ? (addon === undefined ? 'module' : 'native') : 'url',
+    api: undefined,
+    display: url ?? module,
+    ...(onDemand ? { onDemand: true as const } : {}),
+    // A `try` that catches the error of a missing module guards the load.
+    ...(guards.isCaught() ? { guarded: true as const } : {}),
+    ...(collector.broken.has(specifier) ? { breaksBuild: true as const } : {}),
+    ...conditionsOf(guards),
+  };
 }
