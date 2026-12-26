@@ -164,7 +164,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.2" },
+      "versions": { "min": "4.0.2", "max": "4.3.0" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -173,7 +173,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.2" },
+      "versions": { "min": "4.0.2", "max": "4.3.0" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -182,7 +182,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.2" },
+      "versions": { "min": "4.0.2", "max": "4.3.0" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -191,7 +191,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.2.2" },
+      "versions": { "min": "4.0.2", "max": "4.3.0" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -200,57 +200,58 @@
     },
     {
       "package": "nodemailer",
-      "versions": { "min": "10.0.13", "max": "10.6.1" },
+      "versions": { "min": "10.0.13", "max": "11.4.0" },
       "file": "dist/esm/sendmail-transport/index.js",
       "guards": ["dist/esm/nodemailer.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
       "options": ["sendmail"],
       "target": "workerd",
       "reason": "Runs only with the sendmail transport, which starts a local `sendmail` binary. A Worker sends mail with the SMTP transport.",
-      "source": "https://github.com/nodemailer/nodemailer/blob/v10.2.0/src/sendmail-transport/index.ts#L150"
+      "source": "https://github.com/nodemailer/nodemailer/blob/v11.4.0/src/sendmail-transport/index.ts#L153"
     },
     {
       "package": "nodemailer",
-      "versions": { "min": "10.0.13", "max": "10.6.1" },
+      "versions": { "min": "10.0.13", "max": "11.4.0" },
       "file": "dist/cjs/sendmail-transport/index.js",
       "guards": ["dist/cjs/nodemailer.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
       "options": ["sendmail"],
       "target": "workerd",
       "reason": "Runs only with the sendmail transport, which starts a local `sendmail` binary. A Worker sends mail with the SMTP transport.",
-      "source": "https://github.com/nodemailer/nodemailer/blob/v10.2.0/src/sendmail-transport/index.ts#L150"
+      "source": "https://github.com/nodemailer/nodemailer/blob/v11.4.0/src/sendmail-transport/index.ts#L153"
     },
     {
       "package": "mongodb",
-      "versions": { "min": "7.6.0", "max": "7.10.0" },
+      "versions": { "min": "7.6.0", "max": "8.0.0" },
       "file": "lib/client-side-encryption/mongocryptd_manager.js",
       "guards": ["lib/client-side-encryption/auto_encrypter.js", "lib/connection_string.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
+      "options": ["autoEncryption"],
       "target": "workerd",
-      "reason": "Runs only in `MongocryptdManager.spawn()`, which starts a local `mongocryptd` process for automatic encryption. A driver without automatic encryption does not call it.",
-      "source": "https://github.com/mongodb/node-mongodb-native/blob/v7.9.1/src/client-side-encryption/mongocryptd_manager.ts#L53"
+      "reason": "Runs only in `MongocryptdManager.spawn()`, which starts a local `mongocryptd` process for automatic encryption. A client makes the object that calls it only with the `autoEncryption` option.",
+      "source": "https://github.com/mongodb/node-mongodb-native/blob/v8.0.0/src/client-side-encryption/mongocryptd_manager.ts#L53"
     },
     {
       "package": "@supabase/auth-js",
-      "versions": { "min": "2.117.2", "max": "2.119.2" },
+      "versions": { "min": "2.117.2", "max": "2.121.0" },
       "file": "dist/module/lib/locks.js",
       "guards": ["dist/module/GoTrueClient.js"],
       "apis": ["navigator.locks.request"],
       "options": ["auth.lock"],
       "target": "workerd",
       "reason": "Runs only when a project passes `navigatorLock` as the deprecated `lock` option. The client coordinates session refreshes without a lock by default and does not use `navigator.locks`.",
-      "source": "https://github.com/supabase/supabase-js/blob/v2.119.2/packages/core/auth-js/src/GoTrueClient.ts#L465"
+      "source": "https://github.com/supabase/supabase-js/blob/v2.121.0/packages/core/auth-js/src/GoTrueClient.ts#L465"
     },
     {
       "package": "@supabase/auth-js",
-      "versions": { "min": "2.117.2", "max": "2.119.2" },
+      "versions": { "min": "2.117.2", "max": "2.121.0" },
       "file": "dist/module/lib/locks.js",
       "guards": ["dist/module/GoTrueClient.js"],
       "apis": ["navigator.locks.request"],
       "options": ["auth.lock"],
       "target": "bun",
       "reason": "Runs only when a project passes `navigatorLock` as the deprecated `lock` option. The client coordinates session refreshes without a lock by default and does not use `navigator.locks`.",
-      "source": "https://github.com/supabase/supabase-js/blob/v2.119.2/packages/core/auth-js/src/GoTrueClient.ts#L465"
+      "source": "https://github.com/supabase/supabase-js/blob/v2.121.0/packages/core/auth-js/src/GoTrueClient.ts#L465"
     },
     {
       "package": "@supabase/realtime-js",
@@ -283,35 +284,36 @@
     },
     {
       "package": "postgres",
-      "versions": { "min": "4.0.0", "max": "4.1.1" },
+      "versions": { "min": "4.0.0", "max": "4.4.0" },
       "file": "src/socket.js",
       "guards": ["src/cf.js", "src/startup.js"],
       "apis": ["node:tls.connect"],
+      "options": ["sslnegotiation"],
       "target": "workerd",
-      "reason": "The `workerd` export condition gives `src/cf.js`, which always passes its own `socket` option. It opens the connection with `cloudflare:sockets` and upgrades it with `startTls`, so `connect` in `src/socket.js` never runs. Its stream is `negotiated`, so `negotiate` in `src/startup.js` returns before it calls `upgrade`.",
-      "source": "https://github.com/porsager/postgres/blob/v4.1.1/src/cf.js#L8-L12"
+      "reason": "The `workerd` export condition gives `src/cf.js`, which always passes its own `socket` option. It opens the connection with `cloudflare:sockets` and upgrades it with `startTls`, so `connect` in `src/socket.js` never runs. Its stream is `negotiated`, so `negotiate` in `src/startup.js` returns before it calls `upgrade`. A project that sets `sslnegotiation` gets the finding, because `src/cf.js` throws for `direct`: Workers sockets have no ALPN. A value set only in a connection URL is not seen.",
+      "source": "https://github.com/porsager/postgres/blob/v4.4.0/src/cf.js#L8-L20"
     },
     {
       "package": "mysql2",
-      "versions": { "min": "3.20.0", "max": "3.24.6" },
+      "versions": { "min": "3.20.0", "max": "3.27.0" },
       "file": "lib/base/connection.js",
       "guards": ["lib/commands/client_handshake.js"],
       "apis": ["node:tls.connect"],
       "options": ["ssl"],
       "target": "workerd",
       "reason": "Runs only when a project sets the `ssl` option. The handshake then calls `startTLS`, which opens the TLS connection. A connection without `ssl` stays on the plain socket. An `ssl` set only in a connection URI is not seen.",
-      "source": "https://github.com/sidorares/node-mysql2/blob/v3.24.6/lib/commands/client_handshake.js#L306-L318"
+      "source": "https://github.com/sidorares/node-mysql2/blob/v3.27.0/lib/commands/client_handshake.js#L351-L363"
     },
     {
       "package": "got",
-      "versions": { "min": "16.1.0", "max": "16.2.0" },
+      "versions": { "min": "16.1.0", "max": "16.3.2" },
       "file": "dist/source/core/utils/http2-client.js",
       "guards": ["dist/source/core/options.js"],
       "apis": ["node:tls.connect"],
       "options": ["http2"],
       "target": "workerd",
       "reason": "Runs only when a project sets the `http2` option, which is off by default. `got` then opens the TLS connection itself, in its HTTP/2 client. With an `h2session`, `got` uses the session of the project and opens no connection.",
-      "source": "https://github.com/sindresorhus/got/blob/v16.2.0/source/core/options.ts#L3779-L3781"
+      "source": "https://github.com/sindresorhus/got/blob/v16.3.2/source/core/options.ts#L3950-L3952"
     },
     {
       "package": "puppeteer-core",

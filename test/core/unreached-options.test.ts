@@ -73,6 +73,26 @@ describe(
   },
 );
 
+describe('an option of mongodb or of postgres', { timeout: packageFlowTimeout }, () => {
+  it.each([
+    ['with-auto-encryption.mjs', 'node:child_process.spawn'],
+    ['with-sslnegotiation.mjs', 'node:tls.connect'],
+  ])('is an error when %s sets the option of mongodb or postgres', async (entry, api) => {
+    const report = await run(entry);
+    expect(report.findings.filter(finding => finding.level === 'error')).toMatchObject([{ api }]);
+  });
+
+  it.each([
+    ['without-auto-encryption.mjs', 'node:child_process.spawn'],
+    ['without-sslnegotiation.mjs', 'node:tls.connect'],
+  ])('stays hidden when %s does not set it', async (entry, api) => {
+    const report = await run(entry);
+    expect(report.findings).toEqual([]);
+    expect(apis(report.guarded)).toContain(api);
+    expect(report.guarded[0]?.unreached).toBeDefined();
+  });
+});
+
 /**
  * The Nitro fixture with its lock package renamed to the file of the HTTP/2 client of `got`, a call of
  * `tls.connect` in place of the lock call, and a chunk that sets `http2`.
