@@ -68,8 +68,11 @@ export interface Usage {
    * `mocked` marks a polyfill the build injected in place of the API, found through sourcemaps.
    * `file` marks a read of a file that the package ships, such as `fs.readFileSync(__dirname + '/x')`.
    * `module` is a load of a module that only some runtimes have, such as `bun:sqlite`.
+   * `url` is a load of a module from a URL.
    */
-  kind: 'api' | 'dynamic' | 'mocked' | 'native' | 'file' | 'module';
+  kind: 'api' | 'dynamic' | 'mocked' | 'native' | 'file' | 'module' | 'url';
+  /** Set for a `module` or `url` load that `import()` makes, so it fails only when it runs. */
+  onDemand?: true;
   /** The API used. For dynamic usages this is the closest API edgefit could see, if any. */
   api: ApiRef | undefined;
   /** Human-readable name of what was used, e.g. `node:fs.watch` or `require(<expression>)`. */

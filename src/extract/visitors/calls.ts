@@ -38,7 +38,8 @@ function recordMissing(
     ? 'ERR_UNKNOWN_BUILTIN_MODULE'
     : missingFileCodes[kind];
   const { guards } = context.collector;
-  if (!guards.missingCode(code)) {
+  // The error of a load from a URL has no such code, so a `catch` that checks for one rethrows it.
+  if (context.collector.urls.has(specifier) || !guards.missingCode(code)) {
     record();
     return;
   }
@@ -165,10 +166,10 @@ function recordImport(specifier: string, offset: number, context: VisitContext):
   const record = (): void => {
     if (handled) {
       context.collector.guards.caught(() => {
-        context.collector.load(specifier, offset);
+        context.collector.load(specifier, offset, true);
       });
     } else {
-      context.collector.load(specifier, offset);
+      context.collector.load(specifier, offset, true);
     }
     if (module !== undefined) {
       context.useRef(moduleRef(module), offset);

@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { staleNote } from '@/built/stale.ts';
 import { readVercelOutput } from '@/built/vercel-output.ts';
 import type { LookupResult } from '@/data/dump.ts';
@@ -63,6 +66,14 @@ function vercelEntries(
   );
 }
 
+/** With `experimental.urlImports`, Next.js bundles a module from a URL, so the import can work. */
+function bundlesUrls(root: string): boolean {
+  return ['js', 'mjs', 'cjs', 'ts', 'mts'].some(extension => {
+    const file = path.join(root, `next.config.${extension}`);
+    return existsSync(file) && readFileSync(file, 'utf8').includes('urlImports');
+  });
+}
+
 export function createVercelEdgeTarget(root: string): Target {
   const { index, matrixSource, description, globals } = loadTargetData('vercel-edge');
   const docsDate = matrixSource.versions['vercel-edge'] ?? 'unknown';
@@ -87,6 +98,7 @@ export function createVercelEdgeTarget(root: string): Target {
     },
     runtimes: ['vercel-edge'],
     runtimeSchemes: [],
+    urlImportError: bundlesUrls(root) ? undefined : '"Native module not found"',
     resolvePlatform: 'browser',
     // An Edge function holds its bundle, without the other files of its packages.
     hasPackageFiles: false,

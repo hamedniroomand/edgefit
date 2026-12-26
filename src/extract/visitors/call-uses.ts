@@ -119,7 +119,7 @@ export function recordCallUses(node: NodeOf<'CallExpression'>, context: VisitCon
  * the chain. ponytail: Node.js modules do not read a handler yet.
  */
 export function handlesRejection(specifier: string, context: VisitContext): boolean {
-  if (schemeOf(specifier) === undefined) {
+  if (schemeOf(specifier) === undefined && !context.collector.urls.has(specifier)) {
     return false;
   }
   let value: Node | undefined = context.collector.stack.at(-1);

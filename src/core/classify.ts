@@ -4,6 +4,8 @@ import { isRuntimeGlobal } from '@/extract/kept-checks.ts';
 import type { Target } from '@/targets/index.ts';
 import type { Category, PassedKey, Suggestion, Usage } from '@/types.ts';
 
+import { classifyUrl } from './url-imports.ts';
+
 export interface Classification {
   category: Category;
   detail: string;
@@ -270,6 +272,9 @@ export function classify(usage: Usage, target: Target, own = false): Classificat
     }
     case 'file': {
       return classifyFile(usage, target);
+    }
+    case 'url': {
+      return classifyUrl(usage, target);
     }
     case 'native': {
       return target.loadsNativeAddons === true

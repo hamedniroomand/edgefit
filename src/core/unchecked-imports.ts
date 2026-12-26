@@ -4,6 +4,10 @@ import { moduleName } from '@/resolve/optional-peers.ts';
 import { jsrSpecifier } from '@/targets/deno/import-map.ts';
 import type { Usage } from '@/types.ts';
 
+import { isUrl, unreadUrlReason } from './url-imports.ts';
+
+export { urlSpecifiers } from './url-imports.ts';
+
 /**
  * Where the file imports a package. The metafile has no import locations. An import map key can be
  * a short word, so it only counts in quotes.
@@ -15,8 +19,8 @@ function importOffset(source: string, specifier: string, key = specifier): numbe
 }
 
 /**
- * `jsr:` packages and modules from a URL, which are kept out of the graph, and optional peer
- * dependencies that are not installed, as unknown usages.
+ * `jsr:` packages, which are kept out of the graph, and optional peer dependencies that are not
+ * installed, as unknown usages. So is a module from a URL whose load the extraction did not see.
  */
 export function uncheckedImports(
   file: string,
@@ -25,6 +29,7 @@ export function uncheckedImports(
   missingPeers: readonly string[] = [],
   missingRequires: readonly string[] = [],
   written: ReadonlyMap<string, string> = new Map(),
+  seenUrls: ReadonlySet<string> = new Set(),
 ): Usage[] {
   const collector = new UsageCollector(file, source);
   for (const specifier of externals) {
@@ -33,12 +38,12 @@ export function uncheckedImports(
       const offset = importOffset(source, specifier, written.get(specifier));
       const reason = `jsr:${name} is not read, because edgefit does not read the Deno cache or the vendor directory`;
       collector.dynamic(undefined, specifier, reason, offset);
-    } else if (/^https?:\/\//u.test(specifier)) {
-      const reason = 'a module from a URL is not read, so what it uses is not checked';
+    } else if (isUrl(specifier) && !seenUrls.has(specifier)) {
+      // No load of it was found in the code, so it is not known how the file loads it.
       collector.dynamic(
         undefined,
         specifier,
-        reason,
+        unreadUrlReason,
         importOffset(source, specifier, written.get(specifier)),
       );
     }
