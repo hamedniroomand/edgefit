@@ -17,20 +17,12 @@ import { codeOf, functionGuards } from './guarded-functions.ts';
 import type { LocalFunction } from './local-functions.ts';
 import { omitMainFunctions } from './main-only.ts';
 import { isBareGlobal, isPromiseApi, normalizeRef } from './refs.ts';
-import { addGuards, conditionsOf, GuardStack } from './usage-conditions.ts';
+import { addGuards, addPassedKeys, conditionsOf, GuardStack } from './usage-conditions.ts';
 import type { Guard, HeldGuards } from './usage-conditions.ts';
 
 export { moduleLoads } from './global-scope.ts';
+export { annotate } from './usage-conditions.ts';
 export type { GlobalScopeData } from './global-scope.ts';
-
-/** Adds the keys of a call to its usage. A name imported once may be called more than once. */
-export function addPassedKeys(usage: Usage, keys: readonly PassedKey[]): void {
-  const all = [...(usage.passedKeys ?? []), ...keys];
-  usage.passedKeys = all.filter(
-    (passed, index) =>
-      all.findIndex(other => other.key === passed.key && other.value === passed.value) === index,
-  );
-}
 
 export class UsageCollector {
   public readonly omitMainFunctions = (

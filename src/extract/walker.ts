@@ -34,7 +34,7 @@ import {
 } from './refs.ts';
 import { createScope } from './scope.ts';
 import type { Scope } from './scope.ts';
-import { addPassedKeys } from './usage-collector.ts';
+import { annotate } from './usage-collector.ts';
 import type { UsageCollector } from './usage-collector.ts';
 import { visitorFor } from './visitors/index.ts';
 import { visitPattern } from './visitors/patterns.ts';
@@ -274,12 +274,10 @@ export class Walker implements VisitContext {
       const safe = isSafeRead(chain.ref, node, parent, this.#outer(node), this.#scope);
       const read = safe ? [apiGuard(chain.ref)] : [];
       const optional = optionalGlobalGuards(node, parent, this.#outer(node), this);
-      this.collector.guards.within([...read, ...optional], () => {
+      this.collector.guards.within([...read, ...optional.guards], () => {
         const awaited = parent !== undefined && isAwaitedCall(node, parent, this.#outer(node));
         const usage = this.collector.api(chain.ref, chain.offset, awaited, undefined, call);
-        if (usage !== undefined && keys !== undefined) {
-          addPassedKeys(usage, keys);
-        }
+        annotate(usage, keys, optional.givesUndefined);
       });
     } else {
       this.collector.calledName(chain.ref, chain.offset, call, keys);

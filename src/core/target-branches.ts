@@ -42,6 +42,17 @@ function targetHas(target: Target, name: string): boolean | undefined {
   return target.hasGlobal(name) && result.status !== 'uncovered' ? true : undefined;
 }
 
+/**
+ * What to say of a use behind a `?.` after a global that `target` lacks: it does not run, and the
+ * expression gives `undefined`. `undefined` for every other use.
+ */
+export function undefinedDetail(usage: Usage, target: Target): string | undefined {
+  const name = usage.undefinedWithout;
+  return name !== undefined && targetHas(target, name) === false
+    ? `does not run: \`${name}\` is missing on ${target.info.key}, so this expression gives \`undefined\``
+    : undefined;
+}
+
 /** Whether the global checks around a usage rule out what the target has, so the code never runs on it. */
 export const isOtherGlobal = (usage: Usage, target: Target): boolean =>
   usage.globals?.some(({ name, present }) => targetHas(target, name) === !present) ?? false;
