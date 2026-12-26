@@ -80,10 +80,10 @@ describe('diff of a warning and an error of one API', () => {
     expect(diffFails(diff, 'new-errors')).toBe(true);
   });
 
-  it('keeps an error that becomes a warning unchanged', () => {
+  it('reports an error that becomes a warning as fixed, with a new warning', () => {
     const diff = diffReports(report(error), report(fork));
-    expect(diff.added).toEqual([]);
-    expect(diff.fixed).toEqual([]);
+    expect(diff.added.map(finding => finding.level)).toEqual(['warning']);
+    expect(diff.fixed.map(finding => finding.level)).toEqual(['error']);
     expect(diffFails(diff, 'errors')).toBe(false);
   });
 });

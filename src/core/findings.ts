@@ -16,7 +16,7 @@ import type {
 
 import { classify, dependsOnOptions } from './classify.ts';
 import type { Classification } from './classify.ts';
-import { group } from './finding-groups.ts';
+import { formOf, group } from './finding-groups.ts';
 import { dropIgnored, noteMatches } from './ignore-rules.ts';
 import type { RuleMatches } from './ignore-rules.ts';
 import {
@@ -26,6 +26,7 @@ import {
   isOtherGlobal,
   isOtherRuntime,
   isShadowedPolyfill,
+  undefinedDetail,
 } from './target-branches.ts';
 import { fromEntry, unreachedFor } from './unreached-findings.ts';
 
@@ -105,13 +106,13 @@ function withoutRedundantModules(
       !findings.some(
         other =>
           other !== finding &&
-          // A warning about a member does not stand for an error about its module.
-          (other.condition === undefined || finding.condition !== undefined) &&
           other.location.file === finding.location.file &&
           other.category === finding.category &&
           (other.guarded !== true ||
             finding.guarded === true ||
             (finding.category === 'unknown' && moduleRoots.has(finding))) &&
+          // A warning about a member does not stand for an error about its object.
+          (formOf(other) === '' || finding.level === 'warning') &&
           other.api.startsWith(`${finding.api}.`),
       ),
   );
@@ -191,7 +192,9 @@ function toFinding(
   const guarded = isGuarded(usage, classification, options.target, unreached);
   // A build that fails does so whether or not the code runs.
   const matched = usage.breaksBuild === true ? undefined : entry;
-  const known = fromEntry(matched, level, classification.detail, guarded);
+  const harmless = guarded ? undefined : undefinedDetail(usage, options.target);
+  const own = harmless === undefined ? level : 'warning';
+  const known = fromEntry(matched, own, harmless ?? classification.detail, guarded);
   const suggestion = guarded ? undefined : suggest(module, usage, classification, options);
   return {
     category: classification.category,
@@ -209,6 +212,7 @@ function toFinding(
     // One that exists and throws still fails.
     // Code that only runs on another runtime is never reached, whatever it uses.
     ...(guarded ? { guarded: true as const } : {}),
+    ...(harmless === undefined ? {} : { givesUndefined: true as const }),
     ...(usage.options === undefined ? {} : { options: usage.options }),
     ...(usage.exports === undefined ? {} : { exports: usage.exports }),
     ...(module.buildOutput === true ? { buildOutput: true as const } : {}),

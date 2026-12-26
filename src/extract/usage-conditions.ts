@@ -1,6 +1,13 @@
 /** What the guards around a usage say about when it runs, as the fields of the usage. */
 import { schemeOf } from '@/data/builtins.ts';
-import type { ApiRef, CheckCondition, GlobalCondition, RuntimeCondition, Usage } from '@/types.ts';
+import type {
+  ApiRef,
+  CheckCondition,
+  GlobalCondition,
+  PassedKey,
+  RuntimeCondition,
+  Usage,
+} from '@/types.ts';
 
 import type { GuardStack } from './guard-stack.ts';
 import type { UsageCollector } from './usage-collector.ts';
@@ -55,6 +62,32 @@ export function addGuards(usage: Usage, guards: GuardStack): void {
     afterCalls: usage.afterCalls ?? [],
   };
   Object.assign(usage, filled(lists));
+}
+
+/** Adds the keys of a call to its usage. A name imported once may be called more than once. */
+export function addPassedKeys(usage: Usage, keys: readonly PassedKey[]): void {
+  const all = [...(usage.passedKeys ?? []), ...keys];
+  usage.passedKeys = all.filter(
+    (passed, index) =>
+      all.findIndex(other => other.key === passed.key && other.value === passed.value) === index,
+  );
+}
+
+/** Adds what only the place of a use tells to its usage, if the use was recorded. */
+export function annotate(
+  usage: Usage | undefined,
+  keys: readonly PassedKey[] | undefined,
+  undefinedWithout: string | undefined,
+): void {
+  if (usage === undefined) {
+    return;
+  }
+  if (keys !== undefined) {
+    addPassedKeys(usage, keys);
+  }
+  if (undefinedWithout !== undefined) {
+    usage.undefinedWithout = undefinedWithout;
+  }
 }
 
 /**

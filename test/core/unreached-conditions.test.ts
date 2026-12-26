@@ -67,7 +67,7 @@ describe('a finding in code that runs only in some cases', () => {
 });
 
 describe('an error of the same API with no condition', () => {
-  it('stays an error in another file of the package, in either order', () => {
+  it('stays an error in another file of the package, beside the warning', () => {
     const other = 'node_modules/bullmq/dist/esm/classes/other.js';
     const usage = makeUsage(
       { module: 'child_process', path: ['fork'] },
@@ -79,10 +79,12 @@ describe('an error of the same API with no condition', () => {
       [unconditional, module()],
     ]) {
       const { findings } = collectFindings(modules, options);
-      expect(findings).toHaveLength(1);
-      expect(findings[0]).toMatchObject({ level: 'error', location: { file: other } });
-      expect(findings[0]?.condition).toBeUndefined();
-      expect(findings[0]?.otherLocations).toMatchObject([{ file }]);
+      const found = findings.map(({ level, location }) => [level, location.file]);
+      expect(found).toEqual([
+        ['error', other],
+        ['warning', file],
+      ]);
+      expect(findings.find(finding => finding.level === 'error')?.condition).toBeUndefined();
     }
   });
 

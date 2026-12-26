@@ -31,7 +31,7 @@ function isBooleanCall(node: Node, parent: Node, scope: Scope): boolean {
 }
 
 /** Whether the module exports `name` later: `export { name }` or `export default name`. */
-function isExportedLater(name: string, program: Node | undefined): boolean {
+export function isExportedLater(name: string, program: Node | undefined): boolean {
   return (
     program?.type === 'Program' &&
     program.body.some(
