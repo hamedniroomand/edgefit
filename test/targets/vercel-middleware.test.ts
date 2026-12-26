@@ -92,6 +92,24 @@ describe('middleware without Next.js that sets a runtime', () => {
   });
 });
 
+describe('a middleware or a manifest with a mistake', () => {
+  it('says that Vercel does not accept the runtime', () => {
+    const source = `export const config = { runtime: 'node' };\n${server}`;
+    const target = createVercelEdgeTarget(project({ 'middleware.ts': source }));
+    expect(target.entries.exact).toBeUndefined();
+    expect(target.info.notes.join('\n')).toContain(
+      "sets runtime 'node', which Vercel does not accept",
+    );
+  });
+
+  it.each(['{"dependencies":"next"}', '{"devDependencies":3}', '{"dependencies":null}'])(
+    'does not stop on package.json %s',
+    manifest => {
+      expect(entriesOf({ 'package.json': manifest, 'middleware.ts': server })).toEqual([]);
+    },
+  );
+});
+
 describe('the date of the Vercel project', () => {
   it('keeps the middleware of a project from before 2026-09-01', () => {
     const files = { 'middleware.js': server, ...vercelProject('2026-08-31') };
