@@ -164,7 +164,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.3.0" },
+      "versions": { "min": "4.0.2", "max": "4.3.1" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -173,7 +173,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.3.0" },
+      "versions": { "min": "4.0.2", "max": "4.3.1" },
       "file": "dist/esm/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -182,7 +182,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.3.0" },
+      "versions": { "min": "4.0.2", "max": "4.3.1" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "workerd",
@@ -191,7 +191,7 @@
     },
     {
       "package": "postal-mime",
-      "versions": { "min": "4.0.2", "max": "4.3.0" },
+      "versions": { "min": "4.0.2", "max": "4.3.1" },
       "file": "dist/cjs/decode-strings.js",
       "apis": ["FileReader"],
       "target": "bun",
@@ -200,7 +200,7 @@
     },
     {
       "package": "nodemailer",
-      "versions": { "min": "10.0.13", "max": "11.4.0" },
+      "versions": { "min": "10.0.13", "max": "11.4.1" },
       "file": "dist/esm/sendmail-transport/index.js",
       "guards": ["dist/esm/nodemailer.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
@@ -211,7 +211,7 @@
     },
     {
       "package": "nodemailer",
-      "versions": { "min": "10.0.13", "max": "11.4.0" },
+      "versions": { "min": "10.0.13", "max": "11.4.1" },
       "file": "dist/cjs/sendmail-transport/index.js",
       "guards": ["dist/cjs/nodemailer.js"],
       "apis": ["node:child_process", "node:child_process.spawn"],
@@ -385,7 +385,7 @@
     },
     {
       "package": "bullmq",
-      "versions": { "min": "6.0.0", "max": "6.9.2" },
+      "versions": { "min": "6.0.0", "max": "6.9.3" },
       "file": "dist/esm/classes/child.js",
       "guards": ["dist/esm/classes/worker.js"],
       "apis": [
@@ -401,7 +401,7 @@
     },
     {
       "package": "bullmq",
-      "versions": { "min": "6.0.0", "max": "6.9.2" },
+      "versions": { "min": "6.0.0", "max": "6.9.3" },
       "file": "dist/cjs/classes/child.js",
       "guards": ["dist/cjs/classes/worker.js"],
       "apis": [
