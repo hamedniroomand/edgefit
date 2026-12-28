@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.16.15
+
+### Patch Changes
+
+- [#626](https://github.com/hamedniroomand/edgefit/pull/626) [`a7cc44e`](https://github.com/hamedniroomand/edgefit/commit/a7cc44e936d28e760a2679bb8c46183829a451f5) - A use behind a `?.` after a global that the target lacks, such as `return globalThis.document?.querySelector('a')`, is now a warning and not an error. The message says that the expression gives `undefined`. It stays an error when the code reads a member of that value, calls it or destructures it.
+
+- [#628](https://github.com/hamedniroomand/edgefit/pull/628) [`404ac97`](https://github.com/hamedniroomand/edgefit/commit/404ac979a838ba995039e50a50dce7f55a2d2357) - A call in `bullmq` that runs only when a processor is a file path, and the `gcloud` and executable calls of `google-auth-library`, are now warnings that say when they run, not errors. So `bullmq`, `@google-cloud/storage` and `firebase-admin/auth` pass `edgefit check` on Workers. `compare` shows `conditional` for such a warning.
+
+- [#627](https://github.com/hamedniroomand/edgefit/pull/627) [`35e397d`](https://github.com/hamedniroomand/edgefit/commit/35e397d5aa452e399623a3b00fc3ba58af1b8d98) - `mongodb` with `autoEncryption` and `postgres` with `sslnegotiation` are errors again on Workers. Before, `autoEncryption` passed with no finding. The data about code that a target never runs now covers `nodemailer` 11.4.0, `mongodb` 8.0.0, `@supabase/auth-js` 2.121.0, `postgres` 4.4.0, `mysql2` 3.27.0, `got` 16.3.2 and `postal-mime` 4.3.0, so their default use passes again.
+
+- [#629](https://github.com/hamedniroomand/edgefit/pull/629) [`31846ef`](https://github.com/hamedniroomand/edgefit/commit/31846ef3c6f2c182dd899baab810632e3468f041) - Add the newest releases to the data about code that a target never runs and modules that a package stores: `postal-mime` 4.3.1, `nodemailer` 11.4.1, and `bullmq` 6.9.3.
+
+- [#624](https://github.com/hamedniroomand/edgefit/pull/624) [`9f9ce8c`](https://github.com/hamedniroomand/edgefit/commit/9f9ce8c1e4852eca5aeca913a749b82028cfdd60) - An import from `http://` or `https://` is an `unsupported` error on `workerd`, `bun` and `vercel-edge`, which do not load a module from a URL. It was an `unknown` warning, so `edgefit check` passed a Worker that does not start. The Deno targets and `netlify-edge` keep `unknown`.
+
+- [#623](https://github.com/hamedniroomand/edgefit/pull/623) [`cb90ef9`](https://github.com/hamedniroomand/edgefit/commit/cb90ef9e8c73e3af7db9ce6edcae96ac33bad67d) - `vercel-edge` no longer takes `middleware.ts` as an entry in a project without Next.js, unless the file sets `runtime: 'edge'` or `.vercel/project.json` says that the project was created before 2026-09-01. Vercel's Routing Middleware runs on Node.js by default now, so these files gave false errors. The report says why the file is not checked. An older Vercel project may still run it on the Edge runtime: pass `--entry middleware.ts` to check it. Next.js projects are unchanged. edgefit also reads a `config` written with `satisfies` or `as const`.
+
 ## 0.16.14
 
 ### Patch Changes
