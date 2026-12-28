@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sinclair/typebox",
   "resolved": "0.34.52",
-  "checkedAt": "2026-12-26T11:31:05.690Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:23.812Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -264,7 +264,7 @@
       }
     }
   ],
-  "durationMs": 5569,
+  "durationMs": 4607,
   "verified": {
     "bun": {
       "outcome": "verified",

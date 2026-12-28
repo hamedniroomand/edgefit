@@ -2,8 +2,8 @@
   "version": 2,
   "package": "jsdom",
   "resolved": "31.3.0",
-  "checkedAt": "2026-12-26T11:29:09.500Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:04.172Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -304,7 +304,7 @@
     }
   ],
   "notes": "jsdom runs scripts with node:vm and starts workers with node:worker_threads, which workerd does not implement; use cheerio or linkedom on Workers.",
-  "durationMs": 32898,
+  "durationMs": 42140,
   "verified": {
     "workerd": {
       "outcome": "confirmed",

@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "postgres",
-  "resolved": "4.3.0",
-  "checkedAt": "2026-12-26T11:28:13.333Z",
-  "edgefit": "0.16.14",
+  "resolved": "4.4.0",
+  "checkedAt": "2026-12-28T17:36:23.370Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,24 +50,10 @@
       "specifier": "postgres",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
+          "status": "warn",
+          "errors": 0,
           "warnings": 1,
           "findings": [
-            {
-              "api": "node:tls.connect",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "throws ERR_OPTION_NOT_IMPLEMENTED for the ALPNProtocols, enableTrace, minDHSize and pskCallback options, and for rejectUnauthorized: false. It throws for checkServerIdentity only while the throw_on_not_implemented_tls_options flag is on. That flag is on from compatibility date 2026-06-16, and no_throw_on_not_implemented_tls_options turns it off. edgefit uses your date and flags for checkServerIdentity",
-              "location": {
-                "file": "node_modules/postgres/src/socket.js",
-                "line": 54,
-                "column": 17
-              },
-              "chain": [
-                "postgres"
-              ]
-            },
             {
               "api": "Function(string)",
               "category": "mismatch",
@@ -75,7 +61,7 @@
               "detail": "works only in a call as a module loads, and throws in a request",
               "location": {
                 "file": "node_modules/postgres/src/connection.js",
-                "line": 1680,
+                "line": 1712,
                 "column": 10
               },
               "chain": [
@@ -103,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 1567,
+  "durationMs": 1541,
   "verified": {
     "bun": {
       "outcome": "verified",

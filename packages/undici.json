@@ -2,8 +2,8 @@
   "version": 2,
   "package": "undici",
   "resolved": "8.14.1",
-  "checkedAt": "2026-12-26T11:29:15.372Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:36:00.409Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -623,7 +623,7 @@
     }
   ],
   "notes": "undici fails on workerd because node:tls.connect rejects its ALPNProtocols option; use the global fetch on Workers.",
-  "durationMs": 4292,
+  "durationMs": 5347,
   "verified": {
     "bun": {
       "outcome": "verified",

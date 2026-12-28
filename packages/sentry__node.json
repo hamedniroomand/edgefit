@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sentry/node",
   "resolved": "11.29.0",
-  "checkedAt": "2026-12-26T11:32:15.697Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:37:42.242Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -51,24 +51,9 @@
       "results": {
         "workerd": {
           "status": "fail",
-          "errors": 11,
-          "warnings": 6,
+          "errors": 10,
+          "warnings": 7,
           "findings": [
-            {
-              "api": "document.querySelector",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no document global",
-              "location": {
-                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
-                "line": 6949,
-                "column": 30
-              },
-              "chain": [
-                "@sentry/node",
-                "@sentry/core"
-              ]
-            },
             {
               "api": "node:worker_threads.Worker",
               "category": "unsupported",
@@ -270,6 +255,21 @@
               }
             },
             {
+              "api": "document.querySelector",
+              "category": "unsupported",
+              "level": "warning",
+              "detail": "does not run: `document` is missing on workerd, so this expression gives `undefined`",
+              "location": {
+                "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
+                "line": 6949,
+                "column": 30
+              },
+              "chain": [
+                "@sentry/node",
+                "@sentry/core"
+              ]
+            },
+            {
               "api": "node:worker_threads.isMainThread",
               "category": "unknown",
               "level": "warning",
@@ -448,15 +448,15 @@
       "specifier": "@sentry/node/import",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 1,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "document.querySelector",
               "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no document global",
+              "level": "warning",
+              "detail": "does not run: `document` is missing on workerd, so this expression gives `undefined`",
               "location": {
                 "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
                 "line": 6949,
@@ -1687,7 +1687,7 @@
     }
   ],
   "notes": "The Node SDK needs node:child_process, node:worker_threads and node:perf_hooks, which workerd does not implement; use @sentry/cloudflare or @sentry/bun.",
-  "durationMs": 206045,
+  "durationMs": 138432,
   "verified": {
     "workerd": {
       "outcome": "verified",

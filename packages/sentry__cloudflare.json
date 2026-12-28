@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@sentry/cloudflare",
   "resolved": "11.29.0",
-  "checkedAt": "2026-12-26T11:29:52.896Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:39:44.356Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "warn",
     "deno": "pass"
   },
@@ -56,15 +56,15 @@
       "specifier": "@sentry/cloudflare",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "document.querySelector",
               "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no document global",
+              "level": "warning",
+              "detail": "does not run: `document` is missing on workerd, so this expression gives `undefined`",
               "location": {
                 "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
                 "line": 6949,
@@ -111,15 +111,15 @@
       "specifier": "@sentry/cloudflare/request",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 1,
           "findings": [
             {
               "api": "document.querySelector",
               "category": "unsupported",
-              "level": "error",
-              "detail": "workerd has no document global",
+              "level": "warning",
+              "detail": "does not run: `document` is missing on workerd, so this expression gives `undefined`",
               "location": {
                 "file": "node_modules/@sentry/core/build/esm/chunks/cacheOrigin.js",
                 "line": 6949,
@@ -425,7 +425,7 @@
       }
     }
   ],
-  "durationMs": 41472,
+  "durationMs": 64505,
   "verified": {
     "deno": {
       "outcome": "verified",

@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "bullmq",
-  "resolved": "6.9.2",
-  "checkedAt": "2026-12-26T11:32:42.292Z",
-  "edgefit": "0.16.14",
+  "resolved": "6.9.3",
+  "checkedAt": "2026-12-28T17:38:13.058Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,15 +50,15 @@
       "specifier": "bullmq",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 1,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 3,
           "findings": [
             {
               "api": "node:child_process.fork",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when a processor is a file path)",
               "location": {
                 "file": "node_modules/bullmq/dist/esm/classes/child.js",
                 "line": 1,
@@ -75,20 +75,6 @@
               }
             },
             {
-              "api": "node:worker_threads.Worker",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED",
-              "location": {
-                "file": "node_modules/bullmq/dist/esm/classes/child.js",
-                "line": 3,
-                "column": 10
-              },
-              "chain": [
-                "bullmq"
-              ]
-            },
-            {
               "api": "node:net.createServer",
               "category": "mismatch",
               "level": "warning",
@@ -96,6 +82,20 @@
               "location": {
                 "file": "node_modules/bullmq/dist/esm/classes/child.js",
                 "line": 2,
+                "column": 10
+              },
+              "chain": [
+                "bullmq"
+              ]
+            },
+            {
+              "api": "node:worker_threads.Worker",
+              "category": "unsupported",
+              "level": "warning",
+              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED (runs only when a processor is a file path)",
+              "location": {
+                "file": "node_modules/bullmq/dist/esm/classes/child.js",
+                "line": 3,
                 "column": 10
               },
               "chain": [
@@ -127,7 +127,7 @@
     }
   ],
   "notes": "bullmq runs a processor file in a child process or a worker thread, which workerd does not implement; use Cloudflare Queues on Workers.",
-  "durationMs": 7062,
+  "durationMs": 5522,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -138,13 +138,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "reach",
-      "runtime": "workerd 1.20261217.1",
-      "error": "ERR_METHOD_NOT_IMPLEMENTED: The child_process.fork method is not implemented, at fork (node:child_process:78:11)",
-      "api": "node:child_process.fork"
     }
   }
 }

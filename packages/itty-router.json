@@ -2,8 +2,8 @@
   "version": 2,
   "package": "itty-router",
   "resolved": "5.0.24",
-  "checkedAt": "2026-12-26T11:28:04.876Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:35:21.072Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -445,7 +445,7 @@
       }
     }
   ],
-  "durationMs": 2729,
+  "durationMs": 1988,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@google/genai",
   "resolved": "3.12.0",
-  "checkedAt": "2026-12-26T11:30:49.144Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:39:26.439Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -31,7 +31,7 @@
   "worst": {
     "workerd": {
       "subpath": "./node",
-      "status": "fail"
+      "status": "warn"
     }
   },
   "context": {
@@ -98,15 +98,15 @@
       "specifier": "@google/genai/node",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 616,
@@ -126,8 +126,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -205,15 +205,15 @@
       "specifier": "@google/genai/vertex_internal",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 616,
@@ -233,8 +233,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -266,7 +266,7 @@
       }
     }
   ],
-  "durationMs": 47050,
+  "durationMs": 49074,
   "verified": {
     "bun": {
       "outcome": "verified",

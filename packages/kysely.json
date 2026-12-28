@@ -2,8 +2,8 @@
   "version": 2,
   "package": "kysely",
   "resolved": "0.29.10",
-  "checkedAt": "2026-12-26T11:28:12.551Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:28.065Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -255,7 +255,7 @@
       }
     }
   ],
-  "durationMs": 5783,
+  "durationMs": 4585,
   "verified": {
     "bun": {
       "outcome": "verified",

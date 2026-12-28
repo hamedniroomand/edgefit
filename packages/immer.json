@@ -2,8 +2,8 @@
   "version": 2,
   "package": "immer",
   "resolved": "11.2.26",
-  "checkedAt": "2026-12-26T11:29:10.305Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:35:34.026Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 733,
+  "durationMs": 879,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "ejs",
   "resolved": "7.0.2",
-  "checkedAt": "2026-12-26T11:33:37.326Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:13.832Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -89,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 940,
+  "durationMs": 744,
   "verified": {
     "bun": {
       "outcome": "verified",

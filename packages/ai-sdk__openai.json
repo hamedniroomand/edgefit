@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "@ai-sdk/openai",
-  "resolved": "4.0.144",
-  "checkedAt": "2026-12-26T11:28:49.408Z",
-  "edgefit": "0.16.14",
+  "resolved": "4.0.145",
+  "checkedAt": "2026-12-28T17:37:01.397Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 7911,
+  "durationMs": 10623,
   "verified": {
     "bun": {
       "outcome": "verified",

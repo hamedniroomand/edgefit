@@ -2,8 +2,8 @@
   "version": 2,
   "package": "handlebars",
   "resolved": "4.7.10",
-  "checkedAt": "2026-12-26T11:30:50.646Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:38.467Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -89,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 1452,
+  "durationMs": 1490,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,8 +2,8 @@
   "version": 2,
   "package": "moment",
   "resolved": "2.31.0",
-  "checkedAt": "2026-12-26T11:31:32.843Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:39:34.173Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1214,
+  "durationMs": 1120,
   "verified": {
     "bun": {
       "outcome": "verified",

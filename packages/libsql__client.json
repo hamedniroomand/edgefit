@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@libsql/client",
   "resolved": "0.18.0",
-  "checkedAt": "2026-12-26T11:31:18.063Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:19.213Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -318,7 +318,7 @@
       }
     }
   ],
-  "durationMs": 4416,
+  "durationMs": 4237,
   "verified": {
     "bun": {
       "outcome": "verified",

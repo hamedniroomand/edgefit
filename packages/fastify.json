@@ -2,8 +2,8 @@
   "version": 2,
   "package": "fastify",
   "resolved": "5.12.10",
-  "checkedAt": "2026-12-26T11:28:30.081Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:12.293Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -104,7 +104,7 @@
               "detail": "works only in a call as a module loads, and throws in a request",
               "location": {
                 "file": "node_modules/fast-json-stringify/index.js",
-                "line": 674,
+                "line": 816,
                 "column": 23
               },
               "chain": [
@@ -155,7 +155,7 @@
       }
     }
   ],
-  "durationMs": 8860,
+  "durationMs": 8669,
   "verified": {
     "bun": {
       "outcome": "verified",

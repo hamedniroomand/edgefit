@@ -1,9 +1,9 @@
 {
   "version": 2,
   "package": "nunjucks",
-  "resolved": "3.2.4",
-  "checkedAt": "2026-12-26T11:31:14.277Z",
-  "edgefit": "0.16.14",
+  "resolved": "3.2.5",
+  "checkedAt": "2026-12-28T17:38:15.527Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -61,7 +61,7 @@
               "detail": "works only in a call as a module loads, and throws in a request",
               "location": {
                 "file": "node_modules/nunjucks/browser/nunjucks.js",
-                "line": 2806,
+                "line": 4571,
                 "column": 18
               },
               "chain": [
@@ -89,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 1635,
+  "durationMs": 1708,
   "verified": {
     "bun": {
       "outcome": "verified",

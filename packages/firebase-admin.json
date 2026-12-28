@@ -2,8 +2,8 @@
   "version": 2,
   "package": "firebase-admin",
   "resolved": "14.7.0",
-  "checkedAt": "2026-12-26T11:30:30.736Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:39:40.255Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,9 +24,15 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
+  },
+  "worst": {
+    "workerd": {
+      "subpath": "./firestore",
+      "status": "fail"
+    }
   },
   "context": {
     "workerd": {
@@ -50,15 +56,15 @@
       "specifier": "firebase-admin",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -78,8 +84,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -115,15 +121,15 @@
       "specifier": "firebase-admin/app",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -143,8 +149,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -180,15 +186,15 @@
       "specifier": "firebase-admin/app-check",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -208,8 +214,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -245,15 +251,15 @@
       "specifier": "firebase-admin/auth",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -273,8 +279,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -310,15 +316,15 @@
       "specifier": "firebase-admin/phone-number-verification",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -338,8 +344,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -375,15 +381,15 @@
       "specifier": "firebase-admin/database",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -403,8 +409,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -440,15 +446,15 @@
       "specifier": "firebase-admin/data-connect",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -468,8 +474,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -505,15 +511,15 @@
       "specifier": "firebase-admin/eventarc",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -533,8 +539,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -570,15 +576,15 @@
       "specifier": "firebase-admin/extensions",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -598,8 +604,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -636,8 +642,8 @@
       "results": {
         "workerd": {
           "status": "fail",
-          "errors": 6,
-          "warnings": 1,
+          "errors": 4,
+          "warnings": 3,
           "findings": [
             {
               "api": "node:http2.createSecureServer",
@@ -691,48 +697,6 @@
               ]
             },
             {
-              "api": "node:child_process.exec",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
-              "location": {
-                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
-                "line": 660,
-                "column": 33
-              },
-              "chain": [
-                "firebase-admin",
-                "google-auth-library"
-              ],
-              "suggestion": {
-                "kind": "change",
-                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
-                "target": "workerd",
-                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
-              }
-            },
-            {
-              "api": "node:child_process.spawn",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
-              "location": {
-                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
-                "line": 68,
-                "column": 40
-              },
-              "chain": [
-                "firebase-admin",
-                "google-auth-library"
-              ],
-              "suggestion": {
-                "kind": "change",
-                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
-                "target": "workerd",
-                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
-              }
-            },
-            {
               "api": "node:child_process.execFile",
               "category": "unsupported",
               "level": "error",
@@ -777,6 +741,48 @@
                 "target": "workerd",
                 "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/workerd/jsg/setup.c++#L938-L1004"
               }
+            },
+            {
+              "api": "node:child_process.exec",
+              "category": "unsupported",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
+                "line": 660,
+                "column": 33
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
+            },
+            {
+              "api": "node:child_process.spawn",
+              "category": "unsupported",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
+              "location": {
+                "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
+                "line": 68,
+                "column": 40
+              },
+              "chain": [
+                "firebase-admin",
+                "google-auth-library"
+              ],
+              "suggestion": {
+                "kind": "change",
+                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
+                "target": "workerd",
+                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
+              }
             }
           ]
         },
@@ -797,15 +803,15 @@
       "specifier": "firebase-admin/functions",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -825,8 +831,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -862,15 +868,15 @@
       "specifier": "firebase-admin/installations",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -890,8 +896,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -927,15 +933,15 @@
       "specifier": "firebase-admin/machine-learning",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -955,8 +961,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -993,8 +999,8 @@
       "results": {
         "workerd": {
           "status": "fail",
-          "errors": 3,
-          "warnings": 0,
+          "errors": 1,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:http2.connect",
@@ -1013,8 +1019,8 @@
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -1034,8 +1040,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -1071,15 +1077,15 @@
       "specifier": "firebase-admin/project-management",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -1099,8 +1105,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -1136,15 +1142,15 @@
       "specifier": "firebase-admin/remote-config",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -1164,8 +1170,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -1201,15 +1207,15 @@
       "specifier": "firebase-admin/security-rules",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -1229,8 +1235,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -1266,15 +1272,15 @@
       "specifier": "firebase-admin/storage",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -1294,8 +1300,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -1328,7 +1334,7 @@
     }
   ],
   "notes": "On Workers the default credentials of google-auth-library start the gcloud command with child_process.",
-  "durationMs": 58733,
+  "durationMs": 85097,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -1339,13 +1345,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "verified",
-      "kind": "reach",
-      "runtime": "workerd 1.20261217.1",
-      "error": "ERR_METHOD_NOT_IMPLEMENTED: The child_process.spawn method is not implemented, at Object.spawn (node:child_process:81:11)",
-      "api": "node:child_process.spawn"
     }
   }
 }

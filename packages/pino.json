@@ -2,8 +2,8 @@
   "version": 2,
   "package": "pino",
   "resolved": "10.4.0",
-  "checkedAt": "2026-12-26T11:32:17.883Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:37:33.121Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1960,
+  "durationMs": 1528,
   "verified": {
     "bun": {
       "outcome": "verified",

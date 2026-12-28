@@ -2,8 +2,8 @@
   "version": 2,
   "package": "posthog-node",
   "resolved": "6.13.5",
-  "checkedAt": "2026-12-26T11:33:28.818Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:33.195Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -233,7 +233,7 @@
       }
     }
   ],
-  "durationMs": 11302,
+  "durationMs": 7516,
   "verified": {
     "workerd": {
       "outcome": "verified",

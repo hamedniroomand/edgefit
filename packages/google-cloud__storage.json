@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@google-cloud/storage",
   "resolved": "9.1.0",
-  "checkedAt": "2026-12-26T11:30:34.744Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:02.618Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "warn",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,15 +50,15 @@
       "specifier": "@google-cloud/storage",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 2,
-          "warnings": 0,
+          "status": "warn",
+          "errors": 0,
+          "warnings": 2,
           "findings": [
             {
               "api": "node:child_process.exec",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when no project id is configured and the library has to find one)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/googleauth.js",
                 "line": 660,
@@ -78,8 +78,8 @@
             {
               "api": "node:child_process.spawn",
               "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
+              "level": "warning",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when the credentials are executable-sourced)",
               "location": {
                 "file": "node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js",
                 "line": 68,
@@ -112,7 +112,7 @@
     }
   ],
   "notes": "The default credentials of google-auth-library start the gcloud command with child_process, which a Worker cannot run.",
-  "durationMs": 3787,
+  "durationMs": 4763,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -123,12 +123,6 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
-    },
-    "workerd": {
-      "outcome": "confirmed",
-      "kind": "reach",
-      "runtime": "workerd 1.20261217.1",
-      "error": "TypeError: Cannot read properties of undefined (reading 'getAccessToken'), at run (file:///bundle/bundle.mjs:41822:30)"
     }
   }
 }

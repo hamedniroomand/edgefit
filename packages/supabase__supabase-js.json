@@ -2,8 +2,8 @@
   "version": 2,
   "package": "@supabase/supabase-js",
   "resolved": "2.121.0",
-  "checkedAt": "2026-12-26T11:28:49.866Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:18.340Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,8 +24,8 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
-    "bun": "fail",
+    "workerd": "pass",
+    "bun": "pass",
     "deno": "pass"
   },
   "context": {
@@ -50,48 +50,14 @@
       "specifier": "@supabase/supabase-js",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
-          "findings": [
-            {
-              "api": "navigator.locks.request",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "does not exist on the target",
-              "location": {
-                "file": "node_modules/@supabase/auth-js/dist/module/lib/locks.js",
-                "line": 104,
-                "column": 49
-              },
-              "chain": [
-                "@supabase/supabase-js",
-                "@supabase/auth-js"
-              ]
-            }
-          ]
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
         },
         "bun": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
-          "findings": [
-            {
-              "api": "navigator.locks.request",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "does not exist on the target",
-              "location": {
-                "file": "node_modules/@supabase/auth-js/dist/module/lib/locks.js",
-                "line": 104,
-                "column": 49
-              },
-              "chain": [
-                "@supabase/supabase-js",
-                "@supabase/auth-js"
-              ]
-            }
-          ]
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
         },
         "deno": {
           "status": "pass",
@@ -152,12 +118,22 @@
       }
     }
   ],
-  "durationMs": 4667,
+  "durationMs": 3026,
   "verified": {
+    "bun": {
+      "outcome": "verified",
+      "kind": "load",
+      "runtime": "bun 1.5.0"
+    },
     "deno": {
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
+    },
+    "workerd": {
+      "outcome": "verified",
+      "kind": "load",
+      "runtime": "workerd 1.20261217.1"
     }
   }
 }

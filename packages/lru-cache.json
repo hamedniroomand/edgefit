@@ -2,8 +2,8 @@
   "version": 2,
   "package": "lru-cache",
   "resolved": "11.6.8",
-  "checkedAt": "2026-12-26T11:33:43.445Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:40:48.839Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 1561,
+  "durationMs": 1254,
   "verified": {
     "bun": {
       "outcome": "verified",

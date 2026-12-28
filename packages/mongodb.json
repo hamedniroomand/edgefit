@@ -2,8 +2,8 @@
   "version": 2,
   "package": "mongodb",
   "resolved": "8.0.0",
-  "checkedAt": "2026-12-26T11:29:27.801Z",
-  "edgefit": "0.16.14",
+  "checkedAt": "2026-12-28T17:38:13.631Z",
+  "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
     "workerd": "1.20261217.1",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "fail",
+    "workerd": "pass",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,31 +50,9 @@
       "specifier": "mongodb",
       "results": {
         "workerd": {
-          "status": "fail",
-          "errors": 1,
-          "warnings": 0,
-          "findings": [
-            {
-              "api": "node:child_process.spawn",
-              "category": "unsupported",
-              "level": "error",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
-              "location": {
-                "file": "node_modules/mongodb/lib/client-side-encryption/mongocryptd_manager.js",
-                "line": 42,
-                "column": 23
-              },
-              "chain": [
-                "mongodb"
-              ],
-              "suggestion": {
-                "kind": "change",
-                "text": "Workers cannot start processes. Do that work outside the Worker, at build time or in a service the Worker calls with fetch.",
-                "target": "workerd",
-                "source": "https://github.com/cloudflare/workerd/blob/v1.20261217.1/src/node/child_process.ts"
-              }
-            }
-          ]
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
         },
         "bun": {
           "status": "pass",
@@ -89,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 6809,
+  "durationMs": 8552,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -100,6 +78,11 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
+    },
+    "workerd": {
+      "outcome": "verified",
+      "kind": "load",
+      "runtime": "workerd 1.20261217.1"
     }
   }
 }
