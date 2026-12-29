@@ -4,6 +4,6 @@
   "type": "module",
   "dependencies": {
     "@hono/vercel": "1.0.1",
-    "hono": "5.0.3"
+    "hono": "5.0.5"
   }
 }
