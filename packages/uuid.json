@@ -2,7 +2,7 @@
   "version": 2,
   "package": "uuid",
   "resolved": "14.0.3",
-  "checkedAt": "2026-12-28T17:37:59.499Z",
+  "checkedAt": "2026-12-29T13:02:43.333Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 805,
+  "durationMs": 874,
   "verified": {
     "bun": {
       "outcome": "verified",

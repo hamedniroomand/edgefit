@@ -2,7 +2,7 @@
   "version": 2,
   "package": "graphql-request",
   "resolved": "7.4.0",
-  "checkedAt": "2026-12-28T17:38:05.094Z",
+  "checkedAt": "2026-12-29T13:05:59.934Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 1882,
+  "durationMs": 2600,
   "verified": {
     "bun": {
       "outcome": "verified",

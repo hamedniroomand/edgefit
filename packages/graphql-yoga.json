@@ -2,7 +2,7 @@
   "version": 2,
   "package": "graphql-yoga",
   "resolved": "6.2.1",
-  "checkedAt": "2026-12-28T17:38:15.293Z",
+  "checkedAt": "2026-12-29T13:05:57.286Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -90,7 +90,7 @@
       }
     }
   ],
-  "durationMs": 5939,
+  "durationMs": 8187,
   "verified": {
     "bun": {
       "outcome": "verified",

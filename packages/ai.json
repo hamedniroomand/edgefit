@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "ai",
-  "resolved": "7.1.21",
-  "checkedAt": "2026-12-28T17:36:17.755Z",
+  "resolved": "7.1.22",
+  "checkedAt": "2026-12-29T13:04:08.976Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -172,7 +172,7 @@
       }
     }
   ],
-  "durationMs": 44643,
+  "durationMs": 36311,
   "verified": {
     "bun": {
       "outcome": "verified",

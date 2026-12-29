@@ -2,7 +2,7 @@
   "version": 2,
   "package": "ky",
   "resolved": "2.3.0",
-  "checkedAt": "2026-12-28T17:38:07.255Z",
+  "checkedAt": "2026-12-29T13:02:27.225Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 931,
+  "durationMs": 876,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "koa",
   "resolved": "3.3.1",
-  "checkedAt": "2026-12-28T17:38:14.338Z",
+  "checkedAt": "2026-12-29T13:02:47.570Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -73,7 +73,7 @@
       }
     }
   ],
-  "durationMs": 2006,
+  "durationMs": 1920,
   "verified": {
     "bun": {
       "outcome": "verified",

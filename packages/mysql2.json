@@ -2,7 +2,7 @@
   "version": 2,
   "package": "mysql2",
   "resolved": "3.27.0",
-  "checkedAt": "2026-12-28T17:35:33.174Z",
+  "checkedAt": "2026-12-29T13:02:52.083Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -192,7 +192,7 @@
       }
     }
   ],
-  "durationMs": 12058,
+  "durationMs": 8635,
   "verified": {
     "bun": {
       "outcome": "verified",

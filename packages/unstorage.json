@@ -2,7 +2,7 @@
   "version": 2,
   "package": "unstorage",
   "resolved": "2.0.0-beta.0",
-  "checkedAt": "2026-12-28T17:38:46.369Z",
+  "checkedAt": "2026-12-29T13:06:27.209Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "durationMs": 971,
+  "durationMs": 1322,
   "verified": {
     "bun": {
       "outcome": "verified",

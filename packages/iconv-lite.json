@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "iconv-lite",
-  "resolved": "0.7.3",
-  "checkedAt": "2026-12-28T17:37:59.454Z",
+  "resolved": "1.1.0",
+  "checkedAt": "2026-12-29T13:06:41.720Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -65,9 +65,51 @@
           "warnings": 0
         }
       }
+    },
+    {
+      "subpath": "./web",
+      "specifier": "iconv-lite/web",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deno": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "subpath": "./codecs",
+      "specifier": "iconv-lite/codecs",
+      "results": {
+        "workerd": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "bun": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deno": {
+          "status": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
     }
   ],
-  "durationMs": 809,
+  "durationMs": 3866,
   "verified": {
     "bun": {
       "outcome": "verified",

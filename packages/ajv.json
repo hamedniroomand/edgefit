@@ -2,7 +2,7 @@
   "version": 2,
   "package": "ajv",
   "resolved": "8.21.0",
-  "checkedAt": "2026-12-28T17:36:02.342Z",
+  "checkedAt": "2026-12-29T13:03:23.103Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -89,7 +89,7 @@
       }
     }
   ],
-  "durationMs": 1926,
+  "durationMs": 2829,
   "verified": {
     "bun": {
       "outcome": "verified",

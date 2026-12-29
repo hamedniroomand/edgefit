@@ -2,7 +2,7 @@
   "version": 2,
   "package": "redis",
   "resolved": "6.4.0",
-  "checkedAt": "2026-12-28T17:38:23.457Z",
+  "checkedAt": "2026-12-29T13:06:06.854Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 5143,
+  "durationMs": 6969,
   "verified": {
     "bun": {
       "outcome": "verified",

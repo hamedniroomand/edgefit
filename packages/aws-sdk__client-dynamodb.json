@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "@aws-sdk/client-dynamodb",
-  "resolved": "3.1197.0",
-  "checkedAt": "2026-12-28T17:35:46.551Z",
+  "resolved": "3.1198.0",
+  "checkedAt": "2026-12-29T13:04:15.614Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 5577,
+  "durationMs": 7339,
   "verified": {
     "bun": {
       "outcome": "verified",

@@ -2,7 +2,7 @@
   "version": 2,
   "package": "zustand",
   "resolved": "5.1.1",
-  "checkedAt": "2026-12-28T17:38:06.327Z",
+  "checkedAt": "2026-12-29T13:04:12.561Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -76,7 +76,7 @@
       }
     }
   ],
-  "durationMs": 491,
+  "durationMs": 566,
   "verified": {
     "bun": {
       "outcome": "verified",

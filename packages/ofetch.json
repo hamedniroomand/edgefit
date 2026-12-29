@@ -2,7 +2,7 @@
   "version": 2,
   "package": "ofetch",
   "resolved": "1.5.1",
-  "checkedAt": "2026-12-28T17:37:47.449Z",
+  "checkedAt": "2026-12-29T13:06:48.969Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -88,7 +88,7 @@
       }
     }
   ],
-  "durationMs": 943,
+  "durationMs": 1321,
   "verified": {
     "bun": {
       "outcome": "verified",

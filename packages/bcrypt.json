@@ -2,7 +2,7 @@
   "version": 2,
   "package": "bcrypt",
   "resolved": "6.0.0",
-  "checkedAt": "2026-12-28T17:35:49.579Z",
+  "checkedAt": "2026-12-29T13:03:26.265Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -84,7 +84,7 @@
     }
   ],
   "notes": "Native addon; bcryptjs is the pure-JS alternative.",
-  "durationMs": 641,
+  "durationMs": 969,
   "verified": {
     "bun": {
       "outcome": "verified",

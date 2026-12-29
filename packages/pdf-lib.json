@@ -2,7 +2,7 @@
   "version": 2,
   "package": "pdf-lib",
   "resolved": "1.17.1",
-  "checkedAt": "2026-12-28T17:39:29.463Z",
+  "checkedAt": "2026-12-29T13:05:55.897Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 3029,
+  "durationMs": 3056,
   "verified": {
     "bun": {
       "outcome": "verified",

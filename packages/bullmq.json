@@ -1,8 +1,8 @@
 {
   "version": 2,
   "package": "bullmq",
-  "resolved": "6.9.3",
-  "checkedAt": "2026-12-28T17:38:13.058Z",
+  "resolved": "6.9.6",
+  "checkedAt": "2026-12-29T13:05:52.850Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -24,7 +24,7 @@
     "deno"
   ],
   "summary": {
-    "workerd": "warn",
+    "workerd": "fail",
     "bun": "pass",
     "deno": "pass"
   },
@@ -50,15 +50,15 @@
       "specifier": "bullmq",
       "results": {
         "workerd": {
-          "status": "warn",
-          "errors": 0,
-          "warnings": 3,
+          "status": "fail",
+          "errors": 2,
+          "warnings": 1,
           "findings": [
             {
               "api": "node:child_process.fork",
               "category": "unsupported",
-              "level": "warning",
-              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes (runs only when a processor is a file path)",
+              "level": "error",
+              "detail": "every child_process function throws ERR_METHOD_NOT_IMPLEMENTED; Workers cannot spawn processes",
               "location": {
                 "file": "node_modules/bullmq/dist/esm/classes/child.js",
                 "line": 1,
@@ -75,13 +75,13 @@
               }
             },
             {
-              "api": "node:net.createServer",
-              "category": "mismatch",
-              "level": "warning",
-              "detail": "listen() works only on a port the platform declares for the worker, and other ports fail with EADDRNOTAVAIL",
+              "api": "node:worker_threads.Worker",
+              "category": "unsupported",
+              "level": "error",
+              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED",
               "location": {
                 "file": "node_modules/bullmq/dist/esm/classes/child.js",
-                "line": 2,
+                "line": 3,
                 "column": 10
               },
               "chain": [
@@ -89,13 +89,13 @@
               ]
             },
             {
-              "api": "node:worker_threads.Worker",
-              "category": "unsupported",
+              "api": "node:net.createServer",
+              "category": "mismatch",
               "level": "warning",
-              "detail": "the Worker constructor throws ERR_METHOD_NOT_IMPLEMENTED (runs only when a processor is a file path)",
+              "detail": "listen() works only on a port the platform declares for the worker, and other ports fail with EADDRNOTAVAIL",
               "location": {
                 "file": "node_modules/bullmq/dist/esm/classes/child.js",
-                "line": 3,
+                "line": 2,
                 "column": 10
               },
               "chain": [
@@ -127,7 +127,7 @@
     }
   ],
   "notes": "bullmq runs a processor file in a child process or a worker thread, which workerd does not implement; use Cloudflare Queues on Workers.",
-  "durationMs": 5522,
+  "durationMs": 4777,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -138,6 +138,13 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "deno 2.9.7"
+    },
+    "workerd": {
+      "outcome": "verified",
+      "kind": "reach",
+      "runtime": "workerd 1.20261217.1",
+      "error": "ERR_METHOD_NOT_IMPLEMENTED: The child_process.fork method is not implemented, at fork (node:child_process:78:11)",
+      "api": "node:child_process.fork"
     }
   }
 }

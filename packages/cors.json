@@ -2,7 +2,7 @@
   "version": 2,
   "package": "cors",
   "resolved": "2.8.6",
-  "checkedAt": "2026-12-28T17:35:22.272Z",
+  "checkedAt": "2026-12-29T13:04:09.853Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 593,
+  "durationMs": 666,
   "verified": {
     "bun": {
       "outcome": "verified",

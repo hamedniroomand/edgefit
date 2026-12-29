@@ -2,7 +2,7 @@
   "version": 2,
   "package": "nodemailer",
   "resolved": "11.4.1",
-  "checkedAt": "2026-12-28T17:39:56.979Z",
+  "checkedAt": "2026-12-29T13:06:18.583Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -497,7 +497,7 @@
       }
     }
   ],
-  "durationMs": 12476,
+  "durationMs": 11686,
   "verified": {
     "bun": {
       "outcome": "verified",

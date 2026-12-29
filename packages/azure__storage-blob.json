@@ -2,7 +2,7 @@
   "version": 2,
   "package": "@azure/storage-blob",
   "resolved": "12.34.0",
-  "checkedAt": "2026-12-28T17:38:41.988Z",
+  "checkedAt": "2026-12-29T13:05:40.829Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -133,7 +133,7 @@
     }
   ],
   "notes": "On Workers, @azure/core-xml loads its browser build, which needs document, DOMParser, Node and XMLSerializer as it loads, and workerd has none of them; use the Blob REST API with fetch on Workers.",
-  "durationMs": 6714,
+  "durationMs": 7876,
   "verified": {
     "bun": {
       "outcome": "verified",
@@ -149,7 +149,7 @@
       "outcome": "verified",
       "kind": "load",
       "runtime": "workerd 1.20261217.1",
-      "error": "ReferenceError: document is not defined, at node_modules/@azure/core-xml/dist/browser/xml-browser.mjs (file:///bundle/bundle.mjs:7886:5)",
+      "error": "ReferenceError: document is not defined, at node_modules/@azure/core-xml/dist/browser/xml-browser.mjs (file:///bundle/bundle.mjs:7893:5)",
       "api": "document"
     }
   }

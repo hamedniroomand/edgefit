@@ -2,7 +2,7 @@
   "version": 2,
   "package": "chokidar",
   "resolved": "6.0.1",
-  "checkedAt": "2026-12-28T17:37:12.412Z",
+  "checkedAt": "2026-12-29T13:02:44.844Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -90,7 +90,7 @@
     }
   ],
   "notes": "Watches the file system.",
-  "durationMs": 1230,
+  "durationMs": 1527,
   "verified": {
     "bun": {
       "outcome": "verified",

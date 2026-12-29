@@ -2,7 +2,7 @@
   "version": 2,
   "package": "tweetnacl",
   "resolved": "1.0.3",
-  "checkedAt": "2026-12-28T17:37:55.473Z",
+  "checkedAt": "2026-12-29T13:05:21.788Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "durationMs": 864,
+  "durationMs": 1028,
   "verified": {
     "bun": {
       "outcome": "verified",

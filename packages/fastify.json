@@ -2,7 +2,7 @@
   "version": 2,
   "package": "fastify",
   "resolved": "5.12.10",
-  "checkedAt": "2026-12-28T17:38:12.293Z",
+  "checkedAt": "2026-12-29T13:02:45.620Z",
   "edgefit": "0.16.15",
   "data": {
     "node": "20.20.2, 22.22.2, 24.15.0",
@@ -155,7 +155,7 @@
       }
     }
   ],
-  "durationMs": 8669,
+  "durationMs": 7214,
   "verified": {
     "bun": {
       "outcome": "verified",
