@@ -245,8 +245,8 @@ importers:
   docs:
     devDependencies:
       '@fontsource-variable/anybody':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/jost':
         specifier: ^5.3.1
         version: 5.3.1
@@ -631,8 +631,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/anybody@5.3.1':
-    resolution: {integrity: sha512-xS8yhGWXhaO8YURvQYuAni0oiss0MwoPn2ipppUNvQt+di0MoByCKxP2nBvFwPc78iQcYnNL8TT0XmJHaCdc5w==}
+  '@fontsource-variable/anybody@6.0.0':
+    resolution: {integrity: sha512-L1JRgIho7IvN5/SS43h8N8FLbr6YhQ9t/yAXlI9zlrkGdnQ8VO8EW8dsux3EMNJAjd/8rvGy1nvq1HOZG99G4g==}
 
   '@fontsource-variable/jost@5.3.1':
     resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
@@ -3002,7 +3002,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/anybody@5.3.1': {}
+  '@fontsource-variable/anybody@6.0.0': {}
 
   '@fontsource-variable/jost@5.3.1': {}
 
