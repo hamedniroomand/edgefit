@@ -254,8 +254,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/kalam':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       vitepress:
         specifier: 2.0.0-alpha.21
         version: 2.0.0-alpha.21(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(postcss@8.5.35)(typescript@7.1.2)(yaml@2.9.1)
@@ -640,8 +640,8 @@ packages:
   '@fontsource/commit-mono@5.3.1':
     resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
 
-  '@fontsource/kalam@5.3.1':
-    resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
+  '@fontsource/kalam@6.0.0':
+    resolution: {integrity: sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q==}
 
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
@@ -3008,7 +3008,7 @@ snapshots:
 
   '@fontsource/commit-mono@5.3.1': {}
 
-  '@fontsource/kalam@5.3.1': {}
+  '@fontsource/kalam@6.0.0': {}
 
   '@iconify-json/simple-icons@1.2.107':
     dependencies:
