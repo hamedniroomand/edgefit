@@ -57,7 +57,7 @@ export default defineConfig({
   vite: {
     // The pattern sheet in the hero prints the release it was drawn for.
     define: { __EDGEFIT_VERSION__: JSON.stringify(version) },
-    plugins: [llmstxt({ domain: site })],
+    plugins: [llmstxt({ baseUrl: site })],
   },
 
   head: [
