@@ -248,8 +248,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.1
       '@fontsource-variable/jost':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/commit-mono':
         specifier: ^5.3.1
         version: 5.3.1
@@ -634,8 +634,8 @@ packages:
   '@fontsource-variable/anybody@6.0.1':
     resolution: {integrity: sha512-scdRls8XY/6aOLPvilX/T//qBEEU3ZE/jdxefJkBSgpzLv2TuZCRKiy2q+iGlTyxRmr5IzpcGTqCkT/eQX/BrQ==}
 
-  '@fontsource-variable/jost@5.3.1':
-    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
+  '@fontsource-variable/jost@6.0.0':
+    resolution: {integrity: sha512-YdvuoEE44E4WqpBJLtZCbcEuMQ1PHftI76tzY76wPbkkFGpRAJnnR7C5I2gDHID9ish2T5kyonlq8JgoT5vq6A==}
 
   '@fontsource/commit-mono@5.3.1':
     resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
@@ -3221,7 +3221,7 @@ snapshots:
 
   '@fontsource-variable/anybody@6.0.1': {}
 
-  '@fontsource-variable/jost@5.3.1': {}
+  '@fontsource-variable/jost@6.0.0': {}
 
   '@fontsource/commit-mono@5.3.1': {}
 

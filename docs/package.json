@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/anybody": "^6.0.0",
-    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/jost": "^6.0.0",
     "@fontsource/commit-mono": "^5.3.1",
     "@fontsource/kalam": "^6.0.0",
     "vitepress": "2.0.0-alpha.21",
