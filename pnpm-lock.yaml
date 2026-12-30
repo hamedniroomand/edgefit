@@ -251,8 +251,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/commit-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/kalam':
         specifier: ^6.0.0
         version: 6.0.0
@@ -637,8 +637,8 @@ packages:
   '@fontsource-variable/jost@6.0.0':
     resolution: {integrity: sha512-YdvuoEE44E4WqpBJLtZCbcEuMQ1PHftI76tzY76wPbkkFGpRAJnnR7C5I2gDHID9ish2T5kyonlq8JgoT5vq6A==}
 
-  '@fontsource/commit-mono@5.3.1':
-    resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
+  '@fontsource/commit-mono@6.0.0':
+    resolution: {integrity: sha512-Df2a69CZS0NWTxty6SVwZu5a9uNYCf1zyWapTcnkCOBTE2LI6RyzClT4TPMx20QPOHsUUqGZw7jIY+VxEXIN2Q==}
 
   '@fontsource/kalam@6.0.0':
     resolution: {integrity: sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q==}
@@ -3220,7 +3220,7 @@ snapshots:
 
   '@fontsource-variable/jost@6.0.0': {}
 
-  '@fontsource/commit-mono@5.3.1': {}
+  '@fontsource/commit-mono@6.0.0': {}
 
   '@fontsource/kalam@6.0.0': {}
 
