@@ -11,7 +11,7 @@
   "devDependencies": {
     "@fontsource-variable/anybody": "^6.0.0",
     "@fontsource-variable/jost": "^6.0.0",
-    "@fontsource/commit-mono": "^5.3.1",
+    "@fontsource/commit-mono": "^6.0.0",
     "@fontsource/kalam": "^6.0.0",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-llms": "^1.15.0",
